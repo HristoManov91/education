@@ -127,6 +127,16 @@ class SecurityBoundaryTest {
         var malformed = new ConversationIntegrity.Snapshot("A", "alice", "C", 1, List.of(), "old", "z".repeat(64));
         assertFalse(rotating.verify(malformed, "A", "alice", "C", 1));
     }
+    @Test void hmacRejectsMalformedUnicodeInsteadOfSigningReplacementBytes() {
+        var service = new ConversationIntegrity(Map.of("k1", key((byte) 1)), "k1");
+        var invalid = new ConversationIntegrity.Message(ConversationIntegrity.Role.USER, String.valueOf((char) 0xd800));
+        assertThrows(IllegalArgumentException.class, () -> service.sign("A", "alice", "C", 1, List.of(invalid)));
+        var valid = service.sign("A", "alice", "C", 1, List.of(
+                new ConversationIntegrity.Message(ConversationIntegrity.Role.USER, "?")));
+        var malformed = new ConversationIntegrity.Snapshot("A", "alice", "C", 1,
+                List.of(invalid), "k1", valid.macHex());
+        assertFalse(service.verify(malformed, "A", "alice", "C", 1));
+    }
     @Test void signedContentCanStillBeUntrusted() {
         var service = new ConversationIntegrity(Map.of("k1", key((byte) 1)), "k1");
         var stored = service.sign("A", "alice", "C", 1,

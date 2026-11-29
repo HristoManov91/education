@@ -33,6 +33,10 @@ public final class ConversationIntegrity {
     }
     public Snapshot sign(String tenant, String subject, String conversation, long revision,
                          List<Message> messages) {
+        Objects.requireNonNull(tenant);
+        Objects.requireNonNull(subject);
+        Objects.requireNonNull(conversation);
+        if (revision < 0) throw new IllegalArgumentException("Invalid revision");
         var unsigned = new Snapshot(tenant, subject, conversation, revision, messages, activeKey, "");
         return new Snapshot(tenant, subject, conversation, revision, unsigned.messages(), activeKey,
                 HexFormat.of().formatHex(mac(unsigned, keys.get(activeKey))));
@@ -40,7 +44,8 @@ public final class ConversationIntegrity {
     /** expectedRevision must be kept in an independently trusted freshness store. */
     public boolean verify(Snapshot stored, String tenant, String subject, String conversation,
                           long expectedRevision) {
-        if (stored == null || !Objects.equals(tenant, stored.tenant())
+        if (stored == null || tenant == null || subject == null || conversation == null
+                || expectedRevision < 0 || !Objects.equals(tenant, stored.tenant())
                 || !Objects.equals(subject, stored.subject())
                 || !Objects.equals(conversation, stored.conversation())
                 || expectedRevision != stored.revision() || stored.keyId() == null) return false;
@@ -76,7 +81,15 @@ public final class ConversationIntegrity {
         }
     }
     private static void field(DataOutputStream out, String text) throws IOException {
-        var bytes = text.getBytes(StandardCharsets.UTF_8);
+        // Strict UTF-8 avoids replacement-character collisions for malformed UTF-16 strings.
+        final java.nio.ByteBuffer encoded;
+        try {
+            encoded = StandardCharsets.UTF_8.newEncoder().encode(java.nio.CharBuffer.wrap(text));
+        } catch (java.nio.charset.CharacterCodingException ex) {
+            throw new IllegalArgumentException("Invalid Unicode", ex);
+        }
+        byte[] bytes = new byte[encoded.remaining()];
+        encoded.get(bytes);
         out.writeInt(bytes.length);
         out.write(bytes);
     }
