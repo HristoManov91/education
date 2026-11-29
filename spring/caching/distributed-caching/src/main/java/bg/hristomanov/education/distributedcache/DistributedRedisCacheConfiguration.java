@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.cache.RedisCacheManager;
+import org.springframework.data.redis.cache.RedisCacheWriter;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.*;
@@ -41,8 +42,16 @@ public class DistributedRedisCacheConfiguration {
                                         .fromSerializer(valueSerializer)
                         );
 
+        // Spring Data Redis 4.x defaults to deferred writes with Lettuce.
+        // This imperative lab requires put/evict/clear to be visible on return.
+        // Preserve the non-locking writer; this does not add distributed single-flight.
+        RedisCacheWriter cacheWriter = RedisCacheWriter.create(
+                connectionFactory,
+                configurer -> configurer.immediateWrites()
+        );
+
         return RedisCacheManager
-                .builder(connectionFactory)
+                .builder(cacheWriter)
                 .cacheDefaults(configuration)
                 .build();
     }

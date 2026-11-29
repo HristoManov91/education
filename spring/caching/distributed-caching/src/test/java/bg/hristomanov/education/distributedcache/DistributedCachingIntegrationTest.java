@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.aop.framework.Advised;
 import org.springframework.cache.interceptor.CacheInterceptor;
+import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -138,6 +139,35 @@ class DistributedCachingIntegrationTest {
         Assertions.assertEquals(2, source.readCount(),
                 () -> "Reload after eviction should read from source; "
                         + cacheDiagnostics("after get following evict"));
+    }
+
+    @Test
+    void cacheWriterPutEvictAndClearAreVisibleImmediately() {
+        Cache cache = java.util.Objects.requireNonNull(cacheManager.getCache("products"));
+        Product product = source.findRequired(1L);
+
+        // Independent Redis client is the oracle; no waits or retries.
+        // Each iteration exercises all three operations even when earlier ones succeed.
+        for (long id = 100; id < 110; id++) {
+            String key = "edu:products::" + id;
+            cache.put(id, product);
+            assertThat(stringRedis.hasKey(key))
+                    .as("put must be visible on return, key=%s", key)
+                    .isTrue();
+            assertThat(cache.get(id, Product.class)).isEqualTo(product);
+
+            cache.evict(id);
+            assertThat(stringRedis.hasKey(key))
+                    .as("evict must be visible on return, key=%s", key)
+                    .isFalse();
+
+            cache.put(id, product);
+            assertThat(stringRedis.hasKey(key)).isTrue();
+            cache.clear();
+            assertThat(stringRedis.hasKey(key))
+                    .as("clear must be visible on return, key=%s", key)
+                    .isFalse();
+        }
     }
 
     @Test
