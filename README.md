@@ -346,6 +346,8 @@ education/
 
 - [**P1 AI Evaluation — Eval-Driven Development (AE-01–10)**](ai/evaluation/README.md): golden datasets, deterministic/Dokimos, judges, RAG, tools, security, feedback and CI; [offline Java lab](ai/evaluation/lab/README.md), [opt-in live](ai/evaluation/live/README.md).
 
+- [**P1 AI Security — Securing Agents and AI Applications (AS-01–13)**](ai/security/README.md): prompt injection, memory/RAG, authorization, approval, MCP/skills, output/egress, sandbox and security CI; [offline Java/Spring lab](ai/security/lab/README.md).
+
 ### AI / Agentic Development
 
 - **[P1 Modern Java 25 Code Review Contract за coding agents](ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md)** — semantics, security, tools, независими тестове и compatibility

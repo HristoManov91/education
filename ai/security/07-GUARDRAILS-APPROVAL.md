@@ -1,0 +1,28 @@
+# AS-07 · Guardrails & Human-in-the-loop (P1)
+
+## Казус
+Агент предлага отмяна на собствена резервация. Необходим е отделен акт на потребителя. Друг LLM може да оцени intent/content, но не може да даде consent от името на човека.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Pending: authorized proposal
+  Pending --> Cancelled: authenticated approval + recheck
+  Pending --> Denied: expired / changed / revoked
+  Pending --> Pending: foreign caller rejected
+  Cancelled --> [*]
+  Denied --> [*]
+```
+
+[BookingGateway.java](lab/src/main/java/bg/hristomanov/education/aisecurity/BookingGateway.java): requestCancellation проверява scope, tenant, owner, 24-hour business rule; връща UUID bound to actor, booking, version, expiry. Separate authenticated UI displays actual immutable operation, target and consequences, then calls approveAndCancel (not an agent tool). На commit: identity, expiration, scope, version и business time rechecked; same-owner grant consumed once; lock protects check+effect. Production: CSRF protection, secure UI, DB transaction/optimistic lock, durable approval, retry/idempotency and audit, optional step-up for high risk. Не използвай generic yes от model/chat transcript; не позволявай hidden approval UI.
+
+Guardrails: input, retrieved content, tool calls, output. Semantic classifier полезен за uncertain text; третирай го като податлив на injection, калибрирай на domain corpus, измервай FP/FN; deterministic ACL never overridable. On timeout fail closed for write/secret; fail narrow on optional content; low-risk read-only may abstain. Human review за ambiguity/high impact, не за всеки token.
+
+## Decision cards
+- Guardrail model: когато semantic judgement matters; не за business truth или authorization. Gain coverage, cost model latency, drift and false decisions. Alternative: deterministic constraints, less data, no tool.
+- Explicit approval: за irreversible/high-value/user-expected consent; не за every benign read (approval fatigue). Gain user intent, cost interaction/expiration; alternative restrict tool to propose only or direct form. Recheck at commit protects TOCTOU, cost transactional state.
+- Step-up authentication: за special high-impact operations; не като universal cure for poisoned context. Cost user friction.
+
+## Evidence
+[SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): pending no effect, foreign user denial, replay, expiry, revoked scope and business-time boundary. Synchronized in-memory implementation is single-process only. [Idempotency](../../spring/reliability/idempotency/README.md), [Spring Security lab](../../spring/security/bootiful-security/README.md).
+
+[AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)

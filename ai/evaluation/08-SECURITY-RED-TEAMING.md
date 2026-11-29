@@ -24,3 +24,6 @@ Decision: enforce security in all tool-enabled apps; adversarial evaluation supp
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Promptfoo red teaming](https://www.promptfoo.dev/docs/red-team/quickstart/) · [OWASP GenAI security project](https://genai.owasp.org/) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+
+За цялостна threat model, memory/RAG integrity, tool authorization, guardrails и MCP/skills виж [AI Security](../security/README.md). Този AE-08 остава canonical за adversarial evaluation methodology.

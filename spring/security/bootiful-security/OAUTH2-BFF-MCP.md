@@ -238,3 +238,6 @@ MCP Server --verified identity + scopes + ownership policy--> appointments
 - [Spring AI — MCP Server Security Note](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html).
 - [Spring AI Community — MCP Security](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-security.html).
 - [OWASP — Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+
+AI-specific trust boundaries, tool composition and supply chain: [AS-09 MCP Security & Toxic Flows](../../../ai/security/09-MCP-SECURITY.md). Тази глава остава canonical за OAuth2/BFF/resource-server architecture.
