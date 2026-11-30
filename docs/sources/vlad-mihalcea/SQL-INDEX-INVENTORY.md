@@ -41,9 +41,9 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
 | SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | INDEXED_ONLY | — |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
-| SQL-032 | Plans/indexes | Oracle plan | 04/20 | CATALOGUED | VM-SRC-020 |
+| SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED_PENDING_CI | VM-SRC-020 |
 | SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
-| SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 20/21 | INDEXED_ONLY | — |
+| SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 04/18/21 | EXTENDED_PENDING_CI | VM-SRC-140 |
 | SQL-035 | Plans/indexes | Auto Explain | 21 | REVIEWED_NOTE | VM-SRC-061 |
 | SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | PARTIAL_SOURCE | VM-SRC-053 |
 | SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
@@ -135,3 +135,7 @@ Phase F compact column/UUID lessons merged in #131. Optimistic versus pessimisti
 ## Phase H reconciliation (2026-11-30)
 
 Phase G merged in #132 after four CI checks passed. Current status counts: REVIEWED_EXISTING=5; INDEXED_ONLY=70; PARTIAL_SOURCE=6; EXTENDED=12; CATALOGUED=12; REVIEWED_NOTE=3. Earlier snapshot counts are historical. The new VM-32 multi-tenancy sources were found by separate public article search and reopened; not falsely mapped to unreviewed index entries.
+
+## Phase K reconciliation (2026-11-30)
+
+Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 individually reviewed. Both linked to [new VM-04/18/21 runbook](../../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md). PG contracts require CI; Oracle manual-only. Current inventory counts (108 rows): REVIEWED_EXISTING=5; INDEXED_ONLY=69; PARTIAL_SOURCE=6; EXTENDED=12; CATALOGUED=11; EXTENDED_PENDING_CI=2; REVIEWED_NOTE=3. Other indexed-only and partial sources are not declared covered.

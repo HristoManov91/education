@@ -107,3 +107,7 @@ LIMIT 10;
 
 
 Продължение: [PostgreSQL access methods, advanced indexes and HOT](VM-04-ADVANCED-INDEXES-HOT.md), [VM-18 plan cache](VM-18-POSTGRESQL-PLAN-CACHE.md) и [VM-31 partitioning](VM-31-TABLE-PARTITIONING.md).
+
+### Практическа Oracle диагностика (VM-04/18/21)
+
+[Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.

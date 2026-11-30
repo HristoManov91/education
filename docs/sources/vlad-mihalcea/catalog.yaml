@@ -92,7 +92,10 @@ references:
   - id: VM-SRC-020
     title: How to get the SQL execution plan on Oracle
     url: https://vladmihalcea.com/sql-execution-plan-oracle/
-    modules: [VM-04, VM-20]
+    published: '2019-09-04'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-oracle-manual-only
+    modules: [VM-04, VM-18, VM-20, VM-21]
   - id: VM-SRC-021
     title: Index Selectivity
     url: https://vladmihalcea.com/index-selectivity/
@@ -882,6 +885,14 @@ references:
     evidence: reviewed-concept-auditreader-not-spring-data-envers-api
     modules: [VM-27]
 
+  - id: VM-SRC-140
+    title: How to get the actual execution plan for an Oracle SQL query using Hibernate query hints
+    url: https://vladmihalcea.com/execution-plan-oracle-hibernate-query-hints/
+    published: '2018-03-06'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-api-oracle-manual-only
+    modules: [VM-04, VM-18, VM-21]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -902,9 +913,12 @@ implementations:
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
     status: implemented
-    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043]
+    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043, VM-SRC-140]
     extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
     extension_status: implemented
+    audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
+    audit_phase_k_status: implementation-in-review
+    audit_phase_k_oracle_validation: manual-only
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
@@ -1004,19 +1018,25 @@ implementations:
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
     status: implemented
-    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045]
+    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045, VM-SRC-020, VM-SRC-140]
     extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
     extension_status: implemented
+    audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
+    audit_phase_k_status: implementation-in-review
+    audit_phase_k_oracle_validation: manual-only
 
   - id: VM-21
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
+    audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
+    audit_phase_k_status: implementation-in-review
+    audit_phase_k_oracle_validation: manual-only
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
@@ -1073,7 +1093,7 @@ implementations:
     form: Envers-test-plus-CDC-architecture-note
     sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
-    audit_phase_j_status: implementation-in-review
+    audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only

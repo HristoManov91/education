@@ -162,3 +162,7 @@ Oracle actual plan: DBMS_XPLAN.DISPLAY_CURSOR; A-Rows/E-Rows and Starts, buffers
 ## Evidence and exit
 
 Run [single-session Oracle script](../sql/oracle/vm116-advanced-sql.sql) only in a clean disposable schema; run concurrency/DBMS_LOCK/partition examples separately with permissions/licensing. Record Oracle version, driver, SQL_ID and actual results before changing status to verified. Preserve PG tests. Explain when portable SQL suffices, when vendor-specific feature matters, what is lost, and which claims require actual Oracle execution. No measured Oracle timings, cross-engine benchmark or completed Oracle CI are claimed.
+
+### Практическа Oracle диагностика (VM-04/18/21)
+
+[Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.

@@ -53,3 +53,7 @@ Sources: [Vlad auto explain](https://vladmihalcea.com/postgresql-auto-explain/),
 Oracle 19c: за действително изпълнен SQL използвай DBMS_XPLAN.DISPLAY_CURSOR със SQL_ID/child_number и ALLSTATS LAST при събрани runtime statistics; EXPLAIN PLAN не е runtime proof. DBMS_MONITOR session/service/module/action tracing е различно от auto_explain; scope и privacy са важни (binds=>FALSE не скрива literals). PGA/SGA/UNDO/redo tuning ≠ work_mem/shared_buffers/VACUUM. Oracle transaction ID/SCN и DBMS_APPLICATION_INFO module/action са различни от pg_current_xact_id; reset при pooled session. Data Guard transport/apply lag в V$DATAGUARD_STATS, read-only standby / Active Data Guard според edition/license; не пренасяй PostgreSQL WAL/LSN API или remote_apply настройки.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+### Практическа Oracle диагностика (VM-04/18/21)
+
+[Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.
