@@ -10,8 +10,8 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-004 | Configuration | Bean aliasing | Spring DI | INDEXED_ONLY | — |
 | SP-005 | Configuration | Builder pattern | Design Patterns | INDEXED_ONLY | — |
 | SP-006 | Configuration | Load-time weaving | VM-09 | INDEXED_ONLY | — |
-| SP-007 | Logging | Log SQL in Spring Boot | VM-21 | INDEXED_ONLY | — |
-| SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | INDEXED_ONLY | — |
+| SP-007 | Logging | Log SQL in Spring Boot | VM-21 | REVIEWED_NOTE | VM-SRC-167 |
+| SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | REVIEWED_NOTE | VM-SRC-168 |
 | SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
 | SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | INDEXED_ONLY | — |
 | SP-011 | Repositories | Custom repository fragment | VM-16 | INDEXED_ONLY | — |
@@ -100,3 +100,7 @@ Phase I merged in #134. Entity listener and Spring Data Envers articles are revi
 ## Phase L status reconciliation (2026-11-30)
 
 Phase J #135 merged after successful CI; SP-037 now EXTENDED. Counts (65 rows): INDEXED_ONLY=38; PARTIAL_SOURCE=2; EXTENDED=13; CATALOGUED=8; REVIEWED_NOTE=3; REVIEWED_EXISTING=1. No new Spring article review in this SQL/transaction batch.
+
+## Phase N reconciliation (2026-11-30)
+
+Reopened Spring index; SP-007 shares canonical VM-SRC-167 with SQL-102, SP-008 VM-SRC-168 inspected separately. Logging/source attribution reviewed notes, not a new Hypersistence Utils dependency or runtime test. Counts (65 rows): INDEXED_ONLY=36; REVIEWED_NOTE=5; PARTIAL_SOURCE=2; EXTENDED=13; CATALOGUED=8; REVIEWED_EXISTING=1. Other unresolved sources remain open.
