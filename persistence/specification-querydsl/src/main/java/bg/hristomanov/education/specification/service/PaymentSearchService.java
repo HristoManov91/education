@@ -81,6 +81,7 @@ public class PaymentSearchService {
     /** No COUNT or arbitrary page number; caller retains identical filters between requests. */
     public PaymentSeekPage seekWithQuerydsl(
             PaymentSearchCriteria criteria, PaymentCursor after, int pageSize) {
+        validate(0, pageSize);
         return querydslRepository.seek(criteria, after, pageSize);
     }
 
