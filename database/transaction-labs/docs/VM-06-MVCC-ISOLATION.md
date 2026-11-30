@@ -1,5 +1,11 @@
 # VM-06 — ACID, MVCC, READ COMMITTED, REPEATABLE READ
 
+### Бърза справка: PostgreSQL и Oracle
+
+И двете по подразбиране са READ COMMITTED със statement snapshot. PG17 REPEATABLE READ използва snapshot isolation, SERIALIZABLE добавя SSI и 40001. Oracle 19c няма отделно REPEATABLE READ, SERIALIZABLE/READ ONLY осигуряват transaction-consistent view; Oracle SERIALIZABLE не е PG SSI и ORA-08177 не гарантира същата защита от cross-row write skew. Oracle използва undo/SCN (ORA-01555 при недостиг на история), PG heap versions/vacuum. При сложен инвариант използвай explicit shared owner/atomic DML или доказана isolation policy. В сравнителния урок има и read/rollback/locking manual exercises.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-TRANSACTIONS.md#isolation) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production incident
 
 В една business operation четем складовата наличност на два пъти; друг request я променя между тях. Първото четене връща 10, второто 12. Има ли bug? **Зависи каква isolation contract обещава операцията.**
@@ -67,3 +73,6 @@ Oracle **не** предлага напълно идентична на PostgreS
 - [PostgreSQL 17: Serialization Failure Handling](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html).
 - [Vlad: Optimistic locking](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/).
 - [Oracle 19c: Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html).
+
+
+Продължение: [Write skew and trigger consistency](../../sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md) — #116, explicit evidence and limitations.

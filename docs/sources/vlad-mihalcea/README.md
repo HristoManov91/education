@@ -139,3 +139,16 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 ## Issue #116 — source audit, first SQL block (2026-11-30)
 
 [Audit evidence / remaining scope](AUDIT-116.md) · [advanced SQL chapters](../../../database/sql-labs/README.md). Baseline 30 merged lessons; four extensions (VM-03/04/07/18) and new VM-31 in review, 7 additional direct sources in catalog. Full article-level inventory and Hibernate/Spring gaps remain open; see issue #116.
+
+
+## Phase B — advanced correctness and diagnostics
+
+[SQL index snapshot](SQL-INDEX-INVENTORY.md) · [audit](AUDIT-116.md) · [SQL lab](../../../database/sql-labs/README.md). 31 VM identifiers (unchanged), 64 curated sources including explicit partial-source entries; 108 indexed articles are not 108 reviewed articles. Phase B extensions in review.
+
+## DB portability requirement
+
+Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) and [learning-module contract](../../LEARNING-MODULE-TEMPLATE.md) in all subsequent source reviews, including Hibernate and Spring Data. Oracle-specific semantics and equivalent examples are mandatory where material differences exist; mark unexecuted Oracle tests manual-only. No extrapolation from PostgreSQL/H2.
+
+## Retrospective Oracle / PostgreSQL coverage (#116)
+
+[Индекс по DB теми](../../../database/README.md) is a navigation layer independent of Vlad's author catalogue. VM-01–31 now have a short in-topic database comparison and direct links to detailed [transactions](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md), [SQL](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md), [advanced SQL](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [ORM/JDBC](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) and [distributed persistence](../../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). Oracle manual scripts and two-session exercises supplement existing PG evidence; they have not run against Oracle. No new VM IDs or claim of personally learned material. The article audit continues separately.

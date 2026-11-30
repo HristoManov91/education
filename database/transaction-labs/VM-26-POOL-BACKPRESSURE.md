@@ -1,5 +1,11 @@
 # VM-26 — Connection pool sizing, admission control, backpressure и read-only routing
 
+### Бърза справка: PostgreSQL и Oracle
+
+Pool/admission-control logic е обща, но Oracle SESSIONS/PROCESSES/OPEN_CURSORS и shared/dedicated server budget са различни от PG max_connections/work_mem. Oracle long reads могат да натоварят undo (ORA-01555), PG vacuum horizon. Spring readOnly не гарантира replica routing; Oracle Data Guard apply lag и PG replication lag изискват explicit consistency contract.
+
+[Подробно сравнение, примери и доказателства](POSTGRESQL-ORACLE-TRANSACTIONS.md#resources) · [Индекс по DB теми](../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Java 25, HikariCP/H2 за физически pool lease и PostgreSQL 17 за DB read-only transaction. **Oracle/репликация не са тествани.**
 
 ## 1. Реален production incident
@@ -100,3 +106,6 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 - [HikariCP configuration](https://github.com/brettwooldridge/HikariCP#configuration-knobs-baby).
 - [PostgreSQL 17 SET TRANSACTION](https://www.postgresql.org/docs/17/sql-set-transaction.html).
 - [Spring transaction propagation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html).
+
+
+Продължение: [Database settings, slow plans and single-primary replicas](../sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.

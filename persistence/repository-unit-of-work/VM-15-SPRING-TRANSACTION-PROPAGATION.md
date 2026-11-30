@@ -1,5 +1,11 @@
 # VM-15 — Spring transaction propagation, AOP proxies, rollback rules и OSIV
 
+### Бърза справка: PostgreSQL и Oracle
+
+REQUIRED/REQUIRES_NEW/NESTED и rollback-only са Spring concepts, не Oracle transaction types. Oracle 19c не поддържа отделно REPEATABLE READ; SERIALIZABLE не е PG SSI. Oracle обичайно отменя само неуспешен DML statement, PG маркира explicit TX като failed; Spring rollback-only и failed Hibernate context са отделна граница и на двете. REQUIRES_NEW може да изисква втора връзка; JDBC savepoint в NESTED не връща автоматично JPA managed state. readOnly=true не означава DB-enforced read-only или replica routing.
+
+[Подробно сравнение, примери и доказателства](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#spring) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > **Практически урок за Spring Boot 4.1.1 / Spring Framework 7 / Java 25**, надграждащ съществуващите [Repository & Unit of Work](README.md) и [JDBC/MVCC/Locking лаборатории](../../database/transaction-labs/README.md). Тук тестовете използват H2 за Spring transaction/proxy semantics, не за DB-specific MVCC или Oracle locking.
 
 ## 1. Реалният казус: хванахме exception, но нищо не се записа

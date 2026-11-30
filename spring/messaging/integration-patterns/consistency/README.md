@@ -50,3 +50,7 @@ flowchart LR
 ## Оригинални източници
 
 [Emanuel Trandafir — Consistency Patterns in Event Driven Architecture](https://www.youtube.com/watch?v=8JuQaWFKk4w) · [Chris Richardson — Saga](https://microservices.io/patterns/data/saga.html) · [Chris Richardson — Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Spring Kafka transactions](https://docs.spring.io/spring-kafka/reference/kafka/transactions.html) · [Spring Modulith 2.1 events](https://docs.spring.io/spring-modulith/reference/2.1/events.html) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+## Database-specific correctness
+
+[PostgreSQL / Oracle distributed persistence](../../POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md) compares local ACID, durable inbox/claim, duplicate recovery, sequence versus commit order and CDC/replication. [Transaction failure and retry](../../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure) explains why Oracle statement rollback and PostgreSQL aborted transaction must not be confused; H2/Kafka tests do not establish Oracle behavior.

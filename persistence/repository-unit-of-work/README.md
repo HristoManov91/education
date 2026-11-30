@@ -1,5 +1,10 @@
 # Repository + Unit of Work + JPA Persistence Context
 
+## Транзакции, flush и database-specific failure
+
+Repository, Unit of Work, Identity Map и entity states са общи JPA принципи. Oracle 19c обичайно отменя failed DML statement, PostgreSQL explicit TX става aborted; на двете Spring rollback-only и Hibernate failure изискват правилна business transaction boundary. [Подробно за isolation, errors, savepoints, Spring propagation и connection lifetime](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md) · [ORM comparison](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#orm).
+
+
 Този модул е втората стъпка от backend/application patterns roadmap-а.
 
 Целта е да разберем три неща:

@@ -83,3 +83,16 @@
 ## #116 — first SQL extension block (2026-11-30)
 
 [Audit](AUDIT-116.md): VM-03/04/07/18 extensions and VM-31 partitioning (P1) are implementation-in-review, nine PG17 tests. Remaining article-level triage and ORM/Spring blocks not yet completed. Original 30 merged IDs are baseline, not total article coverage.
+
+
+## Phase B (#116)
+
+[SQL inventory](SQL-INDEX-INVENTORY.md), [audit](AUDIT-116.md): extend VM-03/06/07/14/21/26/27 with six chapters. Ten PG17 tests + manual diagnostic/replica runbook. No new VM ID. VM-31 and phase A are merged via #126. Detailed source verification still ongoing.
+
+## Acceptance gate — dialect differences
+
+For all remaining database-dependent VM lessons compare PostgreSQL 17 vs Oracle 19c syntax and behavior, including DB/driver/Hibernate dialect where relevant. Include official sources and Oracle example/alternative or explicit no direct equivalent; label validation per engine. [Phase A/B comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). No automatic assumption of portability.
+
+## Cross-engine navigation and acceptance rule
+
+[DB topic index](../../../database/README.md) links each concept to its canonical lesson and detailed Oracle/PG comparison. VM-01–31 have in-topic summaries. Future extensions must add/update the local summary and relevant guide or index when material DB-specific semantics change. Oracle manual-only remains separate from automated PostgreSQL/H2 evidence.

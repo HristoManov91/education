@@ -1,5 +1,11 @@
 # VM-14 — Hibernate JDBC batching, flush/clear и JPQL bulk DML
 
+### Бърза справка: PostgreSQL и Oracle
+
+Standard JDBC batch и flush/clear са общи. PostgreSQL reWriteBatchedInserts е pgJDBC настройка; Oracle JDBC използва стандартното batching, не този property. Oracle INSERT ALL е различна SQL операция, не автоматичен JDBC rewrite. Bulk DML/statement triggers, generated keys и BatchUpdateException counts трябва да се тестват на конкретния driver. След batch failure explicit rollback на цялата business unit.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#jdbc) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production incident
 
 Import job обработва 50 000 реда. Всяко `persist()` генерира собствен INSERT, persistence context расте и GC натоварването се увеличава. Developer задава `hibernate.jdbc.batch_size=10` и вижда по-малко `PreparedStatement` обекти, след което обявява „десет пъти по-бързо“.
@@ -80,3 +86,6 @@ PerfOrder fresh = em.find(PerfOrder.class, id); // total = 990
 - Vlad — [pooled-lo optimizer](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/); [Batch inserts with JPA/Hibernate](https://vladmihalcea.com/the-best-way-to-do-batch-processing-with-jpa-and-hibernate/).
 - [Hibernate ORM 7.4 — Batch processing](https://docs.hibernate.org/orm/7.4/userguide/html_single/#batch).
 - [Hibernate 7.4 SessionEventListener API](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/SessionEventListener.html).
+
+
+Продължение: [pgJDBC batch rewriting and server evidence](../../../database/sql-labs/docs/VM-14-JDBC-BATCH-REWRITE.md) — #116, explicit evidence and limitations.

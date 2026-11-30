@@ -1,5 +1,11 @@
 # VM-02 — Релационен модел, ограничения и цена на integrity
 
+### Бърза справка: PostgreSQL и Oracle
+
+PK/FK/UNIQUE/CHECK са DB correctness barriers и в двата engine-а. При PostgreSQL default nullable composite UNIQUE допуска повторение (1,NULL); Oracle 19c може да го отхвърли при съвпадаща ненулева част, но допуска изцяло NULL ключове. И двата поддържат deferred FK; PG CHECK/NOT NULL не са deferrable, Oracle документира и deferrable NOT NULL. Дефинирай business key NOT NULL, timing на проверките и engine-specific errors, не само Java validation.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#constraints) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 **Реален казус:** два паралелни backend instance-а създават поръчка с един и същ `external_ref` за същия клиент. Java проверка „провери дали съществува, после insert“ допуска race. Отделно, batch import вмъква поръчка за несъществуващ клиент.
 
 **Решение:** business invariants, които базата може да гарантира, принадлежат в `PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, `NOT NULL` и `CHECK`.
@@ -80,3 +86,6 @@ CONSTRAINT ck_order_total CHECK (total >= 0)
 - Vlad Mihalcea — [SQL tutorials: keys/indexing](https://vladmihalcea.com/tutorials/sql/), [Index Selectivity](https://vladmihalcea.com/index-selectivity/).
 - [PostgreSQL 17 constraints](https://www.postgresql.org/docs/17/ddl-constraints.html), [unique indexes](https://www.postgresql.org/docs/17/indexes-unique.html).
 - [Oracle Database 19c SQL Constraints](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html).
+
+
+Продължение: [VM-07 — foreign key indexes and lock strength](VM-07-FOREIGN-KEY-LOCKING.md) — #116, explicit evidence and limitations.

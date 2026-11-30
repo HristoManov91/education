@@ -441,3 +441,13 @@ Checklist-ът трябва да е специфичен за текущата �
 ```
 
 Ако някой от тези въпроси няма ясен отговор, учебният модул още не е завършен.
+
+## Database portability — задължителен decision contract за DB-dependent теми
+
+За всеки нов или разширен урок, в който поведението зависи от база, JDBC driver или Hibernate dialect, сравняваме **PostgreSQL 17 и Oracle 19c** (или изрично посочените реални версии на проекта). Обясняваме: (1) общ бизнес инвариант и SQL стандарт; (2) различия в синтаксис, SQL типове/NULL, storage, индекси/optimizer, isolation/locking, errors, transaction/DDL boundaries или JDBC/JPA semantics, когато са приложими; (3) еквивалентен Oracle SQL/Java пример или ясно отбелязваме, че няма пряк еквивалент, с алтернатива и trade-offs; (4) официални version-specific източници; (5) evidence отделно за всяка база. Без излишни повторения при идентично поведение — достатъчно е да го отбележим. PostgreSQL CI или H2 не доказват Oracle; Oracle пример без реална среда е manual-only/concept-only, с очакван резултат и инструкции. Не обещаваме несъществуващ API, performance gain или Oracle runtime test. Проверяваме licensing/edition, privileges и side effects при специфични функции. При Hibernate/Spring посочваме generated SQL, dialect/driver contract и vendor error mapping, ако влияят на решението.
+
+Пример: [VM-20 advanced dialect comparisons](../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md).
+
+## DB-dependent content — discoverability rule
+
+При нов или разширен урок за database/JDBC/JPA/Spring persistence, читателят трябва да намира DB-specific behavior **в същия тематичен урок**, без да знае автора или отделно Oracle направление. Добави кратък раздел „Бърза справка: PostgreSQL и Oracle“ в началото или непосредствено до relevant mechanism; общият принцип, material differences, no-direct-equivalent alternatives, evidence per engine и директен линк към canonical comparison. [Database engineering index](../database/README.md) се обновява при нова concept entry. Не копирай цели вече съществуващи глави; поддържай една подробна справка по тема и cross-links. За engine-independent concepts отбележи общото и посочи само relevant SQL/driver boundary. Oracle manual-only не е tested.

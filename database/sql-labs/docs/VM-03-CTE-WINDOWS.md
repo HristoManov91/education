@@ -1,5 +1,11 @@
 # VM-03 — CTE, recursive CTE и window functions
 
+### Бърза справка: PostgreSQL и Oracle
+
+JOIN, EXISTS, window functions и tie-breaker са общи. Oracle 19c recursive CTE е без RECURSIVE, CONNECT BY е допълнителен избор, OUTER/CROSS APPLY замества съответните LATERAL форми, CASE/PIVOT заменя PG aggregate FILTER. Проверявай empty/null и actual plan, не само syntax.
+
+[Подробно сравнение, примери и доказателства](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#relational) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 **Реален казус:** бизнесът иска **клиента с най-много платени продажби във всеки регион**, включително региони с клиенти без поръчки. Втори екран трябва да показва дървото от подчинени служители/клиенти под даден manager.
 
 Един общ `findAll()`, следван от Java stream групиране, изглежда лесен, но прехвърля много данни и скрива SQL cardinality/pagination. Не всеки analytics use case изисква loading на entities.
@@ -97,3 +103,6 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 
 
 Продължение: [LATERAL JOIN, top-N per parent и required/allowed sets](VM-03-ADVANCED-RELATIONAL-QUERIES.md) с PostgreSQL integration tests.
+
+
+Продължение: [VM-03 — join algorithms and analytical semantics](VM-03-JOIN-ALGORITHMS-ANALYTICS.md) — #116, explicit evidence and limitations.

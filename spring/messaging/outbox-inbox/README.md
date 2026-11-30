@@ -1,5 +1,10 @@
 # Transactional Outbox + Idempotent Consumer / Inbox
 
+## Практически сравнения на Oracle и PostgreSQL
+
+Outbox/inbox invariant е общ, но Oracle 19c не допуска PG LIMIT ... FOR UPDATE, нито FETCH FIRST ... FOR UPDATE. Избирай проверен bounded cursor/claim protocol или conditional update. Unique conflict recovery, MERGE/ON CONFLICT, payload types и CDC също се различават. [Сравнителен урок и claim design](../POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md) · [DB transaction errors](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure).
+
+
 > **Production case study:** [Decathlon — Kafka dual write → Debezium CDC върху business tables](../../../docs/case-studies/001-decathlon-kafka-business-table-cdc.md). Сравни нашия класически Transactional Outbox с избрания от екипа подход и неговите PostgreSQL WAL/replication slot рискове.
 
 Този модул решава един от най-важните distributed backend problems:

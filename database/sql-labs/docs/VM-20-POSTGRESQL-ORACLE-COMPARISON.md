@@ -1,5 +1,11 @@
 # VM-20 — Oracle 19c срещу PostgreSQL 17: SQL семантика, query plans и portability
 
+### Бърза справка: PostgreSQL и Oracle
+
+Тази глава е baseline сравнението. За разширените SQL типове, nullable UNIQUE, constraints, MERGE и DDL rollback използвай свързаното тематично продължение. За isolation, commit/rollback и lock behavior има самостоятелна сравнителна глава в transaction-labs; за advanced indexes/plan cache/partitioning — advanced VM-20. Навигацията е по въпроса, не по автор или база.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#semantics) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Тема от [Vlad Mihalcea track](../../../docs/sources/vlad-mihalcea/README.md). PostgreSQL поведението е **изпълнимо проверено** с Testcontainers; Oracle 19c примери са за **ръчен** SQL*Plus/DataGrip тест в отделна schema. Не представяме PG/H2 тестове като автоматично доказателство за Oracle.
 
 ## 1. Реален казус: мигрираме справка от Oracle към PostgreSQL
@@ -91,3 +97,7 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 - [Oracle 19c SELECT and recursive factoring](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html).
 - [Oracle 19c sequence pseudocolumns](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Sequence-Pseudocolumns.html).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html).
+
+## Продължение: advanced SQL dialects
+
+[VM-20 — PostgreSQL 17 / Oracle 19c advanced comparison](VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [manual SQL](../sql/oracle/vm116-advanced-sql.sql) — Phase A/B of #116, dialect-specific alternatives and evidence boundaries.

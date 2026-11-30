@@ -1,5 +1,11 @@
 # VM-18 — JDBC fetch size, cursor streaming и statement caching
 
+### Бърза справка: PostgreSQL и Oracle
+
+pgJDBC cursor fetch с positive fetchSize изисква forward-only и autoCommit=false при подходящ query. Oracle JDBC използва row prefetch (документиран default 10 за 19c), setFetchSize и отделен LOB prefetch; няма същия PG autocommit prerequisite за cursor fetching. Oracle implicit/explicit statement caching е per physical connection. Streaming държи JDBC ресурси и в двете бази; Oracle ORA-01555 и PG vacuum horizon са различни последствия.
+
+[Подробно сравнение, примери и доказателства](../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#jdbc) · [Индекс по DB теми](../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production проблем
 
 Export чете стотици хиляди редове с `queryForList()`, държи всички в Java heap и причинява дълги GC паузи. Наивното решение е по-голям heap или `statement.setFetchSize(100)`, но `fetchSize` е driver-specific hint и не гарантира ограничена памет, когато application кодът пак събира цял `List`.

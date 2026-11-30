@@ -1,5 +1,11 @@
 # VM-31 · Table partitioning and pruning (P1)
 
+### Бърза справка: PostgreSQL и Oracle
+
+PG17 RANGE bounds се задават FROM/TO и partitioned unique constraint трябва да включва partition key. Oracle 19c VALUES LESS THAN, interval, local/global indexes и глобална uniqueness имат различен design/maintenance contract. Oracle DDL implicit commit, PSTART/PSTOP, privileges/edition/licensing изискват проверка. Не приемай PG partition integration tests за Oracle evidence.
+
+[Подробно сравнение, примери и доказателства](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#partition) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production case
 История на vehicle events расте с милиони редове месечно. Най-честите справки имат date window, а retention премахва цели месеци. Single heap with index може да остане достатъчен, но големи retention DELETE операции създават много dead tuples и maintenance. Искаме физическо разделение с един logical table.
 
@@ -41,3 +47,9 @@ Partition DDL must anticipate future bounds or explicitly choose default with mo
 Design monthly future provisioning and retention runbook; decide what identifier guarantees business uniqueness. Explain why partition pruning and index scan are independent. Compare regular table + composite/BRIN index with RANGE and quantify maintenance rather than assuming improvement.
 
 Sources: [Vlad partitioning with Spring/Hibernate](https://vladmihalcea.com/table-partitioning-spring-hibernate/) (LIST-based example); our RANGE test is a separate adaptation per [PG17 partitioning](https://www.postgresql.org/docs/17/ddl-partitioning.html). Related [VM-04](VM-04-INDEXES-AND-PLANS.md), [VM-25](VM-25-FLYWAY-MIGRATIONS.md).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c RANGE syntax е `PARTITION ... VALUES LESS THAN (...)` с implicit lower bound; за Jan/Feb parity дефинирай отделен initial partition преди Jan. Oracle поддържа и interval partitioning, local и global indexes. Local unique index трябва да включва partition key, но глобален unique index позволява уникалност върху id без day — различно от PG17 partitioned unique constraint. Проверявай PSTART/PSTOP и static/dynamic pruning. Partition maintenance може да изисква global-index maintenance; DDL implicit commits и licensing/edition ограничения са отделни от SQL синтаксиса.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#partition). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

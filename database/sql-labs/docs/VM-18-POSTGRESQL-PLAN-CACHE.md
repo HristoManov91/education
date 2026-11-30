@@ -37,3 +37,9 @@ SELECT custom_plans,generic_plans FROM pg_prepared_statements WHERE name='vm_pla
 Exit: обясни защо connection pool може да има различен warm-up state за всяка физическа връзка. Измервай planning/execution distribution, bind skew, actual rows; не сравнявай само един elapsed time. [VM-18 JDBC](../../transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md).
 
 Източници: [Vlad plan_cache_mode](https://vladmihalcea.com/postgresql-plan-cache-mode/) — индексиран, повторно отваряне върна HTTP 429; точната версия на правилата е потвърдена от [PostgreSQL 17 PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html), [pg_prepared_statements](https://www.postgresql.org/docs/17/view-pg-prepared-statements.html).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c: shared cursor/library cache, hard/soft parse, bind peeking и adaptive cursor sharing (възможни child cursors за различна bind selectivity). Не са PostgreSQL session-local PREPARE и auto/custom/generic heuristic. Диагностика с V$SQL и DBMS_XPLAN.DISPLAY_CURSOR с actual SQL_ID/child_number и събрани row-source statistics; не копирай plan_cache_mode или prepareThreshold. Не използвай CURSOR_SHARING=FORCE като универсална поправка.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#plans). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

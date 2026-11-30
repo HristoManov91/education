@@ -1,5 +1,11 @@
 # VM-23 — Native SQL, functions, procedures и безопасно result mapping
 
+### Бърза справка: PostgreSQL и Oracle
+
+PG SQL/PLpgSQL function/table return и Oracle PL/SQL procedure/package/SYS_REFCURSOR имат различни call contracts. Oracle CallableStatement с OracleTypes.CURSOR и ResultSet е пример за vendor-specific API; close и statement/connection lifecycle са задължителни. Package state може да остане във физическа pooled сесия. Не COMMIT-вай в routine, която трябва да участва в caller business TX.
+
+[Подробно сравнение, примери и доказателства](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#routines) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production казус
 
 JPA Criteria/QueryDSL са удобни за бизнес филтри, но отчетът използва PostgreSQL-specific JSON/array operators и database function. Разработчикът започва да изгражда SQL чрез string concatenation, загубва tenant isolation и разчита на column order без проверка на types.

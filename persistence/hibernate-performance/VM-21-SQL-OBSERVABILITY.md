@@ -1,5 +1,11 @@
 # VM-21 — Production SQL/ORM observability: Hibernate, JDBC pool и DB execution plans
 
+### Бърза справка: PostgreSQL и Oracle
+
+Hibernate query count и Hikari metrics са общи. PG pg_stat_statements/EXPLAIN ANALYZE/pg_locks vs Oracle V$SQL/V$SESSION/V$LOCK/DBMS_XPLAN.DISPLAY_CURSOR с actual row-source statistics. Не сравнявай engine cost numbers директно; Oracle AWR/ASH/SQL Monitor зависят от права/лиценз. За correlation reset-вай session module/action при pooled connections.
+
+[Подробно сравнение, примери и доказателства](../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Надграждане, което **преизползва вече работещите tests**, вместо да копира N+1/locking лабораториите. Java 25, Spring Boot 4.x, Hibernate 7.x, PostgreSQL 17; Oracle сравнението е manual. Няма фиктивни benchmark стойности.
 
 ## 1. Реалният казус
@@ -114,3 +120,6 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 - [PostgreSQL 17 monitoring](https://www.postgresql.org/docs/17/monitoring-stats.html), [EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html).
 - [Hypersistence Utils GitHub](https://github.com/vladmihalcea/hypersistence-utils).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html).
+
+
+Продължение: [PostgreSQL diagnostic/tuning extension](../../database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.

@@ -1,5 +1,11 @@
 # VM-29 — Recursive hierarchical SQL, cycle detection и window ranking
 
+### Бърза справка: PostgreSQL и Oracle
+
+PG WITH RECURSIVE и array path vs Oracle recursive subquery factoring без RECURSIVE, CONNECT BY NOCYCLE и CYCLE. И двете имат window analytics; cycle/path semantics и ORDER BY са отделен contract. Не копирай PostgreSQL array/path syntax в Oracle.
+
+[Подробно сравнение, примери и доказателства](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#relational) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален казус
 
 Справка за organisational tree изпълнява Java рекурсия и прави N+1 отделни SQL заявки за всяко дете. При циклични manager записи traversal може да зацикли, а `LIMIT` върху JOIN връща разкъсана йерархия.

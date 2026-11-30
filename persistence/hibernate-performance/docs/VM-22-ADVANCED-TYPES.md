@@ -1,5 +1,11 @@
 # VM-22 — JSON, ARRAY, enum, time zone и Hibernate type mapping
 
+### Бърза справка: PostgreSQL и Oracle
+
+Oracle 19c няма общ SQL BOOLEAN или native PostgreSQL JSONB equivalent: NUMBER(1)/CHAR с explicit mapping; VARCHAR2/CLOB/BLOB + IS JSON, JSON_VALUE/JSON_EXISTS/JSON_TABLE. Oracle DATE включва час до секунди, PG date — само дата. TIMESTAMP WITH TIME ZONE и LOCAL TIME ZONE имат различен offset/session contract от PG timestamptz. NUMBER precision, RAW UUID, VARRAY/nested tables и LOB APIs изискват Oracle round-trip; не копирай PG @JdbcTypeCode mapping без dialect check.
+
+[Подробно сравнение, примери и доказателства](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md#types) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production казус
 
 В REST API записваме metadata за риск assessment и времето на събитието. На Java страната metadata е `Map<String,Object>`, статусът е enum, а времето е `Instant`. След миграция от Oracle към PostgreSQL сериализацията изглежда същата, но JSON query операторите, индексирането и timezone semantics не са идентични.

@@ -1,5 +1,10 @@
 # High-Performance SQL — Vlad Mihalcea, VM-01 → VM-04
 
+## SQL на PostgreSQL и Oracle
+
+[SQL fundamentals, types, constraints и migrations](docs/VM-20-SQL-TYPES-CONSTRAINTS.md) · [Advanced SQL comparisons](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) · [Transactions and locking](../transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md). В основните VM глави има директна DB справка. Oracle SQL скриптовете са manual-only до реално изпълнение.
+
+
 **Изпълним учебен блок**, Java 25 + JDBC + JUnit + H2 (бързи логически тестове) + истински PostgreSQL 17 чрез Testcontainers. Оригинални SQL/Java примери и наша документация; не е копие на статия или платен курс.
 
 ## 1. Реалният казус
@@ -118,3 +123,18 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 - [VM-31: declarative table partitioning and pruning](docs/VM-31-TABLE-PARTITIONING.md).
 
 [9 PostgreSQL integration tests](src/test/java/bg/hristomanov/education/sql/PostgresAdvancedSqlIT.java) · [Exercises](EXERCISES-ADVANCED-SQL.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-SQL.md) · [Source audit](../../docs/sources/vlad-mihalcea/AUDIT-116.md). Existing `postgres-integration` profile; independent CI guards against skipped tests. No benchmark or Oracle runtime claims.
+
+## P1 — #116 SQL source audit, second implementation block
+
+- [VM-03 — join algorithms, ANY/ALL, percentiles, pivot](docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md).
+- [VM-06 — write skew / SSI / triggers](docs/VM-06-WRITE-SKEW-TRIGGERS.md).
+- [VM-07 — FK indexes and row lock strength](docs/VM-07-FOREIGN-KEY-LOCKING.md).
+- [VM-14 — JDBC batch rewriting](docs/VM-14-JDBC-BATCH-REWRITE.md).
+- [VM-27 — transactional audit triggers](docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md).
+- [VM-21/26 — diagnostics, tuning and replicas](docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) (manual/architecture runbook).
+
+[10 new PG17 integration tests](src/test/java/bg/hristomanov/education/sql/PostgresSqlCorrectnessIT.java) · [Exercises](EXERCISES-SQL-CORRECTNESS.md) · [NotebookLM](NOTEBOOKLM-SQL-CORRECTNESS.md). No new Maven dependencies or modules. Dedicated SQL CI requires all test methods. First SQL block (VM-31 and extensions) merged in PR #126.
+
+## Oracle 19c — advanced SQL comparison (both #116 blocks)
+
+[VM-20 advanced PostgreSQL ↔ Oracle](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) explains the same concepts across both dialects: SQL/analytics, execution plans, HOT vs undo/PCTFREE, indexes, cursor sharing, isolation, row/user locks, JDBC batching, partitioning and audit/diagnostics/replication. [Manual Oracle SQL examples and assertions](sql/oracle/vm116-advanced-sql.sql) are not executed in CI. The comparison links to all Phase A/B chapters; actual Oracle validation requires a real Oracle 19c test schema.

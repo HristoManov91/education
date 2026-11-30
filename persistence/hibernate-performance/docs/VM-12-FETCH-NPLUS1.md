@@ -1,5 +1,11 @@
 # VM-12 — Hibernate fetch plans: N+1, JOIN FETCH и @EntityGraph
 
+### Бърза справка: PostgreSQL и Oracle
+
+N+1 и fetch graph са ORM проблеми и при двете бази. Разликата е actual SQL plan, bind/IN limits и dialect-specific fetching; Oracle 19c има лимит 1000 израза в обикновен IN списък, което има значение за batch fetch и two-phase loading. Не приемай H2/PG collection-fetch pagination като Oracle runtime доказателство.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#queries) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален казус
 
 Endpoint връща 7 поръчки. Controller сериализира `order.customer.name`. HTTP response изглежда малък, но базата получава **6 SQL statements**: един SELECT за поръчките и още пет SELECT за различните customers.

@@ -1,0 +1,122 @@
+# SQL tutorial index — coverage inventory (2026-11-30)
+
+Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026-11-30. This is a point-in-time inventory of its **108 distinct article entries** (the UPSERT and prepared-statement articles occur twice in the index, consolidated here). IDs are local stable snapshot IDs, not web URL paths; short topic labels are ours. Existing/new catalogued URLs and evidence are in [catalog.yaml](catalog.yaml). For INDEXED_ONLY rows the link itself has not yet been individually resolved or reviewed; the original index provides navigation. Candidate VM mapping is a triage hypothesis, **not** verified coverage. Do not count INDEXED_ONLY as completed. Links/versions for those rows remain outstanding.
+
+- CATALOGUED: matched to existing canonical URL in catalog (not newly re-read).
+- EXTENDED_PENDING_CI: article inspected, lesson/test extension in this PR.
+- PARTIAL_SOURCE: link resolved, individual inspection incomplete (HTTP 429); PostgreSQL official docs used for technical evidence.
+- REVIEWED_NOTE: article inspected, manual/architecture note; no runtime claim.
+- INDEXED_ONLY: remaining source, not fully verified, no conclusion about coverage or obsolescence.
+
+| Local ID | Group | Topic | Candidate VM | Status | Source ID |
+| --- | --- | --- | --- | --- | --- |
+| SQL-001 | Basics | SQL operation order | 01 | INDEXED_ONLY | — |
+| SQL-002 | Basics | SQL and prepared statement execution | 18 | INDEXED_ONLY | — |
+| SQL-003 | Basics | Single-primary replication | 26 | PARTIAL_SOURCE | VM-SRC-064 |
+| SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | INDEXED_ONLY | — |
+| SQL-005 | Modeling | Table relationships | 02 | INDEXED_ONLY | — |
+| SQL-006 | Modeling | Natural/surrogate keys | 02 | INDEXED_ONLY | — |
+| SQL-007 | Modeling | Compact columns | 02 | INDEXED_ONLY | — |
+| SQL-008 | Modeling | UUID PK type | 11 | INDEXED_ONLY | — |
+| SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | INDEXED_ONLY | — |
+| SQL-010 | Modeling | MariaDB sequences | 11 | INDEXED_ONLY | — |
+| SQL-011 | Modeling | One-to-one table relationship | 10 | INDEXED_ONLY | — |
+| SQL-012 | JOIN | CROSS JOIN | 01 | INDEXED_ONLY | — |
+| SQL-013 | JOIN | INNER JOIN | 01 | INDEXED_ONLY | — |
+| SQL-014 | JOIN | LEFT JOIN | 01 | INDEXED_ONLY | — |
+| SQL-015 | JOIN | JOIN USING | 01 | INDEXED_ONLY | — |
+| SQL-016 | JOIN | LATERAL JOIN | 03 | CATALOGUED | VM-SRC-040 |
+| SQL-017 | JOIN | CROSS APPLY | 03/20 | INDEXED_ONLY | — |
+| SQL-018 | JOIN | Nested Loop | 03 | EXTENDED_PENDING_CI | VM-SRC-047 |
+| SQL-019 | JOIN | Hash Join | 03 | EXTENDED_PENDING_CI | VM-SRC-048 |
+| SQL-020 | JOIN | Merge Join | 03 | EXTENDED_PENDING_CI | VM-SRC-049 |
+| SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | CATALOGUED | VM-SRC-025 |
+| SQL-022 | Subqueries/CTE | ANY operator | 03 | PARTIAL_SOURCE | VM-SRC-050 |
+| SQL-023 | Subqueries/CTE | All children match | 03 | CATALOGUED | VM-SRC-041 |
+| SQL-024 | Subqueries/CTE | Derived table | 03 | INDEXED_ONLY | — |
+| SQL-025 | Subqueries/CTE | CTE | 03 | INDEXED_ONLY | — |
+| SQL-026 | Subqueries/CTE | Recursive CTE | 03/29 | CATALOGUED | VM-SRC-023 |
+| SQL-027 | Ordering/analytics | Random sort | 03 | INDEXED_ONLY | — |
+| SQL-028 | Ordering/analytics | Window functions | 03 | CATALOGUED | VM-SRC-022 |
+| SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED_PENDING_CI | VM-SRC-051 |
+| SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | INDEXED_ONLY | — |
+| SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED_PENDING_CI | VM-SRC-052 |
+| SQL-032 | Plans/indexes | Oracle plan | 04/20 | CATALOGUED | VM-SRC-020 |
+| SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
+| SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 20/21 | INDEXED_ONLY | — |
+| SQL-035 | Plans/indexes | Auto Explain | 21 | REVIEWED_NOTE | VM-SRC-061 |
+| SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | PARTIAL_SOURCE | VM-SRC-053 |
+| SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
+| SQL-038 | Plans/indexes | PG index types | 04 | CATALOGUED | VM-SRC-042 |
+| SQL-039 | Plans/indexes | HOT update | 04 | CATALOGUED | VM-SRC-043 |
+| SQL-040 | Plans/indexes | Clustered index | 04/20 | INDEXED_ONLY | — |
+| SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | INDEXED_ONLY | — |
+| SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED_PENDING_CI | VM-SRC-059 |
+| SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | INDEXED_ONLY | — |
+| SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | INDEXED_ONLY | — |
+| SQL-045 | Batching/fetching | Pagination practices | 13 | INDEXED_ONLY | — |
+| SQL-046 | Batching/fetching | Top-N | 13 | INDEXED_ONLY | — |
+| SQL-047 | Batching/fetching | Seek pagination | 13 | INDEXED_ONLY | — |
+| SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | INDEXED_ONLY | — |
+| SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | INDEXED_ONLY | — |
+| SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | INDEXED_ONLY | — |
+| SQL-051 | JSON/security | PG JSON property | 22 | INDEXED_ONLY | — |
+| SQL-052 | JSON/security | MySQL JSON index | 22 | INDEXED_ONLY | — |
+| SQL-053 | JSON/security | SQL injection prevention | 01/17 | INDEXED_ONLY | — |
+| SQL-054 | Transactions | Max DB connections | 26 | INDEXED_ONLY | — |
+| SQL-055 | Transactions | Flexcoin race | 06/07 | INDEXED_ONLY | — |
+| SQL-056 | Transactions | ACID | 06 | INDEXED_ONLY | — |
+| SQL-057 | Transactions | Optimistic vs pessimistic | 07 | INDEXED_ONLY | — |
+| SQL-058 | Transactions | Deadlock | 07 | INDEXED_ONLY | — |
+| SQL-059 | Transactions | 2PL | 06 | INDEXED_ONLY | — |
+| SQL-060 | Transactions | MVCC | 06 | INDEXED_ONLY | — |
+| SQL-061 | Transactions | Transaction ID | 21 | INDEXED_ONLY | — |
+| SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
+| SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
+| SQL-064 | Transactions | NOWAIT | 07 | INDEXED_ONLY | — |
+| SQL-065 | Transactions | FOR NO KEY UPDATE | 07 | EXTENDED_PENDING_CI | VM-SRC-054 |
+| SQL-066 | Transactions | Lost update | 07 | INDEXED_ONLY | — |
+| SQL-067 | Transactions | Long conversation lost update | 07 | INDEXED_ONLY | — |
+| SQL-068 | Transactions | Dirty read | 06 | INDEXED_ONLY | — |
+| SQL-069 | Transactions | Nonrepeatable read | 06 | INDEXED_ONLY | — |
+| SQL-070 | Transactions | Phantom read | 06 | INDEXED_ONLY | — |
+| SQL-071 | Transactions | Read/write skew | 06 | PARTIAL_SOURCE | VM-SRC-056 |
+| SQL-072 | Transactions | Serializability | 06 | INDEXED_ONLY | — |
+| SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED_PENDING_CI | VM-SRC-055 |
+| SQL-074 | Transactions | Pessimistic locks and DML | 07 | INDEXED_ONLY | — |
+| SQL-075 | Transactions | Logical vs physical clock | 07 | INDEXED_ONLY | — |
+| SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
+| SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED_PENDING_CI | VM-SRC-058 |
+| SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | INDEXED_ONLY | — |
+| SQL-079 | Transactions | SQL Server FK locking | 20 | INDEXED_ONLY | — |
+| SQL-080 | Procedures/audit | JPA stored procedure | 23 | INDEXED_ONLY | — |
+| SQL-081 | Procedures/audit | SQL Server jOOQ procedure | 23 | INDEXED_ONLY | — |
+| SQL-082 | Procedures/audit | jOOQ/PG function cache sync | 23 | INDEXED_ONLY | — |
+| SQL-083 | Procedures/audit | Oracle JPA procedure | 23 | INDEXED_ONLY | — |
+| SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | INDEXED_ONLY | — |
+| SQL-085 | Procedures/audit | PG JPA function | 23 | INDEXED_ONLY | — |
+| SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | INDEXED_ONLY | — |
+| SQL-087 | Procedures/audit | CDC introduction | 27 | INDEXED_ONLY | — |
+| SQL-088 | Procedures/audit | PG audit triggers | 27 | PARTIAL_SOURCE | VM-SRC-060 |
+| SQL-089 | Procedures/audit | MySQL audit triggers | 27 | INDEXED_ONLY | — |
+| SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | INDEXED_ONLY | — |
+| SQL-091 | Procedures/audit | MySQL Kafka Debezium | 27 | INDEXED_ONLY | — |
+| SQL-092 | Monitoring/caching/logging | Percona PMM | 21 | INDEXED_ONLY | — |
+| SQL-093 | Monitoring/caching/logging | MySQL performance schema | 21 | INDEXED_ONLY | — |
+| SQL-094 | Monitoring/caching/logging | PG tuning settings | 26 | REVIEWED_NOTE | VM-SRC-062 |
+| SQL-095 | Monitoring/caching/logging | MySQL Releem tuning | 26 | INDEXED_ONLY | — |
+| SQL-096 | Monitoring/caching/logging | MySQL Releem query tuning | 21 | INDEXED_ONLY | — |
+| SQL-097 | Monitoring/caching/logging | PG JDBC statement cache | 18 | INDEXED_ONLY | — |
+| SQL-098 | Monitoring/caching/logging | plan_cache_mode | 18 | CATALOGUED | VM-SRC-045 |
+| SQL-099 | Monitoring/caching/logging | MySQL statement cache | 18 | INDEXED_ONLY | — |
+| SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | INDEXED_ONLY | — |
+| SQL-101 | Monitoring/caching/logging | DB transaction ID MDC | 21 | REVIEWED_NOTE | VM-SRC-063 |
+| SQL-102 | Monitoring/caching/logging | Spring Boot SQL logging | 21 | INDEXED_ONLY | — |
+| SQL-103 | Distributed SQL | Yugabyte architecture | system-design | INDEXED_ONLY | — |
+| SQL-104 | Distributed SQL | Yugabyte introduction | system-design | INDEXED_ONLY | — |
+| SQL-105 | Distributed SQL | Yugabyte consistency | system-design/06 | INDEXED_ONLY | — |
+| SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | INDEXED_ONLY | — |
+| SQL-107 | Distributed SQL | Yugabyte distributed audit log | system-design/27 | INDEXED_ONLY | — |
+| SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
+
+**Next:** resolve canonical URLs and publication/version for remaining entries; compare with chapter, tests and actual evidence; mark covered/extended/new/outdated/out-of-scope only after review. Separate other DB vendor material, paid/promotional and architecture-only articles; do not assume all vendor-specific topics need executable PostgreSQL analogues. Hibernate and Spring index inventories are separate.

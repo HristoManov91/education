@@ -1,5 +1,11 @@
 # VM-10 — Association mappings, cascade, LAZY, orphanRemoval и equals/hashCode
 
+### Бърза справка: PostgreSQL и Oracle
+
+Owning side, cascade, orphanRemoval и equals/hashCode са JPA/Java principles. Oracle и PG schema/FK actions, NULL/unique semantics и generated SQL могат да се различават; Oracle 19c няма ON UPDATE CASCADE като PG. Не бъркай ORM cascade и DB referential action. Проверявай DDL, child indexes и actual delete/update на конкретна база.
+
+[Подробно сравнение, примери и доказателства](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#orm) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален казус
 
 Order aggregate има списък с order lines. Developer добавя `@OneToMany` без `mappedBy` и Hibernate създава допълнителна join table. След това изтрива елемент от колекцията, но child record остава в DB. И накрая опитва да сериализира detached entity и получава `LazyInitializationException`.

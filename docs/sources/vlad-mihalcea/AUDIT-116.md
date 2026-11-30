@@ -34,7 +34,7 @@ See `catalog.yaml` VM-SRC-040–046 for canonical URLs, publication date where v
 | plan_cache_mode | EXTENDED VM-18 | forced plans/counters; PG17 docs primary evidence |
 | Spring/Hibernate table partitioning | NEW VM-31 | RANGE routing and pruning, constraints; ORM variant remains architecture note |
 
-[SQL lab](../../../database/sql-labs/README.md) contains 9 new real PostgreSQL IT methods and dedicated CI guard. Status before CI: implementation-in-review; no local Maven/JDK25/Docker run. No latency claims.
+[SQL lab](../../../database/sql-labs/README.md) contains 9 new real PostgreSQL IT methods and dedicated CI guard. Phase A merged in PR #126 (all three CI checks successful after isolating HOT statistics by physical connection). No latency claims.
 
 ## Remaining work / exit criteria
 
@@ -43,3 +43,28 @@ See `catalog.yaml` VM-SRC-040–046 for canonical URLs, publication date where v
 - For each remaining article record canonical URL and date/version when available; distinguish INDEXED_ONLY, COVERED (verified chapter/test), EXTENDED, NEW, OUTDATED, DUPLICATE, OUT_OF_SCOPE and MANUAL_ONLY; tag evidence, not just a topic name.
 - Validate links, review code and tests, require green CI per block. Oracle 19c and external CDC remain manual/concept-only unless actually tested.
 - #116 stays open until detailed audit and necessary lessons are reviewed/merged. Future articles are new maintenance, not reason to leave a completed bounded audit open forever.
+
+## Phase B — SQL inventory and correctness extensions (2026-11-30)
+
+[SQL index inventory](SQL-INDEX-INVENTORY.md): 108 distinct entries, topic mappings and evidence categories; this completes snapshot enumeration, not article-level URL verification. Catalog grows from 46 to 64 sources (+18, including 6 partial-source HTTP 429 cases); VM IDs stay 31. Four articles (auto_explain, tuning, MDC, replication) inform a manual/architecture note, not tested cluster. Six extension chapters, ten PG17 IT methods. Prior #126 implementation status reconciled to merged.
+
+| Block | Evidence |
+| --- | --- |
+| VM-03 | Controlled three join plans, exact multiplicity, ANY/ALL, percentile and pivot |
+| VM-06 | RR cross-row trigger write skew vs SSI, rollback and SQLSTATE |
+| VM-07 | FK index metadata, strong vs weak lock and real child insertion |
+| VM-14 | Server statement-level trigger distinguishes JDBC rewrite, duplicate rollback |
+| VM-27 | Committed audit history vs rolled-back operation |
+| VM-21/26 | Manual auto_explain, tuning, transaction correlation, replication; no runtime evidence |
+
+New lab not run locally, targeted PG17 CI mandatory. Other SQL articles (including some vendor-specific and already-related material) still INDEXED_ONLY, full review outstanding. Proceed with remaining source triage and Hibernate/JPA then Spring, preserve #116 open. Source access failures are explicit in catalog; no claimed full article review of those six.
+
+## Permanent database comparison requirement (#116, 2026-11-30)
+
+All current and future DB-dependent SQL/Hibernate/JPA/Spring lessons must explain Oracle 19c alongside PostgreSQL 17 whenever SQL, runtime behavior, ORM dialect/driver, errors, consistency or operational trade-offs differ. For shared behavior note parity rather than duplicate. Give equivalent Oracle examples or explicitly no direct equivalent with alternative and trade-offs, official versioned sources and separate evidence. Oracle examples remain manual-only until real Oracle execution; no H2/PG proxy validation or invented performance claims.
+
+[Advanced VM-20 comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) covers Phase A and Phase B, with links in all 11 advanced chapters and a [manual Oracle SQL script](../../../database/sql-labs/sql/oracle/vm116-advanced-sql.sql). This supplements the 19 PG17 ITs, does not claim additional Oracle CI. Applies to remaining SQL sources and future ORM/Spring blocks. [General learning contract](../../LEARNING-MODULE-TEMPLATE.md).
+
+## Retrospective cross-engine coverage and navigation (2026-11-30)
+
+User requirement: when opening a topic (e.g. transactions), the shared concept and PostgreSQL/Oracle differences must be discoverable there, without a separate Oracle silo. Retrospective pass over all 31 VM canonical chapters: concise in-topic DB comparison + link to detailed theme guide; root/module/learning indexes link to [database/README](../../../database/README.md). No duplicate Maven module. Five detailed comparative guides: [transactions](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md), [SQL types/constraints/DDL](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md), [advanced SQL](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [ORM/JDBC](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md), [distributed persistence](../../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). Additional manual Oracle SQL scripts and two-session runbook; official Oracle 19c and PostgreSQL 17 docs ground differences. No Oracle environment/driver execution, no new automated Oracle tests; mark manual-only. This is coverage improvement, not completion of the full Vlad source audit. The 78 indexed-only SQL items and remaining ORM/Spring source audits remain outstanding.
