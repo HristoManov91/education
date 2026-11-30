@@ -93,3 +93,7 @@ Spring Data `Page<T>` обичайно има total count и може да из�
 ## Nested records, transformers and native constructor mapping
 
 [Практическо надграждане](VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Практическо надграждане — Advanced pagination
+
+[VM-03/04/13/17](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) — real PG17 deep-page plan, mixed directions, nullable sort, Top-N/WITH TIES, previous page, concurrent insert/delete/mutable-key anomalies and exact parent/group COUNT. Oracle19c manual SQL and two-session exercises. QueryDSL internal typed cursor added in VM-17.

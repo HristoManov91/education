@@ -713,3 +713,7 @@ named reusable predicates
 ## Advanced JPQL/HQL and query-language boundary
 
 [Практическо надграждане](../hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Advanced seek pagination
+
+[VM-17](VM-17-PAGE-SLICE-COUNT.md) now has typed forward-only QueryDSL cursor paging with existing filters, size+1 and no COUNT; [SQL evidence and PostgreSQL/Oracle comparison](../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md).

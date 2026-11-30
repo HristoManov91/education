@@ -110,3 +110,7 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 ## CTE and window functions in Hibernate HQL
 
 [Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Top-N, business ties and count over filtered rows
+
+[Advanced pagination](VM-13-ADVANCED-PAGINATION.md) distinguishes a unique deterministic page from WITH TIES ranking, ROW_NUMBER/RANK/DENSE_RANK, and COUNT(*) OVER() on filtered business rows. PostgreSQL17 tests and Oracle19c manual examples.

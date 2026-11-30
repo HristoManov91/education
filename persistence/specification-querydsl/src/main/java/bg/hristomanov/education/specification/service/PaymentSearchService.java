@@ -5,6 +5,8 @@ import bg.hristomanov.education.specification.repository.NaivePaymentCriteriaRep
 import bg.hristomanov.education.specification.repository.PaymentQuerydslRepository;
 import bg.hristomanov.education.specification.repository.PaymentRepository;
 import bg.hristomanov.education.specification.search.PaymentSearchCriteria;
+import bg.hristomanov.education.specification.search.PaymentCursor;
+import bg.hristomanov.education.specification.search.PaymentSeekPage;
 import bg.hristomanov.education.specification.search.PaymentSpecifications;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Slice;
@@ -74,6 +76,13 @@ public class PaymentSearchService {
             PaymentSearchCriteria criteria, int pageNumber, int pageSize) {
         validate(pageNumber, pageSize);
         return querydslRepository.slice(criteria, pageNumber, pageSize);
+    }
+
+    /** No COUNT or arbitrary page number; caller retains identical filters between requests. */
+    public PaymentSeekPage seekWithQuerydsl(
+            PaymentSearchCriteria criteria, PaymentCursor after, int pageSize) {
+        validate(0, pageSize);
+        return querydslRepository.seek(criteria, after, pageSize);
     }
 
     private static void validate(int pageNumber, int pageSize) {
