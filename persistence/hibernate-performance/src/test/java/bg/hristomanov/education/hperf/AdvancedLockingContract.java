@@ -1,6 +1,7 @@
 package bg.hristomanov.education.hperf;
 
 import bg.hristomanov.education.lockaudit.JpaOptimisticRetry;
+import bg.hristomanov.education.lockaudit.LockedBudgetRepository;
 import bg.hristomanov.education.lockaudit.LockingExamples.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
@@ -15,6 +16,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.springframework.data.jpa.repository.support.JpaRepositoryFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -219,6 +221,24 @@ abstract class AdvancedLockingContract {
         assertThat(overwritten.getNote()).isEqualTo("note-0"); // intentionally reproduced lost update
         var winner = tx(s -> s.find(DirtyProfile.class, 2L));
         assertThat(winner.getTitle()).isEqualTo("winner");
+    }
+
+    @Test void springDataLockMetadataAppliesToQueriesInsideExplicitTransaction() {
+        seed(12);
+        tx(s -> {
+            var repository = new JpaRepositoryFactory(s).getRepository(LockedBudgetRepository.class);
+            Budget root = repository.findForWrite(12);
+            assertThat(s.getLockMode(root)).isEqualTo(LockModeType.PESSIMISTIC_WRITE);
+            return null;
+        });
+        assertThat(version(12)).isZero();
+        tx(s -> {
+            var repository = new JpaRepositoryFactory(s).getRepository(LockedBudgetRepository.class);
+            Budget root = repository.findForAggregateChange(12);
+            assertThat(s.getLockMode(root)).isEqualTo(LockModeType.OPTIMISTIC_FORCE_INCREMENT);
+            return null;
+        });
+        assertThat(version(12)).isEqualTo(1);
     }
 
     @Test void retryReloadsInFreshPersistenceContextAndReturnsOnlyCommittedResult() {
