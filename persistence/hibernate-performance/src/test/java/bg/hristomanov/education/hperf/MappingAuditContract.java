@@ -142,14 +142,14 @@ abstract class MappingAuditContract {
             link.changeRole("editor");
             return null;
         });
-        assertThat(tx(s -> s.find(Membership.class, key).getRole())).isEqualTo("editor");
+        assertThat(this.<String>tx(s -> s.find(Membership.class, key).getRole())).isEqualTo("editor");
         assertThatThrownBy(() -> tx(s -> {
             s.persist(new Membership(s.getReference(Team.class, 201L),
                     s.getReference(Member.class, 202L), "other"));
             s.flush();
             return null;
         })).isInstanceOf(ConstraintViolationException.class);
-        assertThat(tx(s -> number(s, "select count(*) from audit_membership "
+        assertThat(this.<Long>tx(s -> number(s, "select count(*) from audit_membership "
                 + "where team_id=201 and member_id=202"))).isEqualTo(1);
         tx(s -> {
             s.remove(s.find(Membership.class, key));
@@ -212,7 +212,7 @@ abstract class MappingAuditContract {
                 if (transaction.isActive()) transaction.rollback();
             }
         }
-        assertThat(tx(s -> s.find(DynamicProfile.class, 302L).getTitle())).isEqualTo("winner");
+        assertThat(this.<String>tx(s -> s.find(DynamicProfile.class, 302L).getTitle())).isEqualTo("winner");
     }
 
     @Test
@@ -280,7 +280,7 @@ abstract class MappingAuditContract {
             assertThat(view.getTotal()).isEqualByComparingTo("999.00");
             return null;
         });
-        assertThat(tx(s -> s.find(LineView.class, 502L).getTotal()))
+        assertThat(this.<BigDecimal>tx(s -> s.find(LineView.class, 502L).getTotal()))
                 .isEqualByComparingTo("15.00");
     }
 
