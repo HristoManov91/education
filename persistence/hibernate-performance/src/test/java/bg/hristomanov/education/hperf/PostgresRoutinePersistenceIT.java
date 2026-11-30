@@ -40,7 +40,8 @@ class PostgresRoutinePersistenceIT {
 
     @BeforeAll static void setup() {
         var config=new Configuration().addAnnotatedClass(Invoice.class);
-        config.setProperty("hibernate.connection.url",POSTGRES.getJdbcUrl()+"?escapeSyntaxCallMode=callIfNoReturn");
+        String jdbcUrl=POSTGRES.getJdbcUrl();
+        config.setProperty("hibernate.connection.url",jdbcUrl+(jdbcUrl.contains("?")?"&":"?")+"escapeSyntaxCallMode=callIfNoReturn");
         config.setProperty("hibernate.connection.username",POSTGRES.getUsername());
         config.setProperty("hibernate.connection.password",POSTGRES.getPassword());
         config.setProperty("hibernate.hbm2ddl.auto","create-drop");
