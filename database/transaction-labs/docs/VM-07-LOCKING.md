@@ -85,3 +85,7 @@ PostgreSQL: detects cycle -> aborts one TX with SQLSTATE 40P01
 ## JPA LockModeType, aggregate versioning и безопасен retry
 
 [Lock modes, FORCE_INCREMENT и aggregate root](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless ALL/DIRTY, detached merge и fresh-transaction retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle 19c двусесийна лаборатория](../ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Transaction anomalies — practical PG17 / Oracle19c comparison
+
+[VM-06/07 extension](VM-06-07-TRANSACTION-ANOMALIES.md): conditional debit, read skew/phantoms, error recovery and timestamp vs numeric versions. Seven PG17 integration tests; Oracle manual-only.

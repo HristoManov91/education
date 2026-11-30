@@ -6,6 +6,7 @@
 
 | Търся | Основен урок | PostgreSQL ↔ Oracle специфика |
 | --- | --- | --- |
+| Conditional debit/credit, stale business decision, read skew/phantoms, failed statement/savepoint, numeric vs timestamp version | [VM-06/07 transaction anomalies](transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) | [PG17 tests](transaction-labs/src/test/java/bg/hristomanov/education/tx/PostgresTransactionAnomaliesIT.java), [Oracle19c manual SQL](sql-labs/sql/oracle/vm116-transaction-anomalies.sql) |
 | ACID, MVCC, isolation, snapshots, dirty/non-repeatable/phantom read, write skew | [VM-06](transaction-labs/docs/VM-06-MVCC-ISOLATION.md) | [Transactions — isolation](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#isolation) |
 | COMMIT, ROLLBACK, savepoint, SQL error, rollback-only, deadlock/retry | [VM-15 Spring](../persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md), [VM-07 locks](transaction-labs/docs/VM-07-LOCKING.md) | [Transactions — failure](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure), [Spring propagation](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#spring) |
 | Pessimistic/optimistic lock, NOWAIT, SKIP LOCKED, FK locks, advisory lock | [VM-07](transaction-labs/docs/VM-07-LOCKING.md) | [Transactions — locking](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#locking), [advanced VM-20](sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#fk) |

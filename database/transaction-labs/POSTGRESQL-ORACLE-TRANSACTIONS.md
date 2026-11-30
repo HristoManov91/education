@@ -151,3 +151,7 @@ Hikari pool close returns a lease; it does not normally destroy the physical ses
 ## Multi-tenant session and transaction state
 
 Tenant context е отделен от isolation. PostgreSQL transaction-local setting и Oracle session context имат различен lifecycle; Oracle CURRENT_SCHEMA не дава допълнителни права. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Practical extension: atomic invariant and error recovery
+
+[VM-06/07](docs/VM-06-07-TRANSACTION-ANOMALIES.md) · [PG17 tests](src/test/java/bg/hristomanov/education/tx/PostgresTransactionAnomaliesIT.java) · [Oracle19c two-session manual exercises](EXERCISES-TRANSACTION-ANOMALIES.md). Explicit business conditional DML, snapshots, ordinary failed statements and savepoint boundaries, timestamp precision. Oracle manual-only.

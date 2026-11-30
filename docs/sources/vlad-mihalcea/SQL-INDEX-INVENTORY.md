@@ -41,9 +41,9 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
 | SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | INDEXED_ONLY | — |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
-| SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED_PENDING_CI | VM-SRC-020 |
+| SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED | VM-SRC-020 |
 | SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
-| SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 04/18/21 | EXTENDED_PENDING_CI | VM-SRC-140 |
+| SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 04/18/21 | EXTENDED | VM-SRC-140 |
 | SQL-035 | Plans/indexes | Auto Explain | 21 | REVIEWED_NOTE | VM-SRC-061 |
 | SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | PARTIAL_SOURCE | VM-SRC-053 |
 | SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
@@ -64,27 +64,27 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-052 | JSON/security | MySQL JSON index | 22 | INDEXED_ONLY | — |
 | SQL-053 | JSON/security | SQL injection prevention | 01/17 | INDEXED_ONLY | — |
 | SQL-054 | Transactions | Max DB connections | 26 | INDEXED_ONLY | — |
-| SQL-055 | Transactions | Flexcoin race | 06/07 | INDEXED_ONLY | — |
-| SQL-056 | Transactions | ACID | 06 | INDEXED_ONLY | — |
+| SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED_PENDING_CI | VM-SRC-141 |
+| SQL-056 | Transactions | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 |
 | SQL-057 | Transactions | Optimistic vs pessimistic | 07 | EXTENDED | VM-SRC-120 |
-| SQL-058 | Transactions | Deadlock | 07 | INDEXED_ONLY | — |
-| SQL-059 | Transactions | 2PL | 06 | INDEXED_ONLY | — |
-| SQL-060 | Transactions | MVCC | 06 | INDEXED_ONLY | — |
+| SQL-058 | Transactions | Deadlock | 07 | PARTIAL_SOURCE | VM-SRC-143 |
+| SQL-059 | Transactions | 2PL | 06 | REVIEWED_EXISTING | VM-SRC-144 |
+| SQL-060 | Transactions | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 |
 | SQL-061 | Transactions | Transaction ID | 21 | INDEXED_ONLY | — |
 | SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
 | SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
-| SQL-064 | Transactions | NOWAIT | 07 | INDEXED_ONLY | — |
+| SQL-064 | Transactions | NOWAIT | 07 | REVIEWED_EXISTING | VM-SRC-146 |
 | SQL-065 | Transactions | FOR NO KEY UPDATE | 07 | EXTENDED | VM-SRC-054 |
-| SQL-066 | Transactions | Lost update | 07 | INDEXED_ONLY | — |
-| SQL-067 | Transactions | Long conversation lost update | 07 | INDEXED_ONLY | — |
-| SQL-068 | Transactions | Dirty read | 06 | INDEXED_ONLY | — |
-| SQL-069 | Transactions | Nonrepeatable read | 06 | INDEXED_ONLY | — |
-| SQL-070 | Transactions | Phantom read | 06 | INDEXED_ONLY | — |
-| SQL-071 | Transactions | Read/write skew | 06 | PARTIAL_SOURCE | VM-SRC-056 |
-| SQL-072 | Transactions | Serializability | 06 | INDEXED_ONLY | — |
+| SQL-066 | Transactions | Lost update | 07 | REVIEWED_EXISTING | VM-SRC-147 |
+| SQL-067 | Transactions | Long conversation lost update | 07 | REVIEWED_EXISTING | VM-SRC-148 |
+| SQL-068 | Transactions | Dirty read | 06 | PARTIAL_SOURCE | VM-SRC-149 |
+| SQL-069 | Transactions | Nonrepeatable read | 06 | REVIEWED_EXISTING | VM-SRC-150 |
+| SQL-070 | Transactions | Phantom read | 06 | PARTIAL_SOURCE | VM-SRC-151 |
+| SQL-071 | Transactions | Read/write skew | 06 | EXTENDED_PENDING_CI | VM-SRC-056 |
+| SQL-072 | Transactions | Serializability | 06 | REVIEWED_EXISTING | VM-SRC-152 |
 | SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED | VM-SRC-055 |
-| SQL-074 | Transactions | Pessimistic locks and DML | 07 | INDEXED_ONLY | — |
-| SQL-075 | Transactions | Logical vs physical clock | 07 | INDEXED_ONLY | — |
+| SQL-074 | Transactions | Pessimistic locks and DML | 07 | REVIEWED_EXISTING | VM-SRC-153 |
+| SQL-075 | Transactions | Logical vs physical clock | 07 | EXTENDED_PENDING_CI | VM-SRC-154 |
 | SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
 | SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED | VM-SRC-058 |
 | SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | INDEXED_ONLY | — |
@@ -139,3 +139,7 @@ Phase G merged in #132 after four CI checks passed. Current status counts: REVIE
 ## Phase K reconciliation (2026-11-30)
 
 Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 individually reviewed. Both linked to [new VM-04/18/21 runbook](../../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md). PG contracts require CI; Oracle manual-only. Current inventory counts (108 rows): REVIEWED_EXISTING=5; INDEXED_ONLY=69; PARTIAL_SOURCE=6; EXTENDED=12; CATALOGUED=11; EXTENDED_PENDING_CI=2; REVIEWED_NOTE=3. Other indexed-only and partial sources are not declared covered.
+
+## Phase L reconciliation (2026-11-30)
+
+#136 merged after three successful CI workflows (SQL-032/034 -> EXTENDED). Reviewed 11 new accessible article sections and re-reviewed VM-SRC-056; 3 rate-limited articles retained as PARTIAL_SOURCE, not declared read. Historical article details adapted with PG17/Oracle19c official docs. New [VM-06/07 extension](../../../database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) with PG runtime CI pending; Oracle manual-only. Counts (108 rows): REVIEWED_EXISTING=14; INDEXED_ONLY=55; PARTIAL_SOURCE=8; EXTENDED=14; CATALOGUED=11; REVIEWED_NOTE=3; EXTENDED_PENDING_CI=3. Remaining articles unresolved.

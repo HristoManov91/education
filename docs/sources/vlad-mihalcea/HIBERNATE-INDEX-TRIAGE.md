@@ -35,3 +35,7 @@ Existing VM-SRC-009 reopened; 11 new original public URLs VM-SRC-124–134 inspe
 ## Phase J — lifecycle auditing
 
 VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) extends audit metadata, custom generators, revision actor, validity history and actual Spring auditing. Spring Data Envers and historical aggregate listener are reviewed notes rather than identical runtime reproductions. Remaining Oracle diagnostics and full source inventory open.
+
+## Phase K/L — Oracle diagnostics and transaction semantics
+
+#136 merged; Phase L [VM-06/07](../../../database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) cross-links historical lost-update/long-conversation and timestamp-version articles to current Hibernate/JDBC contracts. Source coverage remains topic-level, not a complete Hibernate article inventory.

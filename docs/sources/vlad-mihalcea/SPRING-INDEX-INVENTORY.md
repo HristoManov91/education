@@ -40,7 +40,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
 | SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
 | SP-036 | Entity events | Entity listeners | VM-27 | REVIEWED_NOTE | VM-SRC-137 |
-| SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED_PENDING_CI | VM-SRC-138 |
+| SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED | VM-SRC-138 |
 | SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
 | SP-039 | Transactions | Transactional annotation | VM-15 | INDEXED_ONLY | — |
 | SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED | VM-SRC-086 |
@@ -96,3 +96,7 @@ REVIEWED_NOTE = selected article sections reviewed and conceptual or alternative
 ## Phase J reconciliation (2026-11-30)
 
 Phase I merged in #134. Entity listener and Spring Data Envers articles are reviewed concepts (not identical listener SPI or RevisionRepository tests). Historical GeneratorType adapted to current Hibernate generator API. Current counts: INDEXED_ONLY=38; PARTIAL_SOURCE=2; EXTENDED=12; CATALOGUED=8; REVIEWED_NOTE=3; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. Earlier counts historical; remaining source audit open.
+
+## Phase L status reconciliation (2026-11-30)
+
+Phase J #135 merged after successful CI; SP-037 now EXTENDED. Counts (65 rows): INDEXED_ONLY=38; PARTIAL_SOURCE=2; EXTENDED=13; CATALOGUED=8; REVIEWED_NOTE=3; REVIEWED_EXISTING=1. No new Spring article review in this SQL/transaction batch.

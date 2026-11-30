@@ -132,3 +132,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase K — execution diagnostics
 
 [VM-04/18/21](../../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — detailed actual plan/SQL_ID/child/bind/ACS/statistics/waits and cross-engine comparison; PG17 tests + Oracle 19c manual assertions, CI pending. 140 curated records, no new VM ID.
+
+## Phase L — transaction source audit and correctness gaps (2026-11-30)
+
+#136 merged after all three CI workflows succeeded. Reviewed 11 additional accessible Vlad article sections, re-reviewed VM-SRC-056, and recorded 3 partial HTTP 429 entries (VM-SRC-143/149/151); not counted as reviewed. 154 curated source records / 32 VM IDs (including partial entries). [VM-06/07](../../../database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) expands conditional debit and credit rollback, RC vs transaction-snapshot phantoms/read skew, RU behavior, failed statements/savepoints, low-precision timestamp vs numeric version. Seven PG17 integration tests, Oracle19c manual SQL and two-session exercises, no new dependencies. PG/Oracle comparison near each concept; official versioned docs; no Oracle runtime/benchmark claim. CI pending. SQL 55 indexed-only, 8 partial; Spring 38 indexed-only, 2 partial. Hibernate full inventory still outstanding. Issue #116 remains open.
