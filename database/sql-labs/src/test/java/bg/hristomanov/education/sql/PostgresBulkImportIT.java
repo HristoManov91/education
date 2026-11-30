@@ -272,7 +272,9 @@ class PostgresBulkImportIT {
             c.commit();
             return changed;
         } finally {
-            try { c.rollback(); } finally { c.setAutoCommit(true); }
+            // Never restore autocommit if rollback itself failed.
+            c.rollback();
+            c.setAutoCommit(true);
         }
     }
 
