@@ -180,3 +180,7 @@ mvn -pl persistence/repository-unit-of-work test
 ## Практическо надграждане — Advanced Performance
 
 [Read-only entities and database enforcement](../hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.
+
+## Практическо надграждане — Spring Persistence
+
+[Lazy acquisition and propagation-aware routing](../hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

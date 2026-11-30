@@ -767,3 +767,7 @@ JUnit управлява test lifecycle
 ```
 
 Това е целта на целия модул.
+
+## Практическо надграждане — Spring Persistence
+
+[Actual commit/rollback and vendor-specific evidence](../../../persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

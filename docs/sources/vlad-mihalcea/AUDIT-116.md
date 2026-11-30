@@ -100,3 +100,18 @@ Phase C (#128) merged with all four CI checks successful; reconcile its catalog 
 Seven shared methods intended on H2 and PG17 (14 executions); CI reports required. New build-only org.hibernate.orm:hibernate-maven-plugin uses Boot-managed Hibernate version and exact fixture include, no runtime dependency added. Bytecode test must fail if enhancement does not occur. Existing StatelessSession/Blaze/batching tests remain, not duplicated. Each new chapter has Oracle19c/PG17 comparison and manual validation paths reusing prior Oracle DML and transaction fixtures. No Oracle runtime, benchmark or DB plan-cache hit claim.
 
 85 curated source entries, 31 VM IDs, no new Maven module. Targeted ORM performance block, not exhaustive Hibernate review. Remaining SQL indexed-only entries, unreviewed Hibernate mappings/identifiers/types/concurrency/tenancy and Spring source audit stay outstanding. #116 open; update inventory/coverage on later evidence.
+
+## Phase E — Spring and Spring Data performance (2026-11-30)
+
+Phase D (#129) merged after all three workflows passed; one earlier Maven Central HTTP 429 prevented model resolution, retry of failed job succeeded (not a test failure). Catalog phase D status reconciled. Phase E directly inspected eight extension articles and one Testcontainers article, VM-SRC-086–094 (94 curated total, 31 VM IDs). [Spring index snapshot](SPRING-INDEX-INVENTORY.md): 65 entries; 46 indexed-only and 2 HTTP 429 partial-source. Remaining sources not declared covered. Current API differences: Spring lazy read-only DataSource support, Boot 4.1 documented lazy property, Hibernate provider promise warning, no removed Session.update, modern WindowIterator.
+
+| Extension | Evidence |
+| --- | --- |
+| [VM-05 lazy connections](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) | eager/lazy lease counts, resource-local provider promise and actual rollback |
+| [VM-26 routing](../../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) | two independent targets, REQUIRED / REQUIRES_NEW, stale read, PG-only actual read-only 25006 |
+| [VM-16 explicit repository and exists](../../../persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) | actual JpaRepositoryFactory/custom base, persist/merge state, duplicate constraint, bounded ID projection |
+| [VM-13 WindowIterator](../../../persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) | stable tied sort keys, exact IDs, bounded SQL, no count |
+| [VM-19 memoization](../../../persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md) | explicit owned Java scope, cached null, failure retry, invalidation |
+| [VM-21 transaction testing](../../../persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) | observed commit and rollback via independent connection, explicit cleanup |
+
+8 shared methods for H2 and PG17 plus one PG-only and three pure Java memo tests (20 intended executions). Existing dependencies and CI report guards; no new runtime/build dependencies or Maven modules. Routing demonstrates independent data targets (H2 separate DBs, PG two schemas), not replication; factory test manually controls native ORM transactions, not Spring AOP. Reuse existing Spring proxy/propagation tests. Oracle19c comparisons and manual validation paths in every chapter, no Oracle runtime claims. No performance benchmark. Full SQL/Hibernate/Spring source-level audit remains open; indexed-only and HTTP 429 articles still need review, and remaining gaps must be checked before #116 closure.

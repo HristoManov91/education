@@ -522,3 +522,7 @@ repository.save(entity);
 Питай:
 
 > **Този entity managed ли е? Каква е transaction boundary-та? Какъв contract иска Repository-то? И какви Unit-of-Work semantics вече ни дава persistence provider-ът?**
+
+## Практическо надграждане — Spring Persistence
+
+[Intent-specific Spring Data repository base](../hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

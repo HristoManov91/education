@@ -63,3 +63,7 @@ Page<PerfOrder> page = repository.findAll(PageRequest.of(0, 20, Sort.by("id")));
 - Vlad — [Spring Data findAll anti-pattern](https://vladmihalcea.com/spring-data-findall-anti-pattern/); [Spring Data JPA findById anti-pattern](https://vladmihalcea.com/spring-data-jpa-findbyid/).
 - [Spring Data JPA paging and counting](https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html).
 - [Spring Data projections](https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html).
+
+## Практическо надграждане — Spring Persistence
+
+[Explicit repository and bounded existence queries](VM-16-EXPLICIT-REPOSITORY-EXISTS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

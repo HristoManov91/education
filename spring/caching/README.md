@@ -102,3 +102,7 @@ Semantic caching добавя още един въпрос:
 > **Семантично сходният input наистина ли допуска същия correct output?**
 
 Това е caching curriculum-ът от local performance optimization до distributed и AI correctness problem.
+
+## Практическо надграждане — Spring Persistence
+
+[Request/operation memoization and isolation](../../persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

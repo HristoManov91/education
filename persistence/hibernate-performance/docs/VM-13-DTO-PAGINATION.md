@@ -85,3 +85,7 @@ Spring Data `Page<T>` обичайно има total count и може да из�
 - Vlad — [DTO projection mapping](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/); [Join Fetch and Pagination](https://vladmihalcea.com/join-fetch-pagination-spring/).
 - [Hibernate 7.4 — Fetching](https://docs.hibernate.org/orm/7.4/userguide/html_single/#fetching).
 - [Spring Data JPA — Paging and Sorting](https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html).
+
+## Практическо надграждане — Spring Persistence
+
+[WindowIterator keyset scrolling](VM-13-SPRING-DATA-WINDOW-ITERATOR.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

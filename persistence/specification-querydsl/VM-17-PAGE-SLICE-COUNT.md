@@ -77,3 +77,7 @@ Long total = queryFactory.select(PAYMENT.id.count())
 ## Практическо надграждане — Advanced Performance
 
 [ORM query plan cache and IN parameter padding](../hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.
+
+## Практическо надграждане — Spring Persistence
+
+[Spring Data WindowIterator](../hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

@@ -70,3 +70,7 @@ public Summary load(Long id) {
 - [Vlad: Optimal Connection Pool Size](https://vladmihalcea.com/optimal-connection-pool-size/).
 - [HikariCP](https://github.com/brettwooldridge/HikariCP).
 - [Spring transactions](https://docs.spring.io/spring-framework/reference/data-access/transaction.html).
+
+## Практическо надграждане — Spring Persistence
+
+[Lazy connections and autocommit promise](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

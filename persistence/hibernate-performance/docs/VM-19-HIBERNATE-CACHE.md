@@ -107,3 +107,7 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 ## Практическо надграждане
 
 [Natural ID resolution and entity cache](VM-19-NATURAL-ID-CACHE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
+
+## Практическо надграждане — Spring Persistence
+
+[Operation/request memoization](VM-19-REQUEST-MEMOIZATION.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
