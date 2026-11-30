@@ -146,3 +146,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Advanced HQL/JPQL translation and native SQL
 
 [Практическо надграждане](../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Phase K — Oracle execution diagnostics (VM-04/18/21)
+
+[Oracle/PG actual plans, child cursors, skew, waits and statistics](docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) · [Oracle19c manual lab](sql/oracle/vm116-execution-diagnostics.sql) · [PG17 manual companion](sql/postgresql/vm116-execution-diagnostics.sql) · [3 PG17 integration tests](src/test/java/bg/hristomanov/education/sql/PostgresExecutionDiagnosticsIT.java) · [Exercises](EXERCISES-ORACLE-DIAGNOSTICS.md) · [NotebookLM](NOTEBOOKLM-ORACLE-DIAGNOSTICS.md). No Oracle runtime claim; PG assertions check result/cardinality/loops, not fixed optimizer operator or performance.

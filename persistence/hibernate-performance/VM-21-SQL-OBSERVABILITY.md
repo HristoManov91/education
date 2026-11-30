@@ -131,3 +131,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Практическо надграждане — Spring Persistence
 
 [Real transaction boundary testing and fixture cleanup](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Практическо надграждане — Oracle execution diagnostics
+
+[VM-04/18/21 Oracle19c actual plans and PG17 comparison](../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — exact child cursor, stats, bind skew, wait analysis, safe Hibernate hint, manual Oracle and executable PostgreSQL evidence.

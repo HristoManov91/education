@@ -43,3 +43,7 @@ Exit: обясни защо connection pool може да има различе�
 Oracle 19c: shared cursor/library cache, hard/soft parse, bind peeking и adaptive cursor sharing (възможни child cursors за различна bind selectivity). Не са PostgreSQL session-local PREPARE и auto/custom/generic heuristic. Диагностика с V$SQL и DBMS_XPLAN.DISPLAY_CURSOR с actual SQL_ID/child_number и събрани row-source statistics; не копирай plan_cache_mode или prepareThreshold. Не използвай CURSOR_SHARING=FORCE като универсална поправка.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#plans). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+### Практическа Oracle диагностика (VM-04/18/21)
+
+[Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.

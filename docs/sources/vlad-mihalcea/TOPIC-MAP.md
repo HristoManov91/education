@@ -128,3 +128,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase J — audit lifecycle
 
 [VM-27 audit fields, callbacks, generators, revision history](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md). Existing module, H2/PG and Spring H2 contracts, Oracle manual comparison.
+
+## Phase K — execution diagnostics
+
+[VM-04/18/21](../../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — detailed actual plan/SQL_ID/child/bind/ACS/statistics/waits and cross-engine comparison; PG17 tests + Oracle 19c manual assertions, CI pending. 140 curated records, no new VM ID.

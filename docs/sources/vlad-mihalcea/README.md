@@ -184,3 +184,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase J — lifecycle auditing
 
 [VM-27](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) · [audit](AUDIT-116.md). 139 curated records, 32 VM IDs; 13 intended test executions. Oracle manual-only; remaining source audit open.
+
+## Phase K — Oracle execution diagnostics (2026-11-30)
+
+#135 merged with all three CI workflows successful; #116 reopened after premature automatic closure. Reopened VM-SRC-020 and individually inspected VM-SRC-140 (140 curated original records, 32 VM IDs). Oracle 19c DBMS_XPLAN, V$SQL/V$SESSION/V$SQL_PLAN_STATISTICS_ALL, DBMS_STATS, ACS, histograms and licensing; PG17 EXPLAIN/PREPARE; Hibernate 7.4 Query API. [VM-04/18/21](../../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) extends existing topics without new module. Manual Oracle script (10k synthetic rows, explicit correctness assertions), matching PG script, three PG17 integration tests for real skew cardinality and statistics, date boundaries and per-loop row semantics; CI pending. No new dependencies, no Oracle runtime proof, no Hibernate-on-Oracle integration claim or performance benchmark. Remaining article inventory and partial-source verification stay open.
