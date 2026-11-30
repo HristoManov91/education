@@ -57,9 +57,13 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 - [pgJDBC cursor-based fetching](https://jdbc.postgresql.org/documentation/query/#getting-results-based-on-a-cursor)
 - [pgJDBC connection parameters](https://jdbc.postgresql.org/documentation/use/#connection-parameters)
 - [Vlad Mihalcea — Hibernate scrollable results](https://vladmihalcea.com/hibernate-scrollable-results/)
-- [Vlad Mihalcea — JDBC statement caching](https://vladmihalcea.com/statement-caching-jdbc/)
+- [Vlad Mihalcea — PostgreSQL JDBC Statement Caching](https://vladmihalcea.com/postgresql-jdbc-statement-caching/)
 - [HikariCP statement cache notes](https://github.com/brettwooldridge/HikariCP#statement-cache)
-- [Oracle JDBC statement caching](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/statement-caching.html)
+- [Oracle JDBC statement caching](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/statement-and-resultset-caching.html)
 
 
 Продължение: [PostgreSQL generic/custom plan cache](../sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md) с SQL PREPARE и counters; отделно от driver caching.
+
+## Actual driver statement cache experiments
+
+[VM-18 JDBC statement caching](docs/VM-18-JDBC-STATEMENT-CACHING.md) — named server preparation, driver cache across physical leases, stable bind types and DDL invalidation; Oracle19c implicit/explicit cache and OPEN_CURSORS manual exercises. No inferred round-trip count.

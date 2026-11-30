@@ -43,3 +43,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase M — routine API and JDBC ownership
 
 [VM-23](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) integrates current Hibernate 7.4 ProcedureCall AutoCloseable and explicit flush/refresh with real PG17 contracts; Oracle examples manual-only. Historical articles reviewed, no claim of full Hibernate inventory.
+
+## Phase N — driver caching and SQL attribution
+
+[VM-18](../../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) separates Hibernate interpretation cache from driver and DB plan/cursor lifecycle. SQL source attribution article VM-SRC-168 is a reviewed concept; no Hypersistence Utils compatibility or runtime claim. Full Hibernate article inventory remains open.

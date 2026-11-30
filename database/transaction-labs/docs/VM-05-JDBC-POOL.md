@@ -78,3 +78,7 @@ public Summary load(Long id) {
 ## Tenant context and pooled connections
 
 Tenant selection before TX, pool state reset (JDBC setSchema vs raw SQL), no default fallback; actual PostgreSQL negative control. [VM-32 — Multi-tenancy](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## JDBC statement caching и physical connection budgets
+
+[Практическо надграждане VM-05/18/21/26](VM-18-JDBC-STATEMENT-CACHING.md) — actual pgJDBC server preparation across Hikari leases, driver cache vs pool, Oracle implicit/explicit cache, session and cursor budgets. PG17 runtime tests, Oracle manual-only.

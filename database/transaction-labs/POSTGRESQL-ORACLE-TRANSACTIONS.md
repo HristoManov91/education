@@ -159,3 +159,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Stored routine transaction ownership
 
 [VM-23 routine contracts](../sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#4-transactions-who-owns-commit): PG17 explicit CALL rejects COMMIT, ordinary Oracle19c PL/SQL may commit caller work. PG real tests and Oracle manual negative control. No Oracle runtime evidence.
+
+## Driver statement cache and physical session resources
+
+[VM-18](docs/VM-18-JDBC-STATEMENT-CACHING.md) — per-physical pgJDBC and Oracle JDBC caching, server plan/cursor distinctions, typed binds, compatible DDL and connection budgets. PG17 tests, Oracle19c manual-only.

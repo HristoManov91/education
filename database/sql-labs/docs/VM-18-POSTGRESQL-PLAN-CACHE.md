@@ -47,3 +47,7 @@ Oracle 19c: shared cursor/library cache, hard/soft parse, bind peeking и adapti
 ### Практическа Oracle диагностика (VM-04/18/21)
 
 [Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.
+
+## Distinguish driver threshold from server plan choice
+
+[VM-18 JDBC statement caching](../../transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) adds real pgJDBC protocol-created prepared statements (from_sql=false), threshold/cache/physical reuse and Oracle implicit/explicit cursor comparison. Named preparation is not a generic-plan guarantee.

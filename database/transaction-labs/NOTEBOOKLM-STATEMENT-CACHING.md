@@ -1,0 +1,5 @@
+# NotebookLM — JDBC statement caching, Oracle and PostgreSQL
+
+Use [chapter](docs/VM-18-JDBC-STATEMENT-CACHING.md), [JDBC pool](docs/VM-05-JDBC-POOL.md), [PG plan cache](../sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md), [Oracle execution diagnostics](../sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md), [exercises](EXERCISES-STATEMENT-CACHING.md) and linked sources.
+
+Prompt (Bulgarian audio lesson): Start with Spring query repeated across Hikari leases. Distinguish Hibernate plan cache, Hikari, JDBC driver and database parse/plan. Explain PG prepareThreshold, named session statements, cache disabled vs named prepare disabled, generic/custom, typed binds and DDL failure. Compare Oracle shared cursor, implicit/explicit caching, OPEN_CURSORS vs SESSION_CACHED_CURSORS, ORA-01000 diagnosis. Cover safe bind/allowlist, scoped SQL logging, connection budget across pods, when/when not, benefit/cost/alternatives and seven real PG contracts. Oracle manual-only; no invented benchmark. Quiz on what remains after logical close and why one SELECT shape may have several plans.

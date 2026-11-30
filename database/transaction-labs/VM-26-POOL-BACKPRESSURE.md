@@ -113,3 +113,7 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 ## Практическо надграждане — Spring Persistence
 
 [Read/write routing and read-your-writes](../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Connection and cursor capacity across pods
+
+[VM-05/18/21/26](docs/VM-18-JDBC-STATEMENT-CACHING.md) — PG max_connections/reserved slots vs Oracle V$RESOURCE_LIMIT processes/sessions, per-physical driver cache budgets, rolling deployment surge, no universal pool size.
