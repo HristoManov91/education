@@ -165,3 +165,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## Detailed stored routine contracts (VM-23)
 
 [PG17 ↔ Oracle19c](../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) expands IN/OUT/INOUT, scalar/table and cursor calls, Oracle package state, explicit caller transaction, JDBC close, ProcedureCall and refresh/clear. Oracle manual-only; PG executable tests.
+
+## JDBC caching: actual driver contracts
+
+[VM-05/18/21/26](../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) compares pgJDBC named preparation, Oracle implicit/explicit statement cache, OPEN_CURSORS, typed binds, DDL invalidation and Hikari physical sessions. PG17 tests and Oracle manual Java/SQL only.

@@ -114,3 +114,7 @@ SQL използва **three-valued logic** (TRUE/FALSE/UNKNOWN). `WHERE` доп
 - Vlad Mihalcea — [SQL EXISTS and NOT EXISTS](https://vladmihalcea.com/sql-exists/), [SQL topic index](https://vladmihalcea.com/tutorials/sql/).
 - [PostgreSQL 17 SELECT](https://www.postgresql.org/docs/17/sql-select.html).
 - [PostgreSQL 17 comparison/NULL functions](https://www.postgresql.org/docs/17/functions-comparison.html).
+
+## Safe parameter binding and structural query input
+
+[VM-18 practical binding section](../../transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md#6-safe-sql-construction-correctness-independent-of-caching) — fixed SQL grammar, typed values, allowlisted sort fragments, PG17 test even with server preparation disabled, Oracle19c differences. Authorization remains separate.

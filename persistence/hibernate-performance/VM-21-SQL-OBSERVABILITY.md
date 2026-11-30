@@ -135,3 +135,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Практическо надграждане — Oracle execution diagnostics
 
 [VM-04/18/21 Oracle19c actual plans and PG17 comparison](../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — exact child cursor, stats, bind skew, wait analysis, safe Hibernate hint, manual Oracle and executable PostgreSQL evidence.
+
+## SQL preparation vs execution and cursor pressure
+
+[VM-18](../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) — SQL log/StatementInspector boundaries, scoped source attribution, PG protocol-created names, Oracle parse/cursor diagnostics and driver caches. No assumption that preparation logs count batch execution or wire round trips.
