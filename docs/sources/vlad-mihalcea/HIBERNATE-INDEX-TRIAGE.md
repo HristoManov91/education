@@ -1,0 +1,23 @@
+# Hibernate public index — topic triage (2026-11-30)
+
+Reopened [Hibernate index](https://vladmihalcea.com/tutorials/hibernate/) together with [SQL](https://vladmihalcea.com/tutorials/sql/) and [Spring](https://vladmihalcea.com/tutorials/spring/). Category-level triage only; the lengthy Hibernate index is not yet a complete canonical URL inventory. Existing source IDs are in [catalog.yaml](catalog.yaml). Labels below are our topic summaries, not a copied article list. INDEXED candidate is not article review. Do not mark coverage just because a heading matches.
+
+| Group | Current material | Remaining candidate scope / decision |
+| --- | --- | --- |
+| General performance and portability | VM-21/30, webinar, PG/Oracle guides | Oracle-specific performance recommendations, doWork, slow-query attribution; verify article details and generated SQL |
+| Bootstrap / schema | VM-25/30 | modern dialect discovery and schema validation; old Hibernate metadata/internal APIs version review |
+| Types, date/time, JSON, collections | VM-22, Phase F | converters, offset/region, UUID added; deeper JSON/query binding, arrays, monetary values, Oracle native region and vendor-only mappings still review |
+| Equality/associations/read mappings | VM-10/22/27, Phase C | many-to-one/bidirectional collection choice, JoinFormula, collection merge, listener callbacks and generation |
+| Identifiers/inheritance | VM-11/28, Phase F | TSID/UUID concept added; current generator API, embeddable inheritance, composite generated IDs review |
+| Connections/ORM lifecycle | VM-05/08/09/15/26, Phases D/E | connection release, transaction boundaries and flush ordering edge cases |
+| Fetching/enhancement | VM-12/13/18, Phase D | multiple bags/split fetch, multi-ID loading, nested projection; historical advice compare 7.4 |
+| Concurrency | VM-06/07/14/15 | JPA lock-mode matrix, FORCE_INCREMENT, versionless optimistic locking, aggregate version and whole-TX retry |
+| Batching/query APIs | VM-14/17/23, webinar | batch failure indexing, modern HQL set ops/window/CTE/RETURNING/upsert, timeout and result transformers; no removed APIs |
+| Cache/diagnostics/audit | VM-19/21/27 | collection cache, projection/result layout, SQL source logging, callback audit and external writers |
+| Multitenancy/partition | VM-31, architecture | discriminator/schema/database isolation, tenant routing/reset and cross-tenant negative tests; independent new topic only if justified |
+| Testing | VM-21, Phase E | leaks, actual Oracle integration option, older Docker speed claims; separate environment evidence |
+
+## Phase F — selected source decisions
+VM-SRC-095–102: directly inspected selected sections, new domain type/key lessons. VM-SRC-103/104: URL resolved but follow-up HTTP 429; partial-source, not fully reviewed. VM-SRC-105–109: selected SQL source sections compared with existing lessons, no duplicate lab. Original examples not copied; exact historical examples not all rerun. [Audit](AUDIT-116.md).
+
+Next: article-level review of JPA lock modes, tenant isolation, advanced query/projection and Oracle execution diagnostics, then resolve remaining index URLs (including cross-list duplicates and vendor-specific/out-of-scope decisions). Keep issue open until scope and evidence reconciled. Do not imply this is all Hibernate articles.

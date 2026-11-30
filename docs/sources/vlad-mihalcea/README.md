@@ -164,3 +164,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase E — Spring & Spring Data performance
 
 [Six extensions](../../../persistence/hibernate-performance/README.md), [Spring index inventory](SPRING-INDEX-INVENTORY.md), [audit](AUDIT-116.md). 9 additional curated records (94 total, 31 VM IDs); 8 shared H2/PG tests, 1 PG-only, 3 memo tests, CI pending. Oracle/PG comparisons linked locally. Phase D merged via #129; this block in review. Remaining individual source audit is not complete.
+
+## Phase F — domain types and source reconciliation
+
+[VM-22 temporal and converters](../../../persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-11 UUID/key width](../../../persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Hibernate topic triage](HIBERNATE-INDEX-TRIAGE.md). 109 curated sources / 31 VM IDs; 15 additional records including 2 explicitly partial. SQL/Spring inventory states reconciled to merged prior blocks. [Audit and limits](AUDIT-116.md).

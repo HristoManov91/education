@@ -141,3 +141,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 | Transaction boundary testing / cleanup | [VM-21](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) |
 
 [Shared contracts](src/test/java/bg/hristomanov/education/hperf/SpringPersistenceAuditContract.java) · [PG17 IT](src/test/java/bg/hristomanov/education/hperf/PostgresSpringPersistenceAuditIT.java) · [memo tests](src/test/java/bg/hristomanov/education/hperf/OperationMemoTest.java) · [Exercises](EXERCISES-SPRING-PERSISTENCE.md) · [NotebookLM](NOTEBOOKLM-SPRING-PERSISTENCE.md). No new dependencies; real Spring JDBC manager, isolated JpaRepositoryFactory with native transaction control. PG route targets are separate schemas, not replication. Oracle19c comparison manual-only.
+
+## Domain type contracts — #116 Phase F
+
+[Temporal, DST and AttributeConverter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [UUID and key storage](docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Shared test contract](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) · [PG-only checks](src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) · [Oracle manual SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) · [Exercises](EXERCISES-DOMAIN-TYPES.md) · [NotebookLM](NOTEBOOKLM-DOMAIN-TYPES.md). 5 common + 2 PG-only methods, 12 intended executions, no new dependencies. Oracle not executed; no benchmark.

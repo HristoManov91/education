@@ -108,3 +108,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase E — Spring persistence (#116)
 
 [VM-05](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-26](../../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) · [VM-16](../../../persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) · [VM-19](../../../persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md) · [VM-21](../../../persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md). Source inventory, actual Spring JDBC and Spring Data factory contracts; manual Oracle comparisons and exercises. See [audit](AUDIT-116.md) and [Spring inventory](SPRING-INDEX-INVENTORY.md).
+
+## Phase F — types and key storage
+
+[VM-22](../../../persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md), [VM-11](../../../persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md), [remaining Hibernate groups](HIBERNATE-INDEX-TRIAGE.md). Same canonical VM IDs; practical tests, Oracle manual script, source-specific evidence.

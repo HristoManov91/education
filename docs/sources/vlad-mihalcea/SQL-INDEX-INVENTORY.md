@@ -10,37 +10,37 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 
 | Local ID | Group | Topic | Candidate VM | Status | Source ID |
 | --- | --- | --- | --- | --- | --- |
-| SQL-001 | Basics | SQL operation order | 01 | INDEXED_ONLY | — |
+| SQL-001 | Basics | SQL operation order | 01 | REVIEWED_EXISTING | VM-SRC-105 |
 | SQL-002 | Basics | SQL and prepared statement execution | 18 | INDEXED_ONLY | — |
 | SQL-003 | Basics | Single-primary replication | 26 | PARTIAL_SOURCE | VM-SRC-064 |
 | SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | INDEXED_ONLY | — |
-| SQL-005 | Modeling | Table relationships | 02 | INDEXED_ONLY | — |
-| SQL-006 | Modeling | Natural/surrogate keys | 02 | INDEXED_ONLY | — |
-| SQL-007 | Modeling | Compact columns | 02 | INDEXED_ONLY | — |
-| SQL-008 | Modeling | UUID PK type | 11 | INDEXED_ONLY | — |
+| SQL-005 | Modeling | Table relationships | 02 | REVIEWED_EXISTING | VM-SRC-106 |
+| SQL-006 | Modeling | Natural/surrogate keys | 02 | REVIEWED_EXISTING | VM-SRC-107 |
+| SQL-007 | Modeling | Compact columns | 02 | EXTENDED_PENDING_CI | VM-SRC-102 |
+| SQL-008 | Modeling | UUID PK type | 11 | EXTENDED_PENDING_CI | VM-SRC-101 |
 | SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | INDEXED_ONLY | — |
 | SQL-010 | Modeling | MariaDB sequences | 11 | INDEXED_ONLY | — |
 | SQL-011 | Modeling | One-to-one table relationship | 10 | INDEXED_ONLY | — |
 | SQL-012 | JOIN | CROSS JOIN | 01 | INDEXED_ONLY | — |
 | SQL-013 | JOIN | INNER JOIN | 01 | INDEXED_ONLY | — |
-| SQL-014 | JOIN | LEFT JOIN | 01 | INDEXED_ONLY | — |
+| SQL-014 | JOIN | LEFT JOIN | 01 | REVIEWED_EXISTING | VM-SRC-108 |
 | SQL-015 | JOIN | JOIN USING | 01 | INDEXED_ONLY | — |
 | SQL-016 | JOIN | LATERAL JOIN | 03 | CATALOGUED | VM-SRC-040 |
 | SQL-017 | JOIN | CROSS APPLY | 03/20 | INDEXED_ONLY | — |
-| SQL-018 | JOIN | Nested Loop | 03 | EXTENDED_PENDING_CI | VM-SRC-047 |
-| SQL-019 | JOIN | Hash Join | 03 | EXTENDED_PENDING_CI | VM-SRC-048 |
-| SQL-020 | JOIN | Merge Join | 03 | EXTENDED_PENDING_CI | VM-SRC-049 |
+| SQL-018 | JOIN | Nested Loop | 03 | EXTENDED | VM-SRC-047 |
+| SQL-019 | JOIN | Hash Join | 03 | EXTENDED | VM-SRC-048 |
+| SQL-020 | JOIN | Merge Join | 03 | EXTENDED | VM-SRC-049 |
 | SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | CATALOGUED | VM-SRC-025 |
 | SQL-022 | Subqueries/CTE | ANY operator | 03 | PARTIAL_SOURCE | VM-SRC-050 |
 | SQL-023 | Subqueries/CTE | All children match | 03 | CATALOGUED | VM-SRC-041 |
 | SQL-024 | Subqueries/CTE | Derived table | 03 | INDEXED_ONLY | — |
-| SQL-025 | Subqueries/CTE | CTE | 03 | INDEXED_ONLY | — |
+| SQL-025 | Subqueries/CTE | CTE | 03 | REVIEWED_EXISTING | VM-SRC-109 |
 | SQL-026 | Subqueries/CTE | Recursive CTE | 03/29 | CATALOGUED | VM-SRC-023 |
 | SQL-027 | Ordering/analytics | Random sort | 03 | INDEXED_ONLY | — |
 | SQL-028 | Ordering/analytics | Window functions | 03 | CATALOGUED | VM-SRC-022 |
-| SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED_PENDING_CI | VM-SRC-051 |
+| SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
 | SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | INDEXED_ONLY | — |
-| SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED_PENDING_CI | VM-SRC-052 |
+| SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
 | SQL-032 | Plans/indexes | Oracle plan | 04/20 | CATALOGUED | VM-SRC-020 |
 | SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
 | SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 20/21 | INDEXED_ONLY | — |
@@ -51,7 +51,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-039 | Plans/indexes | HOT update | 04 | CATALOGUED | VM-SRC-043 |
 | SQL-040 | Plans/indexes | Clustered index | 04/20 | INDEXED_ONLY | — |
 | SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | INDEXED_ONLY | — |
-| SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED_PENDING_CI | VM-SRC-059 |
+| SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
 | SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | INDEXED_ONLY | — |
 | SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | INDEXED_ONLY | — |
 | SQL-045 | Batching/fetching | Pagination practices | 13 | INDEXED_ONLY | — |
@@ -74,7 +74,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
 | SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
 | SQL-064 | Transactions | NOWAIT | 07 | INDEXED_ONLY | — |
-| SQL-065 | Transactions | FOR NO KEY UPDATE | 07 | EXTENDED_PENDING_CI | VM-SRC-054 |
+| SQL-065 | Transactions | FOR NO KEY UPDATE | 07 | EXTENDED | VM-SRC-054 |
 | SQL-066 | Transactions | Lost update | 07 | INDEXED_ONLY | — |
 | SQL-067 | Transactions | Long conversation lost update | 07 | INDEXED_ONLY | — |
 | SQL-068 | Transactions | Dirty read | 06 | INDEXED_ONLY | — |
@@ -82,11 +82,11 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-070 | Transactions | Phantom read | 06 | INDEXED_ONLY | — |
 | SQL-071 | Transactions | Read/write skew | 06 | PARTIAL_SOURCE | VM-SRC-056 |
 | SQL-072 | Transactions | Serializability | 06 | INDEXED_ONLY | — |
-| SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED_PENDING_CI | VM-SRC-055 |
+| SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED | VM-SRC-055 |
 | SQL-074 | Transactions | Pessimistic locks and DML | 07 | INDEXED_ONLY | — |
 | SQL-075 | Transactions | Logical vs physical clock | 07 | INDEXED_ONLY | — |
 | SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
-| SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED_PENDING_CI | VM-SRC-058 |
+| SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED | VM-SRC-058 |
 | SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | INDEXED_ONLY | — |
 | SQL-079 | Transactions | SQL Server FK locking | 20 | INDEXED_ONLY | — |
 | SQL-080 | Procedures/audit | JPA stored procedure | 23 | INDEXED_ONLY | — |
@@ -120,3 +120,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
 
 **Next:** resolve canonical URLs and publication/version for remaining entries; compare with chapter, tests and actual evidence; mark covered/extended/new/outdated/out-of-scope only after review. Separate other DB vendor material, paid/promotional and architecture-only articles; do not assume all vendor-specific topics need executable PostgreSQL analogues. Hibernate and Spring index inventories are separate.
+
+
+## Phase F reconciliation (2026-11-30)
+
+EXTENDED = earlier extension merged after relevant CI. REVIEWED_EXISTING = selected article sections compared with canonical material; concept sufficiently covered, not exact original fixture reproduced. CTE ranking source is covered by VM-03 ranking and VM-13 parent-before-child limiting together. New compact/UUID sources remain EXTENDED_PENDING_CI. Current status counts: REVIEWED_EXISTING=5; INDEXED_ONLY=71; PARTIAL_SOURCE=6; EXTENDED_PENDING_CI=2; CATALOGUED=12; EXTENDED=9; REVIEWED_NOTE=3. Earlier snapshot counts remain historical. Remaining indexed-only rows require individual URL/content review.

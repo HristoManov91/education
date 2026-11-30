@@ -72,3 +72,7 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 ## Практическо надграждане
 
 [Formula, generated values and immutable read models](VM-22-CALCULATED-AND-READ-MODELS.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
+
+## Практическо надграждане — temporal and domain types
+
+[Time zones, DST, stable enum codes and converters](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) — Java/ORM/DB contracts, H2/PG tests and Oracle19c SQL comparison.

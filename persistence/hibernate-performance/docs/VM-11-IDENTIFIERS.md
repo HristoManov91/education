@@ -78,3 +78,7 @@ Import-ът получава обяснение: не „Hibernate е бавен
 - Vlad — [pooled-lo optimizer](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/); [Sequence ID generation](https://vladmihalcea.com/jpa-entity-identifier-sequence/).
 - [Hibernate ORM 7.4 User Guide — identifiers](https://docs.hibernate.org/orm/7.4/userguide/html_single/#identifiers).
 - [PostgreSQL 17 Sequences](https://www.postgresql.org/docs/17/sql-createsequence.html).
+
+## Практическо надграждане — UUID and physical storage
+
+[UUID, numeric key storage, TSID decisions](VM-11-UUID-AND-KEY-STORAGE.md) — PG scalar width evidence, Oracle RAW/NUMBER differences, no index benchmark.
