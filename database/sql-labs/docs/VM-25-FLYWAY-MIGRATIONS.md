@@ -71,3 +71,7 @@ PostgreSQL обичайно поддържа transactional DDL, но някои 
 - [Spring Boot Database Initialization](https://docs.spring.io/spring-boot/how-to/data-initialization.html)
 - [PostgreSQL 17 transactional DDL](https://www.postgresql.org/docs/17/sql-begin.html)
 - [Vlad Mihalcea SQL tutorials](https://vladmihalcea.com/tutorials/sql/)
+
+## Data migration / repeatable import boundary
+
+[Advanced bulk import](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) separates schema migration from restartable data chunks. PG temporary stage ON COMMIT DROP, Oracle pre-created GTT/ordinary stage and implicit DDL commits; receipt and target apply atomically, deterministic source revision and conflict handling. PG17 tests; Oracle manual-only.

@@ -97,3 +97,7 @@ PerfOrder fresh = em.find(PerfOrder.class, id); // total = 990
 ## Практическо надграждане — Advanced Performance
 
 [Bulk UPDATE optimistic locking](VM-14-BULK-OPTIMISTIC-LOCKING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.
+
+## Advanced bulk imports beyond ORM
+
+[VM-14/23/24/25](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) compares actual PG COPY/ON CONFLICT/MERGE and Oracle standard JDBC batch/FORALL/SQL*Loader, explicit error policy, staging, versioned upsert and receipt. No new dependency or Oracle runtime claim. Native writes bypass ORM lifecycle/managed state; keep version and audit/invalidation policy.

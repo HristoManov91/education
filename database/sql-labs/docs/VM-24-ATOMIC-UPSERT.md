@@ -74,3 +74,7 @@ Oracle `MERGE INTO ... USING ... ON (...) WHEN MATCHED THEN UPDATE ... WHEN NOT 
 - [Vlad Mihalcea — SQL tutorials](https://vladmihalcea.com/tutorials/sql/)
 - [PostgreSQL 17 INSERT ON CONFLICT](https://www.postgresql.org/docs/17/sql-insert.html)
 - [Oracle 19c MERGE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html)
+
+## Practical extension — Advanced UPSERT / MERGE and restartable imports
+
+[VM-24](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds real PG17 lock-wait comparison of ON CONFLICT and MERGE, revision guards, source cardinality, complete snapshot delete scope, CSV/COPY and transactional staged import/receipt. Oracle19c MERGE and FORALL manual examples, no Oracle runtime claim. The 2017 source predates PG15 MERGE; JPA merge and HQL conflict syntax are distinguished.

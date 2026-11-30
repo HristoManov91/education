@@ -68,3 +68,7 @@ JPA Criteria/QueryDSL са удобни за бизнес филтри, но о�
 ## SQL/JSON and relational reporting
 
 [Advanced JSON](VM-22-23-ADVANCED-JSON.md) — PG17 and Oracle19c JSON_VALUE/QUERY/EXISTS/TABLE, lateral extraction, ordinality, empty children, bound values/fixed path, indexed scalar and typed error policy. Actual PG tests and Oracle manual SQL.
+
+## Native bulk transfer and typed staging
+
+[VM-14/23/24/25](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) covers PG17 client CopyManager import/export, CSV null/empty/quoting, conversion vs constraint error, Oracle19c standard JDBC batch, SQL*Loader and PL/SQL FORALL. No arbitrary SQL/path concatenation or Oracle runtime claim.

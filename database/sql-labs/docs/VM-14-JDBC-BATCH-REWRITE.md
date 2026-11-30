@@ -36,3 +36,7 @@ Sources: [Vlad pgJDBC rewrite](https://vladmihalcea.com/postgresql-multi-row-ins
 Oracle JDBC: стандартните PreparedStatement.addBatch()/executeBatch() групират операции и намаляват round trips; `reWriteBatchedInserts` е pgJDBC-specific, не Oracle property. Oracle 19c INSERT ALL е различна SQL операция, не автоматично следствие от JDBC batching. Проверявай update counts/BatchUpdateException, commit/rollback с autoCommit=false, generated keys и statement triggers на реалния Oracle driver; не обещавай PG trigger count или speedup.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#batch). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Beyond JDBC rewrite: staged imports and Oracle array DML
+
+[VM-14/24 advanced bulk import](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) compares pgJDBC COPY/CSV, standard Oracle JDBC batching (old proprietary update batching is no-op on 12.2+ driver), FORALL SAVE EXCEPTIONS, SQL*Loader and explicit commit/error policy. MySQL/SQL Server driver flags retained as reviewed concepts, not runtime proof. PG17 integration tests and Oracle manual script.

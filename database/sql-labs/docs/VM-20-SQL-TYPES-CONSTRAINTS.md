@@ -96,3 +96,7 @@ Flyway: PostgreSQL many DDL statements rollback with migration TX, except nontra
 ## Advanced JSON validity, null/type contracts and schema migration
 
 [VM-22/23/04](VM-22-23-ADVANCED-JSON.md) — PG17 JSONB and standard SQL/JSON functions, Oracle19c CLOB/BLOB/VARCHAR2 + strict/unique keys, missing vs JSON null vs SQL NULL, CHECK UNKNOWN and explicit domain constraints. Oracle manual-only; PG17 real tests.
+
+## Advanced source cardinality, MERGE and bulk loading
+
+[VM-24](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds PG17 real concurrent absent-key race, conditional conflict update, duplicate source rejection, scoped complete snapshot and staged revision/receipt contract. Oracle19c MERGE no RETURNING, DELETE WHERE semantics, FORALL and manual SQL; Oracle execution not claimed.

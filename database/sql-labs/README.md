@@ -166,3 +166,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase Q — Change Data Capture and synchronization
 
 [VM-27 CDC](docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) · [Operational runbook](docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresCdcIT.java) · [Oracle19c manual audit/outbox SQL](sql/oracle/vm116-cdc-audit.sql) · [Exercises](EXERCISES-CDC.md) · [NotebookLM](NOTEBOOKLM-CDC.md). Non-streaming test_decoding, temporary logical slots, commit/rollback, replica identity, peek/get, late commit, full-state versioned sink replay and audit actor. CI required; no Debezium/Kafka end-to-end or Oracle runtime claim.
+
+## Phase R — Advanced UPSERT, MERGE and bulk import/export
+
+[VM-14/23/24/25](docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresBulkImportIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-upsert-bulk-import.sql) · [Exercises](EXERCISES-BULK-IMPORT.md) · [NotebookLM](NOTEBOOKLM-BULK-IMPORT.md). Guarded revisions, duplicate source cardinality, PG17 MERGE RETURNING and scoped delete, actual concurrent absent-key wait, client COPY CSV semantics/errors, stage/dedupe/receipt/rollback, Oracle FORALL and loader differences. No Oracle execution or benchmark.

@@ -171,3 +171,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## JSON updates and aggregate concurrency
 
 [Advanced JSON](../sql-labs/docs/VM-22-23-ADVANCED-JSON.md) compares stale whole-document replacement, PG17 jsonb_set and Oracle19c JSON_MERGEPATCH (null deletion), numeric version CAS and managed-state refresh/rollback. JSON keys in one row do not have independent row locks; Oracle manual-only.
+
+## Bulk import failure and MERGE concurrency
+
+[VM-24 advanced bulk import](../sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) verifies PG17 actual unique lock wait with ON CONFLICT success versus MERGE 23505, COPY conversion versus constraint error, atomic target/receipt rollback. Oracle19c manual MERGE race and FORALL SAVE EXCEPTIONS (partial pending work), explicit rollback; no Oracle runtime evidence.

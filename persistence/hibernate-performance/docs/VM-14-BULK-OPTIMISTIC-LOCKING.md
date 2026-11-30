@@ -49,3 +49,7 @@ Sources: [Vlad bulk update optimistic locking, 2019](https://vladmihalcea.com/bu
 ## Aggregate coordination и retry
 
 [Всички writers трябва да поддържат общия root protocol](VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Whole-transaction retry](VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Version-guarded bulk synchronization
+
+[VM-24 advanced bulk import](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) uses source revision as full-state policy, rejects conflicting same-current revision under cooperating owner lock, and applies receipt with target changes in one transaction. Source revision is not automatically equivalent to ORM @Version; choose and maintain both contracts where needed. PG17 tests, Oracle manual-only.
