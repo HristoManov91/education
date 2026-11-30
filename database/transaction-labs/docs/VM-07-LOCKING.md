@@ -1,5 +1,11 @@
 # VM-07 — Lost update, optimistic locking, NOWAIT, SKIP LOCKED, deadlocks
 
+### Бърза справка: PostgreSQL и Oracle
+
+@Version и atomic UPDATE са преносими идеи. PG NOWAIT 55P03, deadlock 40P01, aborted transaction; Oracle FOR UPDATE NOWAIT/WAIT/SKIP LOCKED, ORA-00054/ORA-30006/ORA-00060, statement-level rollback (предходни DML и locks може да останат). Oracle няма FOR NO KEY UPDATE, FETCH FIRST не се комбинира с FOR UPDATE в 19c. При business failure rollback цялата транзакция на двете бази, после bounded retry само за класифицирани transient errors.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-TRANSACTIONS.md#locking) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production incident
 
 Двама служители прочитат количество 10 и независимо прибавят 1. И двамата записват 11, вместо 12. Други две операции взимат locks върху редове A и B в противоположен ред, след което блокират една друга.

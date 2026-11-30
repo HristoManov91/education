@@ -1,5 +1,11 @@
 # VM-01 — SQL correctness: NULL, LEFT JOIN, EXISTS и cardinality
 
+### Бърза справка: PostgreSQL и Oracle
+
+Общата three-valued logic и JOIN cardinality важат и за двете бази. Oracle 19c третира празен VARCHAR2 като NULL, има различни CHAR/VARCHAR2 comparison и implicit conversion правила. При сравнение на character ID с NUMBER може да се преобразува колоната, да се загуби index access или да възникне ORA-01722. PostgreSQL пази '' различно от NULL. Използвай matching JDBC bind types, explicit null policy и half-open date ranges.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#semantics) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 **Входен production инцидент:** UI показва два пъти клиент Ada (има две `PAID` поръчки), но Eva изчезва от отчета (няма поръчки). SQL-ът е синтактично валиден. Грешката е **в семантиката**, не в JDBC или Hibernate.
 
 ## Какво трябва да можеш

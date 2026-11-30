@@ -1,5 +1,11 @@
 # VM-04 — B-tree indexes, selectivity, statistics и execution plans
 
+### Бърза справка: PostgreSQL и Oracle
+
+Cost-based optimizer и selectivity са общи. Oracle B-tree/bitmap/function-based/domain indexes, PCTFREE/undo и DBMS_XPLAN имат различен contract от PG GIN/BRIN, partial/INCLUDE, HOT и EXPLAIN ANALYZE. Не сравнявай numeric optimizer cost между engine-и; измервай actual rows, IO, latency и write impact.
+
+[Подробно сравнение, примери и доказателства](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#indexes) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 **Реален казус:** Spring/QueryDSL отчита заявка за „обработи чакащите задачи“ по статус. Добавяме индекс върху `status`, но при `DONE` optimizer прави table scan. „Не използва индекса“ **не означава** „планът е грешен“.
 
 ## 1. Какво физически се случва

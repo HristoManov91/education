@@ -1,5 +1,11 @@
 # VM-08 — Managed, detached, merge и first-level cache
 
+### Бърза справка: PostgreSQL и Oracle
+
+Transient/managed/detached/removed и Identity Map са JPA/provider semantics, не database isolation. Oracle и PG могат да имат различен generated ID/type mapping и SQL timing; EntityManager може да скрие statement snapshot. При DB-specific error не приемай, че managed state е безопасно за reuse.
+
+[Подробно сравнение, примери и доказателства](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#orm) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Входен казус
 
 Имаме `PurchaseOrder`, редактиран в request след като първата транзакция е приключила. Developer-ът сменя статуса на Java обекта и очаква Hibernate автоматично да го запише. Но обектът вече е **detached**, а dirty checking следи само **managed** entities в текущия persistence context.

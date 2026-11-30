@@ -1,5 +1,11 @@
 # VM-05 — JDBC connection lifecycle, HikariCP, PreparedStatement и bounded resources
 
+### Бърза справка: PostgreSQL и Oracle
+
+Hikari управлява физически leases и при двете бази. Oracle 19c има session/process/cursor budgets, NLS и PL/SQL package state, различни от PG backend/search_path/prepareThreshold. Pooled close не приключва непременно физическата сесия: reset на стандартно JDBC state не гарантира reset на произволни session SQL настройки. Oracle implicit statement caching е per physical connection. Не пренасяй PG параметри към Oracle драйвера.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-TRANSACTIONS.md#resources) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален incident
 
 REST service прави 2 SQL операции и между тях чака външен HTTP service. Ако една физическа връзка стои заемана през това чакане, pool се изчерпва при сравнително малко паралелни заявки. Thread pool, HTTP request, Spring transaction, Hibernate persistence context и **физически JDBC lease** не са синоними.

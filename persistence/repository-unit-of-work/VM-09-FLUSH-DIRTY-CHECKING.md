@@ -1,5 +1,11 @@
 # VM-09 — Dirty checking, flush modes, write-behind и action queue
 
+### Бърза справка: PostgreSQL и Oracle
+
+Flush не е commit и на двете бази. При PostgreSQL failed statement в explicit TX води до 25P02 до rollback/savepoint; Oracle ordinary statement failure може да остави предишни DML uncommitted. Hibernate flush failure/rollback-only и deferred constraints са отделни от engine error state. След неуспешен business flush rollback и нов persistence context, не продължавай само защото Oracle позволява следващ SQL.
+
+[Подробно сравнение, примери и доказателства](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Входен казус
 
 Business service изпълнява `order.markPaid()` без `save`. Същата транзакция прави JPQL scalar query за статуса; Hibernate връща `PAID`. После възниква exception — въпреки че сме видели SQL UPDATE в логовете, DB status след rollback е `NEW`.
