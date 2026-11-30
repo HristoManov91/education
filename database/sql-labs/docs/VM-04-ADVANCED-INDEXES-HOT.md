@@ -57,3 +57,9 @@ Decision card: HOT/fillfactor настройка има смисъл при из
 Изход: сравни two access paths с EXPLAIN (ANALYZE, BUFFERS) върху реални разпределения и explain кой write cost приемаш. [VM-04 основи](VM-04-INDEXES-AND-PLANS.md).
 
 Източници: [Vlad index types](https://vladmihalcea.com/postgresql-index-types/) (B-tree/Hash/GIN), [HOT](https://vladmihalcea.com/postgresql-heap-only-tuple-hot-update-optimization/), [PG17 indexes](https://www.postgresql.org/docs/17/indexes.html), [HOT](https://www.postgresql.org/docs/17/storage-hot.html), [statistics](https://www.postgresql.org/docs/17/monitoring-stats.html). GiST/SP-GiST/BRIN, partial/expression/INCLUDE са наши допълнения от официалния PostgreSQL manual.
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c: B-tree, bitmap, function-based и domain indexes имат различен storage/opclass model; няма пряк еквивалент на PostgreSQL USING GIN/GiST/BRIN или INCLUDE. Conditional uniqueness може да се постигне с unique function-based index върху CASE (NULL за inactive); PCTFREE резервира място за растеж на редовете, но **не** е HOT. Oracle използва undo за consistent reads; не търси pg_stat_xact_user_tables или HOT counters. Bitmap indexes обикновено са лош избор за concurrent OLTP updates.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#indexes). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

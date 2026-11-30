@@ -29,3 +29,9 @@ AFTER row trigger participates in transaction. INSERT has NEW, DELETE OLD, UPDAT
 [PostgresSqlCorrectnessIT](../src/test/java/bg/hristomanov/education/sql/PostgresSqlCorrectnessIT.java) rowAuditTriggerCapturesOldNewAndRollsBackWithBusinessTransaction: insert 10, update to 20, tentative update to 30 logged inside TX then rolled back, delete; final audit records only committed INSERT/UPDATE/DELETE. Sequence gaps from rollback are allowed. Test does not implement actor identity, privileged tampering protection or CDC.
 
 Sources: [Vlad PostgreSQL audit triggers](https://vladmihalcea.com/postgresql-audit-logging-triggers/) (index link, follow-up 429; primary evidence PG17), [trigger behavior](https://www.postgresql.org/docs/17/trigger-definition.html), [VM-27 auditing](../../../persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md). Oracle/MySQL trigger syntax and CDC remain separately verified/manual.
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c: DML row trigger използва :OLD/:NEW и INSERTING/UPDATING/DELETING, а нормалният audit insert участва в същата транзакция. PRAGMA AUTONOMOUS_TRANSACTION е отделен transaction contract: commit на audit може да оцелее при rollback на parent operation; не го използвай за история само на committed changes. Oracle DDL implicit commits са допълнителен риск при manual setup. За security audit/CDC не приравнявай trigger, Unified Auditing, LogMiner и Envers.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#audit). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

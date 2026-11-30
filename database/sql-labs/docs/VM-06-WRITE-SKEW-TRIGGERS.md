@@ -36,3 +36,9 @@ Practical alternative: store remaining quota in a single owner row, atomic `UPDA
 Exit: design cross-row invariant for resource allocation; explain why locking affected rows is not enough; state retry idempotency contract. [VM-06](../../transaction-labs/docs/VM-06-MVCC-ISOLATION.md), [VM-07](../../transaction-labs/docs/VM-07-LOCKING.md).
 
 Sources: [Vlad write skew (2017)](https://vladmihalcea.com/write-skew-2pl-mvcc/), [triggers/isolation](https://vladmihalcea.com/postgresql-triggers-isolation-levels/), [read/write skew](https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/) and [trigger check](https://vladmihalcea.com/postgresql-trigger-consistency-check/) (index links, follow-up 429). [PG17 isolation](https://www.postgresql.org/docs/17/transaction-iso.html), [serialization failure handling](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html), [trigger behavior](https://www.postgresql.org/docs/17/trigger-definition.html). Our on-call fixture is independent adaptation.
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c: READ COMMITTED е statement snapshot; SERIALIZABLE използва transaction snapshot и може да върне ORA-08177 при опит за промяна на ред, променен след началото на транзакцията. Няма PostgreSQL SSI predicate-dependency гаранцията; не очаквай PG SQLSTATE 40001 при write skew на различни редове. За cross-row invariant предпочитай shared invariant owner/atomic conditional DML, задължително координирани writers. Oracle row trigger, който чете mutating table, може да получи ORA-04091; statement/compound trigger решава timing проблема, но сам по себе си не гарантира concurrency. Виж двусесийния manual lab и whole-transaction retry policy.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#isolation). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

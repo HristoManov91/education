@@ -47,3 +47,9 @@ WHERE NOT EXISTS (
 Изход: напиши top-1 за parent без children и обясни разликата между required set и allowed set. [VM-03](VM-03-CTE-WINDOWS.md), [VM-13](../../../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md).
 
 Източници: [Vlad — LATERAL (2020)](https://vladmihalcea.com/sql-lateral-join/), [parent rows and filtering (2018)](https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/), [PostgreSQL 17 table expressions](https://www.postgresql.org/docs/17/queries-table-expressions.html). Нашата exact-set/empty-set fixture е самостоятелна адаптация.
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c: `OUTER APPLY (SELECT ... ORDER BY ... FETCH FIRST 2 ROWS ONLY)` запазва parent без matches; `CROSS APPLY` го пропуска. Двата диалекта поддържат двойно NOT EXISTS, но Oracle 19c няма PostgreSQL FROM (VALUES ...) syntax; използвай SELECT 'A' FROM dual UNION ALL SELECT 'B' FROM dual. Празен VARCHAR2 string се третира като NULL. Виж пълния пример в сравнението.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#relational). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

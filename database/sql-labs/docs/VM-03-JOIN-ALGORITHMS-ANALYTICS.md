@@ -67,3 +67,9 @@ Decision: static columns for report/DTO; avoid dynamic SQL pivot over arbitrary 
 Explain why physical plans may differ without changing SQL semantics; why null/empty differ; why median can be unobserved; why pivot needs a key. Our synthetic data is not Vlad's original fixture.
 
 Sources: [Nested Loop](https://vladmihalcea.com/nested-loop-join-algorithm/), [Hash](https://vladmihalcea.com/hash-join-algorithm/), [Merge](https://vladmihalcea.com/merge-join-algorithm/), [ANY](https://vladmihalcea.com/sql-any-operator/) (follow-up 429, official semantics below), [percentile](https://vladmihalcea.com/sql-percentile-cont/), [pivot](https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/), [PG17 subqueries](https://www.postgresql.org/docs/17/functions-subquery.html), [aggregates](https://www.postgresql.org/docs/17/functions-aggregate.html), [EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c също има nested loops/hash/sort merge, но различни CBO оценки и hints (USE_NL, USE_HASH, USE_MERGE са заявки към optimizer, не гаранция); използвай actual DBMS_XPLAN plan, не PG enable_* settings. ANY/ALL и NULL/empty set имат същата основна логика; използвай CASE за показване на truth values и SELECT FROM dual, защото Oracle 19c SQL не проектира Boolean predicates като PostgreSQL. PERCENTILE_CONT/DISC работят и като aggregate, и като analytic в Oracle; conditional CASE aggregation или PIVOT замества PG FILTER. Не превръщай missing в 0 и не допускай implicit grouping по случайна колона в PIVOT.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#analytics). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

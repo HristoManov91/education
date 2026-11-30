@@ -30,3 +30,9 @@ Use for large homogeneous INSERT workloads with measured server processing overh
 [PostgresSqlCorrectnessIT](../src/test/java/bg/hristomanov/education/sql/PostgresSqlCorrectnessIT.java) jdbcBatchRewriteChangesServerStatementCountNotRowsAndRollsBackOnFailure uses a statement-level trigger as independent DB oracle. Eight normal INSERT batch items → eight server INSERT events; rewriting → fewer than eight, exactly eight rows and checksum 36. We do not assert exact rewrite grouping. Duplicate-key batch in explicit transaction must fail (23505); rollback retains eight rows and the same prior statement log. No network round-trip or latency measurement. The test trigger deliberately counts statements and is not a production instrumentation recommendation.
 
 Sources: [Vlad pgJDBC rewrite](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/), [pgJDBC configuration](https://jdbc.postgresql.org/documentation/use/), [PG17 triggers](https://www.postgresql.org/docs/17/trigger-definition.html), [VM-14 Hibernate batch/bulk](../../../persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle JDBC: стандартните PreparedStatement.addBatch()/executeBatch() групират операции и намаляват round trips; `reWriteBatchedInserts` е pgJDBC-specific, не Oracle property. Oracle 19c INSERT ALL е различна SQL операция, не автоматично следствие от JDBC batching. Проверявай update counts/BatchUpdateException, commit/rollback с autoCommit=false, generated keys и statement triggers на реалния Oracle driver; не обещавай PG trigger count или speedup.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#batch). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

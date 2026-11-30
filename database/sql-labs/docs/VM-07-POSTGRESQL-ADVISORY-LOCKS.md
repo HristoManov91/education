@@ -41,3 +41,9 @@ Advisory lock cannot enforce data integrity against code which ignores the proto
 Exit: choose key and conflict behavior for one scheduled job per tenant. Explain why DB constraint is necessary even with a lock. [VM-07](../../transaction-labs/docs/VM-07-LOCKING.md).
 
 Sources: [Vlad advisory locks](https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/), [PG17 explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c има `DBMS_LOCK.REQUEST` с lock mode, timeout=0 и release_on_commit=>TRUE за аналогичен cooperative scope. Проверявай return code (0 success, 1 timeout, 4 already owned има отделна семантика). `ALLOCATE_UNIQUE` извършва COMMIT, затова не го викай в бизнес транзакцията; използвай предварително allocation или прецени ALLOCATE_UNIQUE_AUTONOMOUS. Нужни са права и collision policy; нито един user lock не спира non-cooperating writer.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#advisory). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.

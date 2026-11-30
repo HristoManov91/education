@@ -41,3 +41,9 @@ Partition DDL must anticipate future bounds or explicitly choose default with mo
 Design monthly future provisioning and retention runbook; decide what identifier guarantees business uniqueness. Explain why partition pruning and index scan are independent. Compare regular table + composite/BRIN index with RANGE and quantify maintenance rather than assuming improvement.
 
 Sources: [Vlad partitioning with Spring/Hibernate](https://vladmihalcea.com/table-partitioning-spring-hibernate/) (LIST-based example); our RANGE test is a separate adaptation per [PG17 partitioning](https://www.postgresql.org/docs/17/ddl-partitioning.html). Related [VM-04](VM-04-INDEXES-AND-PLANS.md), [VM-25](VM-25-FLYWAY-MIGRATIONS.md).
+
+## Oracle 19c — сравнение на диалектите
+
+Oracle 19c RANGE syntax е `PARTITION ... VALUES LESS THAN (...)` с implicit lower bound; за Jan/Feb parity дефинирай отделен initial partition преди Jan. Oracle поддържа и interval partitioning, local и global indexes. Local unique index трябва да включва partition key, но глобален unique index позволява уникалност върху id без day — различно от PG17 partitioned unique constraint. Проверявай PSTART/PSTOP и static/dynamic pruning. Partition maintenance може да изисква global-index maintenance; DDL implicit commits и licensing/edition ограничения са отделни от SQL синтаксиса.
+
+[Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#partition). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
