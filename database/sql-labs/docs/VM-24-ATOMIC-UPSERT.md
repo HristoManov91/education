@@ -1,5 +1,11 @@
 # VM-24 — PostgreSQL UPSERT / Oracle MERGE: concurrency correctness
 
+### Бърза справка: PostgreSQL и Oracle
+
+PG ON CONFLICT DO UPDATE и Oracle MERGE са one-statement approaches, но не гарантират еднаква concurrent insert семантика. Oracle 19c конкурентен MERGE към отсъстващ unique key може да чака и да върне ORA-00001. Използвай immediate constraint, exact conflict classification, explicit whole-TX rollback/retry или fresh read за idempotent create. Не приемай MERGE за механичен заместител на UPSERT.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#changes) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реалният проблем
 
 Два worker-а обработват едно и също външно събитие с `tenant_id + external_ref`. И двата първо правят `SELECT` и виждат „няма запис“, после изпълняват `INSERT`. Наивната проверка е **race**: може да има duplicated event или unique constraint violation.

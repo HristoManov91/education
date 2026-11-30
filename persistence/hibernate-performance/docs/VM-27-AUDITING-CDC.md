@@ -1,5 +1,11 @@
 # VM-27 — Hibernate Envers, auditing, soft delete и CDC
 
+### Бърза справка: PostgreSQL и Oracle
+
+Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs Oracle redo/SCN/LogMiner и compatible Debezium Oracle adapter имат различни logging/privilege/retention prerequisites. Oracle PL/SQL audit trigger :OLD/:NEW е част от caller TX; autonomous transaction променя rollback семантиката. GoldenGate/XStream имат отделни deployment/licensing requirements. CDC се доказва на реална среда, не с H2 audit test.
+
+[Подробно сравнение, примери и доказателства](../../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md#audit-cdc-replication-and-delivery) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Входен production казус
 
 Поръчка е променила статус от DRAFT на APPROVED. След инцидент екипът трябва да отговори кога е станало това, каква е предишната стойност и дали събитие е било публикувано към други системи. **История на Entity ≠ надеждно доставено бизнес събитие.** Hibernate Envers съхранява ревизии в DB, а CDC и Transactional Outbox са интеграционни механизми.

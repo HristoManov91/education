@@ -1,5 +1,11 @@
 # VM-25 — Flyway versioned schema migrations, checksums и безопасен DDL lifecycle
 
+### Бърза справка: PostgreSQL и Oracle
+
+Повечето PG DDL statements могат да rollback-нат в transaction (има изключения). Oracle 19c implicit COMMIT преди syntactically valid DDL, дори ако изпълнението се провали, и след успешен DDL. Не обещавай atomic Flyway migration across multiple Oracle DDL statements. Separate dialect migration locations, inspect actual schema/history, forward-fix/recovery и manual verification; не blind repair.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#changes) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production казус
 
 Developer променя Entity mapping и разрешава `hibernate.hbm2ddl.auto=update` в production. При следващо deploy схемата е променена без преглед, а два service instance-а стартират едновременно. Историята на schema evolution липсва и не знаем защо production е различна от test.

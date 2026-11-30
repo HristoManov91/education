@@ -1,5 +1,11 @@
 # VM-30 — Hibernate upgrades, internal SPI и vendor-specific portability
 
+### Бърза справка: PostgreSQL и Oracle
+
+Hibernate upgrade не е доказан само от version assertion или H2 Oracle mode. OracleDialect/driver compatibility, actual generated SQL (sequences, pagination, locks, types), migration validation, JDBC error handling и DB-specific regression suite трябва да се проверят отделно от PostgreSQL. Pin/review exact driver + database versions, не hardcode стар dialect без причина.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#orm) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production incident
 
 Екипът upgrade-ва Hibernate минорна/major версия заради нови оптимизации, без да тества query shape, JSON types, dialect detection, collection pagination и Envers. Локалният H2 suite е зелен, но PostgreSQL или Oracle плановете и mappings се различават.

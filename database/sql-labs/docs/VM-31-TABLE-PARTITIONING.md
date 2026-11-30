@@ -1,5 +1,11 @@
 # VM-31 · Table partitioning and pruning (P1)
 
+### Бърза справка: PostgreSQL и Oracle
+
+PG17 RANGE bounds се задават FROM/TO и partitioned unique constraint трябва да включва partition key. Oracle 19c VALUES LESS THAN, interval, local/global indexes и глобална uniqueness имат различен design/maintenance contract. Oracle DDL implicit commit, PSTART/PSTOP, privileges/edition/licensing изискват проверка. Не приемай PG partition integration tests за Oracle evidence.
+
+[Подробно сравнение, примери и доказателства](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#partition) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production case
 История на vehicle events расте с милиони редове месечно. Най-честите справки имат date window, а retention премахва цели месеци. Single heap with index може да остане достатъчен, но големи retention DELETE операции създават много dead tuples и maintenance. Искаме физическо разделение с един logical table.
 

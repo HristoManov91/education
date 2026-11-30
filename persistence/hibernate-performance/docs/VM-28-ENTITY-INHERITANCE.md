@@ -1,5 +1,11 @@
 # VM-28 — Hibernate entity inheritance и polymorphic SQL cost
 
+### Бърза справка: PostgreSQL и Oracle
+
+Inheritance strategies са JPA concepts. Oracle NUMBER/CHAR/DATE/Boolean conventions, FK/constraints, discriminator mapping и actual JOIN plans могат да се различават от PG. Не копирай H2 schema or plan assumptions; сравни generated DDL, bind types, constraints и actual plan за JOINED/SINGLE_TABLE при реален workload.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#orm) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Входен казус
 
 Транспортна система съхранява VAN и DRONE с общи id/code, но различни специфични атрибути. Избираме JPA inheritance механично и след месец polymorphic `findAll` се оказва бавен: ORM прави JOIN към subtype таблици или широк SELECT с много nullable колони. Това не е проблем на Java inheritance сама по себе си, а на **relational mapping и query workload**.

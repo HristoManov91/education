@@ -1,5 +1,11 @@
 # VM-21 — Production SQL/ORM observability: Hibernate, JDBC pool и DB execution plans
 
+### Бърза справка: PostgreSQL и Oracle
+
+Hibernate query count и Hikari metrics са общи. PG pg_stat_statements/EXPLAIN ANALYZE/pg_locks vs Oracle V$SQL/V$SESSION/V$LOCK/DBMS_XPLAN.DISPLAY_CURSOR с actual row-source statistics. Не сравнявай engine cost numbers директно; Oracle AWR/ASH/SQL Monitor зависят от права/лиценз. За correlation reset-вай session module/action при pooled connections.
+
+[Подробно сравнение, примери и доказателства](../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Надграждане, което **преизползва вече работещите tests**, вместо да копира N+1/locking лабораториите. Java 25, Spring Boot 4.x, Hibernate 7.x, PostgreSQL 17; Oracle сравнението е manual. Няма фиктивни benchmark стойности.
 
 ## 1. Реалният казус
