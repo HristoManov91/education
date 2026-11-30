@@ -76,3 +76,7 @@ HQL dialect can translate/emulate features; do not conclude identical generated 
 Sources (selected sections inspected):
 - [Vlad window functions (2022-04-13)](https://vladmihalcea.com/hibernate-jpql-window-functions/), [recursive query (2024-06-13)](https://vladmihalcea.com/hibernate-with-recursive-query/), [set operators (2022-11-28)](https://vladmihalcea.com/hibernate-union-intersect-except/), [unrelated joins (2017-10-10)](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/).
 - [Jakarta Persistence 3.2 spec](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html), [Hibernate 7.4 HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Oracle19c set operators](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/The-UNION-ALL-INTERSECT-MINUS-Operators.html), [PG17 SELECT](https://www.postgresql.org/docs/17/sql-select.html), [Oracle19c SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html).
+
+## HQL conflict clause is not JPA merge or identical DB concurrency
+
+[Advanced UPSERT/MERGE](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) distinguishes modern Hibernate 7.4 HQL insert ... on conflict (provider extension; illustrative only here), JPA EntityManager.merge state copy, and actual PG17 / Oracle19c SQL contracts. Check generated SQL and dialect; PG17 native SQL tests, Oracle manual-only.

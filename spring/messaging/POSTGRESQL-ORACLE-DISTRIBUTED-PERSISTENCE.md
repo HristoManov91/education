@@ -62,3 +62,7 @@ Existing [Outbox/Inbox](outbox-inbox/README.md), [Event-driven consistency](inte
 ## Practical CDC extension
 
 [VM-27 CDC](../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) · [Operational runbook](../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md). PG17 real WAL decoding (test_decoding, not Debezium), actual slot peek/get, commit and late-commit, replica identity; separate durable full-state projection with tombstone/version and inbox. Oracle19c manual trigger/outbox and bounded LogMiner instructions, no Oracle runtime. Earlier architecture-only evidence remains correctly scoped.
+
+## Restartable state synchronization via bounded imports
+
+[VM-24 advanced bulk import](../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds PG17 actual ON CONFLICT vs MERGE race, deterministic source revision dedupe and same-transaction job receipt. Full-state import differs from deltas/CDC; Oracle19c MERGE and FORALL manual-only. No whole-job/external exactly-once claim.

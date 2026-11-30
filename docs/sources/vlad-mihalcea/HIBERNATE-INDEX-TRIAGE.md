@@ -59,3 +59,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase Q — committed audit and CDC distinction
 
 [VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds actual PG logical decoder and independent local sink/audit tests alongside existing Envers. Debezium/Kafka and Oracle runtime remain manual/concept-only; no new Hibernate source review in this batch or full Hibernate index claim.
+
+## Phase R — bulk and HQL conflict boundaries
+
+[VM-24 advanced bulk import](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) ties historical UPSERT and driver batch articles to current Hibernate 7.4 HQL conflict clause (concept only), native PG17 SQL tests and Oracle19c manual comparisons. Not a new Hibernate article inventory or runtime HQL upsert test.
