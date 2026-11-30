@@ -39,7 +39,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-027 | Ordering/analytics | Random sort | 03 | INDEXED_ONLY | — |
 | SQL-028 | Ordering/analytics | Window functions | 03 | CATALOGUED | VM-SRC-022 |
 | SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
-| SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | INDEXED_ONLY | — |
+| SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | EXTENDED_PENDING_CI | VM-SRC-187 |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
 | SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED | VM-SRC-020 |
 | SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
@@ -52,8 +52,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-040 | Plans/indexes | Clustered index | 04/20 | INDEXED_ONLY | — |
 | SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | INDEXED_ONLY | — |
 | SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
-| SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | INDEXED_ONLY | — |
-| SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | INDEXED_ONLY | — |
+| SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | REVIEWED_NOTE | VM-SRC-188 |
+| SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | REVIEWED_NOTE | VM-SRC-189 |
 | SQL-045 | Batching/fetching | Pagination practices | 13 | REVIEWED_NOTE | VM-SRC-169 |
 | SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED | VM-SRC-170 |
 | SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED | VM-SRC-171 |
@@ -96,7 +96,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-159 |
 | SQL-085 | Procedures/audit | PG JPA function | 23 | EXTENDED | VM-SRC-160 |
 | SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-161 |
-| SQL-087 | Procedures/audit | CDC introduction | 27 | EXTENDED_PENDING_CI | VM-SRC-183 |
+| SQL-087 | Procedures/audit | CDC introduction | 27 | EXTENDED | VM-SRC-183 |
 | SQL-088 | Procedures/audit | PG audit triggers | 27 | PARTIAL_SOURCE | VM-SRC-060 |
 | SQL-089 | Procedures/audit | MySQL audit triggers | 27 | REVIEWED_NOTE | VM-SRC-184 |
 | SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | REVIEWED_NOTE | VM-SRC-185 |
@@ -124,8 +124,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-112 | Testing | Testcontainers database integration | 21 | INDEXED_ONLY | — |
 | SQL-113 | Testing | Faster DB integration tests | 21 | INDEXED_ONLY | — |
 | SQL-114 | Testing | Docker tmpfs integration tests | 21 | INDEXED_ONLY | — |
-| SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | INDEXED_ONLY | — |
-| SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | INDEXED_ONLY | — |
+| SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | EXTENDED_PENDING_CI | VM-SRC-190 |
+| SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | EXTENDED_PENDING_CI | VM-SRC-191 |
 
 **Next:** resolve canonical URLs and publication/version for remaining entries; compare with chapter, tests and actual evidence; mark covered/extended/new/outdated/out-of-scope only after review. Separate other DB vendor material, paid/promotional and architecture-only articles; do not assume all vendor-specific topics need executable PostgreSQL analogues. Hibernate and Spring index inventories are separate.
 
@@ -171,3 +171,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase Q reconciliation (2026-11-30)
 
 #141 merged with all four green workflows (SQL-051 now EXTENDED). Reviewed four original CDC/audit articles VM-SRC-183–186; PostgreSQL audit trigger article VM-SRC-060 again returned HTTP 429 and SQL-088 remains PARTIAL_SOURCE. [VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds actual PG17 non-streaming test_decoding, separate local durable consumer and multi-row audit tests, Oracle19c manual audit/outbox and bounded mining runbook. MySQL/SQL Server notes and historical Debezium 0.5 article adapted conceptually, not their runtime implementations. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=26; PARTIAL_SOURCE=9; INDEXED_ONLY=39; CATALOGUED=11; REVIEWED_NOTE=16; EXTENDED_PENDING_CI=1. Earlier snapshot counts historical.
+
+## Phase R reconciliation (2026-11-30)
+
+#142 merged after three green workflows (SQL-087 now EXTENDED). Reopened public SQL index and read selected sections of five original articles VM-SRC-187–191. The 2017 UPSERT article predates PG15 MERGE; compare current PG17 MERGE/INSERT and Oracle19c MERGE, HQL 7.4 conflict clause and JPA merge. MySQL/SQL Server driver-specific batch articles reviewed notes only. Historical server-file CSV import/export and benchmark replaced by a client-side pgJDBC lab, no reproduction of original benchmark. [VM-14/23/24/25](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds eight PG17 tests and Oracle manual script. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=27; PARTIAL_SOURCE=9; INDEXED_ONLY=34; CATALOGUED=11; EXTENDED_PENDING_CI=3; REVIEWED_NOTE=18. Earlier snapshot counts historical.
