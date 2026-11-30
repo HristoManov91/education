@@ -157,3 +157,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## Advanced read models and query-language comparisons
 
 [Практическо надграждане](docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Audit lifecycle extension
+
+[Entity listeners, audit metadata and revision history](docs/VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.

@@ -31,3 +31,7 @@ VM-SRC-121–123: three exact public articles reopened, including older MySQL ca
 ## Phase I — advanced query and projection sources
 
 Existing VM-SRC-009 reopened; 11 new original public URLs VM-SRC-124–134 inspected (selected sections). [VM-12 multiple collections](../../../persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md), [VM-13 nested projections](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md), [VM-17 advanced HQL](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md). Hibernate 7.4 HQL guide and Jakarta Persistence 3.2 spec distinguish newer standard set operators and range joins from historical article limitations. Blaze MULTISET is reviewed concept + native PG JSON alternative only. Current source audit not exhaustive; remaining query hints/timeouts/custom types/functions, advanced Criteria, listeners, Oracle plans and other individual article gaps remain.
+
+## Phase J — lifecycle auditing
+
+VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) extends audit metadata, custom generators, revision actor, validity history and actual Spring auditing. Spring Data Envers and historical aggregate listener are reviewed notes rather than identical runtime reproductions. Remaining Oracle diagnostics and full source inventory open.

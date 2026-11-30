@@ -60,3 +60,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 ## Практическо надграждане
 
 [Soft delete, uniqueness and lifecycle](VM-27-SOFT-DELETE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
+
+## Audit lifecycle extension
+
+[Entity listeners, audit metadata and revision history](VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.

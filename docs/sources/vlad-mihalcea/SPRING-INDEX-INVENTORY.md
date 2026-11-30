@@ -26,7 +26,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | INDEXED_ONLY | — |
 | SP-021 | Queries | Derived query methods | VM-16 | INDEXED_ONLY | — |
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
-| SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED_PENDING_CI | VM-SRC-124 |
+| SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED | VM-SRC-124 |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
 | SP-025 | Queries | Specification | VM-17 | INDEXED_ONLY | — |
 | SP-026 | Queries | JPA Stream methods | VM-18 | INDEXED_ONLY | — |
@@ -36,11 +36,11 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | INDEXED_ONLY | — |
-| SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED_PENDING_CI | VM-SRC-128 |
+| SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED | VM-SRC-128 |
 | SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
 | SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
-| SP-036 | Entity events | Entity listeners | VM-27 | INDEXED_ONLY | — |
-| SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | INDEXED_ONLY | — |
+| SP-036 | Entity events | Entity listeners | VM-27 | REVIEWED_NOTE | VM-SRC-137 |
+| SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED_PENDING_CI | VM-SRC-138 |
 | SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
 | SP-039 | Transactions | Transactional annotation | VM-15 | INDEXED_ONLY | — |
 | SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED | VM-SRC-086 |
@@ -51,7 +51,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED | VM-SRC-087 |
 | SP-046 | Transactions | Spring Data entity locking | VM-07 | EXTENDED | VM-SRC-117 |
 | SP-047 | Caching | Request memoization | VM-19 | EXTENDED | VM-SRC-092 |
-| SP-048 | Audit | Spring Data Envers | VM-27 | INDEXED_ONLY | — |
+| SP-048 | Audit | Spring Data Envers | VM-27 | REVIEWED_NOTE | VM-SRC-139 |
 | SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | CATALOGUED | VM-SRC-046 |
 | SP-050 | Best practices | Web time zones | VM-22 | EXTENDED | VM-SRC-099 |
 | SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
@@ -91,3 +91,8 @@ Phase G Spring Data locking extension merged in #132. Current status counts: IND
 ## Phase I reconciliation (2026-11-30)
 
 REVIEWED_NOTE = selected article sections reviewed and conceptual or alternative implementation, not exact library runtime proof. Spring multiple-bag and record projection articles have runnable adapted contracts; Blaze MULTISET article is a reviewed concept with native PG JSON alternative, not a Blaze MULTISET test. Current status counts: INDEXED_ONLY=41; PARTIAL_SOURCE=2; EXTENDED=10; CATALOGUED=8; EXTENDED_PENDING_CI=2; REVIEWED_NOTE=1; REVIEWED_EXISTING=1. Earlier snapshot counts historical. Remaining indexed-only and partial sources unresolved.
+
+
+## Phase J reconciliation (2026-11-30)
+
+Phase I merged in #134. Entity listener and Spring Data Envers articles are reviewed concepts (not identical listener SPI or RevisionRepository tests). Historical GeneratorType adapted to current Hibernate generator API. Current counts: INDEXED_ONLY=38; PARTIAL_SOURCE=2; EXTENDED=12; CATALOGUED=8; REVIEWED_NOTE=3; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. Earlier counts historical; remaining source audit open.

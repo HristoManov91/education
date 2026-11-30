@@ -180,3 +180,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase I — advanced HQL, JPQL and projections
 
 [VM-12](../../../persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [VM-17](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) · [audit](AUDIT-116.md). 11 additional original source records (134 curated total, 32 VM IDs), nine common + two PG-only methods. Oracle manual and in-topic comparisons. #133 merged. Remaining source audit open.
+
+## Phase J — lifecycle auditing
+
+[VM-27](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) · [audit](AUDIT-116.md). 139 curated records, 32 VM IDs; 13 intended test executions. Oracle manual-only; remaining source audit open.
