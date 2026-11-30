@@ -35,7 +35,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-029 | Projection/pagination | DTO projection | VM-13 | INDEXED_ONLY | — |
 | SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
-| SP-032 | Projection/pagination | Spring keyset | VM-13 | EXTENDED_PENDING_CI | VM-SRC-172 |
+| SP-032 | Projection/pagination | Spring keyset | VM-13 | EXTENDED | VM-SRC-172 |
 | SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED | VM-SRC-128 |
 | SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
 | SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
@@ -108,3 +108,7 @@ Reopened Spring index; SP-007 shares canonical VM-SRC-167 with SQL-102, SP-008 V
 ## Phase O reconciliation (2026-11-30)
 
 SP-032 original Spring keyset article VM-SRC-172 reviewed. It uses Blaze-Persistence keyset; we use existing WindowIterator and two additional Spring/H2 QueryDSL seek contracts rather than claim Blaze runtime evidence or add a dependency. Counts (65 rows): INDEXED_ONLY=35; REVIEWED_NOTE=5; PARTIAL_SOURCE=2; EXTENDED=13; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. CI pending.
+
+## Phase P status reconciliation (2026-11-30)
+
+#140 merged with green CI after service-boundary validation fix, SP-032 now EXTENDED. Counts (65 rows): INDEXED_ONLY=35; REVIEWED_NOTE=5; PARTIAL_SOURCE=2; EXTENDED=14; CATALOGUED=8; REVIEWED_EXISTING=1. No new Spring source review in JSON batch.
