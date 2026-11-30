@@ -996,3 +996,7 @@ publish event
 питай:
 
 > **Какво става, ако първата system boundary успее, а execution спре преди втората — и ако retry после произведе duplicate, кой гарантира, че consumer side effect-ът ще остане един?**
+
+## Log-based relay — actual source database evidence
+
+[VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds a real PG17 WAL test: business row and outbox row share XID/commit, rollback excludes both; separate local durable consumer replay test and stale delete protection for full-state projections. [Oracle19c/PG17 operational runbook](../../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) compares slots, redo/LogMiner, retention, snapshot/offset and recovery. Manual-only Oracle and connector configuration; no Debezium/Kafka delivery test.

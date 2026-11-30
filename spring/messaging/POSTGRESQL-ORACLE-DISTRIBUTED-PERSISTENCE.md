@@ -58,3 +58,7 @@ CDC processes committed transactions, may replay after crash; offset/checkpoint,
 ## 5. Validation checklist
 
 Existing [Outbox/Inbox](outbox-inbox/README.md), [Event-driven consistency](integration-patterns/consistency/README.md) and [Idempotency](../reliability/idempotency/README.md) labs prove the modeled pattern, not Oracle runtime. Before deploying a concrete dialect verify on actual DB: two workers with contested and distinct keys, failed claim rollback, publish-crash window, duplicate payload mismatch, late commit ordering, lock timeout/whole-TX retry, migration DDL/cleanup, CDC checkpoint restart if used. Oracle queue cursor, concurrency MERGE and CDC require separate manual or integration tests; [two-session Oracle scenarios](../../database/transaction-labs/ORACLE-TRANSACTION-EXERCISES.md) are starting point. Don't change database-independent implementation purely for comparison; when product supports both engines, maintain separate DB integration contracts.
+
+## Practical CDC extension
+
+[VM-27 CDC](../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) · [Operational runbook](../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md). PG17 real WAL decoding (test_decoding, not Debezium), actual slot peek/get, commit and late-commit, replica identity; separate durable full-state projection with tombstone/version and inbox. Oracle19c manual trigger/outbox and bounded LogMiner instructions, no Oracle runtime. Earlier architecture-only evidence remains correctly scoped.

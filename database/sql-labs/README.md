@@ -162,3 +162,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase P — Advanced JSON and relational integration
 
 [VM-22/23/04](docs/VM-22-23-ADVANCED-JSON.md) · [7 PG17 JDBC contracts](src/test/java/bg/hristomanov/education/sql/PostgresJsonRelationalIT.java) · [3 PG17 Hibernate contracts](../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java) · [Oracle19c manual lab](sql/oracle/vm116-advanced-json.sql) · [Exercises](EXERCISES-ADVANCED-JSON.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-JSON.md). Storage/duplicate keys, scalar and table extraction, null/error contracts, expression/GIN indexes, domain validation, versioned backfill, DB-relative patch vs stale writes, typed Hibernate JSON. No Oracle execution or benchmark.
+
+## Phase Q — Change Data Capture and synchronization
+
+[VM-27 CDC](docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) · [Operational runbook](docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresCdcIT.java) · [Oracle19c manual audit/outbox SQL](sql/oracle/vm116-cdc-audit.sql) · [Exercises](EXERCISES-CDC.md) · [NotebookLM](NOTEBOOKLM-CDC.md). Non-streaming test_decoding, temporary logical slots, commit/rollback, replica identity, peek/get, late commit, full-state versioned sink replay and audit actor. CI required; no Debezium/Kafka end-to-end or Oracle runtime claim.

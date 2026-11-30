@@ -29,3 +29,7 @@ Clock skew, еднакви timestamps и доставка могат да объ
 ## Оригинални източници
 
 [Emanuel Trandafir — Consistency Patterns in Event Driven Architecture](https://www.youtube.com/watch?v=8JuQaWFKk4w) · [Spring Kafka non-blocking retry](https://docs.spring.io/spring-kafka/reference/retrytopic.html) · [Retry pattern and ordering](https://docs.spring.io/spring-kafka/reference/retrytopic/how-the-pattern-works.html) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+## Full-state CDC versus causal delta
+
+[VM-27 CDC](../../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds separate real PG17 local tests of complete versioned state and deletion-version retention, stale update rejection, fingerprint validation and replay after local rollback. A full-state version may subsume an older version; delta still needs a gap policy. Decoder source-order tests and synthetic sink tests are separate, not a broker pipeline. Oracle sink differences and recovery runbook linked there.
