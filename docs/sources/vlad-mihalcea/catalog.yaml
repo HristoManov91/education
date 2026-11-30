@@ -291,9 +291,9 @@ references:
   - id: VM-SRC-056
     title: Read and write skew
     url: https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/
-    published: null
+    published: '2015-10-20'
     reviewed_at: '2026-11-30'
-    evidence: index-linked-429-pg17-docs-primary
+    evidence: selected-sections-reviewed-current-isolation-adaptation
     modules: [VM-06]
   - id: VM-SRC-057
     title: PostgreSQL trigger consistency
@@ -893,6 +893,105 @@ references:
     evidence: selected-sections-reviewed-current-api-oracle-manual-only
     modules: [VM-04, VM-18, VM-21]
 
+  - id: VM-SRC-141
+    title: "The race condition that led to Flexcoin bankruptcy"
+    url: https://vladmihalcea.com/race-condition/
+    published: '2022-06-14'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-extension-pg-ci-oracle-manual-only
+    modules: [VM-06, VM-07]
+  - id: VM-SRC-142
+    title: "A beginner's guide to ACID and database transactions"
+    url: https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/
+    published: '2014-01-05'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-06]
+  - id: VM-SRC-143
+    title: "A beginner's guide to database deadlock"
+    url: https://vladmihalcea.com/database-deadlock/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-429-current-db-docs-primary
+    modules: [VM-07]
+  - id: VM-SRC-144
+    title: "How does the 2PL (Two-Phase Locking) algorithm work"
+    url: https://vladmihalcea.com/2pl-two-phase-locking/
+    published: '2019-12-02'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-06, VM-07]
+  - id: VM-SRC-145
+    title: "How does MVCC (Multi-Version Concurrency Control) work"
+    url: https://vladmihalcea.com/how-does-mvcc-multi-version-concurrency-control-work/
+    published: '2017-03-01'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-06]
+  - id: VM-SRC-146
+    title: "The best way to use SQL NOWAIT"
+    url: https://vladmihalcea.com/sql-no-wait/
+    published: '2023-03-10'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-07]
+  - id: VM-SRC-147
+    title: "A beginner's guide to database locking and the lost update phenomena"
+    url: https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/
+    published: '2014-09-14'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-07]
+  - id: VM-SRC-148
+    title: "How to prevent lost updates in long conversations"
+    url: https://vladmihalcea.com/preventing-lost-updates-in-long-conversations/
+    published: '2014-09-22'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-07]
+  - id: VM-SRC-149
+    title: "A beginner's guide to Dirty Read anomaly"
+    url: https://vladmihalcea.com/dirty-read/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-429-current-db-docs-primary
+    modules: [VM-06]
+  - id: VM-SRC-150
+    title: "A beginner's guide to Non-Repeatable Read anomaly"
+    url: https://vladmihalcea.com/non-repeatable-read/
+    published: '2018-06-13'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-06]
+  - id: VM-SRC-151
+    title: "A beginner's guide to Phantom Read anomaly"
+    url: https://vladmihalcea.com/phantom-read/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-429-current-db-docs-primary
+    modules: [VM-06]
+  - id: VM-SRC-152
+    title: "A beginner's guide to Serializability"
+    url: https://vladmihalcea.com/serializability/
+    published: '2022-02-16'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-06]
+  - id: VM-SRC-153
+    title: "How does database pessimistic locking interact with INSERT, UPDATE, and DELETE SQL statements"
+    url: https://vladmihalcea.com/how-does-database-pessimistic-locking-interact-with-insert-update-and-delete-sql-statements/
+    published: '2017-02-07'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-current-contract
+    modules: [VM-07]
+  - id: VM-SRC-154
+    title: "Logical vs physical clock optimistic locking"
+    url: https://vladmihalcea.com/logical-vs-physical-clock-optimistic-locking/
+    published: '2014-10-03'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-extension-pg-ci-oracle-manual-only
+    modules: [VM-07]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -917,7 +1016,7 @@ implementations:
     extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
-    audit_phase_k_status: implementation-in-review
+    audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
 
   - id: VM-05
@@ -929,13 +1028,17 @@ implementations:
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058]
+    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152]
     audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
     audit_phase_b_status: implemented
+    audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
+    audit_phase_l_status: implementation-in-review
+    audit_phase_l_oracle_validation: manual-only
+
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154]
     audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
     audit_phase_g_status: implemented
     oracle_validation: manual-only
@@ -943,6 +1046,10 @@ implementations:
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md
     extension_status: implemented
+    audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
+    audit_phase_l_status: implementation-in-review
+    audit_phase_l_oracle_validation: manual-only
+
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     status: implemented
@@ -1022,7 +1129,7 @@ implementations:
     extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
-    audit_phase_k_status: implementation-in-review
+    audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
 
   - id: VM-21
@@ -1035,7 +1142,7 @@ implementations:
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
-    audit_phase_k_status: implementation-in-review
+    audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
 
   - id: VM-26

@@ -1,0 +1,5 @@
+# NotebookLM — atomic business operations and transaction anomalies
+
+Use [chapter](docs/VM-06-07-TRANSACTION-ANOMALIES.md), [isolation](docs/VM-06-MVCC-ISOLATION.md), [locks](docs/VM-07-LOCKING.md), [Oracle/PG comparison](POSTGRESQL-ORACLE-TRANSACTIONS.md) and [exercises](EXERCISES-TRANSACTION-ANOMALIES.md).
+
+Prompt: Bulgarian practical audio lesson. Begin with two users reading balance 100 and authorizing 80 each. Explain why atomic debit+credit is not a correct invariant; conditional UPDATE, affected-row count, rollback missing credit, constraints and consistent lock order. Compare RC snapshots, phantom/read skew, PG RU/RR/SSI and Oracle RC/SERIALIZABLE/READ ONLY. Explain ordinary statement failure, PG 25P02, Oracle earlier pending DML, savepoint vs Spring rollback-only. Long conversation DTO version token vs timestamp precision; when to use/avoid each approach, benefits, costs, alternatives and test evidence. Ask learner to predict final balances and read counts before revealing expected outcomes. Do not claim Oracle execution or benchmark. Include source links from chapter.

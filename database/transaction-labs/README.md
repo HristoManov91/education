@@ -75,3 +75,7 @@ H2 в `ConnectionLeaseTest` доказва **borrow/release/timeout на Hikari 
 ## Tenant-aware sessions and connections
 
 Multi-tenancy и транзакциите: tenant selection, connection state and cleanup, fail-closed context. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Phase L — transaction anomalies and business invariants
+
+[VM-06/07 chapter](docs/VM-06-07-TRANSACTION-ANOMALIES.md) · [7 PG17 tests](src/test/java/bg/hristomanov/education/tx/PostgresTransactionAnomaliesIT.java) · [Oracle19c manual SQL](../sql-labs/sql/oracle/vm116-transaction-anomalies.sql) · [Exercises](EXERCISES-TRANSACTION-ANOMALIES.md) · [NotebookLM](NOTEBOOKLM-TRANSACTION-ANOMALIES.md). Atomic transfer vs stale decision, conditional debit, missing-credit rollback, read skew/phantoms, PG error/savepoint semantics, numeric vs timestamp token. CI pending; Oracle manual-only.

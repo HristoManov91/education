@@ -42,3 +42,7 @@ Sources: [Vlad write skew (2017)](https://vladmihalcea.com/write-skew-2pl-mvcc/)
 Oracle 19c: READ COMMITTED е statement snapshot; SERIALIZABLE използва transaction snapshot и може да върне ORA-08177 при опит за промяна на ред, променен след началото на транзакцията. Няма PostgreSQL SSI predicate-dependency гаранцията; не очаквай PG SQLSTATE 40001 при write skew на различни редове. За cross-row invariant предпочитай shared invariant owner/atomic conditional DML, задължително координирани writers. Oracle row trigger, който чете mutating table, може да получи ORA-04091; statement/compound trigger решава timing проблема, но сам по себе си не гарантира concurrency. Виж двусесийния manual lab и whole-transaction retry policy.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#isolation). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Related single-row and read-snapshot scenarios
+
+[VM-06/07 transaction anomalies](../../transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) adds conditional debit/credit and read skew/phantom tests. An atomic row predicate is not a substitute for the cross-row invariant protocol above. PG17 / Oracle19c differences in the same chapter.
