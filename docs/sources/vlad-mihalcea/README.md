@@ -176,3 +176,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase H — multi-tenancy and database isolation
 
 [VM-32](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) · [audit](AUDIT-116.md). Three reviewed public sources added (123 curated total, 32 VM IDs), five common + five PG-only methods. Oracle EE VPD manual-only. Phase G merged in #132 after correcting native optimistic exception assertion. Full remaining source audit stays open.
+
+## Phase I — advanced HQL, JPQL and projections
+
+[VM-12](../../../persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [VM-17](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) · [audit](AUDIT-116.md). 11 additional original source records (134 curated total, 32 VM IDs), nine common + two PG-only methods. Oracle manual and in-topic comparisons. #133 merged. Remaining source audit open.

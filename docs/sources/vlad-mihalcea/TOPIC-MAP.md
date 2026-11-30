@@ -120,3 +120,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase H — VM-32 tenant isolation (#116)
 
 [Multi-tenancy: shared tables, separate schemas/databases, RLS/VPD](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — new independent VM ID, existing Hibernate Maven module, actual tenant-aware tests plus manual Oracle. Prerequisites VM-02 constraints, VM-05 JDBC/pool, VM-07 locks, VM-26 routing and VM-31 partitioning distinction. See [audit](AUDIT-116.md).
+
+## Phase I — advanced query and read-model extensions
+
+[VM-12](../../../persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [VM-17](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md). Existing modules, current JPA/HQL feature boundary, Oracle/PG comparisons, H2/PG contracts. [Audit](AUDIT-116.md).
