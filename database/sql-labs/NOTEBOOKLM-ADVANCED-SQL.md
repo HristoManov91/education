@@ -1,3 +1,7 @@
 # NotebookLM — advanced SQL audit (VM-03/04/07/18/31)
 
 Use five advanced chapters linked in [README](README.md), [exercises](EXERCISES-ADVANCED-SQL.md), [test code](src/test/java/bg/hristomanov/education/sql/PostgresAdvancedSqlIT.java) and the public primary sources in each chapter. Bulgarian audio discussion with English technical terms: vehicle-event query with LATERAL vs window, set containment vs exact set, index methods and opclasses, partial/covering/expression index, HOT/MVCC, custom vs generic plan, cooperative advisory lock and monthly partition pruning. Explain the problem, naive and good choices, counterexample, trade-offs and what actual test asserts. Do not invent performance measurements or claim Oracle, live Hibernate or production migration was verified. Plan cache article could not be re-opened (429); use PG17 documentation for precise rules. End with five practical diagnostic questions, not a list of APIs.
+
+## Oracle comparison
+
+Also import [advanced VM-20](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) and [Oracle SQL examples](sql/oracle/vm116-advanced-sql.sql). Explain meaningful PostgreSQL 17 / Oracle 19c differences in each applicable concept; compare OUTER APPLY, Oracle index types and conditional uniqueness, PCTFREE vs HOT, DBMS_LOCK, cursor sharing, partition local/global indexes. Explicitly state when no direct equivalent exists and which examples are manual-only. Never describe PG CI as Oracle evidence.

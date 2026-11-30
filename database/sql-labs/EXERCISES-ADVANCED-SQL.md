@@ -13,3 +13,7 @@ Run `mvn -pl database/sql-labs -Ppostgres-integration verify` (Java 25, Docker).
 | Partitioning | Create March partition and test boundary insertion; compare pruning on/off; explain composite key. |
 
 For each: problem, naive approach, why it fails, good solution, when not to use, costs, simpler alternative and negative test. Oracle variants are manual-only. No personal learning credit until actual exercise/diagnostic.
+
+## Oracle 19c comparison exercise (manual-only)
+
+Read [VM-20 advanced comparison](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). Predict Oracle OUTER APPLY and function-based uniqueness outcomes; inspect DBMS_LOCK release_on_commit and ALLOCATE_UNIQUE commit behavior; contrast plan reuse and local/global partition index. In a disposable Oracle 19c schema run [manual script](sql/oracle/vm116-advanced-sql.sql), then appropriate separately scoped two-session/partition experiments. Record actual results or leave manual-only; no Oracle access assumed.

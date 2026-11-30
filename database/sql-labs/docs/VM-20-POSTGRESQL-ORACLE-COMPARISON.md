@@ -91,3 +91,7 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 - [Oracle 19c SELECT and recursive factoring](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html).
 - [Oracle 19c sequence pseudocolumns](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Sequence-Pseudocolumns.html).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html).
+
+## Продължение: advanced SQL dialects
+
+[VM-20 — PostgreSQL 17 / Oracle 19c advanced comparison](VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [manual SQL](../sql/oracle/vm116-advanced-sql.sql) — Phase A/B of #116, dialect-specific alternatives and evidence boundaries.

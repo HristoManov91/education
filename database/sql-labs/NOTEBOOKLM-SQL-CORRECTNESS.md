@@ -1,3 +1,7 @@
 # NotebookLM — SQL correctness, concurrency and production diagnosis
 
 Use VM-03 join/analytics, VM-06 write skew, VM-07 FK/row locks, VM-14 rewrite, VM-27 audit and VM-21/26 diagnosis extensions from [README](README.md), [tests](src/test/java/bg/hristomanov/education/sql/PostgresSqlCorrectnessIT.java) and [exercises](EXERCISES-SQL-CORRECTNESS.md). Create Bulgarian technical dialogue for experienced backend developers. Start with a report returning wrong cardinality and a concurrent booking invariant violation. Explain exact fixtures and why counterexamples fail; compare physical join algorithms, ANY/ALL NULL, PERCENTILE_CONT/DISC, pivot, FK indexing, snapshot isolation vs SSI, strong/weak row locks, batch/statement trigger semantics and audit rollback. Explain diagnostic metrics and manual-only replica/auto_explain work. For each concept: problem, when to use/not, trade-off and alternative. Separate historical author claims, official documentation and new lab evidence. Don't invent production benchmarks or mark personally learned. Finish with 6 questions grounded in code.
+
+## Oracle comparison
+
+Also import [advanced VM-20](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) and [Oracle SQL examples](sql/oracle/vm116-advanced-sql.sql). For each relevant case contrast Oracle 19c with PG17: analytics/NULL, DBMS_XPLAN, SERIALIZABLE vs SSI and write skew, mutating table, FK locks, standard JDBC batching, PL/SQL audit rollback, Data Guard. Explain differences in SQL, errors and mitigation; Oracle examples are manual-only.

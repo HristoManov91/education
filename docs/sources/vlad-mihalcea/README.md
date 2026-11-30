@@ -144,3 +144,7 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 ## Phase B — advanced correctness and diagnostics
 
 [SQL index snapshot](SQL-INDEX-INVENTORY.md) · [audit](AUDIT-116.md) · [SQL lab](../../../database/sql-labs/README.md). 31 VM identifiers (unchanged), 64 curated sources including explicit partial-source entries; 108 indexed articles are not 108 reviewed articles. Phase B extensions in review.
+
+## DB portability requirement
+
+Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) and [learning-module contract](../../LEARNING-MODULE-TEMPLATE.md) in all subsequent source reviews, including Hibernate and Spring Data. Oracle-specific semantics and equivalent examples are mandatory where material differences exist; mark unexecuted Oracle tests manual-only. No extrapolation from PostgreSQL/H2.

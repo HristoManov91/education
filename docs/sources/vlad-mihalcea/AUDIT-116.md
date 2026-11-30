@@ -58,3 +58,9 @@ See `catalog.yaml` VM-SRC-040–046 for canonical URLs, publication date where v
 | VM-21/26 | Manual auto_explain, tuning, transaction correlation, replication; no runtime evidence |
 
 New lab not run locally, targeted PG17 CI mandatory. Other SQL articles (including some vendor-specific and already-related material) still INDEXED_ONLY, full review outstanding. Proceed with remaining source triage and Hibernate/JPA then Spring, preserve #116 open. Source access failures are explicit in catalog; no claimed full article review of those six.
+
+## Permanent database comparison requirement (#116, 2026-11-30)
+
+All current and future DB-dependent SQL/Hibernate/JPA/Spring lessons must explain Oracle 19c alongside PostgreSQL 17 whenever SQL, runtime behavior, ORM dialect/driver, errors, consistency or operational trade-offs differ. For shared behavior note parity rather than duplicate. Give equivalent Oracle examples or explicitly no direct equivalent with alternative and trade-offs, official versioned sources and separate evidence. Oracle examples remain manual-only until real Oracle execution; no H2/PG proxy validation or invented performance claims.
+
+[Advanced VM-20 comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) covers Phase A and Phase B, with links in all 11 advanced chapters and a [manual Oracle SQL script](../../../database/sql-labs/sql/oracle/vm116-advanced-sql.sql). This supplements the 19 PG17 ITs, does not claim additional Oracle CI. Applies to remaining SQL sources and future ORM/Spring blocks. [General learning contract](../../LEARNING-MODULE-TEMPLATE.md).

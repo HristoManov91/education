@@ -88,3 +88,7 @@
 ## Phase B (#116)
 
 [SQL inventory](SQL-INDEX-INVENTORY.md), [audit](AUDIT-116.md): extend VM-03/06/07/14/21/26/27 with six chapters. Ten PG17 tests + manual diagnostic/replica runbook. No new VM ID. VM-31 and phase A are merged via #126. Detailed source verification still ongoing.
+
+## Acceptance gate — dialect differences
+
+For all remaining database-dependent VM lessons compare PostgreSQL 17 vs Oracle 19c syntax and behavior, including DB/driver/Hibernate dialect where relevant. Include official sources and Oracle example/alternative or explicit no direct equivalent; label validation per engine. [Phase A/B comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). No automatic assumption of portability.

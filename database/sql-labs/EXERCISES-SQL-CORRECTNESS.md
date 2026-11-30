@@ -14,3 +14,7 @@ Java 25, Docker, `mvn -pl database/sql-labs -Ppostgres-integration verify`. [Act
 | Diagnostics | In own disposable environment collect sanitized actual plans; describe configuration scope, restore changes, report limitations. |
 
 Last task is a manual runbook, not asserted CI evidence. No Oracle or replica claims from a single PG17 container.
+
+## Oracle 19c comparison exercise (manual-only)
+
+Read [VM-20 advanced comparison](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). Predict Oracle percentile/PIVOT and trigger rollback results, compare SERIALIZABLE and ORA-08177 vs PG SSI, explain ORA-04091 and unindexed FK risk, contrast Oracle JDBC batch and Data Guard. Run [manual script](sql/oracle/vm116-advanced-sql.sql) and separate two-session experiment only in authorized disposable Oracle 19c schema. Record evidence or keep manual-only; not included in PG CI.
