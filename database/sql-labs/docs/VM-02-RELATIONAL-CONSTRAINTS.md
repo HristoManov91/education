@@ -80,3 +80,6 @@ CONSTRAINT ck_order_total CHECK (total >= 0)
 - Vlad Mihalcea — [SQL tutorials: keys/indexing](https://vladmihalcea.com/tutorials/sql/), [Index Selectivity](https://vladmihalcea.com/index-selectivity/).
 - [PostgreSQL 17 constraints](https://www.postgresql.org/docs/17/ddl-constraints.html), [unique indexes](https://www.postgresql.org/docs/17/indexes-unique.html).
 - [Oracle Database 19c SQL Constraints](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html).
+
+
+Продължение: [VM-07 — foreign key indexes and lock strength](VM-07-FOREIGN-KEY-LOCKING.md) — #116, explicit evidence and limitations.

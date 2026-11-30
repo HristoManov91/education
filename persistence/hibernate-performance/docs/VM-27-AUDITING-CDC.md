@@ -47,3 +47,6 @@
 - [Hibernate ORM Envers Guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/#envers)
 - [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)
 - [PostgreSQL 17 logical decoding](https://www.postgresql.org/docs/17/logicaldecoding.html)
+
+
+Продължение: [Transactional DB audit triggers (PG17)](../../../database/sql-labs/docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md) — #116, explicit evidence and limitations.

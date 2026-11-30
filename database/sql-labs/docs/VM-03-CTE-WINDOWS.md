@@ -97,3 +97,6 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 
 
 Продължение: [LATERAL JOIN, top-N per parent и required/allowed sets](VM-03-ADVANCED-RELATIONAL-QUERIES.md) с PostgreSQL integration tests.
+
+
+Продължение: [VM-03 — join algorithms and analytical semantics](VM-03-JOIN-ALGORITHMS-ANALYTICS.md) — #116, explicit evidence and limitations.

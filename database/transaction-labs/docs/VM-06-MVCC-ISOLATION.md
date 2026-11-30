@@ -67,3 +67,6 @@ Oracle **не** предлага напълно идентична на PostgreS
 - [PostgreSQL 17: Serialization Failure Handling](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html).
 - [Vlad: Optimistic locking](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/).
 - [Oracle 19c: Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html).
+
+
+Продължение: [Write skew and trigger consistency](../../sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md) — #116, explicit evidence and limitations.

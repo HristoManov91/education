@@ -72,3 +72,6 @@ PostgreSQL: detects cycle -> aborts one TX with SQLSTATE 40P01
 
 
 Продължение: [PostgreSQL advisory locks](../../sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md) — cooperative, transaction/session scope, real two-connection tests.
+
+
+Продължение: [Foreign-key locking / NO KEY UPDATE](../../sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md) — #116, explicit evidence and limitations.

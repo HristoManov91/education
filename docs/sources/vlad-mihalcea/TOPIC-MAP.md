@@ -83,3 +83,8 @@
 ## #116 — first SQL extension block (2026-11-30)
 
 [Audit](AUDIT-116.md): VM-03/04/07/18 extensions and VM-31 partitioning (P1) are implementation-in-review, nine PG17 tests. Remaining article-level triage and ORM/Spring blocks not yet completed. Original 30 merged IDs are baseline, not total article coverage.
+
+
+## Phase B (#116)
+
+[SQL inventory](SQL-INDEX-INVENTORY.md), [audit](AUDIT-116.md): extend VM-03/06/07/14/21/26/27 with six chapters. Ten PG17 tests + manual diagnostic/replica runbook. No new VM ID. VM-31 and phase A are merged via #126. Detailed source verification still ongoing.

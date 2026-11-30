@@ -139,3 +139,8 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 ## Issue #116 — source audit, first SQL block (2026-11-30)
 
 [Audit evidence / remaining scope](AUDIT-116.md) · [advanced SQL chapters](../../../database/sql-labs/README.md). Baseline 30 merged lessons; four extensions (VM-03/04/07/18) and new VM-31 in review, 7 additional direct sources in catalog. Full article-level inventory and Hibernate/Spring gaps remain open; see issue #116.
+
+
+## Phase B — advanced correctness and diagnostics
+
+[SQL index snapshot](SQL-INDEX-INVENTORY.md) · [audit](AUDIT-116.md) · [SQL lab](../../../database/sql-labs/README.md). 31 VM identifiers (unchanged), 64 curated sources including explicit partial-source entries; 108 indexed articles are not 108 reviewed articles. Phase B extensions in review.

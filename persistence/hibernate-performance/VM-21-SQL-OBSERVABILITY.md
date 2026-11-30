@@ -114,3 +114,6 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 - [PostgreSQL 17 monitoring](https://www.postgresql.org/docs/17/monitoring-stats.html), [EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html).
 - [Hypersistence Utils GitHub](https://github.com/vladmihalcea/hypersistence-utils).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html).
+
+
+Продължение: [PostgreSQL diagnostic/tuning extension](../../database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.

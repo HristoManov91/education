@@ -100,3 +100,6 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 - [HikariCP configuration](https://github.com/brettwooldridge/HikariCP#configuration-knobs-baby).
 - [PostgreSQL 17 SET TRANSACTION](https://www.postgresql.org/docs/17/sql-set-transaction.html).
 - [Spring transaction propagation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html).
+
+
+Продължение: [Database settings, slow plans and single-primary replicas](../sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.

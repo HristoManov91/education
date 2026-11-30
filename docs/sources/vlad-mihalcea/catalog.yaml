@@ -219,6 +219,133 @@ references:
     evidence: article-reviewed-db-range-adaptation
     modules: [VM-31]
 
+  - id: VM-SRC-047
+    title: Nested Loop Join
+    url: https://vladmihalcea.com/nested-loop-join-algorithm/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-048
+    title: Hash Join
+    url: https://vladmihalcea.com/hash-join-algorithm/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-049
+    title: Merge Join
+    url: https://vladmihalcea.com/merge-join-algorithm/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-050
+    title: SQL ANY operator
+    url: https://vladmihalcea.com/sql-any-operator/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary
+    modules: [VM-03]
+  - id: VM-SRC-051
+    title: SQL PERCENTILE_CONT
+    url: https://vladmihalcea.com/sql-percentile-cont/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-052
+    title: SQL PIVOT or CASE
+    url: https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-053
+    title: Default key indexing
+    url: https://vladmihalcea.com/default-database-key-indexing/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary
+    modules: [VM-07]
+  - id: VM-SRC-054
+    title: PostgreSQL FOR UPDATE vs FOR NO KEY UPDATE
+    url: https://vladmihalcea.com/postgresql-for-no-key-update/
+    published: '2024-04-10'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-07]
+  - id: VM-SRC-055
+    title: Write skew and 2PL/MVCC
+    url: https://vladmihalcea.com/write-skew-2pl-mvcc/
+    published: '2017-01-31'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-06]
+  - id: VM-SRC-056
+    title: Read and write skew
+    url: https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-429-pg17-docs-primary
+    modules: [VM-06]
+  - id: VM-SRC-057
+    title: PostgreSQL trigger consistency
+    url: https://vladmihalcea.com/postgresql-trigger-consistency-check/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary
+    modules: [VM-06]
+  - id: VM-SRC-058
+    title: PostgreSQL triggers and isolation
+    url: https://vladmihalcea.com/postgresql-triggers-isolation-levels/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-06]
+  - id: VM-SRC-059
+    title: pgJDBC reWriteBatchedInserts
+    url: https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-14]
+  - id: VM-SRC-060
+    title: PostgreSQL audit triggers
+    url: https://vladmihalcea.com/postgresql-audit-logging-triggers/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary
+    modules: [VM-27]
+  - id: VM-SRC-061
+    title: PostgreSQL Auto Explain
+    url: https://vladmihalcea.com/postgresql-auto-explain/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed-manual-runbook
+    modules: [VM-21]
+  - id: VM-SRC-062
+    title: PostgreSQL performance tuning
+    url: https://vladmihalcea.com/postgresql-performance-tuning-settings/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed-manual-runbook
+    modules: [VM-26]
+  - id: VM-SRC-063
+    title: Database transaction ID and MDC
+    url: https://vladmihalcea.com/log-database-transaction-id-mdc-logging/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed-concept-note
+    modules: [VM-21]
+  - id: VM-SRC-064
+    title: Single-primary database replication
+    url: https://vladmihalcea.com/single-primary-database-replication/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary-concept-note
+    modules: [VM-26]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -231,15 +358,17 @@ implementations:
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
+    audit_phase_b_status: implementation-in-review
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
-    extension_status: implementation-in-review
+    extension_status: implemented
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
     status: implemented
     sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043]
     extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
-    extension_status: implementation-in-review
+    extension_status: implemented
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
@@ -248,13 +377,17 @@ implementations:
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
-    sources: [VM-SRC-011]
+    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
+    audit_phase_b_status: implementation-in-review
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md
+    audit_phase_b_status: implementation-in-review
     extension_chapter: database/sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md
-    extension_status: implementation-in-review
+    extension_status: implemented
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     status: implemented
@@ -283,7 +416,9 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-14-JDBC-BATCH-REWRITE.md
+    audit_phase_b_status: implementation-in-review
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
     status: implemented
@@ -302,18 +437,22 @@ implementations:
     status: implemented
     sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045]
     extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
-    extension_status: implementation-in-review
+    extension_status: implemented
 
   - id: VM-21
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
+    audit_phase_b_status: architecture-runbook-in-review
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
+    audit_phase_b_status: architecture-runbook-in-review
 
   - id: VM-20
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
@@ -349,7 +488,9 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-test-plus-CDC-architecture-note
-    sources: [VM-SRC-035, VM-SRC-036]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060]
+    audit_phase_b_chapter: database/sql-labs/docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md
+    audit_phase_b_status: implementation-in-review
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
     status: implemented
@@ -367,6 +508,6 @@ implementations:
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md
-    status: implementation-in-review
+    status: implemented
     form: PostgreSQL-JDBC-tests-Hibernate-mapping-note
     sources: [VM-SRC-046]
