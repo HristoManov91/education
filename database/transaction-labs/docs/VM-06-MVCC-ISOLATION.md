@@ -76,3 +76,7 @@ Oracle **не** предлага напълно идентична на PostgreS
 
 
 Продължение: [Write skew and trigger consistency](../../sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md) — #116, explicit evidence and limitations.
+
+## Cross-row invariant с JPA aggregate root
+
+[Две версиирани child entities не гарантират общ бизнес лимит](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Конфликти и whole-transaction retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

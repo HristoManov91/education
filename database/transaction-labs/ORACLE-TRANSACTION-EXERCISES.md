@@ -44,3 +44,7 @@ A executes on empty table, holds TX. Start B same MERGE while A uncommitted; obs
 ## Capture evidence
 
 Version/RU, driver and tool, auto-commit settings, exact SQL, isolation, results/errors, session ordering, observed final state; if blocked or missing privileges, document. For failed statements/savepoints/DDL see [single-session script](../sql-labs/sql/oracle/vm116-transactions.sql). No test scripts should hold locks after completion.
+
+## Допълнение: JPA aggregate locking
+
+[Двусесийни root CAS и pessimistic lock упражнения](ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

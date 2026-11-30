@@ -67,3 +67,7 @@ Page<PerfOrder> page = repository.findAll(PageRequest.of(0, 20, Sort.by("id")));
 ## Практическо надграждане — Spring Persistence
 
 [Explicit repository and bounded existence queries](VM-16-EXPLICIT-REPOSITORY-EXISTS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Spring Data @Lock
+
+[Explicit lock metadata и service boundary](VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

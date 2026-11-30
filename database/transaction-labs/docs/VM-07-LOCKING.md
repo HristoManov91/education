@@ -81,3 +81,7 @@ PostgreSQL: detects cycle -> aborts one TX with SQLSTATE 40P01
 
 
 Продължение: [Foreign-key locking / NO KEY UPDATE](../../sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md) — #116, explicit evidence and limitations.
+
+## JPA LockModeType, aggregate versioning и безопасен retry
+
+[Lock modes, FORCE_INCREMENT и aggregate root](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless ALL/DIRTY, detached merge и fresh-transaction retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle 19c двусесийна лаборатория](../ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

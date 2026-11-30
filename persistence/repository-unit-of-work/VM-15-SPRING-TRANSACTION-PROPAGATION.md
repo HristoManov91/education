@@ -184,3 +184,7 @@ mvn -pl persistence/repository-unit-of-work test
 ## Практическо надграждане — Spring Persistence
 
 [Lazy acquisition and propagation-aware routing](../hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Повторение след optimistic conflict
+
+[Fresh persistence context и retry извън transaction boundary](../hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Spring Data @Lock и транзакционна граница](../hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

@@ -45,3 +45,7 @@ Numeric version predicate/increment works on both (BIGINT vs NUMBER), compare sa
 [Shared test](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) ordinaryBulkUpdateCanBeOverwrittenByStaleEntityButVersionIncrementRejectsIt uses distinct overlapping sessions, no sleeps. First deliberately reproduces lost DONE update, second version increment with expected version rejects stale flush, final row DONE/version1. H2/PG intended; no Oracle runtime or performance claims.
 
 Sources: [Vlad bulk update optimistic locking, 2019](https://vladmihalcea.com/bulk-update-optimistic-locking/), [Hibernate 7.4 HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Jakarta Persistence](https://jakarta.ee/specifications/persistence/3.2/).
+
+## Aggregate coordination и retry
+
+[Всички writers трябва да поддържат общия root protocol](VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Whole-transaction retry](VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
