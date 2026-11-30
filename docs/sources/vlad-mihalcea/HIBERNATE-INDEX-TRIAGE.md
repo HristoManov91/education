@@ -14,7 +14,7 @@ Reopened [Hibernate index](https://vladmihalcea.com/tutorials/hibernate/) togeth
 | Concurrency | VM-06/07/14/15, Phase G | lock modes, force increment, aggregate version, ALL/DIRTY, @Lock and bounded JPA retry added; remaining collection ownership/version, cascade locking, logical/physical clock, isolation/long conversation and exact source coverage still review |
 | Batching/query APIs | VM-14/17/23, webinar | batch failure indexing, modern HQL set ops/window/CTE/RETURNING/upsert, timeout and result transformers; no removed APIs |
 | Cache/diagnostics/audit | VM-19/21/27 | collection cache, projection/result layout, SQL source logging, callback audit and external writers |
-| Multitenancy/partition | VM-31, architecture | discriminator/schema/database isolation, tenant routing/reset and cross-tenant negative tests; independent new topic only if justified |
+| Multitenancy/partition | VM-31, VM-32 (Phase H) | independent VM-32 adds discriminator, actual PG schemas/databases, pool reset, same-tenant FK and RLS; Oracle VPD manual, cache/async/admin/backup end-to-end beyond fixture |
 | Testing | VM-21, Phase E | leaks, actual Oracle integration option, older Docker speed claims; separate environment evidence |
 
 ## Phase F — selected source decisions
@@ -24,3 +24,6 @@ Next: article-level review of JPA lock modes, tenant isolation, advanced query/p
 
 ## Phase G — locking source decisions
 VM-SRC-110–120: selected sections of 11 public articles directly inspected. [JPA locking and aggregate coordination](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md), [versionless and retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Historical Hibernate internal listener/removed API examples not copied; explicit root protocol and current API used. Cross-listed SQL and Spring items share canonical source IDs. Remaining article inventory and individual verification are not complete; next high-value gap is multi-tenancy and database isolation.
+
+## Phase H — multi-tenancy
+VM-SRC-121–123: three exact public articles reopened, including older MySQL catalog and PG schema examples. They inform new independent [VM-32](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md); current Hibernate 7.4.5 source verified for connection provider and tenant filter API. New security extensions (authorization boundary, RLS/VPD, composite FK, pool negative controls) use versioned official documentation, not claimed author content. Hibernate index reopened; separate source search found the three articles, so they are not counted as resolved Hibernate index entries. Full article-level inventory remains open.

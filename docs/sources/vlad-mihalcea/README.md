@@ -172,3 +172,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase G — advanced JPA locking and aggregate versions
 
 [VM-07 lock modes and aggregate](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [versionless and retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [audit](AUDIT-116.md). 11 additional reviewed public sources (120 total, 31 VM IDs); 9 common and 1 PG-only test, CI pending. Oracle 19c manual exercises, no runtime claim. Phase F merged in #131; article-level audit remains open.
+
+## Phase H — multi-tenancy and database isolation
+
+[VM-32](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) · [audit](AUDIT-116.md). Three reviewed public sources added (123 curated total, 32 VM IDs), five common + five PG-only methods. Oracle EE VPD manual-only. Phase G merged in #132 after correcting native optimistic exception assertion. Full remaining source audit stays open.

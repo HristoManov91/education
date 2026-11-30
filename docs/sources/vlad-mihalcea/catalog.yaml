@@ -743,6 +743,28 @@ references:
     evidence: reviewed-existing-concept-extended-decision-contract
     modules: [VM-07]
 
+  - id: VM-SRC-121
+    title: A beginner's guide to database multitenancy
+    url: https://vladmihalcea.com/database-multitenancy/
+    published: '2018-07-31'
+    reviewed_at: '2026-11-30'
+    evidence: directly-reviewed-three-architecture-models-tradeoffs
+    modules: [VM-32]
+  - id: VM-SRC-122
+    title: Hibernate database schema multitenancy
+    url: https://vladmihalcea.com/hibernate-database-schema-multitenancy/
+    published: '2018-08-29'
+    reviewed_at: '2026-11-30'
+    evidence: directly-reviewed-historical-api-adapted-no-default-tenant
+    modules: [VM-32]
+  - id: VM-SRC-123
+    title: Hibernate database catalog multitenancy
+    url: https://vladmihalcea.com/hibernate-database-catalog-multitenancy/
+    published: '2018-08-16'
+    reviewed_at: '2026-11-30'
+    evidence: directly-reviewed-historical-mysql-catalog-concept-adapted-postgresql-databases
+    modules: [VM-32]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -784,7 +806,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120]
     audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
-    audit_phase_g_status: implementation-in-review
+    audit_phase_g_status: implemented
     oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md
     audit_phase_b_status: implemented
@@ -952,3 +974,10 @@ implementations:
     status: implemented
     form: PostgreSQL-JDBC-tests-Hibernate-mapping-note
     sources: [VM-SRC-046]
+
+  - id: VM-32
+    chapter: persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md
+    status: implementation-in-review
+    form: H2-PG17-Hibernate-and-RLS-integration-tests
+    oracle_validation: manual-only
+    sources: [VM-SRC-121, VM-SRC-122, VM-SRC-123]

@@ -131,6 +131,7 @@ class PostgresTenantAuditIT extends TenantAuditContract {
                 setTenant(c,"alpha");
                 assertThat(text(c,"select title from vm32_rls_document")).isEqualTo("a");
                 assertThat(update(c,"update vm32_rls_document set title='leak' where tenant_id='beta'")).isZero();
+                assertThat(update(c,"delete from vm32_rls_document where tenant_id='beta'")).isZero();
                 assertThat(update(c,"update vm32_rls_document set title='a2' where id=1")).isEqualTo(1);
                 c.commit();
             }
@@ -140,6 +141,7 @@ class PostgresTenantAuditIT extends TenantAuditContract {
                 c.setAutoCommit(false);
                 setTenant(c,"beta");
                 assertThat(text(c,"select title from vm32_rls_document")).isEqualTo("b");
+                assertThat(update(c,"insert into vm32_rls_document values ('beta',2,'temporary')")).isEqualTo(1);
                 assertThatThrownBy(() -> update(c,"insert into vm32_rls_document values ('alpha',2,'bad')"))
                         .isInstanceOf(SQLException.class).satisfies(e ->
                                 assertThat(((SQLException)e).getSQLState()).isEqualTo("42501"));
