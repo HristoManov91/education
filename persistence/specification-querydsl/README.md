@@ -1,5 +1,10 @@
 # Specification Pattern + QueryDSL — composable dynamic search
 
+## QueryDSL и Oracle/PostgreSQL
+
+Predicate composition, bind safety и Page/Slice са общи. Oracle 19c ordinary single-column IN list е ограничен до 1000 expressions; PostgreSQL има други driver/resource limits. Проверявай Hibernate dialect splitting и actual SQL; за големи sets предпочитай staging/join пред огромни IN clauses. [Pagination, IN limits и typed mapping](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#queries) · [SQL NULL/types](../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md#semantics).
+
+
 **Vlad Mihalcea VM-17 extension:** [Page vs Slice, explicit COUNT, parameter binding, Spring Specification parity](VM-17-PAGE-SLICE-COUNT.md) · [реални integration tests](src/test/java/bg/hristomanov/education/specification/PaymentSearchServiceTest.java).
 
 Това е първият executable модул от `BACKEND-PATTERNS-ROADMAP.md`.

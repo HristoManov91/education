@@ -1,5 +1,10 @@
 # Event Sourcing — events as the source of truth
 
+## Event store: Oracle и PostgreSQL
+
+Append/expected stream version/unique constraint са общи. Нито PG, нито Oracle sequence allocation доказва commit order; Oracle ORDER не означава commit ordering. Не прескачай late commit с голям global high-watermark. [Event ordering, DB conflicts and CDC](../../messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md) · [Sequence allocation](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#identifiers).
+
+
 Това е advanced module-ът, който затваря основната последователност:
 
 ```text

@@ -1,5 +1,10 @@
 # P1 Deep Dive — When ORM Becomes OMG: Spring Boot, JPA и database performance
 
+## PostgreSQL и Oracle — от ORM до database runtime
+
+N+1, DTO, persistence context, Hikari и OSIV са общи механизми; generated SQL, execution plans, JDBC prefetch, bind types, statement caching и isolation зависят от DB/driver. [JDBC, Hibernate и SQL dialect differences](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) · [Transaction and pool semantics](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md) · [DB diagnostics](../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics). Oracle runtime остава manual-only.
+
+
 > **Източник:** Devoxx Belgium 2026, Jos Roseboom — [When ORM Becomes OMG: Performance Pitfalls in JPA and Friends](https://www.youtube.com/watch?v=ePBmAdRYl10).  
 > **Формат:** самостоятелен подробен урок + практическо ръководство; не е нов Maven module. Изпълнимите демонстрации са в [оригиналния FunFactStore](https://github.com/JosRoseboom/funfactstore), а част от фундаменталните тестове — в [Repository + Unit of Work](../repository-unit-of-work/README.md).  
 > **Приоритет на лекцията:** P1 (висока практическа стойност). **Учебен roadmap:** P0 `DB-10`–`DB-14`, `SPR-04` и P1 Performance. Статусът на ученето **не е „усвоено“**, докато няма проверка.  

@@ -1,5 +1,10 @@
 # High-Performance Hibernate — Vlad Mihalcea (VM-11–VM-14 и VM-16)
 
+## Hibernate, JDBC и различните бази
+
+[PostgreSQL ↔ Oracle persistence guide](POSTGRESQL-ORACLE-PERSISTENCE.md) обяснява identifiers/sequences, fetch/pagination, IN ограничения, batching, cursor/prefetch/statement cache, mapping, generated SQL и stored routines. [Типове и constraints](../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md) · [Transactions](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md). Общите JPA принципи остават на същото място; Oracle 19c examples/manual validation не са Oracle CI.
+
+
 **Java 25 / Spring Boot 4.1.1 / Hibernate ORM 7.4.5.Final (проверен в CI) / H2 / PostgreSQL 17 Testcontainers.** Продължение на [VM-01–VM-10](../../docs/sources/vlad-mihalcea/README.md), не препечатка на оригиналните статии.
 
 ## Допълнителен дълбок урок — Spring Boot Optimizing Writes & Reads

@@ -1,5 +1,10 @@
 # High-Performance SQL — Vlad Mihalcea, VM-01 → VM-04
 
+## SQL на PostgreSQL и Oracle
+
+[SQL fundamentals, types, constraints и migrations](docs/VM-20-SQL-TYPES-CONSTRAINTS.md) · [Advanced SQL comparisons](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) · [Transactions and locking](../transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md). В основните VM глави има директна DB справка. Oracle SQL скриптовете са manual-only до реално изпълнение.
+
+
 **Изпълним учебен блок**, Java 25 + JDBC + JUnit + H2 (бързи логически тестове) + истински PostgreSQL 17 чрез Testcontainers. Оригинални SQL/Java примери и наша документация; не е копие на статия или платен курс.
 
 ## 1. Реалният казус

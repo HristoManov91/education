@@ -1,5 +1,10 @@
 # Vlad Mihalcea / High-Performance Persistence — VM-05..VM-07
 
+## Транзакции на PostgreSQL и Oracle
+
+Започни от таблицата на темите по-долу, а за DB-specific поведение използвай [единната сравнителна глава](POSTGRESQL-ORACLE-TRANSACTIONS.md): ACID/MVCC, isolation, statement failure vs transaction failure, rollback/savepoints, locks/deadlocks, Spring propagation, readOnly и connections. [Oracle двусесийни упражнения](ORACLE-TRANSACTION-EXERCISES.md) и [ръчен SQL script](../sql-labs/sql/oracle/vm116-transactions.sql). PostgreSQL IT и H2 tests не доказват Oracle behavior.
+
+
 > Java 25, JDBC + HikariCP, PostgreSQL 17 + Testcontainers. Реален production incident → причината → bad/good → тест → кога/кога НЕ → компромиси. **Тези лаборатории не твърдят, че са валидирани върху Oracle.**
 
 ## Входен казус: една бавна заявка поваля целия API

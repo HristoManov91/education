@@ -1,5 +1,10 @@
 # Idempotency — safe retries without duplicate side effects
 
+## Idempotency и database-specific conflict recovery
+
+Immediate UNIQUE + stable key/fingerprint е общ invariant. PG duplicate SQLSTATE 23505 aborts explicit TX, Oracle ORA-00001 обичайно отменя statement, но Spring/provider може да маркира rollback-only. Portable implementation: rollback failed unit и reread committed receipt в нова транзакция, след точно класифициране на violated constraint. [Oracle/PG inbox and idempotency](../../messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md) · [Transaction error matrix](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure).
+
+
 Този модул започва reliability/distributed-systems частта от backend patterns roadmap-а.
 
 Реалният проблем е прост:
