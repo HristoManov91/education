@@ -53,3 +53,7 @@ WHERE NOT EXISTS (
 Oracle 19c: `OUTER APPLY (SELECT ... ORDER BY ... FETCH FIRST 2 ROWS ONLY)` запазва parent без matches; `CROSS APPLY` го пропуска. Двата диалекта поддържат двойно NOT EXISTS, но Oracle 19c няма PostgreSQL FROM (VALUES ...) syntax; използвай SELECT 'A' FROM dual UNION ALL SELECT 'B' FROM dual. Празен VARCHAR2 string се третира като NULL. Виж пълния пример в сравнението.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#relational). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Chained correlated blocks and report grain
+
+[VM-01/03](VM-01-03-RELATIONAL-CARDINALITY.md) extends the existing top-N LATERAL and division material with scalar zero/one/many rows, chained LATERAL versus CROSS APPLY, scalar aggregate versus grouped empty result, independent preaggregations and scope errors. PG17 runtime tests; Oracle19c manual-only.

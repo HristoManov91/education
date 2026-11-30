@@ -170,3 +170,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase R — Advanced UPSERT, MERGE and bulk import/export
 
 [VM-14/23/24/25](docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresBulkImportIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-upsert-bulk-import.sql) · [Exercises](EXERCISES-BULK-IMPORT.md) · [NotebookLM](NOTEBOOKLM-BULK-IMPORT.md). Guarded revisions, duplicate source cardinality, PG17 MERGE RETURNING and scoped delete, actual concurrent absent-key wait, client COPY CSV semantics/errors, stage/dedupe/receipt/rollback, Oracle FORALL and loader differences. No Oracle execution or benchmark.
+
+## Phase S — Advanced relational semantics and report cardinality
+
+[VM-01/03](docs/VM-01-03-RELATIONAL-CARDINALITY.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresRelationalCardinalityIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-relational-cardinality.sql) · [Exercises](EXERCISES-RELATIONAL-CARDINALITY.md) · [NotebookLM](NOTEBOOKLM-RELATIONAL-CARDINALITY.md). Composite-key joins, CROSS grid, USING/NATURAL, FULL reconciliation, independent child fanout, scalar and chained LATERAL/APPLY, unqualified outer reference, NOT IN/EXISTS, window-derived counter rate and sampling. No Oracle execution or benchmark.

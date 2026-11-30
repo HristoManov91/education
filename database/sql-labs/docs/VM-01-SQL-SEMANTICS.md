@@ -118,3 +118,7 @@ SQL използва **three-valued logic** (TRUE/FALSE/UNKNOWN). `WHERE` доп
 ## Safe parameter binding and structural query input
 
 [VM-18 practical binding section](../../transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md#6-safe-sql-construction-correctness-independent-of-caching) — fixed SQL grammar, typed values, allowlisted sort fragments, PG17 test even with server preparation disabled, Oracle19c differences. Authorization remains separate.
+
+## Практическо надграждане — report grain and correlated scope
+
+[VM-01/03 relational cardinality](VM-01-03-RELATIONAL-CARDINALITY.md) — composite tenant key, CROSS JOIN report grid, USING/NATURAL, FULL OUTER reconciliation and null-safe comparisons, fanout before aggregate, unqualified subquery column and anti-join. Eight PG17 tests, Oracle19c manual assertions, direct dialect comparison.

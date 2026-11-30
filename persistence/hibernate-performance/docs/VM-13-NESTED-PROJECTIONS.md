@@ -59,3 +59,7 @@ Sources:
 - [Vlad one-to-many DTO (2020-05-12)](https://vladmihalcea.com/one-to-many-dto-projection-hibernate/), [compact DTO (2019-09-10)](https://vladmihalcea.com/dto-projection-jpa-query/), [record-based left join (2026-02-27)](https://vladmihalcea.com/emulate-left-join-fetch-using-projections/).
 - [TupleTransformer (2022-05-09)](https://vladmihalcea.com/hibernate-tupletransformer/), [SqlResultSetMapping (2020-03-24)](https://vladmihalcea.com/jpa-sqlresultsetmapping/), [Blaze MULTISET (2023-09-13)](https://vladmihalcea.com/blaze-persistence-multiset/).
 - [HQL 7.4](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html), [PG17 aggregates](https://www.postgresql.org/docs/17/functions-aggregate.html), [Oracle JSON_ARRAYAGG](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_ARRAYAGG.html).
+
+## SQL fanout and aggregate grain are separate from object mapping
+
+[VM-01/03](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) proves inflated SUM and incorrect SUM DISTINCT from independent child joins. Preaggregate each child relation on full parent key before joining, or use separate nested projections when child rows are required. PG17 SQL tests, Oracle19c manual-only.

@@ -114,3 +114,7 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 ## Top-N, business ties and count over filtered rows
 
 [Advanced pagination](VM-13-ADVANCED-PAGINATION.md) distinguishes a unique deterministic page from WITH TIES ranking, ROW_NUMBER/RANK/DENSE_RANK, and COUNT(*) OVER() on filtered business rows. PostgreSQL17 tests and Oracle19c manual examples.
+
+## Derived counter rates, reset and duplicate timestamps
+
+[VM-01/03](VM-01-03-RELATIONAL-CARDINALITY.md) shows LAG over deterministic order before filtering, invalid denominator/reset policy, PG integer division versus Oracle NUMBER and random Top-N vs approximate sampling. PG17 tests and Oracle manual assertions.

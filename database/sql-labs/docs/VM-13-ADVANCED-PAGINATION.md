@@ -155,3 +155,7 @@ Use bounded filters, a documented ordering and null policy, correct cursor types
 - PostgreSQL17 [LIMIT/OFFSET](https://www.postgresql.org/docs/17/queries-limit.html), [SELECT](https://www.postgresql.org/docs/17/sql-select.html), [row comparisons](https://www.postgresql.org/docs/17/functions-comparisons.html), [index ordering](https://www.postgresql.org/docs/17/indexes-ordering.html), [isolation](https://www.postgresql.org/docs/17/transaction-iso.html).
 - Oracle19c [SELECT row limiting](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html), [ROWNUM](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ROWNUM-Pseudocolumn.html), [comparison conditions](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Comparison-Conditions.html), [concurrency/consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html).
 - Spring Data 4.1 [scrolling](https://docs.spring.io/spring-data/commons/reference/4.1/repositories/scrolling.html), [query methods and Page/Slice](https://docs.spring.io/spring-data/jpa/reference/4.1/repositories/query-methods-details.html).
+
+## Report grain before ranking or paging
+
+[VM-01/03 relational cardinality](VM-01-03-RELATIONAL-CARDINALITY.md) explains why independent to-many joins inflate aggregates even with DISTINCT, how derived tables establish one row per business key and how random top-N differs from approximate sampling and stable pagination.
