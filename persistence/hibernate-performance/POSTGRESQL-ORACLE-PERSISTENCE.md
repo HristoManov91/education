@@ -149,3 +149,7 @@ Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle 
 ## Advanced JPA locking and aggregate versions
 
 [PostgreSQL/Oracle row locks, forced versions, root coordination](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless and retry policy](docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle manual lab](../../database/transaction-labs/ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Tenant isolation and connection routing
+
+Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle schema/PDB/VPD (manual-only). [VM-32 — Multi-tenancy](docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

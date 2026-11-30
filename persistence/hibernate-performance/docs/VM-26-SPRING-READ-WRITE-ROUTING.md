@@ -45,3 +45,7 @@ Read pool must have appropriate defaults, including read-only flag; isolation an
 Decision: use read pool only for well-defined eligible read workloads and with health/lag/consistency policy. Not for immediate read-after-write or payment decisions without an appropriate fence. Cost another pool, operational complexity, stale data and propagation risk. Alternative primary-only with indexes, DTO/read models, bounded cache or separate reporting data.
 
 Sources: [Vlad read/write routing (2020-06-16)](https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/), [Spring LazyConnectionDataSourceProxy](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html), [DataSourceTransactionManager](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/DataSourceTransactionManager.html), [PG17 read-only](https://www.postgresql.org/docs/17/sql-set-transaction.html), [Oracle19c SET TRANSACTION](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SET-TRANSACTION.html), [replication comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics).
+
+## Tenant routing versus replica routing
+
+Read/write routing и tenant routing са отделни измерения; не променяй tenant в активна транзакция, без fallback. [VM-32 — Multi-tenancy](VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

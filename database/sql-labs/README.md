@@ -138,3 +138,7 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 ## Oracle 19c — advanced SQL comparison (both #116 blocks)
 
 [VM-20 advanced PostgreSQL ↔ Oracle](docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) explains the same concepts across both dialects: SQL/analytics, execution plans, HOT vs undo/PCTFREE, indexes, cursor sharing, isolation, row/user locks, JDBC batching, partitioning and audit/diagnostics/replication. [Manual Oracle SQL examples and assertions](sql/oracle/vm116-advanced-sql.sql) are not executed in CI. The comparison links to all Phase A/B chapters; actual Oracle validation requires a real Oracle 19c test schema.
+
+## Database isolation — multi-tenancy
+
+Shared schema constraints, PG RLS, Oracle VPD manual; избери физически/логически модел според security и operations. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

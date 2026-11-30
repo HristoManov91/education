@@ -418,3 +418,7 @@
 ## Бързо търсене по DB тема
 
 [Общ индекс за PostgreSQL и Oracle](../../database/README.md) → [SQL semantics, constraints and types](../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md) · [Transactions, isolation, locking and Spring propagation](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md) · [Hibernate/JDBC/QueryDSL](../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) · [Distributed persistence](../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). DB-01–16 следват общите принципи; DB-16 е comparative checkpoint, а не единственото място за Oracle. Всеки DB-dependent урок съдържа собствена кратка DB справка и links.
+
+## Database multi-tenancy (VM-32)
+
+Допълнение към DB-02/DB-10/DB-11/DB-16: tenant-scoped schema constraints, routing and security, PostgreSQL/Oracle differences. Не означава усвоено знание. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

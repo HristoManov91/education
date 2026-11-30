@@ -147,3 +147,7 @@ Hikari pool close returns a lease; it does not normally destroy the physical ses
 ## JPA ниво — lock modes и aggregate versioning
 
 [JPA lock mode → действително SQL поведение в PostgreSQL/Oracle](../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [ALL/DIRTY и retry error policy](../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle manual aggregate locking](ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Multi-tenant session and transaction state
+
+Tenant context е отделен от isolation. PostgreSQL transaction-local setting и Oracle session context имат различен lifecycle; Oracle CURRENT_SCHEMA не дава допълнителни права. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

@@ -53,3 +53,7 @@ Sources: [Vlad partitioning with Spring/Hibernate](https://vladmihalcea.com/tabl
 Oracle 19c RANGE syntax е `PARTITION ... VALUES LESS THAN (...)` с implicit lower bound; за Jan/Feb parity дефинирай отделен initial partition преди Jan. Oracle поддържа и interval partitioning, local и global indexes. Local unique index трябва да включва partition key, но глобален unique index позволява уникалност върху id без day — различно от PG17 partitioned unique constraint. Проверявай PSTART/PSTOP и static/dynamic pruning. Partition maintenance може да изисква global-index maintenance; DDL implicit commits и licensing/edition ограничения са отделни от SQL синтаксиса.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#partition). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Partitioning versus tenant isolation
+
+Partitioning е физическа организация, не access control. За discriminator, separate schema/database и RLS/VPD виж независимия урок. [VM-32 — Multi-tenancy](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
