@@ -48,7 +48,10 @@ public final class QueryReadModels {
                 left join p.comments c where p.id in :ids
                 order by p.id,c.id
                 """,FlatRow.class).setParameterList("ids",ids).getResultList();
-        return assemble(flat);
+        var page = assemble(flat);
+        if (!page.stream().map(ParentRow::id).toList().equals(ids))
+            throw new IllegalStateException("Parent page changed during load");
+        return page;
     }
 
     public static List<ParentRow> assemble(List<FlatRow> rows) {
