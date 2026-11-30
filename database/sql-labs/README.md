@@ -108,3 +108,13 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html).
 
 **Състояние:** VM-01–04 са мърджнати след успешни PostgreSQL tests; VM-20 остава `implementation-in-review` до CI/ревю. Oracle examples са ръчни и не са Oracle CI evidence; никой урок не се счита за лично усвоен без диагностика.
+
+## P1 — #116 SQL source audit, first implementation block
+
+- [VM-03: LATERAL and required/allowed sets](docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md).
+- [VM-04: index methods, partial/expression/covering indexes and HOT](docs/VM-04-ADVANCED-INDEXES-HOT.md).
+- [VM-07: advisory locks](docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md).
+- [VM-18: generic/custom plan cache](docs/VM-18-POSTGRESQL-PLAN-CACHE.md).
+- [VM-31: declarative table partitioning and pruning](docs/VM-31-TABLE-PARTITIONING.md).
+
+[9 PostgreSQL integration tests](src/test/java/bg/hristomanov/education/sql/PostgresAdvancedSqlIT.java) · [Exercises](EXERCISES-ADVANCED-SQL.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-SQL.md) · [Source audit](../../docs/sources/vlad-mihalcea/AUDIT-116.md). Existing `postgres-integration` profile; independent CI guards against skipped tests. No benchmark or Oracle runtime claims.

@@ -54,3 +54,6 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 - [Vlad Mihalcea — JDBC statement caching](https://vladmihalcea.com/statement-caching-jdbc/)
 - [HikariCP statement cache notes](https://github.com/brettwooldridge/HikariCP#statement-cache)
 - [Oracle JDBC statement caching](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/statement-caching.html)
+
+
+Продължение: [PostgreSQL generic/custom plan cache](../sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md) с SQL PREPARE и counters; отделно от driver caching.

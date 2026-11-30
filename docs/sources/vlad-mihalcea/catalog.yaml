@@ -1,7 +1,7 @@
 # Curated original sources. Public references, not copied course content.
 # The public official indexes contain hundreds of articles; this is a verified starter map.
 version: 1
-reviewed_at: '2026-11-18'
+reviewed_at: '2026-11-30'
 coverage: curated-start-not-exhaustive
 official_indexes:
   hibernate: https://vladmihalcea.com/tutorials/hibernate/
@@ -169,6 +169,56 @@ references:
     url: https://www.postgresql.org/docs/17/queries-with.html
     modules: [VM-29]
 
+  - id: VM-SRC-040
+    title: SQL LATERAL JOIN
+    url: https://vladmihalcea.com/sql-lateral-join/
+    published: '2020-12-09'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-041
+    title: Query parent rows with all required children
+    url: https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/
+    published: '2018-07-24'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-03]
+  - id: VM-SRC-042
+    title: PostgreSQL Index Types
+    url: https://vladmihalcea.com/postgresql-index-types/
+    published: '2024-03-11'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-04]
+  - id: VM-SRC-043
+    title: PostgreSQL HOT Update Optimization
+    url: https://vladmihalcea.com/postgresql-heap-only-tuple-hot-update-optimization/
+    published: '2024-03-26'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-04]
+  - id: VM-SRC-044
+    title: PostgreSQL Advisory Locks
+    url: https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/
+    published: '2017-04-12'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed
+    modules: [VM-07]
+  - id: VM-SRC-045
+    title: PostgreSQL plan_cache_mode
+    url: https://vladmihalcea.com/postgresql-plan-cache-mode/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: index-linked-follow-up-429-pg17-docs-primary
+    modules: [VM-18]
+  - id: VM-SRC-046
+    title: Table partitioning with Spring and Hibernate
+    url: https://vladmihalcea.com/table-partitioning-spring-hibernate/
+    published: '2023-11-09'
+    reviewed_at: '2026-11-30'
+    evidence: article-reviewed-db-range-adaptation
+    modules: [VM-31]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -181,11 +231,15 @@ implementations:
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041]
+    extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
+    extension_status: implementation-in-review
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
     status: implemented
-    sources: [VM-SRC-020, VM-SRC-021]
+    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043]
+    extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
+    extension_status: implementation-in-review
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
@@ -198,7 +252,9 @@ implementations:
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044]
+    extension_chapter: database/sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md
+    extension_status: implementation-in-review
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     status: implemented
@@ -244,7 +300,9 @@ implementations:
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
     status: implemented
-    sources: [VM-SRC-026, VM-SRC-027]
+    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045]
+    extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
+    extension_status: implementation-in-review
 
   - id: VM-21
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
@@ -306,3 +364,9 @@ implementations:
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
     sources: [VM-SRC-038]
+
+  - id: VM-31
+    chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md
+    status: implementation-in-review
+    form: PostgreSQL-JDBC-tests-Hibernate-mapping-note
+    sources: [VM-SRC-046]

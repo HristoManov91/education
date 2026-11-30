@@ -98,3 +98,6 @@ LIMIT 10;
 - Vlad Mihalcea — [Index Selectivity](https://vladmihalcea.com/index-selectivity/), [SQL execution plan Oracle](https://vladmihalcea.com/sql-execution-plan-oracle/), [SQL tutorials](https://vladmihalcea.com/tutorials/sql/).
 - [PostgreSQL 17 EXPLAIN guide](https://www.postgresql.org/docs/17/using-explain.html), [Multicolumn indexes](https://www.postgresql.org/docs/17/indexes-multicolumn.html), [ANALYZE](https://www.postgresql.org/docs/17/sql-analyze.html).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html), [Oracle optimizer statistics](https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/optimizer-statistics-concepts.html).
+
+
+Продължение: [PostgreSQL access methods, advanced indexes and HOT](VM-04-ADVANCED-INDEXES-HOT.md), [VM-18 plan cache](VM-18-POSTGRESQL-PLAN-CACHE.md) и [VM-31 partitioning](VM-31-TABLE-PARTITIONING.md).
