@@ -142,3 +142,7 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 ## Database isolation — multi-tenancy
 
 Shared schema constraints, PG RLS, Oracle VPD manual; избери физически/логически модел според security и operations. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Advanced HQL/JPQL translation and native SQL
+
+[Практическо надграждане](../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

@@ -55,3 +55,7 @@ Oracle 19c предлага recursive subquery factoring без keyword `RECURSI
 - [Vlad — Window functions](https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/)
 - [PostgreSQL 17 WITH/recursive queries](https://www.postgresql.org/docs/17/queries-with.html)
 - [Oracle 19c Hierarchical Queries](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Hierarchical-Queries.html)
+
+## Recursive HQL and depth limits
+
+[Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

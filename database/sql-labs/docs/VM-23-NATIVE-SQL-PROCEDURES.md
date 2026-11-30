@@ -56,3 +56,7 @@ JPA Criteria/QueryDSL са удобни за бизнес филтри, но о�
 - [Hibernate 7.4 native SQL](https://docs.hibernate.org/orm/7.4/userguide/html_single/#sql)
 
 `mvn -pl database/sql-labs -Ppostgres-integration verify`
+
+## Native constructor mappings and nested DTOs
+
+[Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
