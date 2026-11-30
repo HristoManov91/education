@@ -127,3 +127,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Практическо надграждане — Advanced Performance
 
 [ORM interpretation cache counters vs database plans](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.
+
+## Практическо надграждане — Spring Persistence
+
+[Real transaction boundary testing and fixture cleanup](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

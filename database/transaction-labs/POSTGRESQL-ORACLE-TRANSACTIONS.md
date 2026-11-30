@@ -139,3 +139,7 @@ Hikari pool close returns a lease; it does not normally destroy the physical ses
 ## Official sources
 
 [Oracle 19c transactions](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/transactions.html), [concurrency and consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html), [SET TRANSACTION](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SET-TRANSACTION.html), [COMMIT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/COMMIT.html), [PG17 isolation](https://www.postgresql.org/docs/17/transaction-iso.html), [PG explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html), [PG serialization failure handling](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html). Version baseline verified from official references, runtime on Oracle remains unverified.
+
+## Практическо надграждане — Spring Persistence
+
+[Physical connection checkout and routing](../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.

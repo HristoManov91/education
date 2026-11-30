@@ -109,3 +109,7 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 
 
 Продължение: [Database settings, slow plans and single-primary replicas](../sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.
+
+## Практическо надграждане — Spring Persistence
+
+[Read/write routing and read-your-writes](../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
