@@ -414,3 +414,7 @@
 ## Първа активна спирка
 
 `JAVA-FND-01` е **в процес на диагностика**; не е завършена. Виж [PROGRESS.md](PROGRESS.md) за точния въпрос, известната оценка и следващата проверка. След нея минаваме към `JAVA-FND-02` с адаптивна трудност. Не повтаряме вече дадени отговори.
+
+## Бързо търсене по DB тема
+
+[Общ индекс за PostgreSQL и Oracle](../../database/README.md) → [SQL semantics, constraints and types](../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md) · [Transactions, isolation, locking and Spring propagation](../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md) · [Hibernate/JDBC/QueryDSL](../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) · [Distributed persistence](../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). DB-01–16 следват общите принципи; DB-16 е comparative checkpoint, а не единственото място за Oracle. Всеки DB-dependent урок съдържа собствена кратка DB справка и links.

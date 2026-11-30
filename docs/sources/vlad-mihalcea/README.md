@@ -148,3 +148,7 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 ## DB portability requirement
 
 Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md) and [learning-module contract](../../LEARNING-MODULE-TEMPLATE.md) in all subsequent source reviews, including Hibernate and Spring Data. Oracle-specific semantics and equivalent examples are mandatory where material differences exist; mark unexecuted Oracle tests manual-only. No extrapolation from PostgreSQL/H2.
+
+## Retrospective Oracle / PostgreSQL coverage (#116)
+
+[Индекс по DB теми](../../../database/README.md) is a navigation layer independent of Vlad's author catalogue. VM-01–31 now have a short in-topic database comparison and direct links to detailed [transactions](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md), [SQL](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md), [advanced SQL](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [ORM/JDBC](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) and [distributed persistence](../../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). Oracle manual scripts and two-session exercises supplement existing PG evidence; they have not run against Oracle. No new VM IDs or claim of personally learned material. The article audit continues separately.

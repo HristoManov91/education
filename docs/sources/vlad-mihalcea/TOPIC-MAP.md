@@ -92,3 +92,7 @@
 ## Acceptance gate — dialect differences
 
 For all remaining database-dependent VM lessons compare PostgreSQL 17 vs Oracle 19c syntax and behavior, including DB/driver/Hibernate dialect where relevant. Include official sources and Oracle example/alternative or explicit no direct equivalent; label validation per engine. [Phase A/B comparison](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). No automatic assumption of portability.
+
+## Cross-engine navigation and acceptance rule
+
+[DB topic index](../../../database/README.md) links each concept to its canonical lesson and detailed Oracle/PG comparison. VM-01–31 have in-topic summaries. Future extensions must add/update the local summary and relevant guide or index when material DB-specific semantics change. Oracle manual-only remains separate from automated PostgreSQL/H2 evidence.

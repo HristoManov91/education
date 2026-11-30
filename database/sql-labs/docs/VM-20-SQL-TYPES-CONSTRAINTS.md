@@ -32,7 +32,7 @@ DB constraint is correctness barrier, even with JPA bean validation. Both engine
 | Single nullable unique | multiple nulls by default; optional NULLS NOT DISTINCT | multiple nulls possible (ordinary B-tree omits all-null key) |
 | Composite unique (tenant, external_id) | by default NULL distinct, so duplicate (1,NULL) allowed | duplicate partly-null key with same non-null parts can violate uniqueness; all-null keys allowed |
 | Conditional uniqueness | unique partial index WHERE predicate | function-based unique index with CASE returning NULL for excluded rows |
-| Deferral | UNIQUE/PK/FK/exclusion can be DEFERRABLE; CHECK/NOT NULL not | deferrable PK/UNIQUE/FK; NOT NULL/CHECK not useful as portable deferred checks |
+| Deferral | UNIQUE/PK/FK/exclusion can be DEFERRABLE; CHECK/NOT NULL not | deferrable PK/UNIQUE/FK; Oracle also documents deferred NOT NULL; do not assume the PG restriction applies to Oracle |
 | Violation | SQLSTATE 23505/23503/23514/23502 | ORA-00001, ORA-02291/02292, ORA-02290, ORA-01400 (update to null may ORA-01407) |
 | Commit after error | explicit TX failed until rollback/savepoint | ordinary failed DML statement undone, prior work may remain |
 
@@ -48,7 +48,7 @@ CREATE TABLE vm_demo_child(id INTEGER PRIMARY KEY, parent_id INTEGER NOT NULL,
 -- INSERT child, INSERT parent, COMMIT only when invariant satisfied
 ```
 
-Oracle DDL commits implicitly: create test objects separately. PostgreSQL may put DDL in TX. Negative cases and statement/transaction behavior: [transaction guide](../../transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure). [Oracle constraint](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html), [PG constraints](https://www.postgresql.org/docs/17/ddl-constraints.html), [PG INSERT](https://www.postgresql.org/docs/17/sql-insert.html).
+Oracle DDL commits implicitly: create test objects separately. PostgreSQL may put DDL in TX. Negative cases and statement/transaction behavior: [transaction guide](../../transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure). [Oracle constraint](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html), [Oracle constraint timing](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-integrity.html), [PG constraints](https://www.postgresql.org/docs/17/ddl-constraints.html), [PG INSERT](https://www.postgresql.org/docs/17/sql-insert.html).
 
 <a id="types"></a>
 

@@ -41,6 +41,8 @@ Event stream unique (aggregate_id, stream_version); append requires expected ver
 
 Optimistic expected version update or insert with immediate unique constraint; retry reload aggregate in fresh TX if command idempotent and allowed, don't retry stale event blindly. Replay/projection invariants independent of engine. [Event Sourcing](../architecture/event-sourcing/README.md), [Ordering & gaps](integration-patterns/consistency/04-ORDERING-GAPS.md), [IDs](../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#identifiers).
 
+<a id="audit-cdc-replication-and-delivery"></a>
+
 ## 4. Audit, CDC, replication and delivery
 
 | Concern | PostgreSQL | Oracle 19c |
