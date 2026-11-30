@@ -106,3 +106,7 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 
 
 Продължение: [VM-03 — join algorithms and analytical semantics](VM-03-JOIN-ALGORITHMS-ANALYTICS.md) — #116, explicit evidence and limitations.
+
+## CTE and window functions in Hibernate HQL
+
+[Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

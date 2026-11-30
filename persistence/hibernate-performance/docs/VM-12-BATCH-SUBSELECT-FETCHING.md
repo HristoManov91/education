@@ -31,3 +31,7 @@ ORM strategy is shared, emitted SQL differs. PostgreSQL may use an array predica
 [Shared contract](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) batchAndSubselectFetchingReduceSecondaryQueriesForSameCollectionData uses five folders, ten files; explicit fresh sessions with configurations, captures SELECTs, asserts identical sorted IDs for each, 6 baseline / between 2 and 5 batch / 2 subselect / 1 join. Counts are correctness/work-shape evidence, not latency or returned SQL row-count benchmark. When only one collection is accessed batch/subselect might overfetch; when joining two large to-many roles compare separate queries/DTO. Add tests for empty parents, multiple roles and realistic cardinality before using globally.
 
 Sources: [Vlad fetch strategies](https://vladmihalcea.com/eager-fetching-is-a-code-smell/), [OSIV](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/), [Hibernate 7.4 introduction](https://docs.hibernate.org/orm/7.4/introduction/html_single/), [Session fetch options](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Session.html), [Hibernate 7.4 changes](https://docs.hibernate.org/orm/7.4/whats-new/).
+
+## Two sibling collections — avoid Cartesian multiplication
+
+[Практическо надграждане](VM-12-MULTIPLE-COLLECTION-FETCH.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

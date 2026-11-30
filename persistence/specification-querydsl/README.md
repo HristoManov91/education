@@ -709,3 +709,7 @@ named reusable predicates
 Питай:
 
 > **„Кои predicates са истински business concepts, кои ще се reuse-ват и къде трябва да живее composition-ът спрямо query execution-а?“**
+
+## Advanced JPQL/HQL and query-language boundary
+
+[Практическо надграждане](../hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

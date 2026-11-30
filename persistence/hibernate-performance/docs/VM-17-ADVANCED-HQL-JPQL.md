@@ -1,0 +1,78 @@
+# VM-17 — Advanced HQL/JPQL: set operations, unrelated joins, windows and CTEs (P1)
+
+> [QueryDSL & Specification](../../specification-querydsl/VM-17-PAGE-SLICE-COUNT.md) · [SQL CTE/window fundamentals](../../../database/sql-labs/docs/VM-03-CTE-WINDOWS.md) · [Hierarchy](../../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md) · [Native SQL](../../../database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md). Java 25, Hibernate 7.4. No duplicate SQL basics module.
+
+## 1. Which layer supports what?
+
+| Feature | Jakarta Persistence 3.2 JPQL | Hibernate 7.4 HQL |
+| --- | --- | --- |
+| Entity paths, bound predicates, constructors, aggregates | yes | yes |
+| Set operations UNION/INTERSECT/EXCEPT with ALL | standard 3.2, corresponding projection types | yes, actual dialect translation required |
+| Explicit range/entity JOIN ... ON | standard 3.2 | supported since older Hibernate |
+| Typed multi-column packaging without explicit SELECT NEW | not general provider-independent JPQL | supported |
+| Window functions OVER, CTE, recursive CTE | extensions beyond JPQL 3.2 | supported with DB capability restrictions |
+| Native DB functions, JSON, advanced dialect features | native SQL / supported function mechanisms | HQL functions or native SQL as appropriate |
+
+The 2017 unrelated-join and 2022 set-operator articles describe earlier JPA limitations. Do not repeat those claims as current 3.2 restrictions. Spec 3.2 §4.2.1.1 and §4.4.5 cover set and range joins. Criteria API in 3.2 also evolves; HQL/Criteria/QueryDSL APIs and support must be checked separately. Do not assume QueryDSL JPA can express every HQL extension or native feature simply because Hibernate accepts a string query.
+
+HQL compiles entity paths and types into the semantic query model and SQL AST; dialect generates actual SQL. SQL performance is not established by HQL syntax alone. QueryDSL JPA is useful for composable typed predicates; use explicit HQL for a fixed complex query, or native SQL/JDBC/jOOQ when vendor-specific constructs/precision/plan control require it. No new DSL dependency. Keep separate adapters with equivalent contract if actual portability requires it.
+
+## 2. Set operations — duplicates are a business decision
+
+```hql
+select c.text from QueryAuditComment c
+union all
+select l.text from QueryAuditLabel l
+```
+UNION ALL keeps all seven fixture entries; UNION has four distinct values; INTERSECT returns shared; EXCEPT returns only-comment. No implicit output order. ALL on intersect/except has multiset semantics (min / nonnegative difference of multiplicities), not just concatenate. Use matching projection types and explicit parentheses for precedence; set operators can cost sort/hash, so use ALL when duplicates intended, not blindly. SQL null/duplicate semantics are distinct from predicate equality. Standard operations do not solve tenant filtering: scope **each** branch.
+
+## 3. Join unrelated roots
+
+```hql
+select p.id,p.title,count(h.id) from QueryAuditParent p
+left join QueryAuditHit h on h.slug=p.slug
+group by p.id,p.title order by p.id
+```
+No fake ORM association needed for read report. Keep unmatched parents and count(h.id)=0 (COUNT(*) would count null-extended row). Filtering right-side rows in WHERE can remove unmatched parents; use ON when the requirement is retain them. Join on stable keys with correct cardinality, normalize collation/case and tenant. A record containing entities may still yield managed entities (VM-13).
+
+## 4. Window functions
+
+```hql
+select l.id,l.accountId,
+  row_number() over(partition by l.accountId order by l.eventOrder,l.id),
+  sum(l.amount) over(partition by l.accountId order by l.eventOrder,l.id
+                     rows between unbounded preceding and current row)
+from QueryAuditLedger l order by l.accountId,l.eventOrder,l.id
+```
+Window preserves input rows; GROUP BY collapses. Specify partition, deterministic tie-breaker, frame and outer order. Filtering before window changes input balance; filter ranks after computing them in subquery/CTE. ROWS vs RANGE peers matter; explicit frame avoids assumptions about SQL/HQL defaults. Fixture has equal eventOrder and IDs disambiguate, account10 balances 100,80,85; account20 starts 7. Integer example units, no monetary precision claim.
+
+## 5. CTE and recursive traversal
+
+```hql
+with balances as (
+  select l.accountId as accountId,sum(l.amount) as balance
+  from QueryAuditLedger l group by l.accountId
+)
+select b.accountId,b.balance from balances b where b.balance>=:floor
+```
+HQL names CTE attributes via aliases. CTE is not automatic materialization or performance barrier; inspect actual plan. HQL supports recursive CTE without spelling RECURSIVE (detects self-reference); native PostgreSQL WITH RECURSIVE, Oracle recursive factoring without keyword and requires column aliases. Recursive execution needs native database support, not all dialects or every CTE feature. [PG-only test](../src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java) tests simple tree and a cyclic graph with explicit maxDepth; bounded recurrence returns repeated node, NOT cycle detection or deduplication. Use CYCLE/explicit visited path if cycles must be prevented, plus application depth/row budget, validate hierarchy/tenant. Existing VM-29 SQL cycle labs remain authoritative for native cycle handling. Don't extrapolate PG recursive HQL translation to Oracle.
+
+## 6. PostgreSQL 17 ↔ Oracle 19c
+
+| Operation | PostgreSQL17 native | Oracle19c native |
+| --- | --- | --- |
+| Set difference | EXCEPT, EXCEPT ALL | MINUS; no native EXCEPT/EXCEPT ALL or INTERSECT ALL in 19c |
+| Set precedence | INTERSECT higher | 19c equal precedence, left to right; explicit parentheses for mixed operators |
+| Windows | ROWS/RANGE/GROUPS; specific support | ROWS/RANGE 19c, restrictions on frames/order; check individual functions |
+| Recursion | WITH RECURSIVE, CYCLE | recursive factoring, CYCLE or CONNECT BY; alias rules |
+| Nested arrays | jsonb_agg | JSON_ARRAYAGG RETURNING CLOB |
+| Pagination | LIMIT/OFFSET/FETCH | OFFSET/FETCH, ROWNUM; lock restrictions |
+
+HQL dialect can translate/emulate features; do not conclude identical generated SQL or semantics without test on actual Oracle release. Oracle native set operators have type restrictions (LOBs etc.), no FOR UPDATE; don't use implicit casts across type groups. Oracle DATE includes time, character empty string becomes NULL; use explicit typed bind, null/collation policy. For PostgreSQL native cast prefer CAST(... AS type) when :param parser might interpret :: as parameter syntax. [Oracle manual SQL](../../../database/sql-labs/sql/oracle/vm116-advanced-queries.sql) compares MINUS, windows, recursive factoring and native JSON. Manual-only, not Oracle HQL.
+
+## Evidence and decision
+[Shared tests](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java) verify four set operators, zero-match range join, exact running totals/row_number, and CTE aggregate. [PG-only test](../src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java) verifies recursive HQL for an acyclic tree and depth-bound cyclic graph; no Oracle execution. Prefer simple JPQL/QueryDSL for common filters, HQL when richer relational query is stable and dialect support tested, native SQL for database-specific contract. Trade-offs: fewer round trips and Java processing vs complex SQL/plan, portability and upgrade/regression tests. No benchmark. Explain actual SQL and plan before optimizing.
+
+Sources (selected sections inspected):
+- [Vlad window functions (2022-04-13)](https://vladmihalcea.com/hibernate-jpql-window-functions/), [recursive query (2024-06-13)](https://vladmihalcea.com/hibernate-with-recursive-query/), [set operators (2022-11-28)](https://vladmihalcea.com/hibernate-union-intersect-except/), [unrelated joins (2017-10-10)](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/).
+- [Jakarta Persistence 3.2 spec](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html), [Hibernate 7.4 HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Oracle19c set operators](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/The-UNION-ALL-INTERSECT-MINUS-Operators.html), [PG17 SELECT](https://www.postgresql.org/docs/17/sql-select.html), [Oracle19c SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html).

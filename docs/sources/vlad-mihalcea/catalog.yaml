@@ -45,6 +45,9 @@ references:
   - id: VM-SRC-009
     title: MultipleBagFetchException
     url: https://vladmihalcea.com/hibernate-multiplebagfetchexception/
+    published: '2019-11-12'
+    reviewed_at: '2026-11-30'
+    evidence: reopened-selected-sections-split-fetch-extension
     modules: [VM-12, VM-13]
   - id: VM-SRC-010
     title: Hibernate collection-fetch pagination warning
@@ -765,6 +768,84 @@ references:
     evidence: directly-reviewed-historical-mysql-catalog-concept-adapted-postgresql-databases
     modules: [VM-32]
 
+  - id: VM-SRC-124
+    title: Spring Data JPA MultipleBagFetchException
+    url: https://vladmihalcea.com/spring-data-jpa-multiplebagfetchexception/
+    published: '2022-06-29'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-split-fetch
+    modules: [VM-12]
+  - id: VM-SRC-125
+    title: Multiple collections with Blaze Persistence MULTISET
+    url: https://vladmihalcea.com/blaze-persistence-multiset/
+    published: '2023-09-13'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-concept-native-pg-json-alternative-no-blaze-multiset-execution
+    modules: [VM-12, VM-13]
+  - id: VM-SRC-126
+    title: One-to-many DTO projections
+    url: https://vladmihalcea.com/one-to-many-dto-projection-hibernate/
+    published: '2020-05-12'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-transformers-and-left-join-adaptation
+    modules: [VM-13]
+  - id: VM-SRC-127
+    title: Compact DTO projection queries
+    url: https://vladmihalcea.com/dto-projection-jpa-query/
+    published: '2019-09-10'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-classimport-alternative-modern-typed-hql
+    modules: [VM-13]
+  - id: VM-SRC-128
+    title: Record-based LEFT JOIN FETCH emulation
+    url: https://vladmihalcea.com/emulate-left-join-fetch-using-projections/
+    published: '2026-02-27'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-managed-entity-record-principle-not-identical-fixture
+    modules: [VM-13, VM-17]
+  - id: VM-SRC-129
+    title: Hibernate TupleTransformer
+    url: https://vladmihalcea.com/hibernate-tupletransformer/
+    published: '2022-05-09'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-transformer-api
+    modules: [VM-13]
+  - id: VM-SRC-130
+    title: JPA SqlResultSetMapping
+    url: https://vladmihalcea.com/jpa-sqlresultsetmapping/
+    published: '2020-03-24'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-constructor-mapping
+    modules: [VM-13, VM-23]
+  - id: VM-SRC-131
+    title: Hibernate and JPQL window functions
+    url: https://vladmihalcea.com/hibernate-jpql-window-functions/
+    published: '2022-04-13'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-explicit-frame-and-tie-breaker
+    modules: [VM-03, VM-17]
+  - id: VM-SRC-132
+    title: Hibernate WITH RECURSIVE query
+    url: https://vladmihalcea.com/hibernate-with-recursive-query/
+    published: '2024-06-13'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-depth-bound-not-cycle-detection
+    modules: [VM-17, VM-29]
+  - id: VM-SRC-133
+    title: UNION INTERSECT EXCEPT with Hibernate
+    url: https://vladmihalcea.com/hibernate-union-intersect-except/
+    published: '2022-11-28'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-jpa32-standard-and-oracle19c-minus-corrections
+    modules: [VM-17]
+  - id: VM-SRC-134
+    title: JOIN unrelated entities with JPA and Hibernate
+    url: https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/
+    published: '2017-10-10'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-jpa32-range-join-standard
+    modules: [VM-17]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -777,7 +858,7 @@ implementations:
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109, VM-SRC-131]
     audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
@@ -839,13 +920,17 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125]
+    audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
+    audit_phase_i_status: implementation-in-review
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
     audit_phase_d_status: implemented
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130]
+    audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
+    audit_phase_i_status: implementation-in-review
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
     audit_phase_e_status: implemented
   - id: VM-14
@@ -868,7 +953,9 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134]
+    audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
+    audit_phase_i_status: implementation-in-review
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
     audit_phase_d_status: implemented
   - id: VM-15
@@ -932,7 +1019,7 @@ implementations:
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
     status: implemented
-    sources: [VM-SRC-020]
+    sources: [VM-SRC-020, VM-SRC-130]
 
   - id: VM-24
     chapter: database/sql-labs/docs/VM-24-ATOMIC-UPSERT.md
@@ -962,7 +1049,7 @@ implementations:
     chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
     status: implemented
     oracle_validation: manual-only
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-039]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-039, VM-SRC-132]
   - id: VM-30
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
@@ -977,7 +1064,7 @@ implementations:
 
   - id: VM-32
     chapter: persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md
-    status: implementation-in-review
+    status: implemented
     form: H2-PG17-Hibernate-and-RLS-integration-tests
     oracle_validation: manual-only
     sources: [VM-SRC-121, VM-SRC-122, VM-SRC-123]

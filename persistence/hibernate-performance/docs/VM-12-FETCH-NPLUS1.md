@@ -71,3 +71,7 @@ select o from PerfOrder o join fetch o.customer order by o.id
 ## Практическо надграждане — Advanced Performance
 
 [Batch, subselect and join fetch](VM-12-BATCH-SUBSELECT-FETCHING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.
+
+## Multiple collections and split fetch
+
+[Практическо надграждане](VM-12-MULTIPLE-COLLECTION-FETCH.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

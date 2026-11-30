@@ -26,17 +26,17 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | INDEXED_ONLY | — |
 | SP-021 | Queries | Derived query methods | VM-16 | INDEXED_ONLY | — |
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
-| SP-023 | Queries | MultipleBagFetchException | VM-12 | INDEXED_ONLY | — |
+| SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED_PENDING_CI | VM-SRC-124 |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
 | SP-025 | Queries | Specification | VM-17 | INDEXED_ONLY | — |
 | SP-026 | Queries | JPA Stream methods | VM-18 | INDEXED_ONLY | — |
 | SP-027 | Queries | Query by Example | VM-16/17 | INDEXED_ONLY | — |
-| SP-028 | Queries | Blaze MULTISET | VM-12/13 | INDEXED_ONLY | — |
+| SP-028 | Queries | Blaze MULTISET | VM-12/13 | REVIEWED_NOTE | VM-SRC-125 |
 | SP-029 | Projection/pagination | DTO projection | VM-13 | INDEXED_ONLY | — |
 | SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | INDEXED_ONLY | — |
-| SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | INDEXED_ONLY | — |
+| SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED_PENDING_CI | VM-SRC-128 |
 | SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
 | SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
 | SP-036 | Entity events | Entity listeners | VM-27 | INDEXED_ONLY | — |
@@ -86,3 +86,8 @@ Phase F web time zone extension merged in #131; Spring Data locking article insp
 ## Phase H reconciliation (2026-11-30)
 
 Phase G Spring Data locking extension merged in #132. Current status counts: INDEXED_ONLY=44; PARTIAL_SOURCE=2; EXTENDED=10; CATALOGUED=8; REVIEWED_EXISTING=1. No claim of full Spring review.
+
+
+## Phase I reconciliation (2026-11-30)
+
+REVIEWED_NOTE = selected article sections reviewed and conceptual or alternative implementation, not exact library runtime proof. Spring multiple-bag and record projection articles have runnable adapted contracts; Blaze MULTISET article is a reviewed concept with native PG JSON alternative, not a Blaze MULTISET test. Current status counts: INDEXED_ONLY=41; PARTIAL_SOURCE=2; EXTENDED=10; CATALOGUED=8; EXTENDED_PENDING_CI=2; REVIEWED_NOTE=1; REVIEWED_EXISTING=1. Earlier snapshot counts historical. Remaining indexed-only and partial sources unresolved.

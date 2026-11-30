@@ -89,3 +89,7 @@ Spring Data `Page<T>` обичайно има total count и може да из�
 ## Практическо надграждане — Spring Persistence
 
 [WindowIterator keyset scrolling](VM-13-SPRING-DATA-WINDOW-ITERATOR.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Nested records, transformers and native constructor mapping
+
+[Практическо надграждане](VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

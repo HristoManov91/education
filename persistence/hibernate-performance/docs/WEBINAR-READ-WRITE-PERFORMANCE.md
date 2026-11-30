@@ -246,3 +246,7 @@ SQL е **conceptual query**, не runnable repository file; конкретнат
 - [pgJDBC — reWriteBatchedInserts](https://jdbc.postgresql.org/documentation/use/#connection-parameters), [PostgreSQL 17 COPY semantics](https://www.postgresql.org/docs/17/sql-copy.html), [PostgreSQL EXPLAIN/ANALYZE](https://www.postgresql.org/docs/17/using-explain.html).
 - [Oracle 19c DBMS_XPLAN](https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/generating-and-displaying-execution-plans.html).
 - [Spring Boot Actuator metrics](https://docs.spring.io/spring-boot/reference/actuator/metrics.html), [BootUI open-source repository](https://github.com/jdubois/boot-ui).
+
+## Nested projections and MULTISET alternatives
+
+[Практическо надграждане](VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.

@@ -153,3 +153,7 @@ Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle 
 ## Tenant isolation and connection routing
 
 Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle schema/PDB/VPD (manual-only). [VM-32 — Multi-tenancy](docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Advanced read models and query-language comparisons
+
+[Практическо надграждане](docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
