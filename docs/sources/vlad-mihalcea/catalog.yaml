@@ -665,6 +665,84 @@ references:
     evidence: reviewed-existing-concept-exact-original-fixture-not-reproduced
     modules: [VM-03, VM-13]
 
+  - id: VM-SRC-110
+    title: A beginner's guide to Java Persistence locking
+    url: https://vladmihalcea.com/a-beginners-guide-to-java-persistence-locking/
+    published: '2015-01-12'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-historical-isolation-and-native-mode-caveats
+    modules: [VM-07]
+  - id: VM-SRC-111
+    title: Explicit OPTIMISTIC lock mode
+    url: https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic-lock-mode-work/
+    published: '2015-01-26'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-version-validation
+    modules: [VM-07]
+  - id: VM-SRC-112
+    title: Optimistic locking race conditions and pessimistic protection
+    url: https://vladmihalcea.com/how-to-fix-optimistic-locking-race-conditions-with-pessimistic-locking/
+    published: '2015-02-03'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-race-concept-no-old-interceptor-reproduction
+    modules: [VM-07]
+  - id: VM-SRC-113
+    title: OPTIMISTIC_FORCE_INCREMENT lock mode
+    url: https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic_force_increment-lock-mode-work/
+    published: '2015-02-09'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-07, VM-10]
+  - id: VM-SRC-114
+    title: PESSIMISTIC_FORCE_INCREMENT lock mode
+    url: https://vladmihalcea.com/hibernate-locking-patterns-how-does-pessimistic_force_increment-lock-mode-work/
+    published: '2015-02-16'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-07]
+  - id: VM-SRC-115
+    title: PESSIMISTIC_READ and PESSIMISTIC_WRITE lock modes
+    url: https://vladmihalcea.com/hibernate-locking-patterns-how-do-pessimistic_read-and-pessimistic_write-work/
+    published: '2015-02-24'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-pg-oracle-comparison
+    modules: [VM-07]
+  - id: VM-SRC-116
+    title: Increment parent version when child changes
+    url: https://vladmihalcea.com/how-to-increment-the-parent-entity-version-whenever-a-child-entity-gets-modified-with-jpa-and-hibernate/
+    published: '2016-08-30'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-concept-explicit-root-protocol-not-old-listener-spi
+    modules: [VM-07, VM-10]
+  - id: VM-SRC-117
+    title: Spring Data JPA entity locking
+    url: https://vladmihalcea.com/spring-data-jpa-locking/
+    published: '2022-11-08'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-query-lock-metadata
+    modules: [VM-07, VM-16]
+  - id: VM-SRC-118
+    title: Hibernate versionless optimistic locking
+    url: https://vladmihalcea.com/how-to-prevent-optimisticlockexception-using-hibernate-versionless-optimistic-locking/
+    published: '2014-12-08'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-detached-merge-current-api
+    modules: [VM-07, VM-14]
+  - id: VM-SRC-119
+    title: Retry JPA transactions after optimistic conflict
+    url: https://vladmihalcea.com/optimistic-locking-retry-with-jpa/
+    published: '2013-11-15'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-resource-local-retry-adaptation
+    modules: [VM-07, VM-15]
+  - id: VM-SRC-120
+    title: Optimistic versus pessimistic locking
+    url: https://vladmihalcea.com/optimistic-vs-pessimistic-locking/
+    published: '2021-03-24'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept-extended-decision-contract
+    modules: [VM-07]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -704,7 +782,10 @@ implementations:
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120]
+    audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
+    audit_phase_g_status: implementation-in-review
+    oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md
@@ -722,7 +803,7 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -732,7 +813,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md
-    audit_phase_f_status: implementation-in-review
+    audit_phase_f_status: implemented
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
@@ -748,7 +829,7 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085, VM-SRC-118]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
     audit_phase_d_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
@@ -759,7 +840,7 @@ implementations:
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090]
+    sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090, VM-SRC-117]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md
     audit_phase_e_status: implemented
   - id: VM-17
@@ -771,7 +852,7 @@ implementations:
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
     status: implemented
-    sources: [VM-SRC-019, VM-SRC-081]
+    sources: [VM-SRC-019, VM-SRC-081, VM-SRC-119]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
     audit_phase_d_status: implemented
 
@@ -822,7 +903,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
-    audit_phase_f_status: implementation-in-review
+    audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only

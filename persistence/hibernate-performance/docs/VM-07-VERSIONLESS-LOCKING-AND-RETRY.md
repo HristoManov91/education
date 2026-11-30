@@ -2,6 +2,10 @@
 
 > [JPA lock modes and aggregate versions](VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Dynamic update](VM-14-DYNAMIC-UPDATE.md) · [Bulk versioned DML](VM-14-BULK-OPTIMISTIC-LOCKING.md) · [Database index](../../../database/README.md).
 
+## Бърза справка
+
+При legacy таблица без версия Hibernate ALL сравнява старите стойности на включените полета, DIRTY — само на променените полета. Това не замества @Version за detached обекти или aggregate invariant. След OptimisticLockException повторният опит трябва да започне в нова транзакция с нов persistence context и повторна бизнес проверка, само ако операцията допуска retry. [Oracle/PG кодове и policy](#3-postgresql-17--oracle-19c-error-policy).
+
 ## 1. Legacy table without @Version
 
 A legacy profile has title and note columns, no version. Two commands change different fields. Hibernate-specific @OptimisticLocking can compare the original loaded column values in the UPDATE predicate. @DynamicUpdate limits SET to dirty fields. It is not a standard JPA portable replacement for @Version.
