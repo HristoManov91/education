@@ -1,0 +1,303 @@
+package bg.hristomanov.education.hperf;
+
+import bg.hristomanov.education.ormaudit.EnhancedDocument;
+import bg.hristomanov.education.ormaudit.PerformanceExamples;
+import bg.hristomanov.education.ormaudit.PerformanceExamples.*;
+import jakarta.persistence.OptimisticLockException;
+import org.hibernate.Hibernate;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.engine.spi.SelfDirtinessTracker;
+import org.hibernate.resource.jdbc.spi.StatementInspector;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Function;
+import java.util.stream.LongStream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+/** ORM-level evidence on two real dialects (H2 and PostgreSQL), no timing assertions. */
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+abstract class PerformanceAuditContract {
+    private final List<String> sql = new ArrayList<>();
+    private SessionFactory factory;
+
+    protected abstract String jdbcUrl();
+    protected abstract String username();
+    protected abstract String password();
+
+    @BeforeAll void initialize() {
+        var config = new Configuration();
+        for (Class<?> entity : PerformanceExamples.entityClasses()) config.addAnnotatedClass(entity);
+        config.setProperty("hibernate.connection.url", jdbcUrl());
+        config.setProperty("hibernate.connection.username", username());
+        config.setProperty("hibernate.connection.password", password());
+        config.setProperty("hibernate.connection.pool_size", "4");
+        config.setProperty("hibernate.hbm2ddl.auto", "create-drop");
+        config.setProperty("hibernate.generate_statistics", "true");
+        config.setProperty("hibernate.cache.use_second_level_cache", "false");
+        config.setProperty("hibernate.cache.use_query_cache", "false");
+        config.setProperty("hibernate.query.plan_cache_enabled", "true");
+        config.setProperty("hibernate.query.plan_cache_max_size", "128");
+        config.setProperty("hibernate.query.in_clause_parameter_padding", "true");
+        config.getProperties().put("hibernate.session_factory.statement_inspector",
+                (StatementInspector) statement -> {
+                    sql.add(statement.toLowerCase(Locale.ROOT));
+                    return statement;
+                });
+        factory = config.buildSessionFactory();
+        tx(s -> {
+            for (long id=1; id<=5; id++) {
+                var folder = new Folder(id);
+                folder.addFile(10*id);
+                folder.addFile(10*id+1);
+                s.persist(folder);
+            }
+            for (long id=1; id<=8; id++) s.persist(new TaskRow(id,"task-"+id,"PENDING"));
+            return null;
+        });
+    }
+
+    @AfterAll void close() { if (factory != null) factory.close(); }
+
+    @Test void batchAndSubselectFetchingReduceSecondaryQueriesForSameCollectionData() {
+        var naive = loadFolders(0,false,false);
+        var batch = loadFolders(3,false,false);
+        var subselect = loadFolders(0,true,false);
+        var joined = loadFolders(0,false,true);
+        assertThat(naive.rows()).containsExactly(10L,11L,20L,21L,30L,31L,40L,41L,50L,51L);
+        assertThat(batch.rows()).isEqualTo(naive.rows());
+        assertThat(subselect.rows()).isEqualTo(naive.rows());
+        assertThat(joined.rows()).isEqualTo(naive.rows());
+        assertThat(naive.statements()).isEqualTo(6);
+        assertThat(batch.statements()).isBetween(2,5);
+        assertThat(subselect.statements()).isEqualTo(2);
+        assertThat(joined.statements()).isEqualTo(1);
+    }
+
+    private record FetchResult(List<Long> rows, int statements) {}
+    private FetchResult loadFolders(int batch, boolean subselect, boolean joined) {
+        return tx(s -> {
+            s.setFetchBatchSize(batch);
+            s.setSubselectFetchingEnabled(subselect);
+            sql.clear();
+            String hql = joined
+                    ? "select f from AuditFolder f left join fetch f.files order by f.id"
+                    : "from AuditFolder f order by f.id";
+            var parents = s.createQuery(hql,Folder.class).getResultList();
+            assertThat(parents).hasSize(5);
+            List<Long> result = parents.stream()
+                    .flatMap(f -> f.getFiles().stream()).map(FileRow::getId).sorted().toList();
+            int selects = (int) sql.stream().filter(q -> q.startsWith("select")).count();
+            return new FetchResult(result,selects);
+        });
+    }
+
+    @Test void enhancementDefersBasicAttributesAndSeparatesLazyGroups() {
+        tx(s -> {
+            s.persist(new EnhancedDocument(101,"summary","full body","private notes"));
+            s.persist(new PlainDocument(101,"summary","full body","private notes"));
+            return null;
+        });
+        // Fail, rather than silently exercise two plain entities, if build enhancement didn't happen.
+        assertThat(SelfDirtinessTracker.class.isAssignableFrom(EnhancedDocument.class)).isTrue();
+        assertThat(SelfDirtinessTracker.class.isAssignableFrom(PlainDocument.class)).isFalse();
+        tx(s -> {
+            sql.clear();
+            var plain = s.find(PlainDocument.class,101L);
+            assertThat(Hibernate.isPropertyInitialized(plain,"body")).isTrue();
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("body_text","notes_text"));
+            sql.clear();
+            assertThat(plain.getBody()).isEqualTo("full body");
+            assertThat(sql).isEmpty();
+
+            var enhanced = s.find(EnhancedDocument.class,101L);
+            assertThat(enhanced.getTitle()).isEqualTo("summary");
+            assertThat(Hibernate.isPropertyInitialized(enhanced,"body")).isFalse();
+            assertThat(Hibernate.isPropertyInitialized(enhanced,"notes")).isFalse();
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).doesNotContain("body_text","notes_text"));
+            sql.clear();
+            assertThat(enhanced.getBody()).isEqualTo("full body");
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("body_text").doesNotContain("notes_text"));
+            assertThat(Hibernate.isPropertyInitialized(enhanced,"body")).isTrue();
+            assertThat(Hibernate.isPropertyInitialized(enhanced,"notes")).isFalse();
+            sql.clear();
+            assertThat(enhanced.getBody()).isEqualTo("full body");
+            assertThat(sql).isEmpty();
+            assertThat(enhanced.getNotes()).isEqualTo("private notes");
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("notes_text"));
+            return null;
+        });
+    }
+
+    @Test void enhancedDirtyTrackingPersistsChangesWithoutLoadingUnchangedLazyGroups() {
+        tx(s -> {
+            s.persist(new EnhancedDocument(102,"old","body-102","notes-102"));
+            return null;
+        });
+        tx(s -> {
+            var doc = s.find(EnhancedDocument.class,102L);
+            assertThat(Hibernate.isPropertyInitialized(doc,"body")).isFalse();
+            var tracker = (SelfDirtinessTracker) doc;
+            assertThat(tracker.$$_hibernate_hasDirtyAttributes()).isFalse();
+            doc.rename("new");
+            assertThat(tracker.$$_hibernate_getDirtyAttributes()).contains("title");
+            sql.clear();
+            s.flush();
+            assertThat(sql).anySatisfy(q -> assertThat(q).startsWith("update").contains("title","version"));
+            assertThat(sql).noneMatch(q -> q.startsWith("select"));
+            assertThat(Hibernate.isPropertyInitialized(doc,"body")).isFalse();
+            assertThat(doc.getVersion()).isEqualTo(1);
+            return null;
+        });
+        tx(s -> {
+            var doc = s.find(EnhancedDocument.class,102L);
+            assertThat(doc.getTitle()).isEqualTo("new");
+            assertThat(doc.getBody()).isEqualTo("body-102");
+            assertThat(doc.getNotes()).isEqualTo("notes-102");
+            return null;
+        });
+    }
+
+    @Test void readOnlyEntityDoesNotDirtyFlushButReadOnlySessionIsNotDatabaseAuthorization() {
+        tx(s -> {
+            s.persist(new TaskRow(201,"before","PENDING"));
+            s.persist(new TaskRow(202,"normal","PENDING"));
+            return null;
+        });
+        tx(s -> {
+            var beforeDefault = s.find(TaskRow.class,202L);
+            s.setDefaultReadOnly(true);
+            var readOnly = s.find(TaskRow.class,201L);
+            assertThat(s.isReadOnly(readOnly)).isTrue();
+            assertThat(s.isReadOnly(beforeDefault)).isFalse(); // setting doesn't alter loaded entity
+            readOnly.rename("ignored");
+            beforeDefault.rename("saved");
+            sql.clear();
+            s.flush();
+            assertThat(sql.stream().filter(q -> q.startsWith("update")).count()).isEqualTo(1);
+            assertThat(readOnly.getTitle()).isEqualTo("ignored"); // local Java state changed
+            // Explicit bulk DML still works in this ordinary database transaction.
+            assertThat(s.createMutationQuery("update AuditTaskRow set status='DONE' where id=201")
+                    .executeUpdate()).isEqualTo(1);
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(TaskRow.class,201L).getTitle()).isEqualTo("before");
+            assertThat(s.find(TaskRow.class,201L).getStatus()).isEqualTo("DONE");
+            assertThat(s.find(TaskRow.class,202L).getTitle()).isEqualTo("saved");
+            return null;
+        });
+    }
+
+    @Test void stableHqlWithBindsReusesOrmInterpretationButExecutesSqlForEachRead() {
+        String hql = "select t.title from AuditTaskRow t where t.id = :taskId";
+        var stats = factory.getStatistics();
+        stats.clear();
+        sql.clear();
+        tx(s -> {
+            assertThat(s.createQuery(hql,String.class).setParameter("taskId",1L).getSingleResult())
+                    .isEqualTo("task-1");
+            assertThat(stats.getQueryPlanCacheMissCount()).isPositive();
+            long priorHits = stats.getQueryPlanCacheHitCount();
+            assertThat(s.createQuery(hql,String.class).setParameter("taskId",2L).getSingleResult())
+                    .isEqualTo("task-2");
+            assertThat(stats.getQueryPlanCacheHitCount()).isGreaterThan(priorHits);
+            return null;
+        });
+        assertThat(sql.stream().filter(q -> q.startsWith("select")).count()).isEqualTo(2);
+        assertThat(sql.stream().filter(q -> q.startsWith("select")).distinct().count()).isEqualTo(1);
+    }
+
+    @Test void inPaddingGroupsPositiveMembershipSqlShapesWithoutChangingResults() {
+        tx(s -> {
+            var a = membership(s,5);
+            var b = membership(s,6);
+            var c = membership(s,7);
+            assertThat(a).isEqualTo(b).isEqualTo(c);
+            assertThat(a.chars().filter(ch -> ch=='?').count()).isEqualTo(8);
+            return null;
+        });
+    }
+
+    private String membership(Session s, int count) {
+        List<Long> ids = LongStream.rangeClosed(1,count).boxed().toList();
+        sql.clear();
+        var result = s.createQuery("select t.id from AuditTaskRow t where t.id in :ids order by t.id", Long.class)
+                .setParameterList("ids", ids).getResultList();
+        assertThat(result).containsExactlyElementsOf(ids);
+        return sql.stream().filter(q -> q.startsWith("select")).findFirst().orElseThrow();
+    }
+
+    @Test void ordinaryBulkUpdateCanBeOverwrittenByStaleEntityButVersionIncrementRejectsIt() {
+        tx(s -> {
+            s.persist(new TaskRow(301,"old","PENDING"));
+            s.persist(new TaskRow(302,"old","PENDING"));
+            return null;
+        });
+        try (Session stale = factory.openSession()) {
+            Transaction transaction = stale.beginTransaction();
+            try {
+                var task = stale.find(TaskRow.class,301L);
+                tx(s -> {
+                    assertThat(s.createMutationQuery("update AuditTaskRow set status='DONE' where id=301")
+                            .executeUpdate()).isEqualTo(1);
+                    return null;
+                });
+                task.rename("stale edit");
+                transaction.commit(); // version unchanged by bulk DML, static UPDATE overwrites status
+            } finally { if (transaction.isActive()) transaction.rollback(); }
+        }
+        tx(s -> {
+            var task = s.find(TaskRow.class,301L);
+            assertThat(task.getStatus()).isEqualTo("PENDING"); // intentionally reproduced lost update
+            assertThat(task.getTitle()).isEqualTo("stale edit");
+            return null;
+        });
+        try (Session stale = factory.openSession()) {
+            Transaction transaction = stale.beginTransaction();
+            try {
+                var task = stale.find(TaskRow.class,302L);
+                tx(s -> {
+                    assertThat(s.createMutationQuery("""
+                            update AuditTaskRow t set t.status='DONE', t.version=t.version+1
+                            where t.id=302 and t.version=0
+                            """).executeUpdate()).isEqualTo(1);
+                    return null;
+                });
+                task.rename("stale edit");
+                assertThatThrownBy(stale::flush).isInstanceOf(OptimisticLockException.class);
+            } finally { if (transaction.isActive()) transaction.rollback(); }
+        }
+        tx(s -> {
+            var task = s.find(TaskRow.class,302L);
+            assertThat(task.getTitle()).isEqualTo("old");
+            assertThat(task.getStatus()).isEqualTo("DONE");
+            assertThat(task.getVersion()).isEqualTo(1);
+            return null;
+        });
+    }
+
+    private <T> T tx(Function<Session,T> action) {
+        try (Session s = factory.openSession()) {
+            Transaction transaction = s.beginTransaction();
+            try {
+                T result = action.apply(s);
+                transaction.commit();
+                return result;
+            } catch (RuntimeException | Error failure) {
+                if (transaction.isActive()) transaction.rollback();
+                throw failure;
+            }
+        }
+    }
+}
