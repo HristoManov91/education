@@ -1,0 +1,83 @@
+package bg.hristomanov.education.ormaudit;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.LazyGroup;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Explicitly registered in the isolated audit SessionFactory; not scanned by Spring. */
+public final class PerformanceExamples {
+    private PerformanceExamples() {}
+
+    // Deliberately identical basic-lazy mapping without build-time enhancement.
+    @Entity(name = "PlainDocument")
+    @Table(name = "perf_plain_doc")
+    public static class PlainDocument {
+        @Id private Long id;
+        @Version private long version;
+        @Column(nullable = false) private String title;
+        @Basic(fetch = FetchType.LAZY)
+        @LazyGroup("body")
+        @Column(name = "body_text", nullable = false, length = 2000)
+        private String body;
+        @Basic(fetch = FetchType.LAZY)
+        @LazyGroup("notes")
+        @Column(name = "notes_text", nullable = false, length = 2000)
+        private String notes;
+        protected PlainDocument() {}
+        public PlainDocument(long id, String title, String body, String notes) {
+            this.id=id; this.title=title; this.body=body; this.notes=notes;
+        }
+        public String getTitle() { return title; }
+        public String getBody() { return body; }
+        public String getNotes() { return notes; }
+    }
+
+    @Entity(name = "AuditFolder")
+    @Table(name = "perf_audit_folder")
+    public static class Folder {
+        @Id private Long id;
+        @OneToMany(mappedBy="folder", cascade=CascadeType.PERSIST)
+        @OrderBy("id ASC")
+        private List<FileRow> files = new ArrayList<>();
+        protected Folder() {}
+        public Folder(long id) { this.id=id; }
+        public void addFile(long id) { files.add(new FileRow(id,this)); }
+        public List<FileRow> getFiles() { return files; }
+        public Long getId() { return id; }
+    }
+
+    @Entity(name = "AuditFileRow")
+    @Table(name = "perf_audit_file")
+    public static class FileRow {
+        @Id private Long id;
+        @ManyToOne(fetch=FetchType.LAZY, optional=false)
+        @JoinColumn(name="folder_id", nullable=false)
+        private Folder folder;
+        protected FileRow() {}
+        public FileRow(long id, Folder folder) { this.id=id; this.folder=folder; }
+        public Long getId() { return id; }
+    }
+
+    @Entity(name="AuditTaskRow")
+    @Table(name="perf_audit_task")
+    public static class TaskRow {
+        @Id private Long id;
+        @Version private long version;
+        @Column(nullable=false) private String title;
+        @Column(name="task_status",nullable=false) private String status;
+        protected TaskRow() {}
+        public TaskRow(long id, String title, String status) {
+            this.id=id; this.title=title; this.status=status;
+        }
+        public String getTitle() { return title; }
+        public String getStatus() { return status; }
+        public long getVersion() { return version; }
+        public void rename(String title) { this.title=title; }
+    }
+
+    public static Class<?>[] entityClasses() {
+        return new Class<?>[]{ EnhancedDocument.class, PlainDocument.class, Folder.class,
+                FileRow.class, TaskRow.class };
+    }
+}

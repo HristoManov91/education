@@ -176,3 +176,7 @@ mvn -pl persistence/repository-unit-of-work test
 - [Spring Framework 7: @Transactional Settings](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html).
 - [Spring Framework 7: AOP Proxies and self-invocation](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html).
 - [Spring Boot SQL transaction reference](https://docs.spring.io/spring-boot/reference/data/sql.html).
+
+## Практическо надграждане — Advanced Performance
+
+[Read-only entities and database enforcement](../hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

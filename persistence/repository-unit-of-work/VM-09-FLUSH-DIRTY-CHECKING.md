@@ -60,3 +60,7 @@ Business service изпълнява `order.markPaid()` без `save`. Същат
 - Vlad — [Flush Strategies](https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/), [AUTO flush](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/).
 - [Hibernate ORM 7.1: Flushing](https://docs.hibernate.org/orm/7.1/userguide/html_single/#flushing).
 - [Jakarta Persistence 3.2 EntityManager](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/entitymanager).
+
+## Практическо надграждане — Advanced Performance
+
+[Bytecode enhancement and inline dirty tracking](../hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

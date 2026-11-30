@@ -117,3 +117,14 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 [Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [8 shared contracts](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
 
+## Advanced Hibernate performance — #116 Phase D
+
+| Тема | Урок |
+| --- | --- |
+| Bytecode enhancement, @Basic LAZY, @LazyGroup, inline dirty tracking | [VM-09](docs/VM-09-BYTECODE-ENHANCEMENT.md) |
+| SELECT/BATCH/SUBSELECT/JOIN | [VM-12](docs/VM-12-BATCH-SUBSELECT-FETCHING.md) |
+| Read-only entities and transactions | [VM-15](docs/VM-15-READ-ONLY-ENTITIES.md) |
+| ORM plan cache and IN padding | [VM-17](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) |
+| Versioned bulk DML | [VM-14](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) |
+
+[7 shared test contracts](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), [H2](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditTest.java), [PG17 IT](src/test/java/bg/hristomanov/education/hperf/PostgresPerformanceAuditIT.java), [enhanced fixture](src/main/java/bg/hristomanov/education/ormaudit/EnhancedDocument.java). Build-time plugin scoped to this class, not existing entities; clean build recommended. [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Oracle19c comparisons within each chapter; Oracle runtime manual-only. No new runtime dependency or Maven module. No performance benchmark claims.

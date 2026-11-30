@@ -111,6 +111,33 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <!-- Enhance only the dedicated fixture; existing entities and baseline stay unenhanced. -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.hibernate.orm</groupId>
+                <artifactId>hibernate-maven-plugin</artifactId>
+                <version>${hibernate.version}</version>
+                <executions>
+                    <execution>
+                        <id>enhance-teaching-document</id>
+                        <phase>process-classes</phase>
+                        <goals><goal>enhance</goal></goals>
+                        <configuration>
+                            <fileSets>
+                                <fileSet>
+                                    <directory>${project.build.outputDirectory}</directory>
+                                    <includes>
+                                        <include>bg/hristomanov/education/ormaudit/EnhancedDocument.class</include>
+                                    </includes>
+                                </fileSet>
+                            </fileSets>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
     <profiles>
         <profile>
             <id>postgres-integration</id>

@@ -73,3 +73,7 @@ Long total = queryFactory.select(PAYMENT.id.count())
 - [Spring Data JPA query methods и count](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html).
 - [Hibernate Statistics Javadocs 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/stat/Statistics.html).
 - [QueryDSL repository](https://github.com/querydsl/querydsl).
+
+## Практическо надграждане — Advanced Performance
+
+[ORM query plan cache and IN parameter padding](../hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

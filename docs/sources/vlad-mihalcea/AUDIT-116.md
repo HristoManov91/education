@@ -84,3 +84,19 @@ Selected sections of 11 public Vlad articles, VM-SRC-065–075, reviewed; curren
 8 shared test methods on H2 and PG17 plus one H2 natural-ID cache method (17 new test executions intended); targeted CI requires each report, no new dependencies. [Oracle manual script](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) covers SQL constraints, versioned DML, conditional uniqueness, numeric flags, default and view; it does not run Hibernate on Oracle. No Oracle execution or benchmark. DB-specific explanations are linked locally and in [database index](../../../database/README.md). Local environment lacks Maven/JDK25/Docker; runtime validation pending CI.
 
 Phase A (#126) and Phase B/cross-engine retrospective (#127) merged. Catalog: 75 source entries, 31 VM IDs; prior phase statuses reconciled. Remaining: 78 indexed-only SQL items and unresolved/partial-source entries; remaining Hibernate index (type converters/timezone, association fetching, enhancement, identifier variants, locking, query cache/plan, batch/stateless coverage review etc.) and Spring index still require article-level triage. StatelessSession already has runnable evidence in webinar chapter; extend only if genuine gap. #116 remains open; no exhaustive coverage claim.
+
+## Phase D — advanced Hibernate performance (2026-11-30)
+
+Phase C (#128) merged with all four CI checks successful; reconcile its catalog status. Phase D adapts ten selected public Vlad articles, VM-SRC-076–085, to actual Hibernate 7.4 APIs and adds five canonical topic extensions. The old Hibernate Maven enhancer coordinates, historical exact query cache miss counts and global fetch assumptions are not copied as current behavior.
+
+| Topic | Evidence |
+| --- | --- |
+| [VM-09 bytecode enhancement](../../../persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md) | enhanced/unenhanced basic lazy columns, separate lazy groups, inline dirty tracker and persisted version |
+| [VM-12 fetching](../../../persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md) | SELECT/BATCH/SUBSELECT/JOIN exact result parity and SQL counts |
+| [VM-15 read-only entities](../../../persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md) | scalar mutation ignored vs existing modifiable entity, explicit bulk DML remains possible |
+| [VM-17 plan cache/padding](../../../persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) | actual ORM hit/miss and SQL executions, 5/6/7 positive IN values same shape |
+| [VM-14 versioned bulk](../../../persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) | lost update reproduced and version increment rejects stale writer |
+
+Seven shared methods intended on H2 and PG17 (14 executions); CI reports required. New build-only org.hibernate.orm:hibernate-maven-plugin uses Boot-managed Hibernate version and exact fixture include, no runtime dependency added. Bytecode test must fail if enhancement does not occur. Existing StatelessSession/Blaze/batching tests remain, not duplicated. Each new chapter has Oracle19c/PG17 comparison and manual validation paths reusing prior Oracle DML and transaction fixtures. No Oracle runtime, benchmark or DB plan-cache hit claim.
+
+85 curated source entries, 31 VM IDs, no new Maven module. Targeted ORM performance block, not exhaustive Hibernate review. Remaining SQL indexed-only entries, unreviewed Hibernate mappings/identifiers/types/concurrency/tenancy and Spring source audit stay outstanding. #116 open; update inventory/coverage on later evidence.

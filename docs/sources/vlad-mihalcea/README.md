@@ -156,3 +156,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase C — advanced ORM mappings
 
 [Five mapping extensions and executable evidence](../../../persistence/hibernate-performance/README.md) (VM-10/14/19/22/27); 11 additional original sources (75 total), 31 VM IDs, Oracle comparison and manual script. See [audit](AUDIT-116.md). Phase A/B merged; this block in review. Remaining SQL/Hibernate/Spring source-level audit is open.
+
+## Phase D — advanced Hibernate performance
+
+[Five extensions and tests](../../../persistence/hibernate-performance/README.md) (VM-09/12/14/15/17), 10 added source records, 85 total / 31 VM IDs. Hibernate 7.4 enhancement, fetching, read-only, ORM query plan cache/padding, versioned bulk. Phase C merged via #128. Current block in review; Oracle manual-only; remaining source audit [#116](AUDIT-116.md).
