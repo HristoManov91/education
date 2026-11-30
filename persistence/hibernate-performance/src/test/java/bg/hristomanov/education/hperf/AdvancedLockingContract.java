@@ -11,6 +11,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StaleObjectStateException;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.dialect.lock.OptimisticEntityLockException;
 import org.hibernate.resource.jdbc.spi.StatementInspector;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -316,7 +317,8 @@ abstract class AdvancedLockingContract {
         assertThatThrownBy(action::run).satisfies(e -> {
             boolean known = false;
             for (Throwable cause = e; cause != null; cause = cause.getCause()) {
-                if (cause instanceof OptimisticLockException || cause instanceof StaleObjectStateException) {
+                if (cause instanceof OptimisticLockException || cause instanceof StaleObjectStateException
+                        || cause instanceof OptimisticEntityLockException) {
                     known = true;
                     break;
                 }
