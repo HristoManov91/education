@@ -67,3 +67,7 @@ select o from PerfOrder o join fetch o.customer order by o.id
 - Vlad — [N+1 Query Problem](https://vladmihalcea.com/n-plus-1-query-problem/); [Detect N+1 in testing](https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/).
 - [Hibernate ORM 7.4 — Fetching](https://docs.hibernate.org/orm/7.4/userguide/html_single/#fetching).
 - [Spring Data JPA @EntityGraph](https://docs.spring.io/spring-data/jpa/reference/jpa/entity-graph.html).
+
+## Практическо надграждане — Advanced Performance
+
+[Batch, subselect and join fetch](VM-12-BATCH-SUBSELECT-FETCHING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

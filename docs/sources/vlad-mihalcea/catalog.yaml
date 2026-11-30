@@ -424,6 +424,77 @@ references:
     evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
     modules: [VM-22]
 
+  - id: VM-SRC-076
+    title: Lazy entity attributes
+    url: https://vladmihalcea.com/the-best-way-to-lazy-load-entity-attributes-using-jpa-and-hibernate/
+    published: '2016-09-20'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-09]
+  - id: VM-SRC-077
+    title: Maven and Gradle Hibernate Enhance Plugin
+    url: https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-09]
+  - id: VM-SRC-078
+    title: Bytecode enhancement dirty checking
+    url: https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-09]
+  - id: VM-SRC-079
+    title: Fetch strategies and EAGER fetching
+    url: https://vladmihalcea.com/eager-fetching-is-a-code-smell/
+    published: '2014-12-15'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-12]
+  - id: VM-SRC-080
+    title: Open Session In View Anti-Pattern
+    url: https://vladmihalcea.com/the-open-session-in-view-anti-pattern/
+    published: '2016-05-30'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-12]
+  - id: VM-SRC-081
+    title: Spring read-only transaction Hibernate optimization
+    url: https://vladmihalcea.com/spring-read-only-transaction-hibernate-optimization/
+    published: '2018-09-25'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-15]
+  - id: VM-SRC-082
+    title: Hibernate JPQL and native query plan cache
+    url: https://vladmihalcea.com/hibernate-query-plan-cache/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-17]
+  - id: VM-SRC-083
+    title: IN clause parameter padding
+    url: https://vladmihalcea.com/improve-statement-caching-efficiency-in-clause-parameter-padding/
+    published: '2018-05-30'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-17]
+  - id: VM-SRC-084
+    title: Optimize JPQL and Criteria query plans with Hibernate Statistics
+    url: https://vladmihalcea.com/optimize-jpql-criteria-api-query-plans-hibernate-statistics/
+    published: '2018-11-06'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-17]
+  - id: VM-SRC-085
+    title: Bulk update optimistic locking
+    url: https://vladmihalcea.com/bulk-update-optimistic-locking/
+    published: '2019-11-26'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    modules: [VM-14]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -473,13 +544,15 @@ implementations:
   - id: VM-09
     chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
     status: implemented
-    sources: [VM-SRC-004, VM-SRC-005]
+    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078]
+    audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
+    audit_phase_d_status: implementation-in-review
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
     sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
-    audit_phase_c_status: implementation-in-review
+    audit_phase_c_status: implemented
     oracle_validation: manual-only
 
   - id: VM-11
@@ -489,7 +562,9 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080]
+    audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
+    audit_phase_d_status: implementation-in-review
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
@@ -497,9 +572,11 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085]
+    audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
+    audit_phase_d_status: implementation-in-review
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
-    audit_phase_c_status: implementation-in-review
+    audit_phase_c_status: implemented
     oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-14-JDBC-BATCH-REWRITE.md
     audit_phase_b_status: implemented
@@ -510,11 +587,15 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084]
+    audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
+    audit_phase_d_status: implementation-in-review
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
     status: implemented
-    sources: [VM-SRC-019]
+    sources: [VM-SRC-019, VM-SRC-081]
+    audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
+    audit_phase_d_status: implementation-in-review
 
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
@@ -549,7 +630,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md
-    audit_phase_c_status: implementation-in-review
+    audit_phase_c_status: implemented
     oracle_validation: manual-only
 
   - id: VM-22
@@ -557,7 +638,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
-    audit_phase_c_status: implementation-in-review
+    audit_phase_c_status: implemented
     oracle_validation: manual-only
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
@@ -580,7 +661,7 @@ implementations:
     form: Envers-test-plus-CDC-architecture-note
     sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
-    audit_phase_c_status: implementation-in-review
+    audit_phase_c_status: implemented
     oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md
     audit_phase_b_status: implemented

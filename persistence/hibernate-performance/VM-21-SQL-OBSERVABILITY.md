@@ -123,3 +123,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 
 
 Продължение: [PostgreSQL diagnostic/tuning extension](../../database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md) — #116, explicit evidence and limitations.
+
+## Практическо надграждане — Advanced Performance
+
+[ORM interpretation cache counters vs database plans](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

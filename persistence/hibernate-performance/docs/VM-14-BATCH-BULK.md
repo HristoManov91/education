@@ -93,3 +93,7 @@ PerfOrder fresh = em.find(PerfOrder.class, id); // total = 990
 ## Практическо надграждане
 
 [Static/dynamic UPDATE and version-based correctness](VM-14-DYNAMIC-UPDATE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
+
+## Практическо надграждане — Advanced Performance
+
+[Bulk UPDATE optimistic locking](VM-14-BULK-OPTIMISTIC-LOCKING.md) — актуални Hibernate 7.4 примери, H2/PG test contracts, Oracle19c сравнение и граници на доказателството.

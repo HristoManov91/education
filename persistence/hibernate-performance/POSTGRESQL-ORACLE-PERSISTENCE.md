@@ -137,3 +137,7 @@ Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle 
 ## Advanced mappings — direct topic comparisons
 
 [Identity/association keys](docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md), [dynamic update and version](docs/VM-14-DYNAMIC-UPDATE.md), [natural ID cache](docs/VM-19-NATURAL-ID-CACHE.md), [soft delete and partial/function-based uniqueness](docs/VM-27-SOFT-DELETE.md), [generated properties and read models](docs/VM-22-CALCULATED-AND-READ-MODELS.md). Shared ORM semantics do not remove DB-specific schema/driver/transaction requirements. [Oracle 19c manual SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) demonstrates schema/DML only; H2/PG tests do not establish Oracle ORM behavior.
+
+## Advanced performance — direct DB comparisons
+
+[Bytecode/LOB](docs/VM-09-BYTECODE-ENHANCEMENT.md), [batch/subselect](docs/VM-12-BATCH-SUBSELECT-FETCHING.md), [read-only](docs/VM-15-READ-ONLY-ENTITIES.md), [query plan and IN padding](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md), [bulk versioning](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md). Each topic explains shared ORM behavior, Oracle19c/PG17 distinctions, actual test boundary and manual Oracle validation. Do not equate ORM plan cache with server cursor cache or read-only entity with DB-enforced transaction.
