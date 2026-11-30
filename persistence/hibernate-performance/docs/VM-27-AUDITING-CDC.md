@@ -68,3 +68,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 ## Routine-based checkpoint versus committed change stream
 
 [VM-23 extension](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#7-cache-synchronization-via-database-function--useful-idea-not-guaranteed-cdc) demonstrates why a timestamp watermark alone can miss late commits, and why database rollback cannot undo external cache writes. PG17 test; Oracle redo/SCN differs from WAL; no CDC infrastructure executed.
+
+## Queryable JSON before/after snapshots
+
+[Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) covers SQL/JSON relational extraction and explicit null/error/schema policies, PG17 JSONB versus Oracle19c textual JSON, duplicate keys and indexing. JSON normalization does not preserve signed raw bytes. Native patch bypasses managed audit callbacks; retain explicit audit/CDC policy.

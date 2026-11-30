@@ -165,3 +165,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Phase M — Stored routines and managed state
 
 [VM-23 chapter](../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) · [real PG17 Hibernate tests](src/test/java/bg/hristomanov/education/hperf/PostgresRoutinePersistenceIT.java). Explicit flush before opaque JDBC function, actual ProcedureCall, stale entity/refresh and rollback. Oracle19c manual comparison, no Oracle runtime claim.
+
+## Phase P — typed JSON and dynamic updates
+
+[Advanced JSON relational integration](../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) · [typed fixture](src/test/java/bg/hristomanov/education/jsonlab/JsonRiskDocument.java) · [3 PG17 Hibernate contracts](src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java). Native SQL JSON updates bypass managed state; refresh/version/rollback test. Oracle19c manual examples; no new dependencies.

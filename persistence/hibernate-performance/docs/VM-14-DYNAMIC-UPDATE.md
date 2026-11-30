@@ -54,3 +54,7 @@ Sources: [Vlad — DynamicUpdate](https://vladmihalcea.com/how-to-update-only-a-
 ## Versionless optimistic locking
 
 [ALL срещу DIRTY и опасностите при detached merge](VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Large JSON attribute as a concrete dynamic-update case
+
+[VM-22/23 Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) demonstrates typed record/list JSON mapping, @Version and @DynamicUpdate SQL with unchanged versus replaced payload on PG17. Dynamic update is not a JSON patch or in-place physical update guarantee. Oracle19c manual-only.

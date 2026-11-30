@@ -115,3 +115,7 @@ LIMIT 10;
 ## Deep OFFSET vs composite keyset
 
 [VM-13 advanced pagination](VM-13-ADVANCED-PAGINATION.md) adds an actual PG17 10,000-row ordered dataset, equivalent deep OFFSET and seek results, JSON Limit child row counts, mixed/null ordering, and Oracle19c composite index / DBMS_XPLAN manual guidance. Row counts are not physical IO or latency claims.
+
+## Indexing JSON properties and documents
+
+[VM-22/23/04 Advanced JSON](VM-22-23-ADVANCED-JSON.md) — PG17 expression B-tree and GIN jsonb_ops vs jsonb_path_ops, Oracle19c JSON_VALUE function-based/virtual columns and JSON search index, explicit RETURNING/error policies. Actual PG index-eligibility tests (forced scoped planner setting, not a performance benchmark); Oracle manual-only.

@@ -92,3 +92,7 @@ Flyway: PostgreSQL many DDL statements rollback with migration TX, except nontra
 ## Practice
 
 [Oracle SQL fundamentals script](../sql/oracle/vm116-sql-fundamentals.sql) has manual assertions for empty strings, partially-null uniqueness, deferred FK, JSON and date. [Oracle transactions](../../transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#manual) covers error/DDL recovery. [PG SQL tests](../src/test/java/bg/hristomanov/education/sql/PostgresSqlLabIT.java) and [PG upsert tests](../src/test/java/bg/hristomanov/education/sql/PostgresUpsertLabIT.java) are existing evidence; exact Oracle-specific outcomes here are expected, not observed.
+
+## Advanced JSON validity, null/type contracts and schema migration
+
+[VM-22/23/04](VM-22-23-ADVANCED-JSON.md) — PG17 JSONB and standard SQL/JSON functions, Oracle19c CLOB/BLOB/VARCHAR2 + strict/unique keys, missing vs JSON null vs SQL NULL, CHECK UNKNOWN and explicit domain constraints. Oracle manual-only; PG17 real tests.

@@ -167,3 +167,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Pagination under concurrent writes and consistent report counts
 
 [Advanced pagination](../sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) demonstrates real PG17 insert/delete offset drift, mutable-key seek limitations, and content/count mismatch at READ COMMITTED vs stable REPEATABLE READ; Oracle19c READ ONLY / SERIALIZABLE comparison and manual two-session schedules.
+
+## JSON updates and aggregate concurrency
+
+[Advanced JSON](../sql-labs/docs/VM-22-23-ADVANCED-JSON.md) compares stale whole-document replacement, PG17 jsonb_set and Oracle19c JSON_MERGEPATCH (null deletion), numeric version CAS and managed-state refresh/rollback. JSON keys in one row do not have independent row locks; Oracle manual-only.
