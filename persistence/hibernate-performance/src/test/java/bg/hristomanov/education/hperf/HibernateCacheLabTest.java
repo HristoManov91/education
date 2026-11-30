@@ -4,6 +4,8 @@ import bg.hristomanov.education.hperf.domain.CachedCatalogItem;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import org.hibernate.SessionFactory;
+import org.hibernate.Session;
+import org.hibernate.KeyType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -137,6 +139,37 @@ class HibernateCacheLabTest {
 
         assertThat(statistics.getQueryCacheMissCount()).isGreaterThanOrEqualTo(2);
         assertThat(statistics.getQueryCacheHitCount()).isGreaterThanOrEqualTo(1);
+    }
+
+    @Test
+    void naturalIdCacheResolvesBusinessKeyAcrossSessions() {
+        Long id = createItem("VM19-NATURAL-ID", "17.00");
+        sessionFactory().getCache().evictAllRegions();
+        var statistics = sessionFactory().getStatistics();
+        statistics.clear();
+
+        // Hibernate 7.3+ uses the FindOption rather than bySimpleNaturalId().
+        CachedCatalogItem cold = transactions.execute(status ->
+                entityManager.unwrap(Session.class)
+                        .find(CachedCatalogItem.class, "VM19-NATURAL-ID", KeyType.NATURAL));
+        assertThat(cold.getId()).isEqualTo(id);
+        assertThat(statistics.getNaturalIdCachePutCount()).isPositive();
+
+        statistics.clear();
+        CachedCatalogItem warm = transactions.execute(status ->
+                entityManager.unwrap(Session.class)
+                        .find(CachedCatalogItem.class, "VM19-NATURAL-ID", KeyType.NATURAL));
+        assertThat(warm.getId()).isEqualTo(id);
+        assertThat(warm).isNotSameAs(cold);
+        assertThat(warm.getPrice()).isEqualByComparingTo("17.00");
+        assertThat(statistics.getNaturalIdCacheHitCount()).isPositive();
+        assertThat(statistics.getSecondLevelCacheHitCount()).isPositive();
+        assertThat(statistics.getPrepareStatementCount()).isZero();
+
+        CachedCatalogItem missing = transactions.execute(status ->
+                entityManager.unwrap(Session.class)
+                        .find(CachedCatalogItem.class, "NOT-A-SKU", KeyType.NATURAL));
+        assertThat(missing).isNull();
     }
 
     private Long createItem(String sku, String price) {

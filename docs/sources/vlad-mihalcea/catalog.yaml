@@ -346,6 +346,84 @@ references:
     evidence: index-linked-follow-up-429-pg17-docs-primary-concept-note
     modules: [VM-26]
 
+  - id: VM-SRC-065
+    title: Entity equality with generated ID
+    url: https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-10]
+  - id: VM-SRC-066
+    title: One-to-one mapping and shared primary key
+    url: https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-10]
+  - id: VM-SRC-067
+    title: Association entity with extra columns
+    url: https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-10]
+  - id: VM-SRC-068
+    title: Hibernate DynamicUpdate
+    url: https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/
+    published: '2016-10-11'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-14]
+  - id: VM-SRC-069
+    title: DynamicUpdate for JSON properties
+    url: https://vladmihalcea.com/hibernate-dynamic-update-json-properties/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-14]
+  - id: VM-SRC-070
+    title: NaturalId business key and cache
+    url: https://vladmihalcea.com/the-best-way-to-map-a-naturalid-business-key-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-19]
+  - id: VM-SRC-071
+    title: Hibernate SoftDelete annotation
+    url: https://vladmihalcea.com/hibernate-softdelete-annotation/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-27]
+  - id: VM-SRC-072
+    title: Soft delete and JPA version property
+    url: https://vladmihalcea.com/soft-delete-jpa-version/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-27]
+  - id: VM-SRC-073
+    title: Calculated properties with Formula
+    url: https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-22]
+  - id: VM-SRC-074
+    title: Calculated properties with Generated
+    url: https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/
+    published: '2016-11-29'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-22]
+  - id: VM-SRC-075
+    title: Mapping entities to a view or SQL query
+    url: https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    modules: [VM-22]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -360,7 +438,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052]
     audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
-    audit_phase_b_status: implementation-in-review
+    audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
     extension_status: implemented
   - id: VM-04
@@ -379,13 +457,13 @@ implementations:
     status: implemented
     sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058]
     audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
-    audit_phase_b_status: implementation-in-review
+    audit_phase_b_status: implemented
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
     sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054]
     audit_phase_b_chapter: database/sql-labs/docs/VM-07-FOREIGN-KEY-LOCKING.md
-    audit_phase_b_status: implementation-in-review
+    audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md
     extension_status: implemented
   - id: VM-08
@@ -399,7 +477,10 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067]
+    audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
+    audit_phase_c_status: implementation-in-review
+    oracle_validation: manual-only
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
@@ -416,9 +497,12 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069]
+    audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
+    audit_phase_c_status: implementation-in-review
+    oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-14-JDBC-BATCH-REWRITE.md
-    audit_phase_b_status: implementation-in-review
+    audit_phase_b_status: implemented
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
     status: implemented
@@ -445,14 +529,14 @@ implementations:
     form: architecture-runbook-with-existing-executable-tests
     sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063]
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
-    audit_phase_b_status: architecture-runbook-in-review
+    audit_phase_b_status: implemented-architecture-runbook
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
     sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064]
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
-    audit_phase_b_status: architecture-runbook-in-review
+    audit_phase_b_status: implemented-architecture-runbook
 
   - id: VM-20
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
@@ -463,12 +547,18 @@ implementations:
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
     status: implemented
-    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030]
+    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070]
+    audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md
+    audit_phase_c_status: implementation-in-review
+    oracle_validation: manual-only
 
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075]
+    audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
+    audit_phase_c_status: implementation-in-review
+    oracle_validation: manual-only
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
     status: implemented
@@ -488,9 +578,12 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-test-plus-CDC-architecture-note
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072]
+    audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
+    audit_phase_c_status: implementation-in-review
+    oracle_validation: manual-only
     audit_phase_b_chapter: database/sql-labs/docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md
-    audit_phase_b_status: implementation-in-review
+    audit_phase_b_status: implemented
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
     status: implemented

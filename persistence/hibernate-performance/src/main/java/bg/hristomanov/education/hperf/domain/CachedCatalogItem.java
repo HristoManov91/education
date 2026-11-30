@@ -10,6 +10,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.annotations.NaturalId;
+import org.hibernate.annotations.NaturalIdCache;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -19,11 +21,13 @@ import java.util.Objects;
 @Table(name = "vm19_catalog_items")
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "vm19-catalog")
+@NaturalIdCache(region = "vm19-catalog-natural-id")
 public class CachedCatalogItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NaturalId
     @Column(nullable = false, unique = true, length = 80)
     private String sku;
 

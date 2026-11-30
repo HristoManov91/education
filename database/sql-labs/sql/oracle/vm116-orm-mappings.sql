@@ -1,0 +1,170 @@
+-- VM-10/14/19/22/27, Oracle Database 19c, SQL*Plus/SQLcl.
+-- MANUAL ONLY: not executed against Oracle. Fresh disposable schema.
+-- DDL commits implicitly. Do not execute inside an application transaction.
+SET SERVEROUTPUT ON
+SET AUTOCOMMIT OFF
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+
+-- Shared PK/FK: independent parent, maximum one settings child.
+CREATE TABLE vm116_orm_account(id NUMBER(19) PRIMARY KEY);
+CREATE TABLE vm116_orm_settings(account_id NUMBER(19) PRIMARY KEY
+    REFERENCES vm116_orm_account(id), language_code VARCHAR2(10 CHAR) NOT NULL);
+INSERT INTO vm116_orm_account VALUES(101);
+INSERT INTO vm116_orm_account VALUES(102);
+INSERT INTO vm116_orm_settings VALUES(101,'bg');
+COMMIT;
+DECLARE n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM vm116_orm_account a
+    LEFT JOIN vm116_orm_settings s ON s.account_id=a.id WHERE s.account_id IS NULL;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20401,'Expected one parent without child'); END IF;
+  BEGIN
+    INSERT INTO vm116_orm_settings VALUES(101,'en');
+    RAISE_APPLICATION_ERROR(-20402,'Expected duplicate child rejection');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO vm116_orm_settings VALUES(999,'en');
+    RAISE_APPLICATION_ERROR(-20403,'Expected missing parent rejection');
+  EXCEPTION WHEN OTHERS THEN IF SQLCODE<>-2291 THEN RAISE; END IF;
+  END;
+END;
+/
+ROLLBACK;
+
+CREATE TABLE vm116_orm_team(id NUMBER(19) PRIMARY KEY);
+CREATE TABLE vm116_orm_member(id NUMBER(19) PRIMARY KEY);
+CREATE TABLE vm116_orm_membership(
+    team_id NUMBER(19) REFERENCES vm116_orm_team(id),
+    member_id NUMBER(19) REFERENCES vm116_orm_member(id),
+    role_name VARCHAR2(20 CHAR) NOT NULL,
+    PRIMARY KEY(team_id,member_id));
+INSERT INTO vm116_orm_team VALUES(201);
+INSERT INTO vm116_orm_member VALUES(202);
+INSERT INTO vm116_orm_membership VALUES(201,202,'viewer');
+UPDATE vm116_orm_membership SET role_name='editor' WHERE team_id=201 AND member_id=202;
+COMMIT;
+BEGIN
+  BEGIN
+    INSERT INTO vm116_orm_membership VALUES(201,202,'other');
+    RAISE_APPLICATION_ERROR(-20404,'Expected duplicate pair rejection');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+END;
+/
+DELETE FROM vm116_orm_membership WHERE team_id=201 AND member_id=202;
+COMMIT;
+DECLARE n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM vm116_orm_team t CROSS JOIN vm116_orm_member m
+  WHERE t.id=201 AND m.id=202;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20405,'Link deletion must not delete parents'); END IF;
+END;
+/
+
+-- Business key constraint: NOT NULL and UNIQUE remain separate from any ORM cache.
+CREATE TABLE vm116_orm_catalog(id NUMBER(19) PRIMARY KEY,
+  sku VARCHAR2(80 CHAR) NOT NULL UNIQUE);
+INSERT INTO vm116_orm_catalog VALUES(1,'SKU-1');
+COMMIT;
+BEGIN
+  BEGIN
+    INSERT INTO vm116_orm_catalog VALUES(2,'SKU-1');
+    RAISE_APPLICATION_ERROR(-20406,'Expected duplicate business key rejection');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO vm116_orm_catalog VALUES(3,'');
+    RAISE_APPLICATION_ERROR(-20407,'Expected empty string / NOT NULL rejection');
+  EXCEPTION WHEN OTHERS THEN IF SQLCODE<>-1400 THEN RAISE; END IF;
+  END;
+END;
+/
+ROLLBACK;
+
+-- Explicit DML only: illustrates the version contract, not Hibernate SQL generation.
+CREATE TABLE vm116_orm_profile(id NUMBER(19) PRIMARY KEY, title VARCHAR2(100 CHAR) NOT NULL,
+  large_payload VARCHAR2(2000 CHAR) NOT NULL, version_no NUMBER(19) NOT NULL);
+INSERT INTO vm116_orm_profile VALUES(301,'old','untouched payload',0);
+COMMIT;
+DECLARE p VARCHAR2(2000); v NUMBER;
+BEGIN
+  UPDATE vm116_orm_profile SET title='winner',version_no=version_no+1
+  WHERE id=301 AND version_no=0;
+  IF SQL%ROWCOUNT<>1 THEN RAISE_APPLICATION_ERROR(-20408,'Expected first update'); END IF;
+  UPDATE vm116_orm_profile SET title='stale',version_no=version_no+1
+  WHERE id=301 AND version_no=0;
+  IF SQL%ROWCOUNT<>0 THEN RAISE_APPLICATION_ERROR(-20409,'Stale update changed row'); END IF;
+  SELECT large_payload,version_no INTO p,v FROM vm116_orm_profile WHERE id=301;
+  IF p<>'untouched payload' OR v<>1 THEN
+    RAISE_APPLICATION_ERROR(-20410,'Unexpected persisted state'); END IF;
+END;
+/
+COMMIT;
+
+-- Soft delete with unconditional UNIQUE: cannot reuse a retired code.
+CREATE TABLE vm116_orm_asset(id NUMBER(19) PRIMARY KEY,
+  asset_code VARCHAR2(80 CHAR) NOT NULL UNIQUE,
+  deleted_flag NUMBER(1) DEFAULT 0 NOT NULL CHECK(deleted_flag IN (0,1)));
+INSERT INTO vm116_orm_asset(id,asset_code) VALUES(401,'ASSET-401');
+UPDATE vm116_orm_asset SET deleted_flag=1 WHERE id=401 AND deleted_flag=0;
+COMMIT;
+DECLARE n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM vm116_orm_asset WHERE id=401;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20411,'Expected physical row'); END IF;
+  SELECT COUNT(*) INTO n FROM vm116_orm_asset WHERE id=401 AND deleted_flag=0;
+  IF n<>0 THEN RAISE_APPLICATION_ERROR(-20412,'Expected inactive row'); END IF;
+  BEGIN
+    INSERT INTO vm116_orm_asset(id,asset_code) VALUES(402,'ASSET-401');
+    RAISE_APPLICATION_ERROR(-20413,'Unconditional UNIQUE must reject reuse');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+END;
+/
+ROLLBACK;
+
+-- Separate alternative schema if domain explicitly allows active-only uniqueness.
+CREATE TABLE vm116_orm_active_asset(id NUMBER(19) PRIMARY KEY,
+  asset_code VARCHAR2(80 CHAR) NOT NULL,
+  deleted_flag NUMBER(1) DEFAULT 0 NOT NULL CHECK(deleted_flag IN (0,1)));
+CREATE UNIQUE INDEX vm116_orm_live_code ON vm116_orm_active_asset(
+  CASE WHEN deleted_flag=0 THEN asset_code ELSE NULL END);
+INSERT INTO vm116_orm_active_asset VALUES(1,'REUSE',1);
+INSERT INTO vm116_orm_active_asset VALUES(2,'REUSE',0);
+COMMIT;
+BEGIN
+  BEGIN
+    INSERT INTO vm116_orm_active_asset VALUES(3,'REUSE',0);
+    RAISE_APPLICATION_ERROR(-20414,'Expected duplicate active code rejection');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+  BEGIN
+    UPDATE vm116_orm_active_asset SET deleted_flag=0 WHERE id=1;
+    RAISE_APPLICATION_ERROR(-20415,'Expected conflicting restore rejection');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+END;
+/
+ROLLBACK;
+
+-- Database default, arithmetic and view; ORM hydration is NOT tested here.
+CREATE TABLE vm116_orm_price_line(id NUMBER(19) PRIMARY KEY, quantity NUMBER(10) NOT NULL,
+  unit_price NUMBER(12,2) NOT NULL, db_state VARCHAR2(20 CHAR) DEFAULT 'NEW' NOT NULL);
+CREATE VIEW vm116_orm_line_view AS SELECT id,quantity*unit_price AS total
+  FROM vm116_orm_price_line;
+INSERT INTO vm116_orm_price_line(id,quantity,unit_price) VALUES(501,2,3.00);
+COMMIT;
+DECLARE t NUMBER; s VARCHAR2(20);
+BEGIN
+  SELECT quantity*unit_price,db_state INTO t,s FROM vm116_orm_price_line WHERE id=501;
+  IF t<>6 OR s<>'NEW' THEN RAISE_APPLICATION_ERROR(-20416,'Default/arithmetic mismatch'); END IF;
+  UPDATE vm116_orm_price_line SET quantity=4 WHERE id=501;
+  SELECT total INTO t FROM vm116_orm_line_view WHERE id=501;
+  IF t<>12 THEN RAISE_APPLICATION_ERROR(-20417,'View result mismatch'); END IF;
+END;
+/
+ROLLBACK;
+
+PROMPT Manual assertions completed if no SQL error. Record Oracle version and output.
+-- Leave fixtures for inspection. Dispose of the isolated schema after review.

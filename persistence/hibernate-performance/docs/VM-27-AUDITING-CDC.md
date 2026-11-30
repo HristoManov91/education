@@ -56,3 +56,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 
 
 Продължение: [Transactional DB audit triggers (PG17)](../../../database/sql-labs/docs/VM-27-POSTGRESQL-AUDIT-TRIGGERS.md) — #116, explicit evidence and limitations.
+
+## Практическо надграждане
+
+[Soft delete, uniqueness and lifecycle](VM-27-SOFT-DELETE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.

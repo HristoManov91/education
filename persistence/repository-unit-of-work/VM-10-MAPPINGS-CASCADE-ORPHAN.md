@@ -69,3 +69,7 @@ Order aggregate има списък с order lines. Developer добавя `@One
 - Vlad — [ManyToOne best practices](https://vladmihalcea.com/manytoone-jpa-hibernate/), [Hibernate collections optimistic locking](https://vladmihalcea.com/hibernate-collections-optimistic-locking/).
 - [Hibernate ORM 7.1 Associations and orphan removal](https://docs.hibernate.org/orm/7.1/userguide/html_single/#associations).
 - [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/).
+
+## Практическо надграждане
+
+[Identity, @MapsId and association entities](../hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.

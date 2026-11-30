@@ -68,3 +68,7 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 - [PostgreSQL 17 datetime](https://www.postgresql.org/docs/17/datatype-datetime.html)
 
 `mvn -pl persistence/hibernate-performance -Ppostgres-integration verify`
+
+## Практическо надграждане
+
+[Formula, generated values and immutable read models](VM-22-CALCULATED-AND-READ-MODELS.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.

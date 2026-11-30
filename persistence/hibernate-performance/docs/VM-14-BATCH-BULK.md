@@ -89,3 +89,7 @@ PerfOrder fresh = em.find(PerfOrder.class, id); // total = 990
 
 
 Продължение: [pgJDBC batch rewriting and server evidence](../../../database/sql-labs/docs/VM-14-JDBC-BATCH-REWRITE.md) — #116, explicit evidence and limitations.
+
+## Практическо надграждане
+
+[Static/dynamic UPDATE and version-based correctness](VM-14-DYNAMIC-UPDATE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.

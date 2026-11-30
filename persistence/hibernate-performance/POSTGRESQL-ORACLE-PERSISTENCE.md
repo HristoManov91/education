@@ -133,3 +133,7 @@ Close both ResultSet and producing statement; don't return cursor beyond connect
 ## Practice / evidence
 
 Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle manual routine and IDs](../../database/sql-labs/sql/oracle/vm116-persistence.sql), [types/constraints script](../../database/sql-labs/sql/oracle/vm116-sql-fundamentals.sql), [advanced Oracle SQL](../../database/sql-labs/sql/oracle/vm116-advanced-sql.sql). For Java examples use a real Oracle 19c sandbox and compatible driver; examples are not compiled against Oracle in this change. Capture generated SQL, bind types, rows, driver counts, query plan, and transaction outcome. No new claimed performance numbers or Oracle CI.
+
+## Advanced mappings — direct topic comparisons
+
+[Identity/association keys](docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md), [dynamic update and version](docs/VM-14-DYNAMIC-UPDATE.md), [natural ID cache](docs/VM-19-NATURAL-ID-CACHE.md), [soft delete and partial/function-based uniqueness](docs/VM-27-SOFT-DELETE.md), [generated properties and read models](docs/VM-22-CALCULATED-AND-READ-MODELS.md). Shared ORM semantics do not remove DB-specific schema/driver/transaction requirements. [Oracle 19c manual SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) demonstrates schema/DML only; H2/PG tests do not establish Oracle ORM behavior.

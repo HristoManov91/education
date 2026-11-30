@@ -96,3 +96,7 @@ For all remaining database-dependent VM lessons compare PostgreSQL 17 vs Oracle 
 ## Cross-engine navigation and acceptance rule
 
 [DB topic index](../../../database/README.md) links each concept to its canonical lesson and detailed Oracle/PG comparison. VM-01–31 have in-topic summaries. Future extensions must add/update the local summary and relevant guide or index when material DB-specific semantics change. Oracle manual-only remains separate from automated PostgreSQL/H2 evidence.
+
+## Phase C (#116) — advanced ORM mapping block
+
+Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identity/shared key/association entity](../../../persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md), [dynamic update](../../../persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md), [natural ID cache](../../../persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md), [calculated and read models](../../../persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md), [soft delete](../../../persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md). Existing module, 8 shared H2/PG17 contracts + cache test; Oracle manual. [Audit and limits](AUDIT-116.md).
