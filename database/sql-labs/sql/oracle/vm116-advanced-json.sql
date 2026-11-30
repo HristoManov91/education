@@ -80,20 +80,21 @@ CREATE TABLE vm116_json_evolution(id NUMBER(10) PRIMARY KEY,
 INSERT INTO vm116_json_evolution VALUES(1,'{"schemaVersion":1,"source":"WEB","extension":{"x":5}}');
 INSERT INTO vm116_json_evolution VALUES(2,'{"schemaVersion":2,"channel":"MOBILE","extension":{"x":6}}');
 COMMIT;
-DECLARE n NUMBER;
- PROCEDURE backfill IS
+DECLARE n NUMBER; changed NUMBER;
+ PROCEDURE backfill(affected OUT NUMBER) IS
  BEGIN
   UPDATE vm116_json_evolution SET payload=JSON_MERGEPATCH(payload,
     JSON_OBJECT('schemaVersion' VALUE 2,'channel' VALUE JSON_VALUE(payload,'$.source'),'source' VALUE NULL NULL ON NULL)
     RETURNING CLOB ERROR ON ERROR)
    WHERE JSON_VALUE(payload,'$.schemaVersion' RETURNING NUMBER)=1
      AND JSON_VALUE(payload,'$.source') IS NOT NULL AND NOT JSON_EXISTS(payload,'$.channel');
+  affected:=SQL%ROWCOUNT;
  END;
 BEGIN
- backfill;
- IF SQL%ROWCOUNT<>1 THEN RAISE_APPLICATION_ERROR(-20913,'Backfill first run'); END IF;
- backfill;
- IF SQL%ROWCOUNT<>0 THEN RAISE_APPLICATION_ERROR(-20914,'Backfill idempotency'); END IF;
+ backfill(changed);
+ IF changed<>1 THEN RAISE_APPLICATION_ERROR(-20913,'Backfill first run'); END IF;
+ backfill(changed);
+ IF changed<>0 THEN RAISE_APPLICATION_ERROR(-20914,'Backfill idempotency'); END IF;
  SELECT COUNT(*) INTO n FROM vm116_json_evolution WHERE id=1
  AND JSON_VALUE(payload,'$.schemaVersion' RETURNING NUMBER)=2
  AND JSON_VALUE(payload,'$.channel')='WEB'
