@@ -152,3 +152,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Retrospective Oracle / PostgreSQL coverage (#116)
 
 [Индекс по DB теми](../../../database/README.md) is a navigation layer independent of Vlad's author catalogue. VM-01–31 now have a short in-topic database comparison and direct links to detailed [transactions](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md), [SQL](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md), [advanced SQL](../../../database/sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [ORM/JDBC](../../../persistence/hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md) and [distributed persistence](../../../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md). Oracle manual scripts and two-session exercises supplement existing PG evidence; they have not run against Oracle. No new VM IDs or claim of personally learned material. The article audit continues separately.
+
+## Phase C — advanced ORM mappings
+
+[Five mapping extensions and executable evidence](../../../persistence/hibernate-performance/README.md) (VM-10/14/19/22/27); 11 additional original sources (75 total), 31 VM IDs, Oracle comparison and manual script. See [audit](AUDIT-116.md). Phase A/B merged; this block in review. Remaining SQL/Hibernate/Spring source-level audit is open.

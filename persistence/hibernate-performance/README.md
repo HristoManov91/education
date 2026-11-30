@@ -103,3 +103,17 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 - [Vlad Mihalcea — Hibernate articles](https://vladmihalcea.com/tutorials/hibernate/), [book topic index](https://vladmihalcea.com/books/high-performance-java-persistence/).
 - [Hibernate 7.4 ORM User Guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/), [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/).
 - [Spring Data JPA Reference](https://docs.spring.io/spring-data/jpa/reference/).
+
+
+## Advanced ORM mappings — #116 Phase C
+
+| Тема | Урок |
+| --- | --- |
+| equals/hashCode, @MapsId, association entity | [VM-10](docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) |
+| @DynamicUpdate, static SQL, version predicate | [VM-14](docs/VM-14-DYNAMIC-UPDATE.md) |
+| @NaturalId / @NaturalIdCache | [VM-19](docs/VM-19-NATURAL-ID-CACHE.md) |
+| @Formula, @Generated, @Subselect, @Immutable | [VM-22](docs/VM-22-CALCULATED-AND-READ-MODELS.md) |
+| @SoftDelete, uniqueness and lifecycle | [VM-27](docs/VM-27-SOFT-DELETE.md) |
+
+[Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [8 shared contracts](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
+

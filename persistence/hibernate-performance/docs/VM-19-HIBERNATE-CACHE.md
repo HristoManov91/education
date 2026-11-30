@@ -103,3 +103,7 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 - [Hibernate ORM 7.4 User Guide: caching](https://docs.hibernate.org/orm/7.4/userguide/html_single/#caching).
 - [Hibernate introduction: JCache providers](https://docs.hibernate.org/stable/orm/introduction/html_single/).
 - [Caffeine JCache](https://github.com/ben-manes/caffeine).
+
+## Практическо надграждане
+
+[Natural ID resolution and entity cache](VM-19-NATURAL-ID-CACHE.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
