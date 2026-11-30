@@ -155,3 +155,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Practical extension: atomic invariant and error recovery
 
 [VM-06/07](docs/VM-06-07-TRANSACTION-ANOMALIES.md) · [PG17 tests](src/test/java/bg/hristomanov/education/tx/PostgresTransactionAnomaliesIT.java) · [Oracle19c two-session manual exercises](EXERCISES-TRANSACTION-ANOMALIES.md). Explicit business conditional DML, snapshots, ordinary failed statements and savepoint boundaries, timestamp precision. Oracle manual-only.
+
+## Stored routine transaction ownership
+
+[VM-23 routine contracts](../sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#4-transactions-who-owns-commit): PG17 explicit CALL rejects COMMIT, ordinary Oracle19c PL/SQL may commit caller work. PG real tests and Oracle manual negative control. No Oracle runtime evidence.

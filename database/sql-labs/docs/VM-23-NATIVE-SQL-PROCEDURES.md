@@ -60,3 +60,7 @@ JPA Criteria/QueryDSL са удобни за бизнес филтри, но о�
 ## Native constructor mappings and nested DTOs
 
 [Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Практическо надграждане — Stored Procedures, Functions & JDBC
+
+[VM-23 routine contracts](VM-23-STORED-ROUTINES-JDBC.md): PG17 CALL vs functions, Oracle19c package/REF CURSOR/IN OUT, CallableStatement lifetime, transaction ownership, Hibernate flush/refresh and cache checkpoint failure. PG17 runtime tests; Oracle manual-only.

@@ -161,3 +161,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Entity listeners and auditing — #116 Phase J
 
 [VM-27](docs/VM-27-ENTITY-LISTENERS-AUDITING.md) · [Exercises](EXERCISES-AUDIT-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-AUDIT-LIFECYCLE.md) · [Shared test](src/test/java/bg/hristomanov/education/hperf/AuditLifecycleContract.java) · [Spring test](src/test/java/bg/hristomanov/education/hperf/SpringAuditingFieldsTest.java). Six common and one Spring H2 method (13 intended executions); Oracle manual only.
+
+## Phase M — Stored routines and managed state
+
+[VM-23 chapter](../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) · [real PG17 Hibernate tests](src/test/java/bg/hristomanov/education/hperf/PostgresRoutinePersistenceIT.java). Explicit flush before opaque JDBC function, actual ProcedureCall, stale entity/refresh and rollback. Oracle19c manual comparison, no Oracle runtime claim.

@@ -1,6 +1,6 @@
 # SQL tutorial index — coverage inventory (2026-11-30)
 
-Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026-11-30. This is a point-in-time inventory of its **108 distinct article entries** (the UPSERT and prepared-statement articles occur twice in the index, consolidated here). IDs are local stable snapshot IDs, not web URL paths; short topic labels are ours. Existing/new catalogued URLs and evidence are in [catalog.yaml](catalog.yaml). For INDEXED_ONLY rows the link itself has not yet been individually resolved or reviewed; the original index provides navigation. Candidate VM mapping is a triage hypothesis, **not** verified coverage. Do not count INDEXED_ONLY as completed. Links/versions for those rows remain outstanding.
+Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026-11-30. This is a point-in-time inventory of its **116 distinct article entries** (Phase M corrected the earlier incomplete 108-row snapshot) (the UPSERT and prepared-statement articles occur twice in the index, consolidated here). IDs are local stable snapshot IDs, not web URL paths; short topic labels are ours. Existing/new catalogued URLs and evidence are in [catalog.yaml](catalog.yaml). For INDEXED_ONLY rows the link itself has not yet been individually resolved or reviewed; the original index provides navigation. Candidate VM mapping is a triage hypothesis, **not** verified coverage. Do not count INDEXED_ONLY as completed. Links/versions for those rows remain outstanding.
 
 - CATALOGUED: matched to existing canonical URL in catalog (not newly re-read).
 - EXTENDED_PENDING_CI: article inspected, lesson/test extension in this PR.
@@ -64,7 +64,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-052 | JSON/security | MySQL JSON index | 22 | INDEXED_ONLY | — |
 | SQL-053 | JSON/security | SQL injection prevention | 01/17 | INDEXED_ONLY | — |
 | SQL-054 | Transactions | Max DB connections | 26 | INDEXED_ONLY | — |
-| SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED_PENDING_CI | VM-SRC-141 |
+| SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED | VM-SRC-141 |
 | SQL-056 | Transactions | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 |
 | SQL-057 | Transactions | Optimistic vs pessimistic | 07 | EXTENDED | VM-SRC-120 |
 | SQL-058 | Transactions | Deadlock | 07 | PARTIAL_SOURCE | VM-SRC-143 |
@@ -80,22 +80,22 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-068 | Transactions | Dirty read | 06 | PARTIAL_SOURCE | VM-SRC-149 |
 | SQL-069 | Transactions | Nonrepeatable read | 06 | REVIEWED_EXISTING | VM-SRC-150 |
 | SQL-070 | Transactions | Phantom read | 06 | PARTIAL_SOURCE | VM-SRC-151 |
-| SQL-071 | Transactions | Read/write skew | 06 | EXTENDED_PENDING_CI | VM-SRC-056 |
+| SQL-071 | Transactions | Read/write skew | 06 | EXTENDED | VM-SRC-056 |
 | SQL-072 | Transactions | Serializability | 06 | REVIEWED_EXISTING | VM-SRC-152 |
 | SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED | VM-SRC-055 |
 | SQL-074 | Transactions | Pessimistic locks and DML | 07 | REVIEWED_EXISTING | VM-SRC-153 |
-| SQL-075 | Transactions | Logical vs physical clock | 07 | EXTENDED_PENDING_CI | VM-SRC-154 |
+| SQL-075 | Transactions | Logical vs physical clock | 07 | EXTENDED | VM-SRC-154 |
 | SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
 | SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED | VM-SRC-058 |
 | SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | INDEXED_ONLY | — |
 | SQL-079 | Transactions | SQL Server FK locking | 20 | INDEXED_ONLY | — |
-| SQL-080 | Procedures/audit | JPA stored procedure | 23 | INDEXED_ONLY | — |
-| SQL-081 | Procedures/audit | SQL Server jOOQ procedure | 23 | INDEXED_ONLY | — |
-| SQL-082 | Procedures/audit | jOOQ/PG function cache sync | 23 | INDEXED_ONLY | — |
-| SQL-083 | Procedures/audit | Oracle JPA procedure | 23 | INDEXED_ONLY | — |
-| SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | INDEXED_ONLY | — |
-| SQL-085 | Procedures/audit | PG JPA function | 23 | INDEXED_ONLY | — |
-| SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | INDEXED_ONLY | — |
+| SQL-080 | Procedures/audit | JPA stored procedure | 23 | EXTENDED_PENDING_CI | VM-SRC-155 |
+| SQL-081 | Procedures/audit | SQL Server jOOQ procedure | 23 | PARTIAL_SOURCE | VM-SRC-156 |
+| SQL-082 | Procedures/audit | jOOQ/PG function cache sync | 23 | EXTENDED_PENDING_CI | VM-SRC-157 |
+| SQL-083 | Procedures/audit | Oracle JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-158 |
+| SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-159 |
+| SQL-085 | Procedures/audit | PG JPA function | 23 | EXTENDED_PENDING_CI | VM-SRC-160 |
+| SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-161 |
 | SQL-087 | Procedures/audit | CDC introduction | 27 | INDEXED_ONLY | — |
 | SQL-088 | Procedures/audit | PG audit triggers | 27 | PARTIAL_SOURCE | VM-SRC-060 |
 | SQL-089 | Procedures/audit | MySQL audit triggers | 27 | INDEXED_ONLY | — |
@@ -118,6 +118,14 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | INDEXED_ONLY | — |
 | SQL-107 | Distributed SQL | Yugabyte distributed audit log | system-design/27 | INDEXED_ONLY | — |
 | SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
+| SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | INDEXED_ONLY | — |
+| SQL-110 | Distributed SQL | Spring Data Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
+| SQL-111 | Testing | Data access testing | 21 | INDEXED_ONLY | — |
+| SQL-112 | Testing | Testcontainers database integration | 21 | INDEXED_ONLY | — |
+| SQL-113 | Testing | Faster DB integration tests | 21 | INDEXED_ONLY | — |
+| SQL-114 | Testing | Docker tmpfs integration tests | 21 | INDEXED_ONLY | — |
+| SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | INDEXED_ONLY | — |
+| SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | INDEXED_ONLY | — |
 
 **Next:** resolve canonical URLs and publication/version for remaining entries; compare with chapter, tests and actual evidence; mark covered/extended/new/outdated/out-of-scope only after review. Separate other DB vendor material, paid/promotional and architecture-only articles; do not assume all vendor-specific topics need executable PostgreSQL analogues. Hibernate and Spring index inventories are separate.
 
@@ -143,3 +151,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase L reconciliation (2026-11-30)
 
 #136 merged after three successful CI workflows (SQL-032/034 -> EXTENDED). Reviewed 11 new accessible article sections and re-reviewed VM-SRC-056; 3 rate-limited articles retained as PARTIAL_SOURCE, not declared read. Historical article details adapted with PG17/Oracle19c official docs. New [VM-06/07 extension](../../../database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) with PG runtime CI pending; Oracle manual-only. Counts (108 rows): REVIEWED_EXISTING=14; INDEXED_ONLY=55; PARTIAL_SOURCE=8; EXTENDED=14; CATALOGUED=11; REVIEWED_NOTE=3; EXTENDED_PENDING_CI=3. Remaining articles unresolved.
+
+## Phase M reconciliation and index completeness correction (2026-11-30)
+
+#137 merged after three green workflows (SQL-055/071/075 -> EXTENDED). Reopened the original public SQL index: the visible article links numbered 4–119 contain 116 distinct entries (repeated UPSERT and prepared-statement links consolidated). Previous 108-row snapshot omitted two distributed Spring entries and the Testing and Import/Export sections; added SQL-109–116 as INDEXED_ONLY, not reviewed. Six routine articles' selected sections inspected, one SQL Server jOOQ article returned 429 (SQL-081 partial). Oracle, SQL Server and MySQL notes are not runtime evidence; SQL Server/MySQL vendor specifics not ported. [VM-23 extension](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md). Counts (116 rows): REVIEWED_EXISTING=14; INDEXED_ONLY=56; PARTIAL_SOURCE=9; EXTENDED=17; CATALOGUED=11; REVIEWED_NOTE=6; EXTENDED_PENDING_CI=3. Earlier snapshot counts historical. Full canonical URL reconciliation and Hibernate inventory still open.

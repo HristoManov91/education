@@ -161,3 +161,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## Audit lifecycle extension
 
 [Entity listeners, audit metadata and revision history](docs/VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.
+
+## Detailed stored routine contracts (VM-23)
+
+[PG17 ↔ Oracle19c](../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) expands IN/OUT/INOUT, scalar/table and cursor calls, Oracle package state, explicit caller transaction, JDBC close, ProcedureCall and refresh/clear. Oracle manual-only; PG executable tests.
