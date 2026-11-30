@@ -169,3 +169,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## JDBC caching: actual driver contracts
 
 [VM-05/18/21/26](../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) compares pgJDBC named preparation, Oracle implicit/explicit statement cache, OPEN_CURSORS, typed binds, DDL invalidation and Hikari physical sessions. PG17 tests and Oracle manual Java/SQL only.
+
+## Advanced pagination and correct counts
+
+[VM-13](../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) — PG17 LIMIT and lexicographic row comparison vs Oracle19c FETCH FIRST/legacy ROWNUM and explicit predicates, mixed/null ordering, correct parent/group count, actual PG execution plans and snapshot contracts. Oracle manual-only.

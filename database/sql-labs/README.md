@@ -154,3 +154,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase M — Stored routines (VM-23)
 
 [PG17 / Oracle19c routine and JDBC/JPA comparison](docs/VM-23-STORED-ROUTINES-JDBC.md) · [7 PG17 JDBC contracts](src/test/java/bg/hristomanov/education/sql/PostgresStoredRoutinesIT.java) · [2 PG17 ORM contracts](../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresRoutinePersistenceIT.java) · [Oracle19c package and manual assertions](sql/oracle/vm116-stored-routines.sql) · [Exercises](EXERCISES-STORED-ROUTINES.md) · [NotebookLM](NOTEBOOKLM-STORED-ROUTINES.md). No new dependencies, no Oracle runtime or jOOQ integration claim.
+
+## Phase O — Advanced pagination and correct counts
+
+[VM-03/04/13/17](docs/VM-13-ADVANCED-PAGINATION.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresPaginationIT.java) · [Oracle19c manual lab](sql/oracle/vm116-advanced-pagination.sql) · [Exercises](EXERCISES-ADVANCED-PAGINATION.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-PAGINATION.md). Top-N/ties, composite seek, nullable and mixed sort, backwards traversal, concurrent insert/delete/mutable keys, deep OFFSET actual row-source evidence, parent/group counts and statement vs transaction snapshots. No Oracle execution or benchmark.

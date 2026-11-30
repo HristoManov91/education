@@ -163,3 +163,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Driver statement cache and physical session resources
 
 [VM-18](docs/VM-18-JDBC-STATEMENT-CACHING.md) — per-physical pgJDBC and Oracle JDBC caching, server plan/cursor distinctions, typed binds, compatible DDL and connection budgets. PG17 tests, Oracle19c manual-only.
+
+## Pagination under concurrent writes and consistent report counts
+
+[Advanced pagination](../sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) demonstrates real PG17 insert/delete offset drift, mutable-key seek limitations, and content/count mismatch at READ COMMITTED vs stable REPEATABLE READ; Oracle19c READ ONLY / SERIALIZABLE comparison and manual two-session schedules.

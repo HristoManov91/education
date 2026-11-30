@@ -85,3 +85,16 @@ Long total = queryFactory.select(PAYMENT.id.count())
 ## Beyond dynamic predicates: advanced JPQL/HQL
 
 [Практическо надграждане](../hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## Phase O — Typed QueryDSL seek pagination (without COUNT)
+
+For the same mixed sort createdAt DESC, id ASC, [PaymentQuerydslRepository.seek](src/main/java/bg/hristomanov/education/specification/repository/PaymentQuerydslRepository.java) reuses the existing business predicate and appends the exclusive boundary:
+
+~~~java
+predicate.and(PAYMENT.createdAt.lt(after.createdAt())
+        .or(PAYMENT.createdAt.eq(after.createdAt()).and(PAYMENT.id.gt(after.id()))));
+~~~
+
+First request uses null boundary. The query limits to size+1; display only size, form next cursor from last **returned** row. [PaymentCursor](src/main/java/bg/hristomanov/education/specification/search/PaymentCursor.java) stores non-null timestamp and positive ID; [PaymentSeekPage](src/main/java/bg/hristomanov/education/specification/search/PaymentSeekPage.java) carries bounded content and optional next cursor. No arbitrary page number, OFFSET or COUNT in this path. [PaymentSearchService](src/main/java/bg/hristomanov/education/specification/service/PaymentSearchService.java) exposes it under the existing read-only transaction boundary. Keep identical business filters on each request. Internal typed data, not a public signed-token codec; enforce tenant/filter/sort scope and authorization separately before accepting external cursors. Use DTO projection in read-only APIs as appropriate; this teaching repository retains its existing entity return type.
+
+[Two new Spring/H2 tests](src/test/java/bg/hristomanov/education/specification/PaymentSearchServiceTest.java) check tied timestamp across pages, filter preservation, one prepared statement per request, no lookahead skip, exact-size/empty pages and invalid bounds. Real PG17 SQL tests in [VM-13 advanced pagination](../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) cover execution plans and cross-session anomalies; not a claim that H2 proves PG/Oracle generated SQL. Oracle19c manual-only. No new dependency. Keyset does not provide a fixed snapshot across requests or support cheap arbitrary page jumps.

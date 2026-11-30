@@ -40,3 +40,7 @@ Same logical lexicographic seek and unique tie-breaker. PG LIMIT/FETCH FIRST vs 
 [Shared test](../src/test/java/bg/hristomanov/education/hperf/SpringPersistenceAuditContract.java) 7 rows across duplicate createdAt groups (IDs 7,6,5,4,3,2,1) with limit 3; WindowIterator visits exact order, no duplicates, three bounded SELECT statements, no count and no offset in second SQL. This proves fixture behavior on H2/PG17, not concurrent snapshot or deep-page speed. Exercise: same sort timestamp for all rows, add different category, compare generated SQL, design change/insert policy and index. No new dependency.
 
 Sources: [Vlad WindowIterator (2024-09-26)](https://vladmihalcea.com/spring-data-windowiterator/), [Spring Data scrolling](https://docs.spring.io/spring-data/commons/reference/repositories/scrolling.html), [JPA query methods](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html), [Oracle19c SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html).
+
+## Beyond non-null forward scrolling
+
+[Advanced pagination](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) adds custom SQL nullable/mixed sort and backwards navigation (not a WindowIterator nullable-key guarantee), demonstrates concurrent changes and count snapshot behavior, and links a typed QueryDSL alternative. PG17 runtime, Oracle19c manual-only.

@@ -111,3 +111,7 @@ LIMIT 10;
 ### Практическа Oracle диагностика (VM-04/18/21)
 
 [Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.
+
+## Deep OFFSET vs composite keyset
+
+[VM-13 advanced pagination](VM-13-ADVANCED-PAGINATION.md) adds an actual PG17 10,000-row ordered dataset, equivalent deep OFFSET and seek results, JSON Limit child row counts, mixed/null ordering, and Oracle19c composite index / DBMS_XPLAN manual guidance. Row counts are not physical IO or latency claims.
