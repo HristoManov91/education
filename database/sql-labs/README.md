@@ -150,3 +150,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase K — Oracle execution diagnostics (VM-04/18/21)
 
 [Oracle/PG actual plans, child cursors, skew, waits and statistics](docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) · [Oracle19c manual lab](sql/oracle/vm116-execution-diagnostics.sql) · [PG17 manual companion](sql/postgresql/vm116-execution-diagnostics.sql) · [3 PG17 integration tests](src/test/java/bg/hristomanov/education/sql/PostgresExecutionDiagnosticsIT.java) · [Exercises](EXERCISES-ORACLE-DIAGNOSTICS.md) · [NotebookLM](NOTEBOOKLM-ORACLE-DIAGNOSTICS.md). No Oracle runtime claim; PG assertions check result/cardinality/loops, not fixed optimizer operator or performance.
+
+## Phase M — Stored routines (VM-23)
+
+[PG17 / Oracle19c routine and JDBC/JPA comparison](docs/VM-23-STORED-ROUTINES-JDBC.md) · [7 PG17 JDBC contracts](src/test/java/bg/hristomanov/education/sql/PostgresStoredRoutinesIT.java) · [2 PG17 ORM contracts](../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresRoutinePersistenceIT.java) · [Oracle19c package and manual assertions](sql/oracle/vm116-stored-routines.sql) · [Exercises](EXERCISES-STORED-ROUTINES.md) · [NotebookLM](NOTEBOOKLM-STORED-ROUTINES.md). No new dependencies, no Oracle runtime or jOOQ integration claim.

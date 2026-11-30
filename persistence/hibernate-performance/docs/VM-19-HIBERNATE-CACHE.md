@@ -115,3 +115,7 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 ## Tenant boundary and caching
 
 Cache keys трябва да включват tenant и приложимия authorization scope. Новият fixture изключва L2; не правим недоказано твърдение за всички cache configurations. [VM-32 — Multi-tenancy](VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Stored routine and external cache synchronization
+
+[VM-23](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#7-cache-synchronization-via-database-function--useful-idea-not-guaranteed-cdc) distinguishes managed state, external cache writes and timestamp checkpoint late-commit gaps. PG17 negative control; Oracle19c logical comparison, not CDC runtime evidence.

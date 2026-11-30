@@ -64,3 +64,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 ## Audit lifecycle extension
 
 [Entity listeners, audit metadata and revision history](VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.
+
+## Routine-based checkpoint versus committed change stream
+
+[VM-23 extension](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#7-cache-synchronization-via-database-function--useful-idea-not-guaranteed-cdc) demonstrates why a timestamp watermark alone can miss late commits, and why database rollback cannot undo external cache writes. PG17 test; Oracle redo/SCN differs from WAL; no CDC infrastructure executed.

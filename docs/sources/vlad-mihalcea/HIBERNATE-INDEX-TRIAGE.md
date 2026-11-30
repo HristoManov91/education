@@ -39,3 +39,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase K/L — Oracle diagnostics and transaction semantics
 
 #136 merged; Phase L [VM-06/07](../../../database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) cross-links historical lost-update/long-conversation and timestamp-version articles to current Hibernate/JDBC contracts. Source coverage remains topic-level, not a complete Hibernate article inventory.
+
+## Phase M — routine API and JDBC ownership
+
+[VM-23](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md) integrates current Hibernate 7.4 ProcedureCall AutoCloseable and explicit flush/refresh with real PG17 contracts; Oracle examples manual-only. Historical articles reviewed, no claim of full Hibernate inventory.
