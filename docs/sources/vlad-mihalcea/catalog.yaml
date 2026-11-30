@@ -1094,13 +1094,42 @@ references:
     evidence: reviewed-attribution-concept-no-hypersistence-utils-runtime
     modules: [VM-21]
 
+  - id: VM-SRC-169
+    title: "Pagination best practices"
+    url: https://vladmihalcea.com/pagination-best-practices/
+    published: '2019-08-01'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-bounded-ux-and-filtering-no-author-benchmark-reproduced
+    modules: [VM-13, VM-17]
+  - id: VM-SRC-170
+    title: "How to limit the SQL query result set to Top-N rows only"
+    url: https://vladmihalcea.com/sql-query-limit-top-n-rows/
+    published: '2019-08-13'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-pg17-top-n-and-oracle-manual
+    modules: [VM-03, VM-04, VM-13]
+  - id: VM-SRC-171
+    title: "SQL Seek Method or Keyset Pagination"
+    url: https://vladmihalcea.com/sql-seek-keyset-pagination/
+    published: '2021-07-21'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-pg17-actual-row-source-and-correctness-contracts
+    modules: [VM-04, VM-13, VM-17]
+  - id: VM-SRC-172
+    title: "Keyset Pagination with Spring"
+    url: https://vladmihalcea.com/keyset-pagination-spring/
+    published: '2021-12-30'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-querydsl-and-existing-windowiterator-adaptation-not-blaze-keyset-runtime
+    modules: [VM-13, VM-17]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
     status: implemented
     sources: [VM-SRC-025, VM-SRC-105, VM-SRC-108, VM-SRC-164]
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
 
   - id: VM-02
@@ -1110,20 +1139,27 @@ implementations:
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109, VM-SRC-131]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109, VM-SRC-131, VM-SRC-170]
     audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
     extension_status: implemented
+    audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
+    audit_phase_o_status: implementation-in-review
+    audit_phase_o_oracle_validation: manual-only
+
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
     status: implemented
-    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043, VM-SRC-140]
+    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043, VM-SRC-140, VM-SRC-170, VM-SRC-171]
     extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
     audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
+    audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
+    audit_phase_o_status: implementation-in-review
+    audit_phase_o_oracle_validation: manual-only
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
@@ -1132,7 +1168,7 @@ implementations:
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
     audit_phase_e_status: implemented
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
 
   - id: VM-06
@@ -1195,11 +1231,15 @@ implementations:
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
     audit_phase_e_status: implemented
+    audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
+    audit_phase_o_status: implementation-in-review
+    audit_phase_o_oracle_validation: manual-only
+
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
@@ -1220,14 +1260,17 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
     audit_phase_d_status: implemented
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
+    audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
+    audit_phase_o_status: implementation-in-review
+    audit_phase_o_oracle_validation: manual-only
 
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
@@ -1246,7 +1289,7 @@ implementations:
     audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
 
   - id: VM-21
@@ -1262,7 +1305,7 @@ implementations:
     audit_phase_k_status: implemented
     audit_phase_k_oracle_validation: manual-only
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
 
   - id: VM-26
@@ -1274,7 +1317,7 @@ implementations:
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
-    audit_phase_n_status: implementation-in-review
+    audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
 
   - id: VM-20

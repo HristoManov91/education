@@ -11,7 +11,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | Local ID | Group | Topic | Candidate VM | Status | Source ID |
 | --- | --- | --- | --- | --- | --- |
 | SQL-001 | Basics | SQL operation order | 01 | REVIEWED_EXISTING | VM-SRC-105 |
-| SQL-002 | Basics | SQL and prepared statement execution | 18 | EXTENDED_PENDING_CI | VM-SRC-162 |
+| SQL-002 | Basics | SQL and prepared statement execution | 18 | EXTENDED | VM-SRC-162 |
 | SQL-003 | Basics | Single-primary replication | 26 | PARTIAL_SOURCE | VM-SRC-064 |
 | SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | INDEXED_ONLY | — |
 | SQL-005 | Modeling | Table relationships | 02 | REVIEWED_EXISTING | VM-SRC-106 |
@@ -54,15 +54,15 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
 | SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | INDEXED_ONLY | — |
 | SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | INDEXED_ONLY | — |
-| SQL-045 | Batching/fetching | Pagination practices | 13 | INDEXED_ONLY | — |
-| SQL-046 | Batching/fetching | Top-N | 13 | INDEXED_ONLY | — |
-| SQL-047 | Batching/fetching | Seek pagination | 13 | INDEXED_ONLY | — |
+| SQL-045 | Batching/fetching | Pagination practices | 13 | REVIEWED_NOTE | VM-SRC-169 |
+| SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED_PENDING_CI | VM-SRC-170 |
+| SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED_PENDING_CI | VM-SRC-171 |
 | SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | INDEXED_ONLY | — |
 | SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | INDEXED_ONLY | — |
 | SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | INDEXED_ONLY | — |
 | SQL-051 | JSON/security | PG JSON property | 22 | INDEXED_ONLY | — |
 | SQL-052 | JSON/security | MySQL JSON index | 22 | INDEXED_ONLY | — |
-| SQL-053 | JSON/security | SQL injection prevention | 01/17 | EXTENDED_PENDING_CI | VM-SRC-164 |
+| SQL-053 | JSON/security | SQL injection prevention | 01/17 | EXTENDED | VM-SRC-164 |
 | SQL-054 | Transactions | Max DB connections | 26 | REVIEWED_NOTE | VM-SRC-165 |
 | SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED | VM-SRC-141 |
 | SQL-056 | Transactions | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 |
@@ -106,7 +106,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-094 | Monitoring/caching/logging | PG tuning settings | 26 | REVIEWED_NOTE | VM-SRC-062 |
 | SQL-095 | Monitoring/caching/logging | MySQL Releem tuning | 26 | INDEXED_ONLY | — |
 | SQL-096 | Monitoring/caching/logging | MySQL Releem query tuning | 21 | INDEXED_ONLY | — |
-| SQL-097 | Monitoring/caching/logging | PG JDBC statement cache | 18 | EXTENDED_PENDING_CI | VM-SRC-163 |
+| SQL-097 | Monitoring/caching/logging | PG JDBC statement cache | 18 | EXTENDED | VM-SRC-163 |
 | SQL-098 | Monitoring/caching/logging | plan_cache_mode | 18 | CATALOGUED | VM-SRC-045 |
 | SQL-099 | Monitoring/caching/logging | MySQL statement cache | 18 | REVIEWED_NOTE | VM-SRC-166 |
 | SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | INDEXED_ONLY | — |
@@ -159,3 +159,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase N reconciliation (2026-11-30)
 
 #138 merged with four green workflows (SQL-080/082/085 now EXTENDED). Reopened public SQL index and read selected sections of six matching articles; current pgJDBC/PG17, Oracle19c and OWASP docs used. SQL logging/max connections/MySQL cache are reviewed notes, not runtime demonstrations of the exact source. [VM-18](../../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) extends existing topics with seven PG17 contracts; CI pending. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED_PENDING_CI=3; PARTIAL_SOURCE=9; INDEXED_ONLY=50; EXTENDED=20; CATALOGUED=11; REVIEWED_NOTE=9. Earlier snapshot counts historical. Full source audit stays open.
+
+## Phase O reconciliation (2026-11-30)
+
+#139 merged with all four green workflows (SQL-002/053/097 now EXTENDED). Reopened public SQL index and read three pagination articles, VM-SRC-169–171. [VM-13 advanced pagination](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) extends existing topics with eight PG17 tests for Top-N/ties, mixed/null keyset, backwards navigation, insert/delete and mutable-key anomalies, real deep-page row-source evidence, parent/group counts and statement/transaction snapshots. Oracle19c manual lab; no latency or runtime Oracle claim. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=23; PARTIAL_SOURCE=9; INDEXED_ONLY=47; CATALOGUED=11; REVIEWED_NOTE=10; EXTENDED_PENDING_CI=2. Earlier snapshot counts historical.

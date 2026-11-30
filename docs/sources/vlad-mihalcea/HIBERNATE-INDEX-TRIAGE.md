@@ -47,3 +47,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase N — driver caching and SQL attribution
 
 [VM-18](../../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) separates Hibernate interpretation cache from driver and DB plan/cursor lifecycle. SQL source attribution article VM-SRC-168 is a reviewed concept; no Hypersistence Utils compatibility or runtime claim. Full Hibernate article inventory remains open.
+
+## Phase O — pagination contracts
+
+[VM-13 advanced pagination](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) links existing Hibernate DTO/collection fetch/WindowIterator labs with new SQL pagination correctness and typed QueryDSL seek. Oracle examples manual-only, actual PG plans not benchmarks. Full Hibernate article inventory unresolved.
