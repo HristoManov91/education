@@ -559,19 +559,125 @@ references:
     evidence: selected-sections-reviewed-existing-testcontainers-evidence
     modules: [VM-21]
 
+  - id: VM-SRC-095
+    title: JDBC and Hibernate UTC timestamps
+    url: https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/
+    published: '2017-03-14'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-jdbc-adapted
+    modules: [VM-22]
+  - id: VM-SRC-096
+    title: JPA AttributeConverter
+    url: https://vladmihalcea.com/jpa-attributeconverter/
+    published: '2020-08-04'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-leap-day-adaptation
+    modules: [VM-22]
+  - id: VM-SRC-097
+    title: OffsetDateTime and TimeZoneColumn
+    url: https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-offset-storage
+    modules: [VM-22]
+  - id: VM-SRC-098
+    title: Oracle TIMESTAMP WITH TIME ZONE and JPA
+    url: https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-manual-oracle
+    modules: [VM-22]
+  - id: VM-SRC-099
+    title: Web application time zones
+    url: https://vladmihalcea.com/time-zones-java-web-application/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-region-policy-extension
+    modules: [VM-22]
+  - id: VM-SRC-100
+    title: Hibernate UUID identifiers
+    url: https://vladmihalcea.com/hibernate-and-uuid-identifiers/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-generator-adapted
+    modules: [VM-11]
+  - id: VM-SRC-101
+    title: UUID primary key and TSID considerations
+    url: https://vladmihalcea.com/uuid-database-primary-key/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-concept-tsid-no-dependency
+    modules: [VM-11]
+  - id: VM-SRC-102
+    title: Compact table columns
+    url: https://vladmihalcea.com/compact-table-columns/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-scalar-width-test-no-table-benchmark
+    modules: [VM-02, VM-11]
+  - id: VM-SRC-103
+    title: Enum custom storage values
+    url: https://vladmihalcea.com/java-enum-custom-values/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: partial-http-429-official-api-primary
+    modules: [VM-22]
+  - id: VM-SRC-104
+    title: JVM or database generated UUID
+    url: https://vladmihalcea.com/uuid-identifier-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: partial-http-429-official-api-primary
+    modules: [VM-11]
+  - id: VM-SRC-105
+    title: Logical SQL operation order
+    url: https://vladmihalcea.com/sql-operation-order/
+    published: '2023-05-17'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept
+    modules: [VM-01]
+  - id: VM-SRC-106
+    title: Relational table relationships
+    url: https://vladmihalcea.com/database-table-relationships/
+    published: '2019-04-23'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept
+    modules: [VM-02, VM-10]
+  - id: VM-SRC-107
+    title: Natural and surrogate keys
+    url: https://vladmihalcea.com/database-primary-key-flavors/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept
+    modules: [VM-02, VM-11]
+  - id: VM-SRC-108
+    title: LEFT JOIN semantics
+    url: https://vladmihalcea.com/sql-left-join/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept
+    modules: [VM-01]
+  - id: VM-SRC-109
+    title: Common table expressions and top-parent ranking
+    url: https://vladmihalcea.com/sql-cte-common-table-expression/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-existing-concept-exact-original-fixture-not-reproduced
+    modules: [VM-03, VM-13]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
     status: implemented
-    sources: [VM-SRC-025]
+    sources: [VM-SRC-025, VM-SRC-105, VM-SRC-108]
   - id: VM-02
     chapter: database/sql-labs/docs/VM-02-RELATIONAL-CONSTRAINTS.md
     status: implemented
-    sources: [VM-SRC-021]
+    sources: [VM-SRC-021, VM-SRC-102, VM-SRC-106, VM-SRC-107]
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109]
     audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
@@ -588,7 +694,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
@@ -616,7 +722,7 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -624,7 +730,9 @@ implementations:
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107]
+    audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md
+    audit_phase_f_status: implementation-in-review
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
@@ -634,9 +742,9 @@ implementations:
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
@@ -653,7 +761,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
@@ -680,7 +788,7 @@ implementations:
     form: architecture-runbook-with-existing-executable-tests
     sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
 
@@ -689,7 +797,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
 
@@ -704,7 +812,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070, VM-SRC-092]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md
-    audit_phase_e_status: implementation-in-review
+    audit_phase_e_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -712,7 +820,9 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103]
+    audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
+    audit_phase_f_status: implementation-in-review
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only

@@ -15,7 +15,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
 | SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | INDEXED_ONLY | — |
 | SP-011 | Repositories | Custom repository fragment | VM-16 | INDEXED_ONLY | — |
-| SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED_PENDING_CI | VM-SRC-089 |
+| SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED | VM-SRC-089 |
 | SP-013 | Repositories | Restricted JpaRepository | VM-16 | INDEXED_ONLY | — |
 | SP-014 | Repositories | findAll anti-pattern | VM-16 | CATALOGUED | VM-SRC-016 |
 | SP-015 | Repositories | findById anti-pattern | VM-16 | CATALOGUED | VM-SRC-017 |
@@ -25,7 +25,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-019 | Persistence context | Cascade unidirectional delete with Spring Data | VM-10 | INDEXED_ONLY | — |
 | SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | INDEXED_ONLY | — |
 | SP-021 | Queries | Derived query methods | VM-16 | INDEXED_ONLY | — |
-| SP-022 | Queries | Exists query | VM-16 | EXTENDED_PENDING_CI | VM-SRC-090 |
+| SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
 | SP-023 | Queries | MultipleBagFetchException | VM-12 | INDEXED_ONLY | — |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
 | SP-025 | Queries | Specification | VM-17 | INDEXED_ONLY | — |
@@ -34,7 +34,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-028 | Queries | Blaze MULTISET | VM-12/13 | INDEXED_ONLY | — |
 | SP-029 | Projection/pagination | DTO projection | VM-13 | INDEXED_ONLY | — |
 | SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
-| SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED_PENDING_CI | VM-SRC-091 |
+| SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | INDEXED_ONLY | — |
 | SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | INDEXED_ONLY | — |
 | SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
@@ -43,22 +43,22 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | INDEXED_ONLY | — |
 | SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
 | SP-039 | Transactions | Transactional annotation | VM-15 | INDEXED_ONLY | — |
-| SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED_PENDING_CI | VM-SRC-086 |
+| SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED | VM-SRC-086 |
 | SP-041 | Transactions | Transaction best practices | VM-15 | INDEXED_ONLY | — |
 | SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | INDEXED_ONLY | — |
 | SP-043 | Transactions | JTA | VM-15 / EC-06 | INDEXED_ONLY | — |
 | SP-044 | Transactions | Isolation levels | VM-06 | INDEXED_ONLY | — |
-| SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED_PENDING_CI | VM-SRC-087 |
+| SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED | VM-SRC-087 |
 | SP-046 | Transactions | Spring Data entity locking | VM-07 | INDEXED_ONLY | — |
-| SP-047 | Caching | Request memoization | VM-19 | EXTENDED_PENDING_CI | VM-SRC-092 |
+| SP-047 | Caching | Request memoization | VM-19 | EXTENDED | VM-SRC-092 |
 | SP-048 | Audit | Spring Data Envers | VM-27 | INDEXED_ONLY | — |
 | SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | CATALOGUED | VM-SRC-046 |
-| SP-050 | Best practices | Web time zones | VM-22 | INDEXED_ONLY | — |
+| SP-050 | Best practices | Web time zones | VM-22 | EXTENDED_PENDING_CI | VM-SRC-099 |
 | SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
 | SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
 | SP-053 | Tuning/scaling | Yugabyte scaling | system-design | INDEXED_ONLY | — |
 | SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | INDEXED_ONLY | — |
-| SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED_PENDING_CI | VM-SRC-088 |
+| SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED | VM-SRC-088 |
 | SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | INDEXED_ONLY | — |
 | SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
 | SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | CATALOGUED | VM-SRC-081 |
@@ -66,8 +66,13 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
 | SP-061 | Tuning/scaling | MySQL Releem | VM-26 | INDEXED_ONLY | — |
 | SP-062 | Testing | Data access testing | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/test-data-access-layer/) |
-| SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED_PENDING_CI | VM-SRC-093 |
+| SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED | VM-SRC-093 |
 | SP-064 | Testing | Tunnel localhost | infrastructure | INDEXED_ONLY | — |
 | SP-065 | Testing | Testcontainers integration | VM-21 / Testcontainers | REVIEWED_EXISTING | VM-SRC-094 |
 
 **Counts:** INDEXED_ONLY=46; PARTIAL_SOURCE=2; EXTENDED_PENDING_CI=8; CATALOGUED=8; REVIEWED_EXISTING=1. Eight extension articles were opened and selected sections read; Testcontainers article inspected and mapped to existing labs. Remaining article-specific dates, canonical URLs, relevance/coverage and obsolete-version checks must be verified before closing #116. Cross-listed SQL/Hibernate sources should share one canonical URL record. Do not copy paid course content or add a new lesson merely because an index has an entry.
+
+
+## Phase F reconciliation (2026-11-30)
+
+EXTENDED = Phase E merged in PR #130 after CI. Web time zone article inspected; historic offset-only approach extended with region/day/DST policy in VM-22. Current status counts: INDEXED_ONLY=45; PARTIAL_SOURCE=2; EXTENDED=8; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. Earlier snapshot counts remain historical. No claim of exhaustive Spring review.

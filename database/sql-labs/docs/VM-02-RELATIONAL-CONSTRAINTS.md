@@ -89,3 +89,7 @@ CONSTRAINT ck_order_total CHECK (total >= 0)
 
 
 Продължение: [VM-07 — foreign key indexes and lock strength](VM-07-FOREIGN-KEY-LOCKING.md) — #116, explicit evidence and limitations.
+
+## Практическо надграждане — key storage
+
+[UUID and compact numeric key decisions](../../../persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md) — reviewed natural/surrogate and compact column sources, PostgreSQL and Oracle storage trade-offs.
