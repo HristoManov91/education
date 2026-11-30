@@ -1,0 +1,3 @@
+# NotebookLM — domain type contracts
+
+Import [temporal/converter chapter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md), [UUID chapter](docs/VM-11-UUID-AND-KEY-STORAGE.md), [exercises](EXERCISES-DOMAIN-TYPES.md), original source links, Java model and test contract. Explain in Bulgarian: real incidents from DST, absolute time vs original offset, zone rules and half-open query ranges; stable enum code vs ordinal/name and constraints; leap-day converter sentinel; distributed UUID vs compact numeric keys and index locality. Separate author historical examples from modern Hibernate and our extensions. Compare PG17/Oracle19c in each applicable concept, with actual evidence vs manual-only expectations. End with practical design questions, no invented performance numbers.

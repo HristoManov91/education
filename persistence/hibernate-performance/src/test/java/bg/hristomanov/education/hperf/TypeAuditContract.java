@@ -89,7 +89,9 @@ abstract class TypeAuditContract {
              var ps = connection.prepareStatement("update type_audit_record set state_code='X' where id=?")) {
             connection.setAutoCommit(false);
             ps.setObject(1,id);
-            assertThatThrownBy(ps::executeUpdate).isInstanceOf(SQLException.class);
+            assertThatThrownBy(ps::executeUpdate).isInstanceOf(SQLException.class)
+                    .satisfies(e -> assertThat(((SQLException)e).getSQLState())
+                            .isIn("23513", "23514")); // H2 / PostgreSQL CHECK violation
             connection.rollback();
         }
         State state = tx(s -> s.find(TimedRecord.class,id).getState());
