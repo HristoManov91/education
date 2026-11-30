@@ -69,3 +69,6 @@ PostgreSQL: detects cycle -> aborts one TX with SQLSTATE 40P01
 - [Vlad: Database job queue with SKIP LOCKED](https://vladmihalcea.com/database-job-queue-skip-locked/).
 - [PostgreSQL 17 explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html).
 - [PostgreSQL 17 serialization/deadlock retries](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html).
+
+
+Продължение: [PostgreSQL advisory locks](../../sql-labs/docs/VM-07-POSTGRESQL-ADVISORY-LOCKS.md) — cooperative, transaction/session scope, real two-connection tests.

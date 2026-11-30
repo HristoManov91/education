@@ -1,0 +1,45 @@
+# Issue #116 — incremental source coverage audit
+
+Date: 2026-11-30. [Issue #116](https://github.com/HristoManov91/education/issues/116). Baseline: 30 planned VM lessons merged and 39 curated sources; not a complete article inventory. We inspect public indexes, then individual articles, map concept to canonical lesson and prove behavior. A link in an index is not evidence that the full article was reviewed.
+
+## Phase A — all three index landing pages, selected SQL article review
+
+Sources: [SQL](https://vladmihalcea.com/tutorials/sql/), [Hibernate](https://vladmihalcea.com/tutorials/hibernate/), [Spring](https://vladmihalcea.com/tutorials/spring/), accessed 2026-11-30. First pass is category-level triage; it does not assert completeness of article-level indexing or coverage.
+
+| SQL index group | Existing canonical | Phase A / remaining |
+| --- | --- | --- |
+| Basics, modeling | VM-01/02/05/26 | replication, compact columns, UUID/one-to-one: pending detailed audit |
+| Joins, subqueries, derived/CTE | VM-01/03 | LATERAL and all-required vs exact-set extended; join algorithms, ANY and dialect APPLY audit pending |
+| Ordering, windows, pivot, fetching | VM-03/13/29 | top-N tie and empty parent extended; percentiles, pivot, random sort, MULTISET pending |
+| Upsert, batching, JSON | VM-14/22/24 | existing themes; pgJDBC rewrite, vendor-specific JSON pending |
+| Plans and indexes | VM-04/20/21 | index types/HOT and advanced indexes added; Auto Explain, PK/FK indexing, clustered index pending |
+| Security | VM-01 and Spring Security | SQL injection source mapping pending |
+| Transactions/concurrency | VM-05/06/07/24 | advisory locks added; write skew, trigger consistency, FOR NO KEY UPDATE, physical/logical clock pending |
+| Stored procedures | VM-23 | PG function examples existing; Oracle/MySQL/SQL Server manual-only pending; jOOQ optional |
+| Audit and CDC | VM-27 | audit triggers/CDC pending (actual CDC not demonstrated) |
+| Monitoring and tuning | VM-21/26 | generic/custom plan added; tuning/PMM, transaction logging pending |
+| Distributed SQL | existing System Design topics | Yugabyte-specific claims pending scope review; no cluster runtime |
+| Spring partitioning category | VM-02/04/25 | VM-31 new DB lesson; Hibernate mapping and migrations still follow-up |
+
+## Article-level reviewed subset (7 direct primary source URLs)
+See `catalog.yaml` VM-SRC-040–046 for canonical URLs, publication date where verified, scope and implementation links. LATERAL, parent filters, index types, HOT, advisory locks and partitioning inspected; plan_cache_mode was reached by index click, follow-up returned HTTP 429, so precise plan behavior is sourced to PG17 PREPARE. Mark partial-source, not fully reviewed. No external paid material copied. Additional official docs are listed directly in each lesson.
+
+| Article / concept | Outcome | Evidence |
+| --- | --- | --- |
+| LATERAL | EXTENDED VM-03 | actual top-N, left/inner and window parity test |
+| Parent filter | EXTENDED VM-03 | at least one vs all required vs only allowed vs exact set |
+| PG index types | EXTENDED VM-04 | six access methods + predicates; GiST/SP-GiST/BRIN official docs extension |
+| HOT | EXTENDED VM-04 | transaction-local HOT counters |
+| Advisory locks | EXTENDED VM-07 | transaction/session behavior, two JDBC connections |
+| plan_cache_mode | EXTENDED VM-18 | forced plans/counters; PG17 docs primary evidence |
+| Spring/Hibernate table partitioning | NEW VM-31 | RANGE routing and pruning, constraints; ORM variant remains architecture note |
+
+[SQL lab](../../../database/sql-labs/README.md) contains 9 new real PostgreSQL IT methods and dedicated CI guard. Status before CI: implementation-in-review; no local Maven/JDK25/Docker run. No latency claims.
+
+## Remaining work / exit criteria
+
+- Full article-by-article URL inventory and duplicate detection for all three indexes; continue from category triage and curated subset, do not claim all links validated.
+- Finish SQL gaps, then Hibernate/JPA (types/associations, equals/hashCode, natural ID, dynamic update, StatelessSession, enhancement, query plan, soft delete), then Spring (connection management, routing, repository base, WindowIterator, read-only optimization, testing).
+- For each remaining article record canonical URL and date/version when available; distinguish INDEXED_ONLY, COVERED (verified chapter/test), EXTENDED, NEW, OUTDATED, DUPLICATE, OUT_OF_SCOPE and MANUAL_ONLY; tag evidence, not just a topic name.
+- Validate links, review code and tests, require green CI per block. Oracle 19c and external CDC remain manual/concept-only unless actually tested.
+- #116 stays open until detailed audit and necessary lessons are reviewed/merged. Future articles are new maintenance, not reason to leave a completed bounded audit open forever.

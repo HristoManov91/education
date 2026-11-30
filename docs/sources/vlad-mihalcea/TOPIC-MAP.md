@@ -78,3 +78,8 @@
 ## Граници на текущия одит
 
 Съществуващото repository и официалните три тематични индекса са проверени. Статусите са **ориентировъчна първа класификация по README**, а не построчен анализ на всички тестове или пълно преброяване на стотиците статии. `catalog.yaml` съдържа проверена първа селекция и се разширява при всяка изпълнена тема; не обявяваме '100% coverage' без реално покритие.
+
+
+## #116 — first SQL extension block (2026-11-30)
+
+[Audit](AUDIT-116.md): VM-03/04/07/18 extensions and VM-31 partitioning (P1) are implementation-in-review, nine PG17 tests. Remaining article-level triage and ORM/Spring blocks not yet completed. Original 30 merged IDs are baseline, not total article coverage.

@@ -134,3 +134,8 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 `existing-partial` = има свързан стар материал, но не пълно покритие; `new` = липсва тематичен собствен lab; `implemented` = README, runnable код, tests и доказателство са прегледани; `verified` = допълнителна независима проверка; `learned` = само след реална диагностика в учебната система.
 
 **Следваща стъпка:** реализиране на P0 секциите от [TOPIC-MAP.md](TOPIC-MAP.md) по правилото *основи → ORM поведение → измерване → оптимизация*.
+
+
+## Issue #116 — source audit, first SQL block (2026-11-30)
+
+[Audit evidence / remaining scope](AUDIT-116.md) · [advanced SQL chapters](../../../database/sql-labs/README.md). Baseline 30 merged lessons; four extensions (VM-03/04/07/18) and new VM-31 in review, 7 additional direct sources in catalog. Full article-level inventory and Hibernate/Spring gaps remain open; see issue #116.

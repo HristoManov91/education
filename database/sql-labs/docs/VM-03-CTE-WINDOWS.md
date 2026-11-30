@@ -94,3 +94,6 @@ SELECT id, depth FROM hierarchy ORDER BY depth, id;
 - Vlad — [Why you should learn SQL Window Functions](https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/), [SQL Recursive WITH CTE](https://vladmihalcea.com/sql-recursive-with-cte/), [SQL tutorials](https://vladmihalcea.com/tutorials/sql/).
 - [PostgreSQL 17 window functions](https://www.postgresql.org/docs/17/tutorial-window.html), [WITH queries](https://www.postgresql.org/docs/17/queries-with.html).
 - [Oracle 19c analytic functions](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Analytic-Functions.html).
+
+
+Продължение: [LATERAL JOIN, top-N per parent и required/allowed sets](VM-03-ADVANCED-RELATIONAL-QUERIES.md) с PostgreSQL integration tests.
