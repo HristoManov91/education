@@ -93,3 +93,7 @@ CONSTRAINT ck_order_total CHECK (total >= 0)
 ## Практическо надграждане — key storage
 
 [UUID and compact numeric key decisions](../../../persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md) — reviewed natural/surrogate and compact column sources, PostgreSQL and Oracle storage trade-offs.
+
+## Tenant-scoped constraints and composite foreign keys
+
+Tenant-scoped uniqueness и composite FK защитават релациите между tenants; само глобално уникален parent ID не налага същия tenant. [VM-32 — Multi-tenancy](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

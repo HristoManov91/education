@@ -71,3 +71,7 @@ H2 в `ConnectionLeaseTest` доказва **borrow/release/timeout на Hikari 
 ## Advanced JPA Locking — общи принципи и двете бази
 
 [LockModeType, FORCE_INCREMENT, root version, Spring Data @Lock](../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Legacy versionless locking и retry](../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle 19c ръчни упражнения](ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Tenant-aware sessions and connections
+
+Multi-tenancy и транзакциите: tenant selection, connection state and cleanup, fail-closed context. [VM-32 — Multi-tenancy](../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

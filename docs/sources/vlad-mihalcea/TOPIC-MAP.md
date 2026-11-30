@@ -116,3 +116,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase G — JPA locking (#116)
 
 [Lock modes, FORCE_INCREMENT, aggregate root and Spring Data @Lock](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless optimistic locking and fresh transaction retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Canonical VM-07 extended, related VM-10/14/15/16 cross-links, Oracle/PG specifics and exercises. No new Maven module.
+
+## Phase H — VM-32 tenant isolation (#116)
+
+[Multi-tenancy: shared tables, separate schemas/databases, RLS/VPD](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — new independent VM ID, existing Hibernate Maven module, actual tenant-aware tests plus manual Oracle. Prerequisites VM-02 constraints, VM-05 JDBC/pool, VM-07 locks, VM-26 routing and VM-31 partitioning distinction. See [audit](AUDIT-116.md).

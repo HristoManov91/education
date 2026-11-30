@@ -111,3 +111,7 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 ## Практическо надграждане — Spring Persistence
 
 [Operation/request memoization](VM-19-REQUEST-MEMOIZATION.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Tenant boundary and caching
+
+Cache keys трябва да включват tenant и приложимия authorization scope. Новият fixture изключва L2; не правим недоказано твърдение за всички cache configurations. [VM-32 — Multi-tenancy](VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

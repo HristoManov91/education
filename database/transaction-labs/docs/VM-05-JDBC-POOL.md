@@ -74,3 +74,7 @@ public Summary load(Long id) {
 ## Практическо надграждане — Spring Persistence
 
 [Lazy connections and autocommit promise](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Tenant context and pooled connections
+
+Tenant selection before TX, pool state reset (JDBC setSchema vs raw SQL), no default fallback; actual PostgreSQL negative control. [VM-32 — Multi-tenancy](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.

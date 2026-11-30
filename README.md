@@ -444,3 +444,7 @@ education/
   - [Advanced patterns — Interpreter, Null Object, Data Mapper](design-patterns/advanced/README.md)
   - [Spring Boot mastery capstone — executable report workflow](design-patterns/mastery-lab/README.md)
   - [Verified sources, claims and executable test evidence](design-patterns/SOURCES-AND-EVIDENCE.md)
+
+## VM-32 — Multi-tenancy & Database Isolation
+
+Нова самостоятелна учебна тема в съществуващия Hibernate модул. Трите модела на изолация, действителни PostgreSQL тестове и Oracle VPD manual. [VM-32 — Multi-tenancy](persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
