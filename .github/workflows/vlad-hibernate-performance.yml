@@ -42,6 +42,8 @@ jobs:
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresSpringPersistenceAuditIT.xml', 9),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.TypeAuditTest.xml', 5),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresTypeAuditIT.xml', 7),
+              ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.AdvancedLockingTest.xml', 8),
+              ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresAdvancedLockingIT.xml', 9),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.OperationMemoTest.xml', 3),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.AuditingAndInheritanceTest.xml', 2),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.HibernateUpgradeGuardTest.xml', 1),
