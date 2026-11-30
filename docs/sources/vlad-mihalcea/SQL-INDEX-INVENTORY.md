@@ -55,13 +55,13 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | INDEXED_ONLY | — |
 | SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | INDEXED_ONLY | — |
 | SQL-045 | Batching/fetching | Pagination practices | 13 | REVIEWED_NOTE | VM-SRC-169 |
-| SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED_PENDING_CI | VM-SRC-170 |
-| SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED_PENDING_CI | VM-SRC-171 |
+| SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED | VM-SRC-170 |
+| SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED | VM-SRC-171 |
 | SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | INDEXED_ONLY | — |
-| SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | INDEXED_ONLY | — |
-| SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | INDEXED_ONLY | — |
-| SQL-051 | JSON/security | PG JSON property | 22 | INDEXED_ONLY | — |
-| SQL-052 | JSON/security | MySQL JSON index | 22 | INDEXED_ONLY | — |
+| SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | REVIEWED_NOTE | VM-SRC-173 |
+| SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | REVIEWED_NOTE | VM-SRC-174 |
+| SQL-051 | JSON/security | PG JSON property | 22 | EXTENDED_PENDING_CI | VM-SRC-175 |
+| SQL-052 | JSON/security | MySQL JSON index | 22 | REVIEWED_NOTE | VM-SRC-176 |
 | SQL-053 | JSON/security | SQL injection prevention | 01/17 | EXTENDED | VM-SRC-164 |
 | SQL-054 | Transactions | Max DB connections | 26 | REVIEWED_NOTE | VM-SRC-165 |
 | SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED | VM-SRC-141 |
@@ -163,3 +163,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase O reconciliation (2026-11-30)
 
 #139 merged with all four green workflows (SQL-002/053/097 now EXTENDED). Reopened public SQL index and read three pagination articles, VM-SRC-169–171. [VM-13 advanced pagination](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) extends existing topics with eight PG17 tests for Top-N/ties, mixed/null keyset, backwards navigation, insert/delete and mutable-key anomalies, real deep-page row-source evidence, parent/group counts and statement/transaction snapshots. Oracle19c manual lab; no latency or runtime Oracle claim. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=23; PARTIAL_SOURCE=9; INDEXED_ONLY=47; CATALOGUED=11; REVIEWED_NOTE=10; EXTENDED_PENDING_CI=2. Earlier snapshot counts historical.
+
+## Phase P reconciliation (2026-11-30)
+
+#140 merged after correcting service-boundary page-size validation and all four workflows passed; SQL-046/047 now EXTENDED. Reopened SQL JSON section, read four original articles VM-SRC-173–176. MySQL JSON_TABLE/index and SQL Server OPENJSON are reviewed concept notes, not runtime vendor implementations. [Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) adapts PG17 and Oracle19c SQL/JSON contracts, seven PG17 JDBC tests and manual Oracle SQL. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=25; PARTIAL_SOURCE=9; INDEXED_ONLY=43; CATALOGUED=11; REVIEWED_NOTE=13; EXTENDED_PENDING_CI=1. Earlier snapshot counts historical.

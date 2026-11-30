@@ -51,3 +51,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase O — pagination contracts
 
 [VM-13 advanced pagination](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) links existing Hibernate DTO/collection fetch/WindowIterator labs with new SQL pagination correctness and typed QueryDSL seek. Oracle examples manual-only, actual PG plans not benchmarks. Full Hibernate article inventory unresolved.
+
+## Phase P — JSON category source decisions
+
+[Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) maps reviewed String/JsonNode/record/Oracle JSON articles to modern built-in Hibernate JSON mapping. Collections and Java Map articles follow-up 429 remain partial, not covered based on title. Existing VM-SRC-069 DynamicUpdate section re-read, no duplicate record. Other JSON articles (polymorphism, encryption, serializer, SQL Server, historical JDBC issues) remain for individual review; no full Hibernate inventory claim.

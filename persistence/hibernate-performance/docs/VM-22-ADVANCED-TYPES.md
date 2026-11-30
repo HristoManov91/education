@@ -76,3 +76,7 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 ## Практическо надграждане — temporal and domain types
 
 [Time zones, DST, stable enum codes and converters](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) — Java/ORM/DB contracts, H2/PG tests and Oracle19c SQL comparison.
+
+## Практическо надграждане — Advanced JSON
+
+[VM-22/23/04](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) adds versioned JSON schema, strict validation, SQL/JSON extraction and indexes, typed record/list mapping with @JdbcTypeCode, @DynamicUpdate and native patch refresh/version. [Isolated entity fixture](../src/test/java/bg/hristomanov/education/jsonlab/JsonRiskDocument.java), [3 real PG17 Hibernate tests](../src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java). Oracle19c storage and query differences with manual examples; no Oracle runtime claim.

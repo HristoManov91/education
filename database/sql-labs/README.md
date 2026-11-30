@@ -158,3 +158,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase O — Advanced pagination and correct counts
 
 [VM-03/04/13/17](docs/VM-13-ADVANCED-PAGINATION.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresPaginationIT.java) · [Oracle19c manual lab](sql/oracle/vm116-advanced-pagination.sql) · [Exercises](EXERCISES-ADVANCED-PAGINATION.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-PAGINATION.md). Top-N/ties, composite seek, nullable and mixed sort, backwards traversal, concurrent insert/delete/mutable keys, deep OFFSET actual row-source evidence, parent/group counts and statement vs transaction snapshots. No Oracle execution or benchmark.
+
+## Phase P — Advanced JSON and relational integration
+
+[VM-22/23/04](docs/VM-22-23-ADVANCED-JSON.md) · [7 PG17 JDBC contracts](src/test/java/bg/hristomanov/education/sql/PostgresJsonRelationalIT.java) · [3 PG17 Hibernate contracts](../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java) · [Oracle19c manual lab](sql/oracle/vm116-advanced-json.sql) · [Exercises](EXERCISES-ADVANCED-JSON.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-JSON.md). Storage/duplicate keys, scalar and table extraction, null/error contracts, expression/GIN indexes, domain validation, versioned backfill, DB-relative patch vs stale writes, typed Hibernate JSON. No Oracle execution or benchmark.

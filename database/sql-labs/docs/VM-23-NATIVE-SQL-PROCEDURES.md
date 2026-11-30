@@ -64,3 +64,7 @@ JPA Criteria/QueryDSL са удобни за бизнес филтри, но о�
 ## Практическо надграждане — Stored Procedures, Functions & JDBC
 
 [VM-23 routine contracts](VM-23-STORED-ROUTINES-JDBC.md): PG17 CALL vs functions, Oracle19c package/REF CURSOR/IN OUT, CallableStatement lifetime, transaction ownership, Hibernate flush/refresh and cache checkpoint failure. PG17 runtime tests; Oracle manual-only.
+
+## SQL/JSON and relational reporting
+
+[Advanced JSON](VM-22-23-ADVANCED-JSON.md) — PG17 and Oracle19c JSON_VALUE/QUERY/EXISTS/TABLE, lateral extraction, ordinality, empty children, bound values/fixed path, indexed scalar and typed error policy. Actual PG tests and Oracle manual SQL.

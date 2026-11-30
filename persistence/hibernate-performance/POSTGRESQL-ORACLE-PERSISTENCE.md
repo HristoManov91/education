@@ -173,3 +173,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## Advanced pagination and correct counts
 
 [VM-13](../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) — PG17 LIMIT and lexicographic row comparison vs Oracle19c FETCH FIRST/legacy ROWNUM and explicit predicates, mixed/null ordering, correct parent/group count, actual PG execution plans and snapshot contracts. Oracle manual-only.
+
+## Advanced JSON mapping and relational queries
+
+[VM-22/23/04](../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) — PG17 JSONB and Oracle19c VARCHAR2/CLOB/BLOB + IS JSON, SQL/JSON typed extraction/JSON_TABLE, index eligibility, schemaVersion and concurrent patch/CAS, Hibernate record/list and dynamic update. Real PG tests, Oracle manual-only.

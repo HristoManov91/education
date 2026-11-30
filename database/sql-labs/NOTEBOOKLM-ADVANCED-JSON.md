@@ -1,0 +1,5 @@
+# NotebookLM — JSON relational integration
+
+Use [chapter](docs/VM-22-23-ADVANCED-JSON.md), [exercises](EXERCISES-ADVANCED-JSON.md), [VM-22](../../persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md), [VM-23](docs/VM-23-NATIVE-SQL-PROCEDURES.md) and linked sources.
+
+Prompt (Bulgarian audio lesson): Start with protocol metadata and audit snapshots; choose normal columns vs bounded JSON. Compare PG17 json/jsonb vs Oracle19c VARCHAR2/CLOB/BLOB and later native JSON, strict/duplicate checks, missing/JSON null/SQL NULL/empty string. Explain JSON_VALUE/QUERY/EXISTS/TABLE, lateral rows, ordinality, explicit error policies. Compare PG GIN ops/path_ops and expression index with Oracle function-based and JSON search index; explain costs and actual plan evidence. Show CHECK UNKNOWN, schemaVersion expand/contract, stale full document writes vs patch and version CAS, Oracle mergepatch null deletes. Hibernate built-in JSON, record/list, dynamic update and managed-state boundaries. Quiz and decision cards (problem, when/not, trade-offs, alternatives). Distinguish real PG tests and Oracle manual-only; no invented speedup.
