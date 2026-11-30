@@ -1,0 +1,5 @@
+# NotebookLM — advanced pagination and counts
+
+Use [chapter](docs/VM-13-ADVANCED-PAGINATION.md), [exercises](EXERCISES-ADVANCED-PAGINATION.md), [DTO basics](../../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md), [WindowIterator](../../persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) and [QueryDSL Page/Slice](../../persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md).
+
+Prompt (Bulgarian audio lesson): Start with an API reporting millions of protocols. Explain top-N and ties, correct Oracle ROWNUM, PG LIMIT vs Oracle FETCH FIRST, composite index and actual row-source comparison, stable mixed-direction cursor/null branches/backward traversal, lookahead row, offset drift and mutable-key limitations. Discuss correct COUNT for parents/groups, window count empty-page limitation, RC content/count vs PG RR/Oracle READ ONLY, bounded export and cursor integrity. Compare when to use/not, gains/costs/alternatives. Explain real PG tests and H2 QueryDSL separately from Oracle manual examples; no invented speedup. Quiz using exact fixture IDs.
