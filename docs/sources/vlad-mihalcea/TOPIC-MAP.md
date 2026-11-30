@@ -124,3 +124,7 @@ Existing VM-10/14/19/22/27 extended rather than creating duplicate IDs: [identit
 ## Phase I — advanced query and read-model extensions
 
 [VM-12](../../../persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [VM-17](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md). Existing modules, current JPA/HQL feature boundary, Oracle/PG comparisons, H2/PG contracts. [Audit](AUDIT-116.md).
+
+## Phase J — audit lifecycle
+
+[VM-27 audit fields, callbacks, generators, revision history](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md). Existing module, H2/PG and Spring H2 contracts, Oracle manual comparison.

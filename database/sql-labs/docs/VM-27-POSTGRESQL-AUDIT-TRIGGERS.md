@@ -35,3 +35,7 @@ Sources: [Vlad PostgreSQL audit triggers](https://vladmihalcea.com/postgresql-au
 Oracle 19c: DML row trigger използва :OLD/:NEW и INSERTING/UPDATING/DELETING, а нормалният audit insert участва в същата транзакция. PRAGMA AUTONOMOUS_TRANSACTION е отделен transaction contract: commit на audit може да оцелее при rollback на parent operation; не го използвай за история само на committed changes. Oracle DDL implicit commits са допълнителен риск при manual setup. За security audit/CDC не приравнявай trigger, Unified Auditing, LogMiner и Envers.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#audit). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Audit lifecycle extension
+
+[Entity listeners, audit metadata and revision history](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.

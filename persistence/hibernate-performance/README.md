@@ -157,3 +157,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Advanced HQL, JPQL & Projections — #116 Phase I
 
 [Multiple bags and split collection fetch](docs/VM-12-MULTIPLE-COLLECTION-FETCH.md) · [Nested records, transformers, native mapping and nested aggregates](docs/VM-13-NESTED-PROJECTIONS.md) · [Set operations, range joins, windows and CTE](docs/VM-17-ADVANCED-HQL-JPQL.md) · [Shared test contract](src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java) · [PG-specific tests](src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java) · [Exercises](EXERCISES-ADVANCED-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-QUERIES.md) · [Oracle manual SQL](../../database/sql-labs/sql/oracle/vm116-advanced-queries.sql). Nine common + two PG-only methods (20 executions intended); no new module/dependency, no Oracle or Blaze MULTISET API runtime claim.
+
+## Entity listeners and auditing — #116 Phase J
+
+[VM-27](docs/VM-27-ENTITY-LISTENERS-AUDITING.md) · [Exercises](EXERCISES-AUDIT-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-AUDIT-LIFECYCLE.md) · [Shared test](src/test/java/bg/hristomanov/education/hperf/AuditLifecycleContract.java) · [Spring test](src/test/java/bg/hristomanov/education/hperf/SpringAuditingFieldsTest.java). Six common and one Spring H2 method (13 intended executions); Oracle manual only.

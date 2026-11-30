@@ -846,6 +846,42 @@ references:
     evidence: reviewed-jpa32-range-join-standard
     modules: [VM-17]
 
+  - id: VM-SRC-135
+    title: JPA entity listeners and reusable embeddable audit fields
+    url: https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-api-adaptation
+    modules: [VM-27]
+  - id: VM-SRC-136
+    title: PrePersist and PreUpdate on embeddables
+    url: https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/
+    published: '2018-05-02'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-api-adaptation
+    modules: [VM-27]
+  - id: VM-SRC-137
+    title: Spring Data Hibernate entity listeners
+    url: https://vladmihalcea.com/spring-hibernate-entity-listeners/
+    published: '2022-12-15'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-concept-existing-explicit-aggregate-protocol-not-listener-spi
+    modules: [VM-27]
+  - id: VM-SRC-138
+    title: Historical GeneratorType for audit actors
+    url: https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-current-api-adaptation
+    modules: [VM-27]
+  - id: VM-SRC-139
+    title: Spring Data Envers
+    url: https://vladmihalcea.com/spring-data-envers/
+    published: '2024-09-19'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-concept-auditreader-not-spring-data-envers-api
+    modules: [VM-27]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -922,7 +958,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
-    audit_phase_i_status: implementation-in-review
+    audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
     audit_phase_d_status: implemented
   - id: VM-13
@@ -930,7 +966,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
-    audit_phase_i_status: implementation-in-review
+    audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
     audit_phase_e_status: implemented
   - id: VM-14
@@ -955,7 +991,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
-    audit_phase_i_status: implementation-in-review
+    audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
     audit_phase_d_status: implemented
   - id: VM-15
@@ -1035,7 +1071,9 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-test-plus-CDC-architecture-note
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139]
+    audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
+    audit_phase_j_status: implementation-in-review
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
