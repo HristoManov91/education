@@ -145,3 +145,7 @@ Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle 
 ## Spring persistence — topic-specific comparisons
 
 [VM-05](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-26](docs/VM-26-SPRING-READ-WRITE-ROUTING.md) · [VM-16](docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) · [VM-13](docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) · [VM-19](docs/VM-19-REQUEST-MEMOIZATION.md) · [VM-21](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md). Read/write routing is not replication, ORM read-only is not DB enforcement, lazy provider promise is not a switch disabling autocommit. Oracle/PG difference and manual verification in each chapter.
+
+## Advanced JPA locking and aggregate versions
+
+[PostgreSQL/Oracle row locks, forced versions, root coordination](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless and retry policy](docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle manual lab](../../database/transaction-labs/ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

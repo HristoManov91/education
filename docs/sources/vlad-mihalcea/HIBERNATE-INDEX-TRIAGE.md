@@ -11,7 +11,7 @@ Reopened [Hibernate index](https://vladmihalcea.com/tutorials/hibernate/) togeth
 | Identifiers/inheritance | VM-11/28, Phase F | TSID/UUID concept added; current generator API, embeddable inheritance, composite generated IDs review |
 | Connections/ORM lifecycle | VM-05/08/09/15/26, Phases D/E | connection release, transaction boundaries and flush ordering edge cases |
 | Fetching/enhancement | VM-12/13/18, Phase D | multiple bags/split fetch, multi-ID loading, nested projection; historical advice compare 7.4 |
-| Concurrency | VM-06/07/14/15 | JPA lock-mode matrix, FORCE_INCREMENT, versionless optimistic locking, aggregate version and whole-TX retry |
+| Concurrency | VM-06/07/14/15, Phase G | lock modes, force increment, aggregate version, ALL/DIRTY, @Lock and bounded JPA retry added; remaining collection ownership/version, cascade locking, logical/physical clock, isolation/long conversation and exact source coverage still review |
 | Batching/query APIs | VM-14/17/23, webinar | batch failure indexing, modern HQL set ops/window/CTE/RETURNING/upsert, timeout and result transformers; no removed APIs |
 | Cache/diagnostics/audit | VM-19/21/27 | collection cache, projection/result layout, SQL source logging, callback audit and external writers |
 | Multitenancy/partition | VM-31, architecture | discriminator/schema/database isolation, tenant routing/reset and cross-tenant negative tests; independent new topic only if justified |
@@ -21,3 +21,6 @@ Reopened [Hibernate index](https://vladmihalcea.com/tutorials/hibernate/) togeth
 VM-SRC-095–102: directly inspected selected sections, new domain type/key lessons. VM-SRC-103/104: URL resolved but follow-up HTTP 429; partial-source, not fully reviewed. VM-SRC-105–109: selected SQL source sections compared with existing lessons, no duplicate lab. Original examples not copied; exact historical examples not all rerun. [Audit](AUDIT-116.md).
 
 Next: article-level review of JPA lock modes, tenant isolation, advanced query/projection and Oracle execution diagnostics, then resolve remaining index URLs (including cross-list duplicates and vendor-specific/out-of-scope decisions). Keep issue open until scope and evidence reconciled. Do not imply this is all Hibernate articles.
+
+## Phase G — locking source decisions
+VM-SRC-110–120: selected sections of 11 public articles directly inspected. [JPA locking and aggregate coordination](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md), [versionless and retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Historical Hibernate internal listener/removed API examples not copied; explicit root protocol and current API used. Cross-listed SQL and Spring items share canonical source IDs. Remaining article inventory and individual verification are not complete; next high-value gap is multi-tenancy and database isolation.

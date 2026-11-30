@@ -49,11 +49,11 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-043 | Transactions | JTA | VM-15 / EC-06 | INDEXED_ONLY | — |
 | SP-044 | Transactions | Isolation levels | VM-06 | INDEXED_ONLY | — |
 | SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED | VM-SRC-087 |
-| SP-046 | Transactions | Spring Data entity locking | VM-07 | INDEXED_ONLY | — |
+| SP-046 | Transactions | Spring Data entity locking | VM-07 | EXTENDED_PENDING_CI | VM-SRC-117 |
 | SP-047 | Caching | Request memoization | VM-19 | EXTENDED | VM-SRC-092 |
 | SP-048 | Audit | Spring Data Envers | VM-27 | INDEXED_ONLY | — |
 | SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | CATALOGUED | VM-SRC-046 |
-| SP-050 | Best practices | Web time zones | VM-22 | EXTENDED_PENDING_CI | VM-SRC-099 |
+| SP-050 | Best practices | Web time zones | VM-22 | EXTENDED | VM-SRC-099 |
 | SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
 | SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
 | SP-053 | Tuning/scaling | Yugabyte scaling | system-design | INDEXED_ONLY | — |
@@ -76,3 +76,8 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 ## Phase F reconciliation (2026-11-30)
 
 EXTENDED = Phase E merged in PR #130 after CI. Web time zone article inspected; historic offset-only approach extended with region/day/DST policy in VM-22. Current status counts: INDEXED_ONLY=45; PARTIAL_SOURCE=2; EXTENDED=8; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. Earlier snapshot counts remain historical. No claim of exhaustive Spring review.
+
+
+## Phase G reconciliation (2026-11-30)
+
+Phase F web time zone extension merged in #131; Spring Data locking article inspected and @Lock query contract added in VM-07. Current status counts: INDEXED_ONLY=44; PARTIAL_SOURCE=2; EXTENDED=9; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1. Earlier snapshot counts are historical. Other indexed-only and partial rows remain unresolved.

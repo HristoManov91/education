@@ -16,8 +16,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | INDEXED_ONLY | — |
 | SQL-005 | Modeling | Table relationships | 02 | REVIEWED_EXISTING | VM-SRC-106 |
 | SQL-006 | Modeling | Natural/surrogate keys | 02 | REVIEWED_EXISTING | VM-SRC-107 |
-| SQL-007 | Modeling | Compact columns | 02 | EXTENDED_PENDING_CI | VM-SRC-102 |
-| SQL-008 | Modeling | UUID PK type | 11 | EXTENDED_PENDING_CI | VM-SRC-101 |
+| SQL-007 | Modeling | Compact columns | 02 | EXTENDED | VM-SRC-102 |
+| SQL-008 | Modeling | UUID PK type | 11 | EXTENDED | VM-SRC-101 |
 | SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | INDEXED_ONLY | — |
 | SQL-010 | Modeling | MariaDB sequences | 11 | INDEXED_ONLY | — |
 | SQL-011 | Modeling | One-to-one table relationship | 10 | INDEXED_ONLY | — |
@@ -66,7 +66,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-054 | Transactions | Max DB connections | 26 | INDEXED_ONLY | — |
 | SQL-055 | Transactions | Flexcoin race | 06/07 | INDEXED_ONLY | — |
 | SQL-056 | Transactions | ACID | 06 | INDEXED_ONLY | — |
-| SQL-057 | Transactions | Optimistic vs pessimistic | 07 | INDEXED_ONLY | — |
+| SQL-057 | Transactions | Optimistic vs pessimistic | 07 | EXTENDED_PENDING_CI | VM-SRC-120 |
 | SQL-058 | Transactions | Deadlock | 07 | INDEXED_ONLY | — |
 | SQL-059 | Transactions | 2PL | 06 | INDEXED_ONLY | — |
 | SQL-060 | Transactions | MVCC | 06 | INDEXED_ONLY | — |
@@ -125,3 +125,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 ## Phase F reconciliation (2026-11-30)
 
 EXTENDED = earlier extension merged after relevant CI. REVIEWED_EXISTING = selected article sections compared with canonical material; concept sufficiently covered, not exact original fixture reproduced. CTE ranking source is covered by VM-03 ranking and VM-13 parent-before-child limiting together. New compact/UUID sources remain EXTENDED_PENDING_CI. Current status counts: REVIEWED_EXISTING=5; INDEXED_ONLY=71; PARTIAL_SOURCE=6; EXTENDED_PENDING_CI=2; CATALOGUED=12; EXTENDED=9; REVIEWED_NOTE=3. Earlier snapshot counts remain historical. Remaining indexed-only rows require individual URL/content review.
+
+
+## Phase G reconciliation (2026-11-30)
+
+Phase F compact column/UUID lessons merged in #131. Optimistic versus pessimistic article inspected and linked to existing locking foundations and new VM-07 extensions; current CI pending. Current status counts: REVIEWED_EXISTING=5; INDEXED_ONLY=70; PARTIAL_SOURCE=6; EXTENDED=11; CATALOGUED=12; REVIEWED_NOTE=3; EXTENDED_PENDING_CI=1. Earlier snapshot counts are historical. Other indexed-only and partial rows remain unresolved.

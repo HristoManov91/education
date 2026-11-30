@@ -50,3 +50,7 @@ Hibernate controls SET list on both. PG MVCC creates a new tuple; HOT eligibilit
 Exercise: update two different column subsets in repeated batches; inspect SQL shape count, batch executions and database plans/IO with comparable fixtures. Compare against targeted DML. Keep version/concurrency test mandatory.
 
 Sources: [Vlad — DynamicUpdate](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) (2016), [Vlad — DynamicUpdate for JSON](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/), [Hibernate 7.4 user guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/), [Oracle JSON storage](https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/overview-of-storage-and-management-of-JSON-data.html), [PG HOT](https://www.postgresql.org/docs/17/storage-hot.html). Our payload is plain bounded text, not a JSON benchmark.
+
+## Versionless optimistic locking
+
+[ALL срещу DIRTY и опасностите при detached merge](VM-07-VERSIONLESS-LOCKING-AND-RETRY.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

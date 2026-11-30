@@ -73,3 +73,7 @@ Order aggregate има списък с order lines. Developer добавя `@One
 ## Практическо надграждане
 
 [Identity, @MapsId and association entities](../hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) — actual ORM test contracts, decision trade-offs and PostgreSQL/Oracle comparison.
+
+## Версия на entity срещу версия на aggregate root
+
+[Root coordination при child changes](../hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

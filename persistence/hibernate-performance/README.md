@@ -145,3 +145,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Domain type contracts — #116 Phase F
 
 [Temporal, DST and AttributeConverter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [UUID and key storage](docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Shared test contract](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) · [PG-only checks](src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) · [Oracle manual SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) · [Exercises](EXERCISES-DOMAIN-TYPES.md) · [NotebookLM](NOTEBOOKLM-DOMAIN-TYPES.md). 5 common + 2 PG-only methods, 12 intended executions, no new dependencies. Oracle not executed; no benchmark.
+
+## Advanced JPA locking — #116 Phase G
+
+[LockModeType, FORCE_INCREMENT, aggregate root and Spring Data @Lock](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Versionless ALL/DIRTY, detached merge and retry](docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Shared test contract](src/test/java/bg/hristomanov/education/hperf/AdvancedLockingContract.java) · [PG17 lock compatibility](src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedLockingIT.java) · [Exercises](EXERCISES-ADVANCED-LOCKING.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-LOCKING.md) · [Oracle manual two-session exercises](../../database/transaction-labs/ORACLE-JPA-LOCKING-EXERCISES.md). 9 common + 1 PG-only methods, 19 intended executions, no new dependencies. Oracle runtime unverified.

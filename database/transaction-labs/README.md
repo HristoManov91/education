@@ -67,3 +67,7 @@ H2 в `ConnectionLeaseTest` доказва **borrow/release/timeout на Hikari 
 - [JDBC Connection API](https://docs.oracle.com/en/java/javase/25/docs/api/java.sql/java/sql/Connection.html) и [HikariCP repository](https://github.com/brettwooldridge/HikariCP).
 
 **Какво не доказваме:** precise performance gains под production load; ефективно оптимално `maximumPoolSize`; Oracle behavior; bounded root-CI cost извън тази path-filtered задача. Не пренасяй тези параметри като production defaults.
+
+## Advanced JPA Locking — общи принципи и двете бази
+
+[LockModeType, FORCE_INCREMENT, root version, Spring Data @Lock](../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [Legacy versionless locking и retry](../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle 19c ръчни упражнения](ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.

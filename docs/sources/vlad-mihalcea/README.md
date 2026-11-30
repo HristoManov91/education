@@ -168,3 +168,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase F — domain types and source reconciliation
 
 [VM-22 temporal and converters](../../../persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-11 UUID/key width](../../../persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Hibernate topic triage](HIBERNATE-INDEX-TRIAGE.md). 109 curated sources / 31 VM IDs; 15 additional records including 2 explicitly partial. SQL/Spring inventory states reconciled to merged prior blocks. [Audit and limits](AUDIT-116.md).
+
+## Phase G — advanced JPA locking and aggregate versions
+
+[VM-07 lock modes and aggregate](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [versionless and retry](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [audit](AUDIT-116.md). 11 additional reviewed public sources (120 total, 31 VM IDs); 9 common and 1 PG-only test, CI pending. Oracle 19c manual exercises, no runtime claim. Phase F merged in #131; article-level audit remains open.

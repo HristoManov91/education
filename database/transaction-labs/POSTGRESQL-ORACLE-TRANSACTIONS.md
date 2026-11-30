@@ -143,3 +143,7 @@ Hikari pool close returns a lease; it does not normally destroy the physical ses
 ## Практическо надграждане — Spring Persistence
 
 [Physical connection checkout and routing](../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## JPA ниво — lock modes и aggregate versioning
+
+[JPA lock mode → действително SQL поведение в PostgreSQL/Oracle](../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [ALL/DIRTY и retry error policy](../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Oracle manual aggregate locking](ORACLE-JPA-LOCKING-EXERCISES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
