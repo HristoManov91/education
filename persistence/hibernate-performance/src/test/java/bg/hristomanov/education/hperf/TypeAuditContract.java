@@ -1,0 +1,177 @@
+package bg.hristomanov.education.hperf;
+
+import bg.hristomanov.education.typeaudit.BusinessTime;
+import bg.hristomanov.education.typeaudit.TypeExamples.*;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.time.*;
+import java.util.UUID;
+import java.util.function.Function;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+abstract class TypeAuditContract {
+    private SessionFactory factory;
+    static final ZoneId SOFIA = ZoneId.of("Europe/Sofia");
+    static final OffsetDateTime FIRST = OffsetDateTime.parse("2026-10-25T03:30:00+03:00");
+    static final OffsetDateTime SECOND = OffsetDateTime.parse("2026-10-25T03:30:00+02:00");
+    protected abstract String jdbcUrl();
+    protected abstract String username();
+    protected abstract String password();
+
+    @BeforeAll void initialize() {
+        var config = new Configuration().addAnnotatedClass(TimedRecord.class);
+        config.addAttributeConverter(StateConverter.class);
+        config.addAttributeConverter(MonthDayConverter.class);
+        config.setProperty("hibernate.connection.url", jdbcUrl());
+        config.setProperty("hibernate.connection.username", username());
+        config.setProperty("hibernate.connection.password", password());
+        config.setProperty("hibernate.hbm2ddl.auto", "create-drop");
+        config.setProperty("hibernate.jdbc.time_zone", "UTC");
+        config.setProperty("hibernate.cache.use_second_level_cache", "false");
+        factory = config.buildSessionFactory();
+    }
+
+    @AfterAll void close() {
+        if (factory != null) factory.close();
+    }
+
+    @Test void generatedUuidAndStableStateCodeRoundTripAcrossSessions() {
+        UUID id = create(State.NEW, null, FIRST);
+        assertThat(id).isNotNull();
+        assertThat(id.version()).isEqualTo(4);
+        tx(s -> {
+            var record = s.find(TimedRecord.class, id);
+            assertThat(record.getState()).isEqualTo(State.NEW);
+            assertThat(record.getRenewalDay()).isNull();
+            record.complete();
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(TimedRecord.class,id).getState()).isEqualTo(State.COMPLETED);
+            assertThat(s.createQuery("select r.id from AuditTimedRecord r where r.state=:state and r.id=:id",
+                            UUID.class)
+                    .setParameter("state", State.COMPLETED).setParameter("id",id)
+                    .getSingleResult()).isEqualTo(id);
+            s.doWork(connection -> {
+                try (var ps = connection.prepareStatement(
+                        "select state_code from type_audit_record where id=?")) {
+                    ps.setObject(1,id);
+                    try (var rs = ps.executeQuery()) {
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getString(1)).isEqualTo("C");
+                    }
+                }
+            });
+            return null;
+        });
+    }
+
+    @Test void unexpectedCodeIsRejectedByConverterAndDatabaseConstraint() throws SQLException {
+        var converter = new StateConverter();
+        assertThat(converter.convertToDatabaseColumn(null)).isNull();
+        assertThat(converter.convertToEntityAttribute(null)).isNull();
+        assertThatThrownBy(() -> converter.convertToEntityAttribute("X"))
+                .isInstanceOf(IllegalArgumentException.class);
+        UUID id = create(State.NEW,null,FIRST);
+        try (var connection = DriverManager.getConnection(jdbcUrl(), username(), password());
+             var ps = connection.prepareStatement("update type_audit_record set state_code='X' where id=?")) {
+            connection.setAutoCommit(false);
+            ps.setObject(1,id);
+            assertThatThrownBy(ps::executeUpdate).isInstanceOf(SQLException.class);
+            connection.rollback();
+        }
+        State state = tx(s -> s.find(TimedRecord.class,id).getState());
+        assertThat(state).isEqualTo(State.NEW);
+    }
+
+    @Test void leapDayConverterPreservesFebruary29AndNull() {
+        MonthDay leapDay = MonthDay.of(2,29);
+        // Java adjusts Feb 29 to Feb 28 when atYear targets a non-leap year.
+        assertThat(leapDay.atYear(1)).isEqualTo(LocalDate.of(1,2,28));
+        var converter = new MonthDayConverter();
+        assertThat(converter.convertToDatabaseColumn(leapDay)).isEqualTo(LocalDate.of(2000,2,29));
+        assertThat(converter.convertToEntityAttribute(null)).isNull();
+        assertThatThrownBy(() -> converter.convertToEntityAttribute(LocalDate.of(2024,2,29)))
+                .isInstanceOf(IllegalArgumentException.class);
+        UUID id = create(State.NEW,leapDay,FIRST);
+        tx(s -> {
+            assertThat(s.find(TimedRecord.class,id).getRenewalDay()).isEqualTo(leapDay);
+            s.doWork(connection -> {
+                try (var ps = connection.prepareStatement(
+                        "select renewal_day from type_audit_record where id=?")) {
+                    ps.setObject(1,id);
+                    try (var rs = ps.executeQuery()) {
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getObject(1,LocalDate.class)).isEqualTo(LocalDate.of(2000,2,29));
+                    }
+                }
+            });
+            return null;
+        });
+    }
+
+    @Test void twoOverlappingLocalTimesRetainDistinctInstantsAndOffsets() {
+        UUID firstId = create(State.NEW,null,FIRST);
+        UUID secondId = create(State.NEW,null,SECOND);
+        tx(s -> {
+            var a = s.find(TimedRecord.class,firstId);
+            var b = s.find(TimedRecord.class,secondId);
+            assertThat(a.getOccurredAt()).isEqualTo(FIRST.toInstant());
+            assertThat(b.getOccurredAt()).isEqualTo(SECOND.toInstant());
+            assertThat(Duration.between(a.getOccurredAt(),b.getOccurredAt())).isEqualTo(Duration.ofHours(1));
+            assertThat(a.getObservedAt()).isEqualTo(FIRST);
+            assertThat(b.getObservedAt()).isEqualTo(SECOND);
+            assertThat(a.getZoneName()).isEqualTo(SOFIA.getId());
+            assertThat(b.getZoneName()).isEqualTo(SOFIA.getId());
+            return null;
+        });
+    }
+
+    @Test void localCalendarDayUsesZoneRulesNotFixed24Hours() {
+        var spring = BusinessTime.dayRange(LocalDate.of(2026,3,29),SOFIA);
+        var autumn = BusinessTime.dayRange(LocalDate.of(2026,10,25),SOFIA);
+        assertThat(Duration.between(spring.startInclusive(),spring.endExclusive())).isEqualTo(Duration.ofHours(23));
+        assertThat(Duration.between(autumn.startInclusive(),autumn.endExclusive())).isEqualTo(Duration.ofHours(25));
+        assertThatThrownBy(() -> BusinessTime.resolve(LocalDateTime.of(2026,3,29,3,30),SOFIA,null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> BusinessTime.resolve(FIRST.toLocalDateTime(),SOFIA,null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(BusinessTime.resolve(FIRST.toLocalDateTime(),SOFIA,FIRST.getOffset())).isEqualTo(FIRST.toInstant());
+        assertThat(BusinessTime.resolve(SECOND.toLocalDateTime(),SOFIA,SECOND.getOffset())).isEqualTo(SECOND.toInstant());
+    }
+
+    protected UUID create(State state, MonthDay renewal, OffsetDateTime time) {
+        return tx(s -> {
+            var record = new TimedRecord(state,renewal,time,SOFIA);
+            s.persist(record);
+            s.flush();
+            return record.getId();
+        });
+    }
+
+    private <T> T tx(Function<Session,T> action) {
+        try (Session session = factory.openSession()) {
+            Transaction transaction = session.beginTransaction();
+            try {
+                T result = action.apply(session);
+                transaction.commit();
+                return result;
+            } catch (RuntimeException | Error failure) {
+                if (transaction.isActive()) transaction.rollback();
+                throw failure;
+            }
+        }
+    }
+}
