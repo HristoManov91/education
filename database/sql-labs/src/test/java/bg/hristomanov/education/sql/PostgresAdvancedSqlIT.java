@@ -180,6 +180,18 @@ class PostgresAdvancedSqlIT {
             assertThat(scalar(c, "SELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relid='adv_hot'::regclass"))
                     .isGreaterThan(0);
             c.commit();
+        }
+        // A fresh physical backend isolates pending table statistics.
+        // On PG17 the same backend can retain unflushed counters across COMMIT.
+        // Do not wait for the stats flush or assume a transaction resets them.
+        try (var c = source.getConnection()) {
+            c.setAutoCommit(false);
+            assertThat(scalar(c, "SELECT count(*) FROM adv_hot WHERE status=0 AND payload=1"))
+                    .isEqualTo(10);
+            assertThat(scalar(c, "SELECT n_tup_upd FROM pg_stat_xact_user_tables WHERE relid='adv_hot'::regclass"))
+                    .isZero();
+            assertThat(scalar(c, "SELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relid='adv_hot'::regclass"))
+                    .isZero();
             // The changed column is referenced by a non-summarizing index: HOT cannot apply.
             execute(c, "UPDATE adv_hot SET status=1");
             assertThat(scalar(c, "SELECT n_tup_upd FROM pg_stat_xact_user_tables WHERE relid='adv_hot'::regclass"))

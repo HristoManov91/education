@@ -7,7 +7,7 @@ Run `mvn -pl database/sql-labs -Ppostgres-integration verify` (Java 25, Docker).
 | LATERAL vs window | Add tied timestamp and parent with no children; both left queries match exact expected rows. |
 | Required vs allowed | Add extra tag C and empty parent; predict four result sets before executing. |
 | Index decision | Select access method for JSON, equality, spatial range and time-history; inspect actual plan, size and buffers on larger synthetic data. |
-| HOT | Change indexed vs nonindexed values in distinct transactions; compare transaction-local HOT counters; do not assume speedup. |
+| HOT | Change indexed vs nonindexed values in distinct transactions on fresh physical connections; check the zero baseline and compare backend-local HOT counters; do not assume speedup. |
 | Plan cache | Vary bind skew; compare counters + explain and document what was actually measured. |
 | Advisory locks | Use two sessions, try same/different keys, commit/rollback; prove non-cooperating writer not blocked; do not run against production. |
 | Partitioning | Create March partition and test boundary insertion; compare pruning on/off; explain composite key. |
