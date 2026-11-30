@@ -160,3 +160,7 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 ## Phase D — advanced Hibernate performance
 
 [Five extensions and tests](../../../persistence/hibernate-performance/README.md) (VM-09/12/14/15/17), 10 added source records, 85 total / 31 VM IDs. Hibernate 7.4 enhancement, fetching, read-only, ORM query plan cache/padding, versioned bulk. Phase C merged via #128. Current block in review; Oracle manual-only; remaining source audit [#116](AUDIT-116.md).
+
+## Phase E — Spring & Spring Data performance
+
+[Six extensions](../../../persistence/hibernate-performance/README.md), [Spring index inventory](SPRING-INDEX-INVENTORY.md), [audit](AUDIT-116.md). 9 additional curated records (94 total, 31 VM IDs); 8 shared H2/PG tests, 1 PG-only, 3 memo tests, CI pending. Oracle/PG comparisons linked locally. Phase D merged via #129; this block in review. Remaining individual source audit is not complete.

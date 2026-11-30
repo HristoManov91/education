@@ -495,6 +495,70 @@ references:
     evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
     modules: [VM-14]
 
+  - id: VM-SRC-086
+    title: LazyConnectionDataSourceProxy with Spring Data JPA
+    url: https://vladmihalcea.com/lazyconnectiondatasourceproxy-spring-data-jpa/
+    published: '2024-10-25'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-05]
+  - id: VM-SRC-087
+    title: Read-write and read-only routing with Spring
+    url: https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/
+    published: '2020-06-16'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-26]
+  - id: VM-SRC-088
+    title: Resource-local provider_disables_autocommit
+    url: https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/
+    published: '2017-05-17'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-05]
+  - id: VM-SRC-089
+    title: Custom Spring Data Base Repository
+    url: https://vladmihalcea.com/spring-data-base-repository/
+    published: '2022-10-19'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-16]
+  - id: VM-SRC-090
+    title: Spring Data Exists Query
+    url: https://vladmihalcea.com/spring-data-exists-query/
+    published: '2022-02-23'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-16]
+  - id: VM-SRC-091
+    title: Keyset Pagination with Spring Data WindowIterator
+    url: https://vladmihalcea.com/spring-data-windowiterator/
+    published: '2024-09-26'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-13]
+  - id: VM-SRC-092
+    title: Spring request-level memoization
+    url: https://vladmihalcea.com/spring-request-level-memoization/
+    published: '2014-12-01'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-19]
+  - id: VM-SRC-093
+    title: Spring and Hibernate test data cleanup
+    url: https://vladmihalcea.com/clean-up-test-data-spring/
+    published: '2025-11-11'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-modern-api-adaptation
+    modules: [VM-21]
+  - id: VM-SRC-094
+    title: Testcontainers Database Integration Testing
+    url: https://vladmihalcea.com/testcontainers-database-integration-testing/
+    published: null
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-existing-testcontainers-evidence
+    modules: [VM-21]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -522,7 +586,9 @@ implementations:
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
+    audit_phase_e_status: implementation-in-review
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
@@ -546,7 +612,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
-    audit_phase_d_status: implementation-in-review
+    audit_phase_d_status: implemented
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
@@ -564,17 +630,19 @@ implementations:
     status: implemented
     sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
-    audit_phase_d_status: implementation-in-review
+    audit_phase_d_status: implemented
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
+    audit_phase_e_status: implementation-in-review
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
     sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
-    audit_phase_d_status: implementation-in-review
+    audit_phase_d_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -583,19 +651,21 @@ implementations:
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-017]
+    sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md
+    audit_phase_e_status: implementation-in-review
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
     sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
-    audit_phase_d_status: implementation-in-review
+    audit_phase_d_status: implemented
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
     status: implemented
     sources: [VM-SRC-019, VM-SRC-081]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
-    audit_phase_d_status: implementation-in-review
+    audit_phase_d_status: implemented
 
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
@@ -608,14 +678,18 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
+    audit_phase_e_status: implementation-in-review
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md
+    audit_phase_e_status: implementation-in-review
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
     audit_phase_b_status: implemented-architecture-runbook
 
@@ -628,7 +702,9 @@ implementations:
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
     status: implemented
-    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070]
+    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070, VM-SRC-092]
+    audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md
+    audit_phase_e_status: implementation-in-review
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only

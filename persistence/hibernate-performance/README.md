@@ -128,3 +128,16 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 | Versioned bulk DML | [VM-14](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) |
 
 [7 shared test contracts](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), [H2](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditTest.java), [PG17 IT](src/test/java/bg/hristomanov/education/hperf/PostgresPerformanceAuditIT.java), [enhanced fixture](src/main/java/bg/hristomanov/education/ormaudit/EnhancedDocument.java). Build-time plugin scoped to this class, not existing entities; clean build recommended. [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Oracle19c comparisons within each chapter; Oracle runtime manual-only. No new runtime dependency or Maven module. No performance benchmark claims.
+
+## Spring & Spring Data performance — #116 Phase E
+
+| Тема | Урок |
+| --- | --- |
+| Lazy JDBC acquisition, provider autocommit promise | [VM-05](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) |
+| Read/write routing, consistency and propagation | [VM-26](docs/VM-26-SPRING-READ-WRITE-ROUTING.md) |
+| Explicit base repository, persist/merge and exists query | [VM-16](docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) |
+| WindowIterator / keyset | [VM-13](docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) |
+| Request/operation memoization | [VM-19](docs/VM-19-REQUEST-MEMOIZATION.md) |
+| Transaction boundary testing / cleanup | [VM-21](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) |
+
+[Shared contracts](src/test/java/bg/hristomanov/education/hperf/SpringPersistenceAuditContract.java) · [PG17 IT](src/test/java/bg/hristomanov/education/hperf/PostgresSpringPersistenceAuditIT.java) · [memo tests](src/test/java/bg/hristomanov/education/hperf/OperationMemoTest.java) · [Exercises](EXERCISES-SPRING-PERSISTENCE.md) · [NotebookLM](NOTEBOOKLM-SPRING-PERSISTENCE.md). No new dependencies; real Spring JDBC manager, isolated JpaRepositoryFactory with native transaction control. PG route targets are separate schemas, not replication. Oracle19c comparison manual-only.

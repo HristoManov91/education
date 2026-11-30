@@ -141,3 +141,7 @@ Use existing Hibernate/JPA and PostgreSQL tests for their actual scope. [Oracle 
 ## Advanced performance — direct DB comparisons
 
 [Bytecode/LOB](docs/VM-09-BYTECODE-ENHANCEMENT.md), [batch/subselect](docs/VM-12-BATCH-SUBSELECT-FETCHING.md), [read-only](docs/VM-15-READ-ONLY-ENTITIES.md), [query plan and IN padding](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md), [bulk versioning](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md). Each topic explains shared ORM behavior, Oracle19c/PG17 distinctions, actual test boundary and manual Oracle validation. Do not equate ORM plan cache with server cursor cache or read-only entity with DB-enforced transaction.
+
+## Spring persistence — topic-specific comparisons
+
+[VM-05](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-26](docs/VM-26-SPRING-READ-WRITE-ROUTING.md) · [VM-16](docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) · [VM-13](docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md) · [VM-19](docs/VM-19-REQUEST-MEMOIZATION.md) · [VM-21](docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md). Read/write routing is not replication, ORM read-only is not DB enforcement, lazy provider promise is not a switch disabling autocommit. Oracle/PG difference and manual verification in each chapter.

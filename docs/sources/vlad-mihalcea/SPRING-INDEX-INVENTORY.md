@@ -1,0 +1,73 @@
+# Spring public tutorial index — snapshot 2026-11-30
+
+Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 2026-11-30. Its 65 article entries are listed by local index ID; headings/topic labels are our concise paraphrases. This is snapshot enumeration, not a claim that all 65 articles were individually reviewed or their canonical URLs resolved. CATALOGUED = matching existing curated source/topic, no new review implied; EXTENDED_PENDING_CI = selected sections directly inspected and an extension prepared; REVIEWED_EXISTING = inspected, relevant existing lab retained; PARTIAL_SOURCE = exact URL encountered, HTTP 429 blocked article content; INDEXED_ONLY = candidate scope, review still required.
+
+| Local ID | Group | Topic | Candidate topic | State | Catalog / source |
+| --- | --- | --- | --- | --- | --- |
+| SP-001 | Configuration | Spring 6 migration | VM-30 | INDEXED_ONLY | — |
+| SP-002 | Configuration | Boot application properties | Spring config | INDEXED_ONLY | — |
+| SP-003 | Configuration | Autowired lists | Spring DI | INDEXED_ONLY | — |
+| SP-004 | Configuration | Bean aliasing | Spring DI | INDEXED_ONLY | — |
+| SP-005 | Configuration | Builder pattern | Design Patterns | INDEXED_ONLY | — |
+| SP-006 | Configuration | Load-time weaving | VM-09 | INDEXED_ONLY | — |
+| SP-007 | Logging | Log SQL in Spring Boot | VM-21 | INDEXED_ONLY | — |
+| SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | INDEXED_ONLY | — |
+| SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
+| SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | INDEXED_ONLY | — |
+| SP-011 | Repositories | Custom repository fragment | VM-16 | INDEXED_ONLY | — |
+| SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED_PENDING_CI | VM-SRC-089 |
+| SP-013 | Repositories | Restricted JpaRepository | VM-16 | INDEXED_ONLY | — |
+| SP-014 | Repositories | findAll anti-pattern | VM-16 | CATALOGUED | VM-SRC-016 |
+| SP-015 | Repositories | findById anti-pattern | VM-16 | CATALOGUED | VM-SRC-017 |
+| SP-016 | Repositories | Jakarta Data integration | VM-16/30 | INDEXED_ONLY | — |
+| SP-017 | Persistence context | Bidirectional sync methods | VM-10 | INDEXED_ONLY | — |
+| SP-018 | Persistence context | MySQL batch inserts | VM-14 | INDEXED_ONLY | — |
+| SP-019 | Persistence context | Cascade unidirectional delete with Spring Data | VM-10 | INDEXED_ONLY | — |
+| SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | INDEXED_ONLY | — |
+| SP-021 | Queries | Derived query methods | VM-16 | INDEXED_ONLY | — |
+| SP-022 | Queries | Exists query | VM-16 | EXTENDED_PENDING_CI | VM-SRC-090 |
+| SP-023 | Queries | MultipleBagFetchException | VM-12 | INDEXED_ONLY | — |
+| SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
+| SP-025 | Queries | Specification | VM-17 | INDEXED_ONLY | — |
+| SP-026 | Queries | JPA Stream methods | VM-18 | INDEXED_ONLY | — |
+| SP-027 | Queries | Query by Example | VM-16/17 | INDEXED_ONLY | — |
+| SP-028 | Queries | Blaze MULTISET | VM-12/13 | INDEXED_ONLY | — |
+| SP-029 | Projection/pagination | DTO projection | VM-13 | INDEXED_ONLY | — |
+| SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
+| SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED_PENDING_CI | VM-SRC-091 |
+| SP-032 | Projection/pagination | Spring keyset | VM-13 | INDEXED_ONLY | — |
+| SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | INDEXED_ONLY | — |
+| SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
+| SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
+| SP-036 | Entity events | Entity listeners | VM-27 | INDEXED_ONLY | — |
+| SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | INDEXED_ONLY | — |
+| SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
+| SP-039 | Transactions | Transactional annotation | VM-15 | INDEXED_ONLY | — |
+| SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED_PENDING_CI | VM-SRC-086 |
+| SP-041 | Transactions | Transaction best practices | VM-15 | INDEXED_ONLY | — |
+| SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | INDEXED_ONLY | — |
+| SP-043 | Transactions | JTA | VM-15 / EC-06 | INDEXED_ONLY | — |
+| SP-044 | Transactions | Isolation levels | VM-06 | INDEXED_ONLY | — |
+| SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED_PENDING_CI | VM-SRC-087 |
+| SP-046 | Transactions | Spring Data entity locking | VM-07 | INDEXED_ONLY | — |
+| SP-047 | Caching | Request memoization | VM-19 | EXTENDED_PENDING_CI | VM-SRC-092 |
+| SP-048 | Audit | Spring Data Envers | VM-27 | INDEXED_ONLY | — |
+| SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | CATALOGUED | VM-SRC-046 |
+| SP-050 | Best practices | Web time zones | VM-22 | INDEXED_ONLY | — |
+| SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
+| SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
+| SP-053 | Tuning/scaling | Yugabyte scaling | system-design | INDEXED_ONLY | — |
+| SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | INDEXED_ONLY | — |
+| SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED_PENDING_CI | VM-SRC-088 |
+| SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | INDEXED_ONLY | — |
+| SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
+| SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | CATALOGUED | VM-SRC-081 |
+| SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | INDEXED_ONLY | — |
+| SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
+| SP-061 | Tuning/scaling | MySQL Releem | VM-26 | INDEXED_ONLY | — |
+| SP-062 | Testing | Data access testing | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/test-data-access-layer/) |
+| SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED_PENDING_CI | VM-SRC-093 |
+| SP-064 | Testing | Tunnel localhost | infrastructure | INDEXED_ONLY | — |
+| SP-065 | Testing | Testcontainers integration | VM-21 / Testcontainers | REVIEWED_EXISTING | VM-SRC-094 |
+
+**Counts:** INDEXED_ONLY=46; PARTIAL_SOURCE=2; EXTENDED_PENDING_CI=8; CATALOGUED=8; REVIEWED_EXISTING=1. Eight extension articles were opened and selected sections read; Testcontainers article inspected and mapped to existing labs. Remaining article-specific dates, canonical URLs, relevance/coverage and obsolete-version checks must be verified before closing #116. Cross-listed SQL/Hibernate sources should share one canonical URL record. Do not copy paid course content or add a new lesson merely because an index has an entry.
