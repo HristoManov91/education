@@ -1,6 +1,6 @@
 # AI source register
 
-Дата на последна редакция: 2026-11-25. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
+Дата на последна редакция: 2026-11-29. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
 
 | ID | Източник | Evidence и статус | Основно място |
 | --- | --- | --- | --- |
@@ -10,6 +10,8 @@
 | AI-S04 | [Hardwood: Building a Parquet Parser From Scratch With a Little Help From AI](https://www.youtube.com/watch?v=6mzvcPr30kg) | Съществуващ казус и Java лаборатории. | [Case 005](../docs/case-studies/005-hardwood-ai-parquet-engineering.md) |
 | AI-S05 | [Eval Driven Development — Urs Peter](https://www.youtube.com/watch?v=4qeUklTLyTs) | Прегледан предоставен auto-generated SRT (~40 min); author demo, не независима репликация. | [AI Evaluation](evaluation/README.md), [source map](evaluation/SOURCES-AND-EVIDENCE.md) |
 | AI-S06 | [Dokimos](https://dokimos.dev/) · [Anthropic agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Spring AI evaluation](https://docs.spring.io/spring-ai/reference/api/testing.html) | Проверена документация 2026-11-25; допълнения и pin на версии; live run не е доказан. | [AI Evaluation evidence](evaluation/SOURCES-AND-EVIDENCE.md) |
+| AI-S07 | [AI Security Deep Dive — Brian Vermeer](https://www.youtube.com/watch?v=5AaJ3H9fG6M) | Прегледан предоставен auto-generated SRT 2:30:12; сценичните демонстрации не са повторени. | [AI Security](security/README.md), [evidence map](security/SOURCES-AND-EVIDENCE.md) |
+| AI-S08 | [OWASP LLM 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) · [OWASP Agentic 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) · [MCP security](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices) · Spring AI/Security, JDK Mac | Официални docs checked 2026-11-29; [source map](security/SOURCES-AND-EVIDENCE.md) distinguishes offline implementation from unverified live behavior. | [AS-13](security/13-OWASP-PRODUCTION.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -18,3 +20,5 @@
 - 2026-11-25: създаден AI hub; добавени AI-S01/S02, 7 глави, учебен казус и връзки към наличните модули; AI-S03/S04 индексирани без дублиране.
 
 - 2026-11-25: AI-S05/S06 — 10 глави за EDD, offline lab и opt-in live experiment.
+
+- 2026-11-29: AI-S07/S08 — 13 AI security chapters, offline policy and Spring tool adapter lab; canonical cross-links.

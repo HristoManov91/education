@@ -690,7 +690,7 @@ Fix: `org.springframework:spring-aop` с версия от Spring Boot BOM в [p
 
 ### P1 engineering investigation — intermittent Redis Cache CI failures (November 2026)
 
-**Tracked:** [Issue #95](https://github.com/HristoManov91/education/issues/95). Тази секция е **активно разследване**, а не твърдение за доказана първопричина или завършен fix.
+**Tracked:** [Issue #95](https://github.com/HristoManov91/education/issues/95). Тази секция пази историята на разследването; на 29.11 е установен документиран API contract, който обяснява наблюденията, и е предложен конфигурационен fix. CI доказателството след него се отчита отделно.
 
 В real Redis 8.10.2 GitHub Actions има повтарящи се неуспехи на `DistributedCachingIntegrationTest`:
 
@@ -703,7 +703,21 @@ Fix: `org.springframework:spring-aop` с версия от Spring Boot BOM в [p
 
 **Диагностичен тест (без production промяна):** [`DistributedCachingIntegrationTest`](src/test/java/bg/hristomanov/education/distributedcache/DistributedCachingIntegrationTest.java) вече при провал предоставя lazy fail-only snapshot: действителните AOP advisors и `CacheInterceptor`, тип на `CacheManager`/cache, `edu:products*` ключове, наличие/TTL и source read count. На успешен път не извършва допълнителни Redis I/O проверки само заради диагностиката. Не се добавя `sleep`, `@Retry` или игнориране на провал.
 
-**Следваща диагностична граница:** ако key липсва непосредствено след get, проверяваме съответния cache put/advice; ако key е налице, но source се чете втори път, проверяваме lookup/key generation; ако остане след evict, проверяваме реалното evict advice и Redis delete. Само с тази причинно-следствена информация може да се направи доказуем fix.
+**29.11 — ново доказателство:** [Verify run 46305148445](https://github.com/HristoManov91/education/actions/runs/46305148445) показва две грешки: непосредственият `hasKey` връща false, но lazy diagnostic след него вижда ключа `edu:products::1` с TTL 300; при другия тест вторият `get` вече е прочел source два пъти, а диагностиката отново вижда правилния ключ. И в двата случая има реален `CacheInterceptor`, `RedisCacheManager` и `RedisCache`. Това не е доказателство за грешен prefix или липсващ proxy.
+
+**Root-cause mechanism:** [официалният migration guide за Spring Data Redis 4.x](https://docs.spring.io/spring-data/data-redis/reference/4.0/upgrading.html) описва deferred `put`, `evict`, `clear` по подразбиране при `ReactiveRedisConnectionFactory` (включително Lettuce). В този imperative lab sequential visibility е част от contract-а: методът връща след cache write/delete. Async completion обяснява race-а между първия put и втория get, както и между evict/clear и следващото четене. Това е документиран механизъм, съвпадащ с реалните diagnostics; потвърждението на fix-а изисква успешни strict regression checks.
+
+```java
+RedisCacheWriter writer = RedisCacheWriter.create(
+        connectionFactory, configurer -> configurer.immediateWrites());
+return RedisCacheManager.builder(writer).cacheDefaults(configuration).build();
+```
+
+[API documentation](https://docs.spring.io/spring-data/redis/reference/api/java/org/springframework/data/redis/cache/RedisCacheWriter.RedisCacheWriterConfigurer.html#immediateWrites()) · [конфигурация](src/main/java/bg/hristomanov/education/distributedcache/DistributedRedisCacheConfiguration.java).
+
+**Decision card:** immediate writes са подходящи при synchronous imperative request flow, immediate read-after-write/evict и cache warm-up, който трябва да приключи преди shutdown. Печелим ясна visibility boundary към Redis primary; губим blocking I/O latency на reactive-capable driver. Не ги включваме автоматично за reactive/eventual-consistency workload, когато delayed visibility е допустима; там избираме explicit asynchronous API и изчакваме completion само когато е нужно. `evictIfPresent`/`invalidate` са алтернативи за immediate removal, но не решават общия `@Cacheable` put contract. Immediate writes не осигуряват atomicity с DB, replica consistency, distributed lock или защита от stampede.
+
+**Regression:** existing five integration scenarios остават непроменени; `cacheWriterPutEvictAndClearAreVisibleImmediately` добавя десет последователни цикъла с независима Redis проверка след всяка операция и typed cache read, без sleep/retry. Direct writer contract допълва proxy-level тестовете. Изпълнение: `RUN_REDIS_TESTS=true mvn -pl spring/caching/distributed-caching -am test`. Не твърдим, че CI е зелен преди реалния резултат.
 
 **Операционен избор:** предпочитай ограничено повторение на целевия Maven модул и реален Redis, не многократно изпълнение на целия Education reactor. Не приемай единичен успешен rerun като доказателство за липса на дефект.
 

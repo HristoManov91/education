@@ -314,3 +314,7 @@ pin source/version when practical
 [ ] Description може ли ясно да route-не задачите?
 [ ] Skill-ът portable ли е или е умишлено vendor extension?
 ```
+
+## Продължение: Security
+
+[AI Security — MCP and toxic flows](../security/09-MCP-SECURITY.md), [skills supply chain](../security/10-SKILLS-SUPPLY-CHAIN.md), [sandboxing and independent CI](../security/11-SANDBOXING.md) — отделен canonical module с defensive policy tests. Tool approval не отменя data-flow policy и sandbox.
