@@ -2,6 +2,8 @@ package bg.hristomanov.education.specification.repository;
 
 import bg.hristomanov.education.specification.domain.PaymentEntity;
 import bg.hristomanov.education.specification.domain.QPaymentEntity;
+import bg.hristomanov.education.specification.search.PaymentCursor;
+import bg.hristomanov.education.specification.search.PaymentSeekPage;
 import bg.hristomanov.education.specification.search.PaymentQuerydslPredicates;
 import bg.hristomanov.education.specification.search.PaymentSearchCriteria;
 import com.querydsl.core.BooleanBuilder;
@@ -78,6 +80,38 @@ public class PaymentQuerydslRepository {
         boolean hasNext = contentPlusOne.size() > pageSize;
         var content = hasNext ? contentPlusOne.subList(0, pageSize) : contentPlusOne;
         return new SliceImpl<>(content, pageable, hasNext);
+    }
+
+    /**
+     * Forward-only keyset over the same business filters and mixed sort directions.
+     * Cursor is internal typed data, not an externally trusted token or snapshot.
+     * Null boundary means the initial page, not a null sort value.
+     */
+    public PaymentSeekPage seek(PaymentSearchCriteria criteria, PaymentCursor after, int pageSize) {
+        if (pageSize < 1 || pageSize > 100) {
+            throw new IllegalArgumentException("pageSize 1..100 required");
+        }
+        var predicate = predicate(criteria);
+        if (after != null) {
+            predicate.and(PAYMENT.createdAt.lt(after.createdAt())
+                    .or(PAYMENT.createdAt.eq(after.createdAt()).and(PAYMENT.id.gt(after.id()))));
+        }
+
+        var rows = queryFactory.selectFrom(PAYMENT)
+                .where(predicate)
+                .orderBy(PAYMENT.createdAt.desc(), PAYMENT.id.asc())
+                .limit((long) pageSize + 1)
+                .fetch();
+
+        boolean hasNext = rows.size() > pageSize;
+        var content = hasNext ? rows.subList(0, pageSize) : rows;
+        // The extra row is only evidence that more data exists; do not skip it.
+        PaymentCursor next = null;
+        if (hasNext) {
+            var last = content.getLast();
+            next = new PaymentCursor(last.getCreatedAt(), last.getId());
+        }
+        return new PaymentSeekPage(content, next);
     }
 
     private static PageRequest boundedPage(int pageNumber, int pageSize) {

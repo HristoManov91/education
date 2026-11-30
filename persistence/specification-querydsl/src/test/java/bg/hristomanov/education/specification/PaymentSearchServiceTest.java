@@ -5,6 +5,7 @@ import bg.hristomanov.education.specification.domain.PaymentMethod;
 import bg.hristomanov.education.specification.domain.PaymentStatus;
 import bg.hristomanov.education.specification.repository.PaymentRepository;
 import bg.hristomanov.education.specification.search.PaymentSearchCriteria;
+import bg.hristomanov.education.specification.search.PaymentCursor;
 import bg.hristomanov.education.specification.search.PaymentSpecifications;
 import bg.hristomanov.education.specification.service.PaymentSearchService;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,6 +22,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @Transactional
@@ -206,6 +208,68 @@ class PaymentSearchServiceTest {
         assertThat(searchService.pageWithQuerydsl(criteria, 0, 10).getTotalElements()).isZero();
         org.assertj.core.api.Assertions.assertThatThrownBy(
                 () -> searchService.pageWithQuerydsl(PaymentSearchCriteria.empty(), -1, 10))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void querydslSeekKeepsFiltersAndMixedTieOrderWithoutCountOrLookaheadSkip() {
+        var time = "2026-09-06T10:00:00";
+        var a = paymentRepository.save(payment("TIE-A", PaymentStatus.PAID,
+                PaymentMethod.CARD, "BG", "120.00", time));
+        var b = paymentRepository.save(payment("TIE-B", PaymentStatus.PAID,
+                PaymentMethod.CARD, "BG", "120.00", time));
+        paymentRepository.save(payment("TIE-C", PaymentStatus.PAID,
+                PaymentMethod.CARD, "BG", "120.00", time));
+        paymentRepository.save(payment("TIE-OTHER", PaymentStatus.PAID,
+                PaymentMethod.CARD, "DE", "120.00", time));
+        paymentRepository.flush();
+
+        var criteria = new PaymentSearchCriteria(PaymentStatus.PAID, PaymentMethod.CARD,
+                "bg", null, null, null, null);
+        var stats = entityManagerFactory.unwrap(org.hibernate.SessionFactory.class).getStatistics();
+        stats.setStatisticsEnabled(true);
+
+        stats.clear();
+        var first = searchService.seekWithQuerydsl(criteria, null, 2);
+        assertThat(references(first.content())).containsExactly("TIE-A", "TIE-B");
+        assertThat(first.hasNext()).isTrue();
+        assertThat(first.nextCursor()).isEqualTo(new PaymentCursor(b.getCreatedAt(), b.getId()));
+        assertThat(first.content().getFirst().getId()).isEqualTo(a.getId());
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+
+        stats.clear();
+        var second = searchService.seekWithQuerydsl(criteria, first.nextCursor(), 2);
+        assertThat(references(second.content())).containsExactly("TIE-C", "INV-SPECIAL-005");
+        assertThat(second.hasNext()).isTrue();
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+
+        stats.clear();
+        var last = searchService.seekWithQuerydsl(criteria, second.nextCursor(), 2);
+        assertThat(references(last.content())).containsExactly("PAY-BG-001");
+        assertThat(last.hasNext()).isFalse();
+        assertThat(last.nextCursor()).isNull();
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+    }
+
+    @Test
+    void querydslSeekExactSizeEmptyResultAndInvalidBoundsDoNotInventNextCursor() {
+        var criteria = new PaymentSearchCriteria(PaymentStatus.PAID, PaymentMethod.CARD,
+                "bg", null, null, null, null);
+        var exact = searchService.seekWithQuerydsl(criteria, null, 2);
+        assertThat(references(exact.content())).containsExactly("INV-SPECIAL-005", "PAY-BG-001");
+        assertThat(exact.hasNext()).isFalse();
+        assertThat(exact.nextCursor()).isNull();
+
+        var emptyCriteria = new PaymentSearchCriteria(null, null, null, null, null, null,
+                "does-not-exist");
+        var empty = searchService.seekWithQuerydsl(emptyCriteria, null, 2);
+        assertThat(empty.content()).isEmpty();
+        assertThat(empty.nextCursor()).isNull();
+        assertThatThrownBy(() -> searchService.seekWithQuerydsl(criteria, null, 0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> searchService.seekWithQuerydsl(criteria, null, 101))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new PaymentCursor(LocalDateTime.now(), 0))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
