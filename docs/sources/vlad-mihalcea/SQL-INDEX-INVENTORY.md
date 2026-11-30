@@ -60,7 +60,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | INDEXED_ONLY | — |
 | SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | REVIEWED_NOTE | VM-SRC-173 |
 | SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | REVIEWED_NOTE | VM-SRC-174 |
-| SQL-051 | JSON/security | PG JSON property | 22 | EXTENDED_PENDING_CI | VM-SRC-175 |
+| SQL-051 | JSON/security | PG JSON property | 22 | EXTENDED | VM-SRC-175 |
 | SQL-052 | JSON/security | MySQL JSON index | 22 | REVIEWED_NOTE | VM-SRC-176 |
 | SQL-053 | JSON/security | SQL injection prevention | 01/17 | EXTENDED | VM-SRC-164 |
 | SQL-054 | Transactions | Max DB connections | 26 | REVIEWED_NOTE | VM-SRC-165 |
@@ -96,11 +96,11 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-159 |
 | SQL-085 | Procedures/audit | PG JPA function | 23 | EXTENDED | VM-SRC-160 |
 | SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-161 |
-| SQL-087 | Procedures/audit | CDC introduction | 27 | INDEXED_ONLY | — |
+| SQL-087 | Procedures/audit | CDC introduction | 27 | EXTENDED_PENDING_CI | VM-SRC-183 |
 | SQL-088 | Procedures/audit | PG audit triggers | 27 | PARTIAL_SOURCE | VM-SRC-060 |
-| SQL-089 | Procedures/audit | MySQL audit triggers | 27 | INDEXED_ONLY | — |
-| SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | INDEXED_ONLY | — |
-| SQL-091 | Procedures/audit | MySQL Kafka Debezium | 27 | INDEXED_ONLY | — |
+| SQL-089 | Procedures/audit | MySQL audit triggers | 27 | REVIEWED_NOTE | VM-SRC-184 |
+| SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | REVIEWED_NOTE | VM-SRC-185 |
+| SQL-091 | Procedures/audit | MySQL Kafka Debezium | 27 | REVIEWED_NOTE | VM-SRC-186 |
 | SQL-092 | Monitoring/caching/logging | Percona PMM | 21 | INDEXED_ONLY | — |
 | SQL-093 | Monitoring/caching/logging | MySQL performance schema | 21 | INDEXED_ONLY | — |
 | SQL-094 | Monitoring/caching/logging | PG tuning settings | 26 | REVIEWED_NOTE | VM-SRC-062 |
@@ -167,3 +167,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase P reconciliation (2026-11-30)
 
 #140 merged after correcting service-boundary page-size validation and all four workflows passed; SQL-046/047 now EXTENDED. Reopened SQL JSON section, read four original articles VM-SRC-173–176. MySQL JSON_TABLE/index and SQL Server OPENJSON are reviewed concept notes, not runtime vendor implementations. [Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) adapts PG17 and Oracle19c SQL/JSON contracts, seven PG17 JDBC tests and manual Oracle SQL. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=25; PARTIAL_SOURCE=9; INDEXED_ONLY=43; CATALOGUED=11; REVIEWED_NOTE=13; EXTENDED_PENDING_CI=1. Earlier snapshot counts historical.
+
+## Phase Q reconciliation (2026-11-30)
+
+#141 merged with all four green workflows (SQL-051 now EXTENDED). Reviewed four original CDC/audit articles VM-SRC-183–186; PostgreSQL audit trigger article VM-SRC-060 again returned HTTP 429 and SQL-088 remains PARTIAL_SOURCE. [VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds actual PG17 non-streaming test_decoding, separate local durable consumer and multi-row audit tests, Oracle19c manual audit/outbox and bounded mining runbook. MySQL/SQL Server notes and historical Debezium 0.5 article adapted conceptually, not their runtime implementations. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=26; PARTIAL_SOURCE=9; INDEXED_ONLY=39; CATALOGUED=11; REVIEWED_NOTE=16; EXTENDED_PENDING_CI=1. Earlier snapshot counts historical.

@@ -55,3 +55,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase P — JSON category source decisions
 
 [Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) maps reviewed String/JsonNode/record/Oracle JSON articles to modern built-in Hibernate JSON mapping. Collections and Java Map articles follow-up 429 remain partial, not covered based on title. Existing VM-SRC-069 DynamicUpdate section re-read, no duplicate record. Other JSON articles (polymorphism, encryption, serializer, SQL Server, historical JDBC issues) remain for individual review; no full Hibernate inventory claim.
+
+## Phase Q — committed audit and CDC distinction
+
+[VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds actual PG logical decoder and independent local sink/audit tests alongside existing Envers. Debezium/Kafka and Oracle runtime remain manual/concept-only; no new Hibernate source review in this batch or full Hibernate index claim.

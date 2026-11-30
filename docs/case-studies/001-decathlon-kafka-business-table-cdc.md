@@ -283,3 +283,7 @@ WHERE slot_type = 'logical';
 6. [PostgreSQL — pg_logical_emit_message](https://www.postgresql.org/docs/current/functions-admin.html) — transactional logical decoding messages.
 
 **Разграничение на достоверността:** „какво избра екипът и защо“ идва от лекцията; SQL конфигурациите, ограниченията и incident playbook-а са допълнителен учебен анализ, съпоставен с официалната документация. Не твърдим, че показаният SQL е дословният конфигурационен файл на Decathlon.
+
+## Related runnable source and destination contracts (VM-27)
+
+[CDC lab](../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) now adds actual isolated PG17 logical-decoding tests and separate durable local projection tests, plus [PG/Oracle operations runbook](../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md). The Decathlon architecture, pgoutput/Debezium/Kafka stack, production heartbeat and failover are not reproduced; Oracle remains manual-only.

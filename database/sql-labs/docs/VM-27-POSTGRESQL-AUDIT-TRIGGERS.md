@@ -39,3 +39,7 @@ Oracle 19c: DML row trigger използва :OLD/:NEW и INSERTING/UPDATING/DEL
 ## Audit lifecycle extension
 
 [Entity listeners, audit metadata and revision history](../../../persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md) — current ORM/Spring APIs, rollback and bypass boundaries, PostgreSQL/Oracle comparison.
+
+## Practical extension: actor lifecycle and WAL versus audit
+
+[VM-27 CDC](VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds actual PG17 multi-row audit, unique audit IDs, transaction-local actor reset and logical decoding. Oracle19c manual trigger/outbox assertions use session-scoped CLIENT_IDENTIFIER with explicit clear (not authenticated user proof). Ordinary DML trigger audit and security auditing remain distinct. [Operations runbook](VM-27-CDC-OPERATIONS-RUNBOOK.md).

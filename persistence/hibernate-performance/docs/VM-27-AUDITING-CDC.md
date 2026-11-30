@@ -72,3 +72,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 ## Queryable JSON before/after snapshots
 
 [Advanced JSON](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) covers SQL/JSON relational extraction and explicit null/error/schema policies, PG17 JSONB versus Oracle19c textual JSON, duplicate keys and indexing. JSON normalization does not preserve signed raw bytes. Native patch bypasses managed audit callbacks; retain explicit audit/CDC policy.
+
+## Practical CDC extension — log extraction and replay
+
+[VM-27 CDC log decoding and recovery](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) extends the previous architecture-only CDC section with actual PG17 non-streaming test_decoding contracts, committed versus rolled-back changes, source transaction grouping, replica identity, replay and late commits; separate local SQL inbox/full-state projection and multi-row audit tests. [PG/Oracle operations runbook](../../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) covers pgoutput versus LogMiner, retention/snapshot, connector configuration and recovery. Oracle manual-only; the test does not execute Debezium/Kafka or Oracle.
