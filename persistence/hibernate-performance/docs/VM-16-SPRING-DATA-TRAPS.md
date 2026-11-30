@@ -1,5 +1,11 @@
 # VM-16 — Spring Data JPA pitfalls: findAll, findById, getReferenceById, Page/Slice
 
+### Бърза справка: PostgreSQL и Oracle
+
+Spring Data Page/Slice, getReferenceById и save/merge са общи API решения. Oracle NUMBER, DATE, null/empty и native DTO mapping могат да променят result contract. Проверявай generated count/limit SQL, Oracle IN ограничения и actual query plan. Repository API не премахва dialect-specific correctness.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#queries) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Начален проблем
 
 Фронтендът извиква „дай 20 поръчки“, а backend използва `repository.findAll()` и `stream().limit(20)`. SQL изтегля всички редове; при 2 милиона записа API-то е бавно и консумира много памет. Друг service иска само да закачи foreign key към съществуващ customer, но винаги извиква `findById` и изпълнява ненужен SELECT.

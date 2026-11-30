@@ -1,5 +1,11 @@
 # VM-11 — Hibernate identifiers: IDENTITY, SEQUENCE и pooled allocation
 
+### Бърза справка: PostgreSQL и Oracle
+
+И PostgreSQL 17, и Oracle 19c поддържат SEQUENCE/IDENTITY. Oracle NEXTVAL FROM dual и CACHE/ORDER/NOORDER се различават от PG nextval(); DB sequence cache не е Hibernate allocationSize. При pooled optimizer съгласувай DB INCREMENT BY и allocationSize. ORDER означава ред на allocation requests, не на commits. Нито една sequence не е gap-free. IDENTITY обикновено ограничава regular Hibernate INSERT batching, независимо от DB; провери generated SQL и драйвера.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#identifiers) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален казус
 
 Мигрираме масов import от `GenerationType.IDENTITY` към `SEQUENCE`. Старият import записва 10 000 реда, но не групира INSERT-и в JDBC batches. Друг developer сменя само анотацията и очаква автоматично ускорение, без да провери DB sequence DDL или Hibernate конфигурацията.

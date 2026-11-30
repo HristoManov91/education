@@ -1,5 +1,11 @@
 # VM-14 — Hibernate JDBC batching, flush/clear и JPQL bulk DML
 
+### Бърза справка: PostgreSQL и Oracle
+
+Standard JDBC batch и flush/clear са общи. PostgreSQL reWriteBatchedInserts е pgJDBC настройка; Oracle JDBC използва стандартното batching, не този property. Oracle INSERT ALL е различна SQL операция, не автоматичен JDBC rewrite. Bulk DML/statement triggers, generated keys и BatchUpdateException counts трябва да се тестват на конкретния driver. След batch failure explicit rollback на цялата business unit.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#jdbc) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Production incident
 
 Import job обработва 50 000 реда. Всяко `persist()` генерира собствен INSERT, persistence context расте и GC натоварването се увеличава. Developer задава `hibernate.jdbc.batch_size=10` и вижда по-малко `PreparedStatement` обекти, след което обявява „десет пъти по-бързо“.

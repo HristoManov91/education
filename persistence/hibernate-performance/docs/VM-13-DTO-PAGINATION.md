@@ -1,5 +1,11 @@
 # VM-13 — DTO projections, keyset pagination и collection fetch pitfalls
 
+### Бърза справка: PostgreSQL и Oracle
+
+Стабилен ORDER BY с tie-breaker, DTO и keyset са общи. PG LIMIT, Oracle 19c OFFSET/FETCH FIRST и legacy ROWNUM имат различен синтаксис; ROWNUM за top-N се прилага отвън на ordered subquery. Oracle FETCH FIRST не се комбинира с FOR UPDATE. Hibernate nested collection pagination зависи от dialect, version и query shape; провери actual SQL. За keyset предпочитай explicit comparison predicates и null policy.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#queries) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Производствен проблем
 
 Таблица с милиони поръчки изисква следващите 20 реда. Екипът изпълнява `findAll()` + Java pagination, което пренася всички записи. При стар Hibernate или неподдържан DB dialect `JOIN FETCH` върху collection с пагинация може да доведе до in-memory paging. Hibernate 7.4 умеe да генерира nested SQL при поддържан диалект; проверяваме реалния SQL, вместо да гадаем.

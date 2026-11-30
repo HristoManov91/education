@@ -1,5 +1,11 @@
 # VM-20 — Oracle 19c срещу PostgreSQL 17: SQL семантика, query plans и portability
 
+### Бърза справка: PostgreSQL и Oracle
+
+Тази глава е baseline сравнението. За разширените SQL типове, nullable UNIQUE, constraints, MERGE и DDL rollback използвай свързаното тематично продължение. За isolation, commit/rollback и lock behavior има самостоятелна сравнителна глава в transaction-labs; за advanced indexes/plan cache/partitioning — advanced VM-20. Навигацията е по въпроса, не по автор или база.
+
+[Подробно сравнение, примери и доказателства](VM-20-SQL-TYPES-CONSTRAINTS.md#semantics) · [Индекс по DB теми](../../README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Тема от [Vlad Mihalcea track](../../../docs/sources/vlad-mihalcea/README.md). PostgreSQL поведението е **изпълнимо проверено** с Testcontainers; Oracle 19c примери са за **ръчен** SQL*Plus/DataGrip тест в отделна schema. Не представяме PG/H2 тестове като автоматично доказателство за Oracle.
 
 ## 1. Реален казус: мигрираме справка от Oracle към PostgreSQL

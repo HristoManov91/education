@@ -1,5 +1,11 @@
 # VM-19 — Hibernate L1 / L2 / Query Cache, invalidation и consistency
 
+### Бърза справка: PostgreSQL и Oracle
+
+Hibernate L1/L2/query cache и cache consistency strategies са provider/cache-level механизми. Oracle shared cursor cache не е Hibernate query cache; PG server plan cache също не е L2. External native DML, triggers и CDC могат да оставят ORM cache stale и на двете бази. Не представяме H2 cache tests като Oracle performance или multi-node доказателство.
+
+[Подробно сравнение, примери и доказателства](../POSTGRESQL-ORACLE-PERSISTENCE.md#orm) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 > Java 25, Hibernate 7.4, Spring Boot 4.1.1, test-only JCache/Caffeine provider и H2. **Еднопроцесен correctness lab, не доказателство за multi-node consistency или speedup.**
 
 ## 1. Реален production incident

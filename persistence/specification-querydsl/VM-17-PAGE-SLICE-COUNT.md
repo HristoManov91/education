@@ -1,5 +1,11 @@
 # VM-17 — Dynamic filtering с QueryDSL/Spring Specification, Page vs Slice, COUNT и bind parameters
 
+### Бърза справка: PostgreSQL и Oracle
+
+Specification/QueryDSL са portable predicate builders, но Oracle 19c има до 1000 expressions в ordinary single-column IN list, за разлика от PG. Проверявай генерирания SQL и dialect splitting; за bounded positive IN групирай с OR, за огромни sets ползвай join/staging. Не прилагай сляпо същата трансформация при NOT IN/NULL. Oracle pagination, NUMBER/DATE и JDBC binds изискват отделна проверка.
+
+[Подробно сравнение, примери и доказателства](../hibernate-performance/POSTGRESQL-ORACLE-PERSISTENCE.md#queries) · [Индекс по DB теми](../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
+
 ## Реален случай
 
 Имаме таблица с много optional filters и изискване за странициране. Съществуващата [Specification + QueryDSL лаборатория](README.md) вече показва правилно композираните predicates. Но новият frontend иска **Page** с total и **Slice** за infinite scroll, а QueryDSL implementation просто прави `fetch()` върху всички редове.
