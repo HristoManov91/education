@@ -1,6 +1,6 @@
 # VM-22 — Custom UserType, INET, RANGE и INTERVAL
 
-> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal semantics](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [JSON/ARRAY/native binding](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md). Java 25, Hibernate ORM 7.4, PostgreSQL 17. [7 integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java). Тестовете са добавени; runtime доказателство след успешен CI. Oracle 19c manual-only.
+> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal semantics](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [JSON/ARRAY/native binding](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md). Java 25, Hibernate ORM 7.4, PostgreSQL 17. [7 integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java). Всички 7 метода преминаха CI в [PR #159](https://github.com/HristoManov91/education/pull/159). Oracle 19c manual-only.
 
 ## 1. Как да изберем mapping
 
