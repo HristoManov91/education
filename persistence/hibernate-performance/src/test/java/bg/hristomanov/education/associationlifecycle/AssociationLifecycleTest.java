@@ -1,4 +1,4 @@
-package bg.hristomanov.education.hperf;
+package bg.hristomanov.education.associationlifecycle;
 
 class AssociationLifecycleTest extends AssociationLifecycleContract {
     @Override protected String jdbcUrl() { return "jdbc:h2:mem:association_lifecycle;DB_CLOSE_DELAY=-1"; }

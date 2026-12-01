@@ -1,4 +1,4 @@
-package bg.hristomanov.education.hperf;
+package bg.hristomanov.education.associationlifecycle;
 
 import jakarta.persistence.*;
 import org.hibernate.Hibernate;

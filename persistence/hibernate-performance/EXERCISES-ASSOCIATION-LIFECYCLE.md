@@ -1,6 +1,6 @@
 # VM-10/14/27 — Exercises: association lifecycle and deletion
 
-[Chapter](docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) · [Shared tests](src/test/java/bg/hristomanov/education/hperf/AssociationLifecycleContract.java) · [Oracle19c manual](VM-10-ORACLE-DELETE-EXERCISES.md).
+[Chapter](docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) · [Shared tests](src/test/java/bg/hristomanov/education/associationlifecycle/AssociationLifecycleContract.java) · [Oracle19c manual](VM-10-ORACLE-DELETE-EXERCISES.md).
 
 1. Explain which side writes the FK and why a managed inverse collection can remain stale. Predict the SQL and state for helper add versus reference-only insertion.
 2. Contrast orphanRemoval, CascadeType.REMOVE, derived Spring Data delete and declared bulk DELETE. Predict which rows and callbacks are touched.
