@@ -1,6 +1,6 @@
 # VM-22 — Temporal semantics, stable enum codes and AttributeConverter (P1)
 
-> [Основен VM-22](VM-22-ADVANCED-TYPES.md) · [Database index](../../../database/README.md). Java 25 / Hibernate 7.4. [TypeExamples](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java), [BusinessTime](../src/main/java/bg/hristomanov/education/typeaudit/BusinessTime.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java). Original H2/PG contracts merged; three additional shared methods for billing month and money await CI. Oracle19c manual-only.
+> [Основен VM-22](VM-22-ADVANCED-TYPES.md) · [Database index](../../../database/README.md). Java 25 / Hibernate 7.4. [TypeExamples](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java), [BusinessTime](../src/main/java/bg/hristomanov/education/typeaudit/BusinessTime.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java). Original H2/PG contracts merged; three additional shared methods for billing month and money passed in #160. Oracle19c manual-only.
 
 ## 1. Production case — absolute event vs local calendar
 
@@ -127,7 +127,7 @@ GROUP BY price_currency;
 
 
 ## Evidence
-[Shared tests](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) verify UUID/stable code round trip and JPQL bind, invalid code, leap day/null, distinct overlap instants and exact source offset, business-day range and gaps; AG1b2 adds three calendar/money methods (CI pending). [PG-only tests](../src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) verify native UUID and timezone display. Test expectations, not measured performance. Oracle manual-only.
+[Shared tests](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) verify UUID/stable code round trip and JPQL bind, invalid code, leap day/null, distinct overlap instants and exact source offset, business-day range and gaps; AG1b2 adds three calendar/money methods (passed #160). [PG-only tests](../src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) verify native UUID and timezone display. Test expectations, not measured performance. Oracle manual-only.
 
 ## Sources
 - [Vlad JDBC UTC (2017)](https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/), [offset storage](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/), [Oracle timestamp mapping](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/), [web timezones](https://vladmihalcea.com/time-zones-java-web-application/) (historical fixed offset example; region policy is our extension).

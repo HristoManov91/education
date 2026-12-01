@@ -85,7 +85,28 @@ try {
 
 Извлечи с ResultSet.getArray, обработи NULL отделно, освободи JDBC Array след прочит. Сравни VARRAY с nested table и нормализирана child table. Не избирай VARRAY за произволно голяма/неограничена колекция. Не пренасяй PG columnDefinition или Hibernate ARRAY fallback като Oracle runtime доказателство.
 
-## 4. Negative controls и cleanup
+## 4. Specialized contracts (Oracle19c manual)
+
+За stage избери VARCHAR2(16 CHAR) NOT NULL CHECK (stage IN ('RECEIVED','VALIDATED','APPROVED')) или lookup FK, не PG named enum. За 2x2 grid използвай child table:
+
+```sql
+CREATE TABLE vm116_grid_cell (
+    grid_id NUMBER(19) NOT NULL REFERENCES vm116_type_oracle(id),
+    row_no NUMBER(1,0) CHECK (row_no BETWEEN 1 AND 2),
+    col_no NUMBER(1,0) CHECK (col_no BETWEEN 1 AND 2),
+    cell_value NUMBER(10,0),
+    PRIMARY KEY (grid_id,row_no,col_no)
+);
+INSERT INTO vm116_grid_cell VALUES(1,1,1,7);
+INSERT INTO vm116_grid_cell VALUES(1,2,1,9);
+SELECT row_no,col_no,cell_value FROM vm116_grid_cell
+WHERE grid_id=1 ORDER BY row_no,col_no;
+DROP TABLE vm116_grid_cell PURGE;
+```
+
+Expected: distinct valid cells; completeness of all four cells needs separate invariant, not implied by PK/CHECK. VARRAY maximum size is enforced but is not a PG rectangular 2D shape. For polymorphic JSON, JSON_TABLE can expose kind values and IS JSON checks syntax; verify application allowlist separately. No Oracle ORM enum/JSON polymorphic or array runtime claim.
+
+## 5. Negative controls и cleanup
 
 В отделни транзакции провери:
 - INSERT с decision_code='X' трябва да наруши CHECK; rollback.

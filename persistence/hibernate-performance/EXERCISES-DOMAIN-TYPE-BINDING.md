@@ -11,3 +11,7 @@
 7. Планирай Oracle variant: IS JSON/JSON_EXISTS/PASSING, VARCHAR2/CLOB, named VARRAY, Oracle JDBC bind/extract. Отдели manual expected results от runtime evidence.
 
 Оценяване: запиши собствено обяснение, SQL/тест резултат и аргументи за PostgreSQL/Oracle. Не отбелязваме learned само при merge/прочит.
+
+8. Докажи round-trip с две allowed JSON kind стойности и отказ на unknown kind; опиши staged schema migration и защо encryption не принадлежи на безусловен entity callback.
+9. Сравни native enum и stable code, bind typed JDBC Array и обясни rollback при unknown label. Кои операции са ORM и кои JDBC?
+10. За PG 2x2 grid докажи защо DDL dimensions не стигат, защо CHECK IS TRUE и lower bounds са важни; сравни Oracle normalized grid.

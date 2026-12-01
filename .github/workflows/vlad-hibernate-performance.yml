@@ -66,7 +66,7 @@ jobs:
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.HibernateUpgradeGuardTest.xml', 1),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresAdvancedTypesIT.xml', 2),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresJsonMappingIT.xml', 3),
-              ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.typecontracts.PostgresDomainTypeContractIT.xml', 7),
+              ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.typecontracts.PostgresDomainTypeContractIT.xml', 10),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.typecontracts.PostgresNativeDomainTypesIT.xml', 7),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresHibernateDialectIT.xml', 1),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresHibernatePerformanceIT.xml', 7),
