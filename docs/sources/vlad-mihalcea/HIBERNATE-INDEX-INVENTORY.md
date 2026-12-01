@@ -1,0 +1,437 @@
+# Hibernate public tutorial index — article inventory (2026-12-01)
+
+Source: [original public Hibernate index](https://vladmihalcea.com/tutorials/hibernate/), opened on 2026-12-01. This snapshot enumerates **354 visible article entries in 30 topic groups** (one verified repeated destination; other duplicates may remain). Topic labels are independent summaries in source order. IDs HIB-001 onward are stable within this snapshot, not author identifiers. Candidate VM numbers refer to existing [catalog](catalog.yaml) modules; they are routing hypotheses, not a proof of coverage.
+
+## Evidence contract
+
+- `URL_MATCH_CONFIRMED`: link clicked from this index and destination URL equals existing catalog URL; not a new content-level disposition.
+- `URL_MATCH_429`: exact destination agrees with catalog, but article retrieval returned HTTP 429; earlier evidence remains distinct.
+- `CATALOG_MATCH_CANDIDATE`: title/concept matched to an existing catalog record; displayed URL is the existing catalog URL, not an independently verified index destination. Review exact URL and article before declaring coverage.
+- `CATALOG_PARTIAL_CANDIDATE`: same candidate match with known prior partial article evidence.
+- `URL_RESOLVED`: index destination opened successfully, not yet individually reviewed against implementation; no source ID until audit decision.
+- `DUPLICATE_ALIAS`: two visible labels lead to the same resolved URL; retain both index positions, review once.
+- `INDEXED_ONLY`: visible item, unresolved destination; no guessed URLs, no inferred article coverage.
+
+The web view exposes a limited number of link targets on the long index. Direct HTML fetch and WordPress API retrieval were unavailable in this session. Thus this is a full **visible-entry** inventory, not yet full canonical URL reconciliation. The JSONB parameter error entry and the query parameter guide point to the same URL; keep the two labels but one source review. The visible JSON tree label resolves to the already catalogued schema-less EAV article (VM-SRC-178), not a newly invented JsonNode source. No existing source records duplicated and no paid material reproduced.
+
+## Snapshot counts
+
+| Status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| URL_RESOLVED | 42 |
+| URL_MATCH_429 | 3 |
+| URL_MATCH_CONFIRMED | 19 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+
+**154 distinct catalog candidate records** (including confirmed matches), **42 newly resolved distinct destinations**, 22 clicked existing matches. These are reconciliation counts, not content coverage. The denominator for unique canonical URLs will be established only after unresolved and candidate matches have been checked.
+
+| Group | Visible entries | Catalog matches | New resolved | Unresolved | Duplicate alias |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Practices | 13 | 5 | 0 | 8 | 0 |
+| Performance | 15 | 4 | 0 | 11 | 0 |
+| Bootstrap | 9 | 1 | 0 | 8 | 0 |
+| Schema | 3 | 2 | 0 | 1 | 0 |
+| Basic types | 21 | 8 | 13 | 0 | 0 |
+| JSON | 15 | 8 | 7 | 0 | 0 |
+| Arrays | 5 | 0 | 5 | 0 | 0 |
+| Equality | 3 | 1 | 2 | 0 | 0 |
+| Associations | 16 | 6 | 10 | 0 | 0 |
+| Naming | 2 | 0 | 0 | 2 | 0 |
+| Advanced mappings | 14 | 5 | 3 | 6 | 0 |
+| Identifiers | 23 | 7 | 1 | 15 | 0 |
+| Inheritance | 7 | 1 | 1 | 5 | 0 |
+| Connections | 9 | 3 | 0 | 6 | 0 |
+| Persistence context | 17 | 5 | 0 | 12 | 0 |
+| Fetching | 33 | 14 | 0 | 19 | 0 |
+| Enhancement | 3 | 2 | 0 | 1 | 0 |
+| Concurrency | 48 | 40 | 0 | 8 | 0 |
+| Batching | 12 | 4 | 0 | 8 | 0 |
+| Queries | 32 | 13 | 0 | 18 | 1 |
+| Statement caching | 3 | 3 | 0 | 0 | 0 |
+| Bulk DML | 3 | 1 | 0 | 2 | 0 |
+| Criteria | 9 | 0 | 0 | 9 | 0 |
+| Routines | 5 | 5 | 0 | 0 | 0 |
+| Cache | 14 | 3 | 0 | 11 | 0 |
+| Logging | 2 | 1 | 0 | 1 | 0 |
+| Statistics | 2 | 0 | 0 | 2 | 0 |
+| Audit | 4 | 3 | 0 | 1 | 0 |
+| Tenancy | 4 | 4 | 0 | 0 | 0 |
+| Testing | 8 | 5 | 0 | 3 | 0 |
+| Total | 354 | 154 | 42 | 157 | 1 |
+
+## Article-level queue
+
+| Local ID | Group | Topic | Candidate VM | Status | Source ID or alias | Destination / catalog candidate |
+| --- | --- | --- | --- | --- | --- | --- |
+| HIB-001 | Practices | Hibernate history | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-002 | Practices | Data access survey | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-003 | Practices | JPA adoption decision | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-004 | Practices | Prevent ORM performance regressions | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-005 | Practices | Association fetch validator | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-006 | Practices | Example repository orientation | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-007 | Practices | SQL injection | 01/17/18 | CATALOG_MATCH_CANDIDATE | VM-SRC-164 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-sql-injection-and-how-you-should-prevent-it/) |
+| HIB-008 | Practices | Application time-zone policy | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-099 | [catalog URL](https://vladmihalcea.com/time-zones-java-web-application/) |
+| HIB-009 | Practices | Vendor features and portability | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-010 | Practices | UTC JDBC timestamps | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-095 | [catalog URL](https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/) |
+| HIB-011 | Practices | JDBC work via Session | 20/21/22/26/30 | INDEXED_ONLY | — | — |
+| HIB-012 | Practices | PG configuration | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-062 | [catalog URL](https://vladmihalcea.com/postgresql-performance-tuning-settings/) |
+| HIB-013 | Practices | MySQL configuration | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-207 | [catalog URL](https://vladmihalcea.com/mysql-performance-tuning-releem/) |
+| HIB-014 | Performance | Persistence performance checklist | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-015 | Performance | Commercial optimizer detection | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-016 | Performance | MySQL persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-017 | Performance | Petclinic optimizer example | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-212 | [catalog URL](https://vladmihalcea.com/spring-petclinic-hypersistence-optimizer/) |
+| HIB-018 | Performance | PG persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-019 | Performance | Application tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-020 | Performance | Oracle persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-021 | Performance | Query tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-022 | Performance | Slow SQL logger | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-023 | Performance | Boot performance tuning | 21/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-210 | [catalog URL](https://vladmihalcea.com/spring-boot-performance-tuning/) |
+| HIB-024 | Performance | Boot monitoring | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-211 | [catalog URL](https://vladmihalcea.com/spring-boot-performance-monitoring/) |
+| HIB-025 | Performance | ORM tuning checklist | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-026 | Performance | N+1 detection tests | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-007 | [catalog URL](https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/) |
+| HIB-027 | Performance | VisualVM JDBC profiling | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-028 | Performance | Oracle row update optimization | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-029 | Bootstrap | Persistence XML | 25/30 | INDEXED_ONLY | — | — |
+| HIB-030 | Bootstrap | Hibernate bootstrap without XML | 25/30 | INDEXED_ONLY | — | — |
+| HIB-031 | Bootstrap | Programmatic JPA bootstrap | 25/30 | INDEXED_ONLY | — | — |
+| HIB-032 | Bootstrap | JDBC URL formats | 25/30 | INDEXED_ONLY | — | — |
+| HIB-033 | Bootstrap | JDBC dependency coordinates | 25/30 | INDEXED_ONLY | — | — |
+| HIB-034 | Bootstrap | Dialect selection | 25/30 | INDEXED_ONLY | — | — |
+| HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | INDEXED_ONLY | — | — |
+| HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | INDEXED_ONLY | — | — |
+| HIB-037 | Bootstrap | Jakarta Data integration | 16/30 | CATALOG_MATCH_CANDIDATE | VM-SRC-237 | [catalog URL](https://vladmihalcea.com/jakarta-data-spring-hibernate/) |
+| HIB-038 | Schema | Flyway migrations | 25 | CATALOG_MATCH_CANDIDATE | VM-SRC-248 | [catalog URL](https://vladmihalcea.com/flyway-database-schema-migrations/) |
+| HIB-039 | Schema | Schema generation settings | 25/30 | INDEXED_ONLY | — | — |
+| HIB-040 | Schema | DDL validation | 25/30 | CATALOG_MATCH_CANDIDATE | VM-SRC-249 | [catalog URL](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/) |
+| HIB-041 | Basic types | Custom UserType | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/) |
+| HIB-042 | Basic types | Attribute conversion | 22 | URL_MATCH_429 | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
+| HIB-043 | Basic types | Computed Formula | 22 | URL_MATCH_CONFIRMED | VM-SRC-073 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/) |
+| HIB-044 | Basic types | DB-generated attributes | 22 | URL_MATCH_CONFIRMED | VM-SRC-074 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/) |
+| HIB-045 | Basic types | Historical actor generator | 27 | URL_MATCH_CONFIRMED | VM-SRC-138 | [catalog URL](https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/) |
+| HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) |
+| HIB-047 | Basic types | Direct JDBC Java time | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
+| HIB-048 | Basic types | JPA 2.2 temporal support | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
+| HIB-049 | Basic types | Offset storage | 22 | URL_MATCH_CONFIRMED | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
+| HIB-050 | Basic types | Optional accessor mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
+| HIB-051 | Basic types | Enum mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
+| HIB-052 | Basic types | Stable custom enum values | 22 | URL_MATCH_429 | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
+| HIB-053 | Basic types | View/subquery entity | 22 | URL_MATCH_CONFIRMED | VM-SRC-075 | [catalog URL](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/) |
+| HIB-054 | Basic types | PG inet | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
+| HIB-055 | Basic types | PG range | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
+| HIB-056 | Basic types | Oracle timestamp zone | 22 | URL_MATCH_CONFIRMED | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
+| HIB-057 | Basic types | YearMonth conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
+| HIB-058 | Basic types | Year and Month conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
+| HIB-059 | Basic types | PG interval Duration | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
+| HIB-060 | Basic types | Money and currency | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
+| HIB-061 | Basic types | Identifier quoting | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
+| HIB-062 | JSON | Generic JSON mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
+| HIB-063 | JSON | JSON string mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
+| HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | URL_MATCH_CONFIRMED | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
+| HIB-065 | JSON | JSON collection mapping | 22 | URL_MATCH_429 | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
+| HIB-066 | JSON | JSON Map mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
+| HIB-067 | JSON | Record JSON mapping | 22/14 | URL_MATCH_CONFIRMED | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
+| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
+| HIB-069 | JSON | Encrypted JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
+| HIB-070 | JSON | JSON DynamicUpdate | 14 | URL_MATCH_CONFIRMED | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
+| HIB-071 | JSON | Oracle JSON | 22/23 | URL_MATCH_CONFIRMED | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
+| HIB-072 | JSON | SQL Server JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/sql-server-json-hibernate/) |
+| HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
+| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
+| HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
+| HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
+| HIB-077 | Arrays | PG array as List | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
+| HIB-078 | Arrays | Java and SQL array mapping | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
+| HIB-079 | Arrays | PG enum array | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
+| HIB-080 | Arrays | Multidimensional arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
+| HIB-081 | Arrays | HSQLDB arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
+| HIB-082 | Equality | Entity equality and string representation | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
+| HIB-083 | Equality | Equality based on surrogate ID | 10 | URL_MATCH_CONFIRMED | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
+| HIB-084 | Equality | Equality based on business ID | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
+| HIB-085 | Associations | Relational cardinalities | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-106 | [catalog URL](https://vladmihalcea.com/database-table-relationships/) |
+| HIB-086 | Associations | Many-to-one mapping | 10/12 | URL_MATCH_CONFIRMED | VM-SRC-015 | [catalog URL](https://vladmihalcea.com/manytoone-jpa-hibernate/) |
+| HIB-087 | Associations | One-to-one entity mapping | 10 | URL_MATCH_CONFIRMED | VM-SRC-066 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/) |
+| HIB-088 | Associations | List versus Set for bidirectional collections | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/set-bidirectional-onetomany/) |
+| HIB-089 | Associations | Shared PK column naming | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/) |
+| HIB-090 | Associations | Optional one-to-one | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/best-way-onetoone-optional/) |
+| HIB-091 | Associations | Relational one-to-one | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-201 | [catalog URL](https://vladmihalcea.com/one-to-one-table-relationships/) |
+| HIB-092 | Associations | One-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/) |
+| HIB-093 | Associations | Many-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/) |
+| HIB-094 | Associations | Join entity with attributes | 10 | URL_MATCH_CONFIRMED | VM-SRC-067 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/) |
+| HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
+| HIB-096 | Associations | Association helper methods | 10 | URL_MATCH_CONFIRMED | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
+| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
+| HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
+| HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
+| HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
+| HIB-101 | Naming | Physical naming strategy | 25/30 | INDEXED_ONLY | — | — |
+| HIB-102 | Naming | Camel-to-snake naming | 25/30 | INDEXED_ONLY | — | — |
+| HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
+| HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
+| HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-107 | Advanced mappings | Alternate same-table mappings | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-108 | Advanced mappings | Dynamic update | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-068 | [catalog URL](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) |
+| HIB-109 | Advanced mappings | External XML mapping | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-110 | Advanced mappings | Transparent encryption | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-111 | Advanced mappings | SoftDelete annotation | 27 | URL_MATCH_CONFIRMED | VM-SRC-071 | [catalog URL](https://vladmihalcea.com/hibernate-softdelete-annotation/) |
+| HIB-112 | Advanced mappings | Legacy soft-delete mapping | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/) |
+| HIB-113 | Advanced mappings | Versioned soft delete | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-072 | [catalog URL](https://vladmihalcea.com/soft-delete-jpa-version/) |
+| HIB-114 | Advanced mappings | Schema type mismatch | 10/22/27 | INDEXED_ONLY | — | — |
+| HIB-115 | Advanced mappings | Embedded audit listener | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-135 | [catalog URL](https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/) |
+| HIB-116 | Advanced mappings | Embeddable callbacks | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-136 | [catalog URL](https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/) |
+| HIB-117 | Identifiers | Default sequence naming | 11/19 | INDEXED_ONLY | — | — |
+| HIB-118 | Identifiers | Natural vs surrogate keys | 02/11 | CATALOG_MATCH_CANDIDATE | VM-SRC-107 | [catalog URL](https://vladmihalcea.com/database-primary-key-flavors/) |
+| HIB-119 | Identifiers | Identity sequence table comparison | 11/19 | INDEXED_ONLY | — | — |
+| HIB-120 | Identifiers | Sequence mapping | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-014 | [catalog URL](https://vladmihalcea.com/jpa-entity-identifier-sequence/) |
+| HIB-121 | Identifiers | TSID generation | 11/19 | INDEXED_ONLY | — | — |
+| HIB-122 | Identifiers | Replacement for GenericGenerator | 11/19 | URL_RESOLVED | — | [article](https://vladmihalcea.com/replace-deprecated-genericgenerator/) |
+| HIB-123 | Identifiers | Batch sequence allocation | 11/19 | INDEXED_ONLY | — | — |
+| HIB-124 | Identifiers | Composite PK | 11/19 | INDEXED_ONLY | — | — |
+| HIB-125 | Identifiers | Partially generated composite ID | 11/19 | INDEXED_ONLY | — | — |
+| HIB-126 | Identifiers | Hi-lo | 11/19 | INDEXED_ONLY | — | — |
+| HIB-127 | Identifiers | Pooled and pooled-lo | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-013 | [catalog URL](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/) |
+| HIB-128 | Identifiers | Enhanced generator internals | 11/19 | INDEXED_ONLY | — | — |
+| HIB-129 | Identifiers | Hi-lo migration | 11/19 | INDEXED_ONLY | — | — |
+| HIB-130 | Identifiers | TABLE generator costs | 11/19 | INDEXED_ONLY | — | — |
+| HIB-131 | Identifiers | MySQL AUTO generation | 11/19 | INDEXED_ONLY | — | — |
+| HIB-132 | Identifiers | Portable identity vs sequence | 11/19 | INDEXED_ONLY | — | — |
+| HIB-133 | Identifiers | PG serial vs identity | 11/19 | INDEXED_ONLY | — | — |
+| HIB-134 | Identifiers | Assigned or generated ID | 11/19 | INDEXED_ONLY | — | — |
+| HIB-135 | Identifiers | String sequence identifier | 11/19 | INDEXED_ONLY | — | — |
+| HIB-136 | Identifiers | MariaDB sequences | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-200 | [catalog URL](https://vladmihalcea.com/mariadb-10-3-database-sequences/) |
+| HIB-137 | Identifiers | UUID mapping | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-100 | [catalog URL](https://vladmihalcea.com/hibernate-and-uuid-identifiers/) |
+| HIB-138 | Identifiers | JVM or DB UUID | 11 | CATALOG_PARTIAL_CANDIDATE | VM-SRC-104 | [catalog URL](https://vladmihalcea.com/uuid-identifier-jpa-hibernate/) |
+| HIB-139 | Identifiers | NaturalId | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-070 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-naturalid-business-key-with-jpa-and-hibernate/) |
+| HIB-140 | Inheritance | Inheritance strategy choice | 28 | INDEXED_ONLY | — | — |
+| HIB-141 | Inheritance | Single-table mapping | 28 | INDEXED_ONLY | — | — |
+| HIB-142 | Inheritance | Embeddable inheritance | 28 | URL_RESOLVED | — | [article](https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/) |
+| HIB-143 | Inheritance | MySQL discriminator checks | 02/28 | CATALOG_MATCH_CANDIDATE | VM-SRC-199 | [catalog URL](https://vladmihalcea.com/mysql-custom-sql-check-constraints/) |
+| HIB-144 | Inheritance | Discriminator column | 28 | INDEXED_ONLY | — | — |
+| HIB-145 | Inheritance | MappedSuperclass | 28 | INDEXED_ONLY | — | — |
+| HIB-146 | Inheritance | Ordering by subtype | 28 | INDEXED_ONLY | — | — |
+| HIB-147 | Connections | Scalability model | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-148 | Connections | Maximum DB sessions | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-165 | [catalog URL](https://vladmihalcea.com/maximum-database-connections/) |
+| HIB-149 | Connections | Pool sizing | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-001 | [catalog URL](https://vladmihalcea.com/optimal-connection-pool-size/) |
+| HIB-150 | Connections | Pool internals | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-151 | Connections | FlexyPool admission | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-152 | Connections | FlexyPool monitoring | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-153 | Connections | Java EE DataSource monitoring | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-154 | Connections | Delayed acquisition via autocommit contract | 05 | CATALOG_MATCH_CANDIDATE | VM-SRC-088 | [catalog URL](https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/) |
+| HIB-155 | Connections | Aggressive connection release | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-156 | Persistence context | First-level cache | 08 | CATALOG_MATCH_CANDIDATE | VM-SRC-002 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-first-level-cache/) |
+| HIB-157 | Persistence context | Entity state transitions | 08 | CATALOG_MATCH_CANDIDATE | VM-SRC-003 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/) |
+| HIB-158 | Persistence context | Cascade semantics | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-159 | Persistence context | Event-based unidirectional delete | 10/27 | CATALOG_MATCH_CANDIDATE | VM-SRC-242 | [catalog URL](https://vladmihalcea.com/cascade-delete-hibernate-events/) |
+| HIB-160 | Persistence context | Orphan removal | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-161 | Persistence context | Flush strategies | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-004 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/) |
+| HIB-162 | Persistence context | Persist versus merge | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-163 | Persistence context | Historical native save and update APIs | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-164 | Persistence context | Collection reconciliation | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-165 | Persistence context | AUTO flush behavior | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-005 | [catalog URL](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/) |
+| HIB-166 | Persistence context | Session flush mode override | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-167 | Persistence context | JPA vs Hibernate AUTO modes | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-168 | Persistence context | Flush action ordering | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-169 | Persistence context | Entity cloning | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-170 | Persistence context | ORM event interception | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-171 | Persistence context | Dirty-checking mechanism | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-172 | Persistence context | Custom dirty checking | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-173 | Fetching | Pagination practices | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-169 | [catalog URL](https://vladmihalcea.com/pagination-best-practices/) |
+| HIB-174 | Fetching | Keyset SQL | 04/13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-171 | [catalog URL](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
+| HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-177 | Fetching | Entity graphs | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-178 | Fetching | Find versus reference | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-179 | Fetching | N+1 | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-006 | [catalog URL](https://vladmihalcea.com/n-plus-1-query-problem/) |
+| HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-182 | Fetching | Eager mapping pitfalls | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-079 | [catalog URL](https://vladmihalcea.com/eager-fetching-is-a-code-smell/) |
+| HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-184 | Fetching | Records in persistence | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-185 | Fetching | DTO projection | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-008 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) |
+| HIB-186 | Fetching | Compact DTO query | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-127 | [catalog URL](https://vladmihalcea.com/dto-projection-jpa-query/) |
+| HIB-187 | Fetching | Nested DTO projection | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-126 | [catalog URL](https://vladmihalcea.com/one-to-many-dto-projection-hibernate/) |
+| HIB-188 | Fetching | Spring record projections | 13/16 | CATALOG_MATCH_CANDIDATE | VM-SRC-247 | [catalog URL](https://vladmihalcea.com/records-spring-data-jpa/) |
+| HIB-189 | Fetching | Record projection join emulation | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-128 | [catalog URL](https://vladmihalcea.com/emulate-left-join-fetch-using-projections/) |
+| HIB-190 | Fetching | LazyInitializationException | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-191 | Fetching | Recursive association retrieval | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-192 | Fetching | Lazy basic fields | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-076 | [catalog URL](https://vladmihalcea.com/the-best-way-to-lazy-load-entity-attributes-using-jpa-and-hibernate/) |
+| HIB-193 | Fetching | Historical LazyToOne | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-194 | Fetching | Proxy initialization | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-195 | Fetching | Extra-lazy collection caveats | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-196 | Fetching | JDBC fetch size | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-197 | Fetching | Multiple bag fetch | 12/13 | CATALOG_MATCH_CANDIDATE | VM-SRC-009 | [catalog URL](https://vladmihalcea.com/hibernate-multiplebagfetchexception/) |
+| HIB-198 | Fetching | Blaze MULTISET | 12/13 | CATALOG_MATCH_CANDIDATE | VM-SRC-125 | [catalog URL](https://vladmihalcea.com/blaze-persistence-multiset/) |
+| HIB-199 | Fetching | Deep fetch graph | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-200 | Fetching | OSIV | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-080 | [catalog URL](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) |
+| HIB-201 | Fetching | Lazy load outside transaction | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-202 | Fetching | MySQL streaming | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-203 | Fetching | Proxy and unproxy | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-204 | Fetching | Collection paging warning | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-010 | [catalog URL](https://vladmihalcea.com/fix-hibernate-hhh000104-entity-fetch-pagination-warning-message/) |
+| HIB-205 | Fetching | Fail-fast collection pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-206 | Enhancement | Build-time enhancement plugin | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-077 | [catalog URL](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
+| HIB-207 | Enhancement | Enhanced dirty tracking | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-078 | [catalog URL](https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/) |
+| HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | INDEXED_ONLY | — | — |
+| HIB-209 | Concurrency | Flexcoin race | 06/07 | CATALOG_MATCH_CANDIDATE | VM-SRC-141 | [catalog URL](https://vladmihalcea.com/race-condition/) |
+| HIB-210 | Concurrency | Data knowledge layers | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-211 | Concurrency | ACID | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-142 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/) |
+| HIB-212 | Concurrency | Optimistic vs pessimistic | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-120 | [catalog URL](https://vladmihalcea.com/optimistic-vs-pessimistic-locking/) |
+| HIB-213 | Concurrency | Deadlocks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-143 | [catalog URL](https://vladmihalcea.com/database-deadlock/) |
+| HIB-214 | Concurrency | Two-phase locking | 06/07 | CATALOG_MATCH_CANDIDATE | VM-SRC-144 | [catalog URL](https://vladmihalcea.com/2pl-two-phase-locking/) |
+| HIB-215 | Concurrency | MVCC | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-145 | [catalog URL](https://vladmihalcea.com/how-does-mvcc-multi-version-concurrency-control-work/) |
+| HIB-216 | Concurrency | DB transaction identity | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-225 | [catalog URL](https://vladmihalcea.com/current-database-transaction-id/) |
+| HIB-217 | Concurrency | Transaction MDC | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-063 | [catalog URL](https://vladmihalcea.com/log-database-transaction-id-mdc-logging/) |
+| HIB-218 | Concurrency | Detached merge and version | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-219 | Concurrency | Optimistic version | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-011 | [catalog URL](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/) |
+| HIB-220 | Concurrency | Version attribute mapping | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-221 | Concurrency | PG advisory locks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-044 | [catalog URL](https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/) |
+| HIB-222 | Concurrency | Queue locking | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-012 | [catalog URL](https://vladmihalcea.com/database-job-queue-skip-locked/) |
+| HIB-223 | Concurrency | NOWAIT | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-146 | [catalog URL](https://vladmihalcea.com/sql-no-wait/) |
+| HIB-224 | Concurrency | PG weaker update lock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-054 | [catalog URL](https://vladmihalcea.com/postgresql-for-no-key-update/) |
+| HIB-225 | Concurrency | Lost update | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-147 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/) |
+| HIB-226 | Concurrency | Long conversation concurrency | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-148 | [catalog URL](https://vladmihalcea.com/preventing-lost-updates-in-long-conversations/) |
+| HIB-227 | Concurrency | Dirty read | 06 | CATALOG_PARTIAL_CANDIDATE | VM-SRC-149 | [catalog URL](https://vladmihalcea.com/dirty-read/) |
+| HIB-228 | Concurrency | Non-repeatable read | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-150 | [catalog URL](https://vladmihalcea.com/non-repeatable-read/) |
+| HIB-229 | Concurrency | Phantom read | 06 | CATALOG_PARTIAL_CANDIDATE | VM-SRC-151 | [catalog URL](https://vladmihalcea.com/phantom-read/) |
+| HIB-230 | Concurrency | Read/write skew | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-056 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/) |
+| HIB-231 | Concurrency | Serializability | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-152 | [catalog URL](https://vladmihalcea.com/serializability/) |
+| HIB-232 | Concurrency | Linearizability | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-233 | Concurrency | Write skew across engines | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-055 | [catalog URL](https://vladmihalcea.com/write-skew-2pl-mvcc/) |
+| HIB-234 | Concurrency | DML under pessimistic locks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-153 | [catalog URL](https://vladmihalcea.com/how-does-database-pessimistic-locking-interact-with-insert-update-and-delete-sql-statements/) |
+| HIB-235 | Concurrency | UPSERT vs MERGE | 24/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-187 | [catalog URL](https://vladmihalcea.com/how-do-upsert-and-merge-work-in-oracle-sql-server-postgresql-and-mysql/) |
+| HIB-236 | Concurrency | Logical and physical clock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-154 | [catalog URL](https://vladmihalcea.com/logical-vs-physical-clock-optimistic-locking/) |
+| HIB-237 | Concurrency | Retry optimistic conflict | 07/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-119 | [catalog URL](https://vladmihalcea.com/optimistic-locking-retry-with-jpa/) |
+| HIB-238 | Concurrency | Resource-local transaction | 05/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-252 | [catalog URL](https://vladmihalcea.com/resource_local-jpa-transaction-type/) |
+| HIB-239 | Concurrency | JTA transaction | 05/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-253 | [catalog URL](https://vladmihalcea.com/jta-transaction-type/) |
+| HIB-240 | Concurrency | Identity map repeatable reads | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-241 | Concurrency | Collection version behavior | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-242 | Concurrency | OptimisticLockException handling | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-243 | Concurrency | Versionless optimistic lock | 07/14 | CATALOG_MATCH_CANDIDATE | VM-SRC-118 | [catalog URL](https://vladmihalcea.com/how-to-prevent-optimisticlockexception-using-hibernate-versionless-optimistic-locking/) |
+| HIB-244 | Concurrency | Enterprise transaction isolation | 06/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-254 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-transaction-isolation-levels-in-enterprise-java/) |
+| HIB-245 | Concurrency | JPA locking overview | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-110 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-java-persistence-locking/) |
+| HIB-246 | Concurrency | Optimistic lock mode | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-111 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic-lock-mode-work/) |
+| HIB-247 | Concurrency | Optimistic race with pessimistic lock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-112 | [catalog URL](https://vladmihalcea.com/how-to-fix-optimistic-locking-race-conditions-with-pessimistic-locking/) |
+| HIB-248 | Concurrency | Optimistic force increment | 07/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-113 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic_force_increment-lock-mode-work/) |
+| HIB-249 | Concurrency | Pessimistic force increment | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-114 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-pessimistic_force_increment-lock-mode-work/) |
+| HIB-250 | Concurrency | Shared/exclusive pessimistic modes | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-115 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-do-pessimistic_read-and-pessimistic_write-work/) |
+| HIB-251 | Concurrency | Lock cascade | 06/07/15/21/26 | INDEXED_ONLY | — | — |
+| HIB-252 | Concurrency | Parent version propagation | 07/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-116 | [catalog URL](https://vladmihalcea.com/how-to-increment-the-parent-entity-version-whenever-a-child-entity-gets-modified-with-jpa-and-hibernate/) |
+| HIB-253 | Concurrency | Spring read-only optimization | 15 | CATALOG_MATCH_CANDIDATE | VM-SRC-081 | [catalog URL](https://vladmihalcea.com/spring-read-only-transaction-hibernate-optimization/) |
+| HIB-254 | Concurrency | Read/write routing | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-087 | [catalog URL](https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/) |
+| HIB-255 | Concurrency | SQL Server FK locking | 07/20 | CATALOG_MATCH_CANDIDATE | VM-SRC-227 | [catalog URL](https://vladmihalcea.com/sql-server-foreign-key-locking/) |
+| HIB-256 | Concurrency | Yugabyte consistency | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-215 | [catalog URL](https://vladmihalcea.com/strong-consistency-yugabytedb/) |
+| HIB-257 | Batching | Batch processing design | 14/24 | INDEXED_ONLY | — | — |
+| HIB-258 | Batching | ORM batch processing | 14/24 | INDEXED_ONLY | — | — |
+| HIB-259 | Batching | Insert/update batching | 14/24 | INDEXED_ONLY | — | — |
+| HIB-260 | Batching | MySQL insert batching | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-240 | [catalog URL](https://vladmihalcea.com/batch-insert-mysql-hibernate/) |
+| HIB-261 | Batching | Delete batching | 14/24 | INDEXED_ONLY | — | — |
+| HIB-262 | Batching | Per-context batch size | 14/24 | INDEXED_ONLY | — | — |
+| HIB-263 | Batching | StatelessSession batches | 14/24 | INDEXED_ONLY | — | — |
+| HIB-264 | Batching | Locate failed JDBC batch element | 14/24 | INDEXED_ONLY | — | — |
+| HIB-265 | Batching | Historical merge/update batching | 14/24 | INDEXED_ONLY | — | — |
+| HIB-266 | Batching | PG batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-059 | [catalog URL](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/) |
+| HIB-267 | Batching | MySQL batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-188 | [catalog URL](https://vladmihalcea.com/mysql-rewritebatchedstatements/) |
+| HIB-268 | Batching | SQL Server bulk copy batch | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-189 | [catalog URL](https://vladmihalcea.com/sql-server-usebulkcopyforbatchinsert/) |
+| HIB-269 | Queries | Semantic query model | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-270 | Queries | Query parameter typing (also JSONB mismatch) | 03/13/17/18/23/24 | DUPLICATE_ALIAS | HIB-076 | [same URL](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
+| HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-272 | Queries | HQL window functions | 03/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-131 | [catalog URL](https://vladmihalcea.com/hibernate-jpql-window-functions/) |
+| HIB-273 | Queries | Recursive HQL | 17/29 | CATALOG_MATCH_CANDIDATE | VM-SRC-132 | [catalog URL](https://vladmihalcea.com/hibernate-with-recursive-query/) |
+| HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-276 | Queries | HQL set operations | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-133 | [catalog URL](https://vladmihalcea.com/hibernate-union-intersect-except/) |
+| HIB-277 | Queries | Query timeouts | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-278 | Queries | SQL result mapping | 13/23 | CATALOG_MATCH_CANDIDATE | VM-SRC-130 | [catalog URL](https://vladmihalcea.com/jpa-sqlresultsetmapping/) |
+| HIB-279 | Queries | Map-shaped results | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-280 | Queries | JPQL EXISTS | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-281 | Queries | IN padding | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-083 | [catalog URL](https://vladmihalcea.com/improve-statement-caching-efficiency-in-clause-parameter-padding/) |
+| HIB-282 | Queries | Interpretation plan cache | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-082 | [catalog URL](https://vladmihalcea.com/hibernate-query-plan-cache/) |
+| HIB-283 | Queries | Plan cache statistics | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-084 | [catalog URL](https://vladmihalcea.com/optimize-jpql-criteria-api-query-plans-hibernate-statistics/) |
+| HIB-284 | Queries | StatementInspector | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-285 | Queries | JPQL distinct semantics | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-286 | Queries | Unrelated entity joins | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-134 | [catalog URL](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/) |
+| HIB-287 | Queries | Native schema/catalog tokens | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-288 | Queries | Pivot or CASE | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-052 | [catalog URL](https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/) |
+| HIB-289 | Queries | Native SQL API | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-290 | Queries | TupleTransformer | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-129 | [catalog URL](https://vladmihalcea.com/hibernate-tupletransformer/) |
+| HIB-291 | Queries | Legacy transformer customization | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-292 | Queries | Legacy ResultTransformer | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-293 | Queries | SQL windows | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-022 | [catalog URL](https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/) |
+| HIB-294 | Queries | JPA query pagination | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-295 | Queries | JPA result streaming | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-296 | Queries | Oracle actual plan hints | 04/18/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-140 | [catalog URL](https://vladmihalcea.com/execution-plan-oracle-hibernate-query-hints/) |
+| HIB-297 | Queries | PG cast syntax | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-298 | Queries | Multiargument SQL function | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-299 | Queries | Parent filter all children | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-041 | [catalog URL](https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/) |
+| HIB-300 | Queries | Custom typed query parameters | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-301 | Statement caching | SQL and prepared execution | 05/18/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-162 | [catalog URL](https://vladmihalcea.com/relational-database-sql-prepared-statements/) |
+| HIB-302 | Statement caching | PG JDBC statement cache | 05/18 | CATALOG_MATCH_CANDIDATE | VM-SRC-163 | [catalog URL](https://vladmihalcea.com/postgresql-jdbc-statement-caching/) |
+| HIB-303 | Statement caching | MySQL JDBC statement cache | 18 | CATALOG_MATCH_CANDIDATE | VM-SRC-166 | [catalog URL](https://vladmihalcea.com/mysql-jdbc-statement-caching/) |
+| HIB-304 | Bulk DML | Bulk update and delete | 14/17 | INDEXED_ONLY | — | — |
+| HIB-305 | Bulk DML | Criteria bulk operations | 14/17 | INDEXED_ONLY | — | — |
+| HIB-306 | Bulk DML | Bulk version checks | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-085 | [catalog URL](https://vladmihalcea.com/bulk-update-optimistic-locking/) |
+| HIB-307 | Criteria | Blaze criteria | 17 | INDEXED_ONLY | — | — |
+| HIB-308 | Criteria | Blaze bulk DML | 17 | INDEXED_ONLY | — | — |
+| HIB-309 | Criteria | Historical Codota criteria | 17 | INDEXED_ONLY | — | — |
+| HIB-310 | Criteria | Static metamodel | 17 | INDEXED_ONLY | — | — |
+| HIB-311 | Criteria | Subtype predicate | 17 | INDEXED_ONLY | — | — |
+| HIB-312 | Criteria | Generated SQL review | 17 | INDEXED_ONLY | — | — |
+| HIB-313 | Criteria | SQL functions in criteria | 17 | INDEXED_ONLY | — | — |
+| HIB-314 | Criteria | Class-loading overhead in old parsers | 17 | INDEXED_ONLY | — | — |
+| HIB-315 | Criteria | Criteria literals | 17 | INDEXED_ONLY | — | — |
+| HIB-316 | Routines | Procedure invocation | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-155 | [catalog URL](https://vladmihalcea.com/best-way-call-stored-procedure-jpa-hibernate/) |
+| HIB-317 | Routines | Oracle functions and procedures | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-158 | [catalog URL](https://vladmihalcea.com/how-to-call-oracle-stored-procedures-and-functions-from-hibernate/) |
+| HIB-318 | Routines | SQL Server routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-159 | [catalog URL](https://vladmihalcea.com/how-to-call-sql-server-stored-procedures-and-functions-from-hibernate/) |
+| HIB-319 | Routines | PG routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-160 | [catalog URL](https://vladmihalcea.com/how-to-call-postgresql-functions-from-hibernate/) |
+| HIB-320 | Routines | MySQL routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-161 | [catalog URL](https://vladmihalcea.com/how-to-call-mysql-stored-procedures-and-functions-with-jpa-and-hibernate/) |
+| HIB-321 | Cache | Second-level cache | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-028 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-second-level-cache/) |
+| HIB-322 | Cache | Cache synchronization | 19 | INDEXED_ONLY | — | — |
+| HIB-323 | Cache | Enterprise caching trade-offs | 19 | INDEXED_ONLY | — | — |
+| HIB-324 | Cache | Cache design | 19 | INDEXED_ONLY | — | — |
+| HIB-325 | Cache | Cache entry layout | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-030 | [catalog URL](https://vladmihalcea.com/how-does-hibernate-store-second-level-cache-entries/) |
+| HIB-326 | Cache | Read-only strategy | 19 | INDEXED_ONLY | — | — |
+| HIB-327 | Cache | Nonstrict read-write strategy | 19 | INDEXED_ONLY | — | — |
+| HIB-328 | Cache | Read-write strategy | 19 | INDEXED_ONLY | — | — |
+| HIB-329 | Cache | Transactional strategy | 19 | INDEXED_ONLY | — | — |
+| HIB-330 | Cache | Collection region | 19 | INDEXED_ONLY | — | — |
+| HIB-331 | Cache | Query cache | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-029 | [catalog URL](https://vladmihalcea.com/how-does-hibernate-query-cache-work/) |
+| HIB-332 | Cache | DTO query cache | 19 | INDEXED_ONLY | — | — |
+| HIB-333 | Cache | Query cache N+1 | 19 | INDEXED_ONLY | — | — |
+| HIB-334 | Cache | Negative lookup caching | 19 | INDEXED_ONLY | — | — |
+| HIB-335 | Logging | JDBC statement logging | 21 | INDEXED_ONLY | — | — |
+| HIB-336 | Logging | SQL source tracing | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-168 | [catalog URL](https://vladmihalcea.com/source-sql-query-hibernate/) |
+| HIB-337 | Statistics | Hibernate statistics | 21 | INDEXED_ONLY | — | — |
+| HIB-338 | Statistics | JMX statistics | 21 | INDEXED_ONLY | — | — |
+| HIB-339 | Audit | CDC overview | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-183 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-cdc-change-data-capture/) |
+| HIB-340 | Audit | MySQL trigger audit | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-184 | [catalog URL](https://vladmihalcea.com/mysql-audit-logging-triggers/) |
+| HIB-341 | Audit | Envers auditing | 27 | INDEXED_ONLY | — | — |
+| HIB-342 | Audit | MySQL Debezium to Kafka | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-186 | [catalog URL](https://vladmihalcea.com/how-to-extract-change-data-events-from-mysql-to-kafka-using-debezium/) |
+| HIB-343 | Tenancy | Database tenancy | 32 | CATALOG_MATCH_CANDIDATE | VM-SRC-121 | [catalog URL](https://vladmihalcea.com/database-multitenancy/) |
+| HIB-344 | Tenancy | Catalog tenancy | 32 | CATALOG_MATCH_CANDIDATE | VM-SRC-123 | [catalog URL](https://vladmihalcea.com/hibernate-database-catalog-multitenancy/) |
+| HIB-345 | Tenancy | Schema tenancy | 32 | CATALOG_MATCH_CANDIDATE | VM-SRC-122 | [catalog URL](https://vladmihalcea.com/hibernate-database-schema-multitenancy/) |
+| HIB-346 | Tenancy | Table partitioning | 31 | CATALOG_MATCH_CANDIDATE | VM-SRC-046 | [catalog URL](https://vladmihalcea.com/table-partitioning-spring-hibernate/) |
+| HIB-347 | Testing | Data access tests | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-202 | [catalog URL](https://vladmihalcea.com/test-data-access-layer/) |
+| HIB-348 | Testing | Test cleanup | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-093 | [catalog URL](https://vladmihalcea.com/clean-up-test-data-spring/) |
+| HIB-349 | Testing | Testcontainers | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-094 | [catalog URL](https://vladmihalcea.com/testcontainers-database-integration-testing/) |
+| HIB-350 | Testing | ORM integration strategies | 21/25 | INDEXED_ONLY | — | — |
+| HIB-351 | Testing | Faster integration tests | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-203 | [catalog URL](https://vladmihalcea.com/how-to-run-database-integration-tests-20-times-faster/) |
+| HIB-352 | Testing | Docker tmpfs | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-204 | [catalog URL](https://vladmihalcea.com/how-to-run-integration-tests-at-warp-speed-with-docker-and-tmpfs/) |
+| HIB-353 | Testing | Connection leak detection | 21/25 | INDEXED_ONLY | — | — |
+| HIB-354 | Testing | DB2 Express-C container | 21/25 | INDEXED_ONLY | — | — |
+
+## Priority batches (after inventory)
+
+| Batch | Target existing VM | Review and runtime gaps to verify |
+| --- | --- | --- |
+| AG1 | VM-22/17 | Current typed native query parameters, enum storage, mutable JSON snapshots, array/inet/range/time-zone round trips; distinguish built-in Hibernate from optional Hypersistence Utils. PostgreSQL 17 runtime; Oracle19c VARCHAR2/NUMBER, JSON/LOB, named collections and timestamp semantics manual. |
+| AG2 | VM-10/22/27 | JoinFormula predicates/latest-child determinism, immutable/read-model behavior, alternate mappings, soft-delete uniqueness/version and bulk SQL bypass; Oracle19c vs PG17 generated values/function and conditional uniqueness syntax. |
+| AG3 | VM-11/28 | Current generator SPI vs legacy, sequence allocation and mixed writer safety, composite key portability and embeddable inheritance. Oracle19c sequences and identity manual. |
+| AH1 | VM-08/09/10 | Collection merge, orphan lifecycle, flush dependency order, dirty checks, managed/detached transitions; prove actual SQL/rollback rather than repeat intro labs. |
+| AH2 | VM-12/13/18/29 | Proxy/reference, graph semantics, multi-ID, bytecode enhancement, recursion and fetch limits; verify current API before porting historical examples. |
+| AI1 | VM-14/17/18/24 | Batch failure localization, StatelessSession, typed queries, timeouts, functions, transformers; PG/Oracle driver and SQL differences. |
+| AI2 | VM-07/19/21/26 | Collection version/lock semantics, cache region/negative lookup/invalidation, connection release, observability and vendor plans; vendor-specific or commercial content gets explicit decision rather than dependency by default. |
+| AJ | All | Reconcile remaining URL matches, review previously catalogued/partial SQL articles, verify cross-links, CI evidence and source dates; keep #116 open until complete. |
+
+Rules: don't treat an existing topic name as sufficient evidence; inspect the original and the current Hibernate/JPA API. Extend existing modules unless a genuine independent topic requires a new one. Record original URL/date where verified, current API version, runtime/concept/manual-only disposition, test and docs links; no Oracle runtime claim without execution, no author benchmark claims.

@@ -12,7 +12,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-006 | Configuration | Load-time weaving | VM-09 | REVIEWED_NOTE | VM-SRC-233 |
 | SP-007 | Logging | Log SQL in Spring Boot | VM-21 | REVIEWED_NOTE | VM-SRC-167 |
 | SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | REVIEWED_NOTE | VM-SRC-168 |
-| SP-009 | Logging | MDC transaction logging | VM-21 | EXTENDED_PENDING_CI | VM-SRC-255 |
+| SP-009 | Logging | MDC transaction logging | VM-21 | EXTENDED | VM-SRC-255 |
 | SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | REVIEWED_EXISTING | VM-SRC-234 |
 | SP-011 | Repositories | Custom repository fragment | VM-16 | EXTENDED | VM-SRC-235 |
 | SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED | VM-SRC-089 |
@@ -54,7 +54,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-048 | Audit | Spring Data Envers | VM-27 | REVIEWED_NOTE | VM-SRC-139 |
 | SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | REVIEWED_NOTE | VM-SRC-046 |
 | SP-050 | Best practices | Web time zones | VM-22 | EXTENDED | VM-SRC-099 |
-| SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | EXTENDED_PENDING_CI | VM-SRC-256 |
+| SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | EXTENDED | VM-SRC-256 |
 | SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | REVIEWED_EXISTING | VM-SRC-001 |
 | SP-053 | Tuning/scaling | Yugabyte scaling | system-design | REVIEWED_NOTE | VM-SRC-219 |
 | SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | REVIEWED_NOTE | VM-SRC-210 |
@@ -156,3 +156,7 @@ All six remaining CATALOGUED entries were also reopened on 2026-12-01. No extra 
 | SP-060 | VM-SRC-062 | [VM-21/26 monitoring](../../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) — PG settings as hypotheses, work_mem per operation and concurrency, effective_cache_size estimate, not fixed production values. |
 
 Counts (65 rows): {"REVIEWED_EXISTING":11,"EXTENDED":36,"REVIEWED_NOTE":16,"EXTENDED_PENDING_CI":2}. All inventory entries have a content-level disposition; zero INDEXED_ONLY, PARTIAL_SOURCE or CATALOGUED. This is coverage of the enumerated public Spring index, not paid-course or identical implementation coverage. Two extensions await CI; only after merge is Phase AE implemented.
+
+## Phase AF — Spring final status (2026-12-01)
+
+[#156](https://github.com/HristoManov91/education/pull/156) merged into main at `2087b70c2bd26efb45b550eb03fc9f34e9712450` after all five CI workflows passed (Verify, PostgreSQL, Hibernate Performance, JDK performance, JPMS/Java25). SP-009 and SP-051 are now EXTENDED; five Boot Actuator/Security MVC and four PG17 MDC contracts passed. Current counts (65 rows): REVIEWED_EXISTING=11; EXTENDED=38; REVIEWED_NOTE=16; INDEXED_ONLY=0; PARTIAL_SOURCE=0; CATALOGUED=0; EXTENDED_PENDING_CI=0. Prior phase counts remain historical. Spring public index content disposition and implementation review complete; no Oracle runtime, public tunnel or commercial optimizer runtime claims.
