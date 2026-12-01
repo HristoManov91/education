@@ -115,7 +115,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 | @Formula, @Generated, @Subselect, @Immutable | [VM-22](docs/VM-22-CALCULATED-AND-READ-MODELS.md) |
 | @SoftDelete, uniqueness and lifecycle | [VM-27](docs/VM-27-SOFT-DELETE.md) |
 
-[Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [14 shared contracts (AG2a passed #162; 3 new methods await CI)](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
+[Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [17 shared contracts (AG2b passed #163; 3 AG3a methods await CI)](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
 
 ## Advanced Hibernate performance — #116 Phase D
 
@@ -212,4 +212,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AG2b — mapping and version boundaries (existing VM-22/27/25)
 
-[Same-table read model](docs/VM-22-CALCULATED-AND-READ-MODELS.md) · [Versioned soft delete](docs/VM-27-SOFT-DELETE.md) · [Naming and validation](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [Existing MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java). Three new shared H2/PG methods (six executions), CI pending. No new chapter/suite/dependency; Oracle manual-only. Historical XML, fluent style, auditing and encryption are decision notes or links, not duplicate runtime labs.
+[Same-table read model](docs/VM-22-CALCULATED-AND-READ-MODELS.md) · [Versioned soft delete](docs/VM-27-SOFT-DELETE.md) · [Naming and validation](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [Existing MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java). Three new shared H2/PG methods (six executions) passed in #163. No new chapter/suite/dependency; Oracle manual-only. Historical XML, fluent style, auditing and encryption are decision notes or links, not duplicate runtime labs.
+
+## AG3a — identifier generation and embeddable inheritance (existing VM-11/28)
+
+[Identifiers](docs/VM-11-IDENTIFIERS.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Three additional shared H2/PG methods (17 per engine), CI pending. No new lesson file, test suite or dependency. Composite-key and historical migration material linked as decision notes.
