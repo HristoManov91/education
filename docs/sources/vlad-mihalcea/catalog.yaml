@@ -1780,6 +1780,34 @@ references:
     reviewed_at: '2026-12-01'
     evidence: partial-http-429-native-query-API-and-PG17-operator-contract-independently-verified
     modules: [VM-17, VM-22]
+  - id: VM-SRC-262
+    title: "How to implement a custom basic type using Hibernate UserType"
+    url: https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-historical-character-mapping-current-mutable-UserType-WrapperOptions-independent-contract
+    modules: [VM-22]
+  - id: VM-SRC-263
+    title: "How to map the PostgreSQL inet type with JPA and Hibernate"
+    url: https://vladmihalcea.com/postgresql-inet-type-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-native-inet-and-historical-custom-type-current-built-in-host-only-InetAddress-contract
+    modules: [VM-22]
+  - id: VM-SRC-264
+    title: "How to map a PostgreSQL Range column type with JPA and Hibernate"
+    url: https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-independent-official-PG17-range-contract-and-typed-PGobject-UserType
+    modules: [VM-22]
+  - id: VM-SRC-265
+    title: "Mapping PostgreSQL Interval to Java Duration with Hibernate"
+    url: https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-historical-custom-interval-type-current-built-in-fixed-second-Duration-contract
+    modules: [VM-22]
 
 implementations:
   - id: VM-01
@@ -2024,7 +2052,7 @@ implementations:
     audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
     audit_phase_ag1a_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
-    audit_phase_ag1a_status: implementation-in-review
+    audit_phase_ag1a_status: implemented
     audit_phase_ag1a_oracle_validation: manual-only
 
   - id: VM-15
@@ -2144,7 +2172,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2154,8 +2182,11 @@ implementations:
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
     audit_phase_ag1a_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
-    audit_phase_ag1a_status: implementation-in-review
+    audit_phase_ag1a_status: implemented
     audit_phase_ag1a_oracle_validation: manual-only
+    audit_phase_ag1b1_chapter: persistence/hibernate-performance/docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md
+    audit_phase_ag1b1_status: implementation-in-review
+    audit_phase_ag1b1_oracle_validation: manual-only
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
