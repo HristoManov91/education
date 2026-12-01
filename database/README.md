@@ -75,3 +75,6 @@
 
 ## Spring configuration as a database-resource boundary
 [Spring Configuration & DI](../spring/boot4/06-CONFIGURATION-AND-DI.md) — profiles and typed pool/driver settings, managed DataSource wiring, aliases, JDBC/ORM and PG17/Oracle19c distinctions. New tests are Spring-only; prior actual PG evidence and manual Oracle boundaries unchanged.
+
+## Repository surface, predicates and service transaction
+[VM-16 Repository Design](../persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md) compares bounded projection, AND/OR grouping, LIKE literal/pattern semantics and atomic document/receipt publication; real H2/PG test contracts and separate [Oracle19c manual SQL](../persistence/hibernate-performance/VM-16-ORACLE-REPOSITORY-EXERCISES.md).

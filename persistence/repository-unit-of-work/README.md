@@ -526,3 +526,7 @@ repository.save(entity);
 ## Практическо надграждане — Spring Persistence
 
 [Intent-specific Spring Data repository base](../hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Repository composition and service-owned transaction
+
+[VM-16 Repository Design](../hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md) connects actual Spring Data proxies and custom base/fragment behavior to the Unit of Work. Tenant-scoped update and receipt share one transaction; the negative case fails after flush and both changes roll back. Oracle19c comparison is manual-only.
