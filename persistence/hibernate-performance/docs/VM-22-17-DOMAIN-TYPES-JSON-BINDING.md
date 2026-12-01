@@ -1,6 +1,6 @@
 # VM-22/17 — JSON collections, SQL ARRAY, stable enum codes и native binding
 
-> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal/domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-17](VM-17-ADVANCED-HQL-JPQL.md) · [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md). Java 25, Hibernate ORM 7.4 / Jakarta Persistence 3.2, PostgreSQL 17. Oracle 19c manual-only. [7 реални PG integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java); кодът е добавен, runtime доказателството изисква успешен CI.
+> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal/domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-17](VM-17-ADVANCED-HQL-JPQL.md) · [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md). Java 25, Hibernate ORM 7.4 / Jakarta Persistence 3.2, PostgreSQL 17. Oracle 19c manual-only. [7 реални PG integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java); всичките 7 метода преминаха CI в [PR #158](https://github.com/HristoManov91/education/pull/158).
 
 ## 1. Production проблем: Java collection не определя SQL типа
 
@@ -123,3 +123,7 @@ Run: `mvn -pl persistence/hibernate-performance -Ppostgres-integration -Dit.test
 - [Jakarta Persistence 3.2 EnumeratedValue](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/EnumeratedValue.html), [Hibernate 7.4 user guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/), [NativeQuery API](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/NativeQuery.html).
 - [PostgreSQL 17 arrays](https://www.postgresql.org/docs/17/arrays.html), [JSON types](https://www.postgresql.org/docs/17/datatype-json.html), [JSON functions/operators](https://www.postgresql.org/docs/17/functions-json.html).
 - [Oracle 19c JSON storage](https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/overview-of-storage-and-management-of-JSON-data.html), [Oracle JDBC collections](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/Oracle-collections.html).
+
+## Продължение — custom и native types
+
+[VM-22 Custom UserType/INET/RANGE/INTERVAL](VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) — отделни Java value/snapshot и JDBC binding contracts, PostgreSQL runtime и Oracle manual-only.
