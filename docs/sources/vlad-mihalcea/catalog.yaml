@@ -1930,6 +1930,104 @@ references:
     reviewed_at: '2026-12-01'
     evidence: partial-http-429-content-unavailable-no-review-claim
     modules: [VM-22]
+  - id: VM-SRC-283
+    title: "Entity equals, hashCode and toString"
+    url: https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/
+    published: '2016-10-20'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-existing-generated-id-equality-and-proxy-contract-safe-logging-note
+    modules: [VM-10]
+  - id: VM-SRC-284
+    title: "Entity business-key equality"
+    url: https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/
+    published: '2013-10-23'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-stable-business-key-equality-and-mutable-description-contract
+    modules: [VM-10]
+  - id: VM-SRC-285
+    title: "List versus Set for bidirectional OneToMany"
+    url: https://vladmihalcea.com/set-bidirectional-onetomany/
+    published: '2024-11-26'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-constant-hash-collection-tradeoff-no-author-timing-reproduction
+    modules: [VM-10, VM-12]
+  - id: VM-SRC-286
+    title: "Shared primary-key column naming"
+    url: https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/
+    published: '2019-04-09'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-existing-MapsId-and-explicit-JoinColumn-contract
+    modules: [VM-10]
+  - id: VM-SRC-287
+    title: "OneToOne optional attribute"
+    url: https://vladmihalcea.com/best-way-onetoone-optional/
+    published: '2024-04-24'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-parent-optional-existence-check-and-child-side-mapping-no-new-query-count-claim
+    modules: [VM-10]
+  - id: VM-SRC-288
+    title: "OneToMany association mapping"
+    url: https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/
+    published: '2017-03-29'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-existing-owning-side-and-association-lifecycle-contract
+    modules: [VM-10]
+  - id: VM-SRC-289
+    title: "ManyToMany relationship mapping"
+    url: https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/
+    published: '2017-05-10'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-link-lifecycle-existing-association-entity-no-pure-join-table-DML-claim
+    modules: [VM-10]
+  - id: VM-SRC-290
+    title: "Synchronize bidirectional associations"
+    url: https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/
+    published: '2018-05-08'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-existing-helper-methods-and-lifecycle-evidence
+    modules: [VM-10]
+  - id: VM-SRC-291
+    title: "ManyToOne with non-primary-key referenced column"
+    url: https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/
+    published: '2017-08-15'
+    reviewed_at: '2026-12-01'
+    evidence: indexed-full-article-content-reviewed-direct-open-429-JPA-3.2-optional-portability-and-unique-FK-contract
+    modules: [VM-10]
+  - id: VM-SRC-292
+    title: "Custom association JOIN ON with JoinFormula"
+    url: https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-http-429-no-new-read-claim
+    modules: [VM-10]
+  - id: VM-SRC-293
+    title: "ManyToOne mapped to SQL query with JoinFormula"
+    url: https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/
+    published: '2017-11-22'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-computed-association-concept-no-previous-month-fixture-reproduction
+    modules: [VM-10]
+  - id: VM-SRC-294
+    title: "Optimize unidirectional collections"
+    url: https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/
+    published: '2015-05-04'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-elementcollection-order-column-tradeoff-historical-DML-no-new-suite
+    modules: [VM-10]
+  - id: VM-SRC-295
+    title: "Immutable entity mapping"
+    url: https://vladmihalcea.com/immutable-entity-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-http-429-existing-immutable-lab-not-a-new-article-read
+    modules: [VM-22]
+  - id: VM-SRC-296
+    title: "Latest child with JoinFormula"
+    url: https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/
+    published: '2017-02-16'
+    reviewed_at: '2026-12-01'
+    evidence: selected-sections-deterministic-latest-event-parent-scope-null-and-clear-reload-contract
+    modules: [VM-10]
 
 implementations:
   - id: VM-01
@@ -2062,7 +2160,7 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -2072,6 +2170,9 @@ implementations:
     audit_phase_aa_chapter: persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md
     audit_phase_aa_status: implemented
     audit_phase_aa_oracle_validation: manual-only
+    audit_phase_ag2a_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
+    audit_phase_ag2a_status: implementation-in-review
+    audit_phase_ag2a_oracle_validation: manual-only
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
@@ -2086,7 +2187,7 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
@@ -2294,7 +2395,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273, VM-SRC-274, VM-SRC-275, VM-SRC-276, VM-SRC-277, VM-SRC-278, VM-SRC-279, VM-SRC-280, VM-SRC-281, VM-SRC-282]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273, VM-SRC-274, VM-SRC-275, VM-SRC-276, VM-SRC-277, VM-SRC-278, VM-SRC-279, VM-SRC-280, VM-SRC-281, VM-SRC-282, VM-SRC-295]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2313,7 +2414,7 @@ implementations:
     audit_phase_ag1b2_calendar_status: implemented
     audit_phase_ag1b2_calendar_oracle_validation: manual-only
     audit_phase_ag1b3_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
-    audit_phase_ag1b3_status: implementation-in-review
+    audit_phase_ag1b3_status: implemented
     audit_phase_ag1b3_oracle_validation: manual-only
 
   - id: VM-23

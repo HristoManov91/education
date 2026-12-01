@@ -16,6 +16,9 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 | Natural ID cache | Evict regions, cold/warm lookup in different sessions, distinguish resolution cache vs entity cache; test missing key. |
 | Soft delete | Compare ORM query with native row; explain why ordinary UNIQUE survives; design active-only uniqueness/restore policy if requirements allow. |
 | Formula/generated/read entity | Observe default hydration and formula refresh; prove auto-flush via @Synchronize; show @Immutable ignores Java mutation, does not enforce DB read-only. |
+| Candidate key | Check stable equality after description update, actual FK references business_code (not PK); reject duplicate target/missing reference; JPA optional support. |
+| Derived association | Predict 812/821/null for the tie/parent/empty examples. Insert newer event, explain stale association after flush and clear/reload. Compare LIMIT and Oracle FETCH FIRST. |
+| Collection decisions | Distinguish List/Set, @OrderBy/@OrderColumn, hash collisions and Cartesian fetch; explain why old timing results are not our benchmark. |
 | Oracle | Use [manual SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) in disposable Oracle 19c schema; compare PK/FK, numeric indicator, function-based uniqueness, explicit version update and view/default. No Oracle ORM evidence without executing same contracts with a real driver. |
 
 Answer each: what problem, when use/not, trade-off, alternative and evidence. H2 is framework-oriented; PostgreSQL 17 ITs verify actual PG behavior; Oracle manual is expected behavior until run. No fake benchmarks.

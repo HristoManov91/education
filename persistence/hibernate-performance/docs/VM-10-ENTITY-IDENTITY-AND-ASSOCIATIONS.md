@@ -1,6 +1,6 @@
 # VM-10 — Entity identity, shared primary key and association entities (P1)
 
-> [Основен VM-10](../../repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md) · [DB индекс](../../../database/README.md) · Java 25, Hibernate 7.4. Авторски учебни примери, не копие на оригиналните статии. [MappingExamples](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java). H2 + PG17 тестове са написани; runtime evidence след CI. Oracle 19c: manual-only.
+> [Основен VM-10](../../repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md) · [DB индекс](../../../database/README.md) · Java 25, Hibernate 7.4. Авторски учебни примери, не копие на оригиналните статии. [MappingExamples](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java). Основните H2/PG17 contracts са мърджнати; AG2a добавя три shared метода (CI pending). Oracle 19c: manual-only.
 
 ## 1. Production case — identity се променя след persist
 
@@ -100,3 +100,71 @@ Manual Oracle shared-PK/composite-PK example: [vm116-orm-mappings.sql](../../../
 ## Practical deletion and synchronization decisions
 
 [Association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) adds reference-only insertion versus initialized inverse collection, orphan removal, unidirectional aggregate bulk cleanup and a scoped Hibernate event listener. Compare ORM and actual database cascade; Oracle19c is manual-only.
+
+
+## 5. Асоциация към бизнес ключ и изчисляема асоциация
+
+### A. Уникален бизнес ключ вместо PK
+
+В legacy registry препратките са записани по неизменяем външен код, не по вътрешния numeric PK. Не дублираме търсене на родителя в Java за всяко четене.
+
+~~~java
+@ManyToOne(fetch = FetchType.LAZY, optional = false)
+@JoinColumn(name = "registry_code", referencedColumnName = "business_code", nullable = false)
+private RegistryItem item;
+~~~
+
+[RegistryItem / RegistryReference](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) имат отделен PK и уникален, non-null business_code. Това е candidate key (кандидат-ключ), не втори entity identifier в Persistence Context. PK остава идентичността на Hibernate. FK към business_code пази direct SQL writers от липсващ родител; UNIQUE пази join cardinality. @Column(updatable=false) само спира ORM update на колоната, не гарантира DB immutability. Не допускай преименуване на код без migration/reference updates; индексирай FK според достъпа. Constructor приема [A-Z0-9-]{1,24}; Java validation не е DB constraint за всеки writer. Подбери collation/normalization, която съвпада с Java equality. Tenant-local codes изискват scoped composite key, не глобална уникалност по предположение.
+
+Equals/hashCode използват единствено стабилния код, не mutable description или lazy association. Това допълва наличния generated-ID test, а не го заменя. Getter на natural key може да инициализира proxy; няма обещание за сравнение на detached uninitialized proxy без SQL. Не използвай arbitrary mutable бизнес полета или Lombok-generated equality върху целия graph. toString включва само безопасно налични идентифициращи стойности, не collections, lazy fields или sensitive payloads.
+
+**Version applicability:** @JoinColumn е JPA API, но [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html) изрично прави support за non-PK target optional. Историческият пример от 2017 г. използва Serializable entity; не го обявяваме за универсално изискване на JPA. Нашият mapping е насочен към Hibernate 7.4 / JDK25, H2 и PostgreSQL17 (CI pending). Portable fallback: физически FK към PK, business code UNIQUE за външни lookup-и и explicit resolution на write boundary.
+
+### B. @JoinFormula: последният event без persisted latest_event_id
+
+За история от събития трябва да намерим последното за конкретния header. Обикновена FK асоциация не изчислява коя row е най-нова. @JoinFormula свързва entity към резултат от native SQL expression. В [CaseHeader / CaseEvent](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) поредността е event_seq DESC, event_key DESC; уникалният key е tie-breaker, не доказателство за commit chronology. Два events с еднакъв sequence имат точно един победител. Parent без events получава null. Formula е read-side association, не FK constraint и не автоматично обновяван Java reference.
+
+~~~java
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinFormula("(select e.event_key from audit_case_event e "
+        + "where e.header_fk = header_key order by e.event_seq desc, e.event_key desc limit 1)")
+@DialectOverride.JoinFormula(dialect = OracleDialect.class,
+        override = @JoinFormula("(select e.event_key from audit_case_event e "
+                + "where e.header_fk = header_key order by e.event_seq desc, e.event_key desc fetch first 1 row only)"))
+private CaseEvent latestEvent;
+~~~
+
+~~~mermaid
+flowchart LR
+  H["Header (header_key)"] --> F["SQL formula: filter by header, sort sequence/key, top 1"]
+  F --> E["Latest event or null"]
+  W["Persist new event + flush"] --> DB["Event table"]
+  DB --> R["Clear + reload header"]
+  R --> F
+~~~
+
+Съществуващият managed header може да запази старото association value след flush. Новият тест проверява clear + reload в същата транзакция и след commit. Не обещаваме автоматичен refresh, L2 cache invalidation или live reference. Не прави business locking/authorization върху stale computed field. Explicit top-1 query/DTO е по-прост при рядък read; за много parents използвай window function, lateral join или друг set-based read, когато измерването го оправдава. Formula може да участва в SQL за load дори когато target entity е LAZY; провери generated SQL, execution plan и подходящ composite index (header_fk,event_seq,event_key). Няма latency/plan benchmark.
+
+| Версия / технология | Поведение |
+| --- | --- |
+| JPA 3.2 | Non-PK JoinColumn support е optional; JoinFormula не е JPA API |
+| Historical source (2017) | JoinFormula с LIMIT; добавяме уникален tie-breaker |
+| Hibernate 6.0+ | DialectOverride.JoinFormula от 6.0; incubating dialect override API |
+| Hibernate 7.4 / Boot 4.1.1 BOM / JDK25 | Текуща fixture, shared H2 и PG17; трите допълнителни метода очакват CI |
+| PostgreSQL17 / H2 | LIMIT 1; PG17 поддържа и FETCH FIRST; H2 не доказва PG behavior |
+| Oracle19c | FETCH FIRST 1 ROW ONLY; override и equivalent SQL са manual-only, не Oracle ORM runtime |
+
+[Hibernate JoinFormula 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/JoinFormula.html) · [DialectOverride.JoinFormula — since 6.0](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/DialectOverride.JoinFormula.html) · [PG17 SELECT](https://www.postgresql.org/docs/17/sql-select.html) · [Oracle19c SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html). Oracle 19c има същия FK към UNIQUE contract, но VARCHAR2/empty-string semantics и errors се различават; [existing manual SQL](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) е разширен с candidate key и deterministic top-1.
+
+Три нови shared test methods в [съществуващата MappingAuditContract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java): stable business-key equality + generated join/physical FK value + UNIQUE/FK rejection; formula tie-break and missing child; stale association after flush + reload. Общият guard е 11 H2 / 11 PG tests. CI pending, no new dependency, no Oracle runtime.
+
+Оригинални източници: [business-key equality (2013)](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/), [equals/hashCode/toString (2016)](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/), [non-PK ManyToOne (2017)](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/), [latest child (2017)](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/), [computed relationship (2017)](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/). Selected sections reviewed (non-PK via indexed article content; direct fetch 429). The previous-month article supplies the computed-association concept, not a separately tested calendar fixture. Custom JOIN ON and immutable-entity articles returned HTTP429; remain partial.
+
+## 6. Association source decisions — без дублирани уроци
+
+- [Shared PK naming (2019)](https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/): existing @MapsId/@JoinColumn example already proves explicit column naming.
+- [Optional one-to-one (2024)](https://vladmihalcea.com/best-way-onetoone-optional/): parent-side LAZY may need existence check. optional=false is correct only when child existence is a real invariant. Existing child-side mapping avoids parent inverse lookup; not a new benchmark of the historical 101 selects or a guarantee for every Hibernate version/enhancement mode.
+- [OneToMany (2017)](https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/) and [bidirectional synchronization (2018)](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/): reuse [association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md); owning FK side and in-memory graph consistency differ.
+- [List vs Set (2024)](https://vladmihalcea.com/set-bidirectional-onetomany/): List is often preferable for bounded child collections with constant-hash generated IDs, but not a universal rule; Set may express domain uniqueness, DB UNIQUE remains necessary. List alone gives no deterministic SQL ordering, distinguish @OrderBy and @OrderColumn. Changing bags to sets does not remove Cartesian multiplication; see [multiple collection fetch](VM-12-MULTIPLE-COLLECTION-FETCH.md). Do not reproduce author's timings.
+- [ManyToMany (2017)](https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/): no REMOVE cascade to shared targets; payload/link lifecycle already uses Membership. For a pure join table inspect actual delete/insert shape; do not generalize historical bag behavior to all current list/set/order mappings.
+- [Unidirectional collections (2015)](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/): @ElementCollection bag changes may rewrite multiple rows; @OrderColumn persists position but front insert/delete can shift positions; exact DML varies by provider and mapping. Keep as historical decision note, no separate collection suite in this pass.

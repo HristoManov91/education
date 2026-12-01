@@ -1,6 +1,6 @@
 # VM-22/17 — JSON collections, SQL ARRAY, stable enum codes и native binding
 
-> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal/domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-17](VM-17-ADVANCED-HQL-JPQL.md) · [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md). Java 25, Hibernate ORM 7.4 / Jakarta Persistence 3.2, PostgreSQL 17. Oracle 19c manual-only. [7 реални PG integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java); всичките 7 метода преминаха CI в [PR #158](https://github.com/HristoManov91/education/pull/158).
+> [VM-22 основи](VM-22-ADVANCED-TYPES.md) · [Temporal/domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) · [VM-17](VM-17-ADVANCED-HQL-JPQL.md) · [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md). Java 25, Hibernate ORM 7.4 / Jakarta Persistence 3.2, PostgreSQL 17. Oracle 19c manual-only. [10 реални PG integration contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java); седемте първоначални метода преминаха CI в #158, трите допълнителни в [#161](https://github.com/HristoManov91/education/pull/161).
 
 ## 1. Production проблем: Java collection не определя SQL типа
 
@@ -62,7 +62,7 @@ Decision decision;
 
 @EnumeratedValue е стандартен JPA 3.2 API. Полето трябва да е final и стойностите уникални, ненулеви и съвместими с EnumType (String за STRING; byte/short/int за ORDINAL). Не комбинирай converter и @Enumerated за едно поле. Обикновен STRING без това поле съхранява Java името; ORDINAL без него — позицията. Тестът проверява физическо "A", round-trip и HQL predicate, не само annotation.
 
-Не сменяй автоматично стария mapping върху production schema. Добави allowed-code constraints през migration, разшири schema/readers преди нови writers, мигрирай старите стойности и едва тогава премахни старите. PG named enum има собствен SQL type и ordering/migration semantics; виж section 8 за новия explicit @JdbcTypeCode(SqlTypes.NAMED_ENUM) contract (CI pending). Oracle 19c обичайно използва VARCHAR2/NUMBER + CHECK. Историческата статия за custom enum code остана HTTP429; този раздел е основан на официалния JPA contract, не твърди нов прочит на нея.
+Не сменяй автоматично стария mapping върху production schema. Добави allowed-code constraints през migration, разшири schema/readers преди нови writers, мигрирай старите стойности и едва тогава премахни старите. PG named enum има собствен SQL type и ordering/migration semantics; виж section 8 за новия explicit @JdbcTypeCode(SqlTypes.NAMED_ENUM) contract (passed #161). Oracle 19c обичайно използва VARCHAR2/NUMBER + CHECK. Историческата статия за custom enum code остана HTTP429; този раздел е основан на официалния JPA contract, не твърди нов прочит на нея.
 
 ## 5. Native SQL parameter typing: Hibernate mapping ≠ SQL operator type
 
@@ -106,7 +106,7 @@ Bind-ваме данните, не сглобяваме SQL. CAST е стати�
 
 ## 7. Evidence, trade-offs и граници
 
-[7 PG17 tests](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) · [CI report guard](../../../.github/workflows/vlad-hibernate-performance.yml) · [Exercises](../EXERCISES-DOMAIN-TYPE-BINDING.md) · [NotebookLM](../NOTEBOOKLM-DOMAIN-TYPE-BINDING.md).
+[10 PG17 tests](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) · [CI report guard](../../../.github/workflows/vlad-hibernate-performance.yml) · [Exercises](../EXERCISES-DOMAIN-TYPE-BINDING.md) · [NotebookLM](../NOTEBOOKLM-DOMAIN-TYPE-BINDING.md).
 
 - Реална физическа SQL типизация и ORM round-trip, in-place JSON/array mutation, no-op update, stable enum bind, negative/positive native binding и rollback.
 - Няма нова dependency, production entity, Hypersistence Utils runtime или Oracle execution. Mutable JSON тестът е за конкретните basic value types и версия; не е универсална гаранция.
@@ -138,7 +138,7 @@ Run: `mvn -pl persistence/hibernate-performance -Ppostgres-integration -Dit.test
 | Hibernate 6.0 | Built-in JSON и basic arrays са документирани; `hibernate.type.json_format_mapper` позволява избор на mapper |
 | Hibernate 6.3 | `SqlTypes.NAMED_ENUM` е въведен; explicit named enum mapping, не просто STRING |
 | Hibernate 6.5 | Global preference за native named enums (incubating, default false в 7.4); не променяме глобалната настройка |
-| Hibernate 7.4 / Boot 4.1.1 BOM / JDK25 / PG17 | Текуща лаборатория; explicit `jackson3` JSON mapper и per-field named enum; CI pending за трите нови метода |
+| Hibernate 7.4 / Boot 4.1.1 BOM / JDK25 / PG17 | Текуща лаборатория; explicit `jackson3` JSON mapper и per-field named enum; трите нови метода преминаха CI в #161 |
 | Jackson 2 vs 3 | Databind пакетите стават tools.jackson.*; jackson-annotations остава com.fasterxml.jackson.annotation. Jackson 3 builder API, не копирай старите mutable ObjectMapper/serializer примери |
 | Oracle19c vs PG17 | JSON storage и collection types се различават; Oracle manual-only; не приписваме native JSON type от Oracle21c на 19c |
 

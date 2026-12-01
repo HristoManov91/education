@@ -168,3 +168,68 @@ ROLLBACK;
 
 PROMPT Manual assertions completed if no SQL error. Record Oracle version and output.
 -- Leave fixtures for inspection. Dispose of the isolated schema after review.
+
+-- AG2a: candidate-key association and deterministic derived latest event (manual only).
+CREATE TABLE vm116_registry_item (
+  id NUMBER(19) PRIMARY KEY,
+  business_code VARCHAR2(24 CHAR) NOT NULL UNIQUE,
+  description VARCHAR2(100 CHAR) NOT NULL
+);
+CREATE TABLE vm116_registry_ref (
+  id NUMBER(19) PRIMARY KEY,
+  registry_code VARCHAR2(24 CHAR) NOT NULL REFERENCES vm116_registry_item(business_code)
+);
+INSERT INTO vm116_registry_item VALUES(701,'REG-701','original');
+INSERT INTO vm116_registry_ref VALUES(711,'REG-701');
+COMMIT;
+DECLARE n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM vm116_registry_ref r JOIN vm116_registry_item i
+    ON i.business_code=r.registry_code WHERE r.id=711 AND i.id=701;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20418,'Candidate key join mismatch'); END IF;
+  BEGIN
+    INSERT INTO vm116_registry_item VALUES(702,'REG-701','duplicate');
+    RAISE_APPLICATION_ERROR(-20419,'Expected UNIQUE violation');
+  EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO vm116_registry_ref VALUES(712,'MISSING');
+    RAISE_APPLICATION_ERROR(-20420,'Expected FK violation');
+  EXCEPTION WHEN OTHERS THEN IF SQLCODE<>-2291 THEN RAISE; END IF;
+  END;
+END;
+/
+ROLLBACK;
+CREATE TABLE vm116_case_header(header_key NUMBER(19) PRIMARY KEY);
+CREATE TABLE vm116_case_event (
+  event_key NUMBER(19) PRIMARY KEY,
+  header_fk NUMBER(19) NOT NULL REFERENCES vm116_case_header(header_key),
+  event_seq NUMBER(10,0) NOT NULL
+);
+CREATE INDEX vm116_event_latest_idx ON vm116_case_event(header_fk,event_seq,event_key);
+INSERT INTO vm116_case_header VALUES(801);
+INSERT INTO vm116_case_header VALUES(802);
+INSERT INTO vm116_case_header VALUES(803);
+INSERT INTO vm116_case_event VALUES(811,801,5);
+INSERT INTO vm116_case_event VALUES(812,801,5);
+INSERT INTO vm116_case_event VALUES(813,801,4);
+INSERT INTO vm116_case_event VALUES(821,802,99);
+COMMIT;
+DECLARE a NUMBER; b NUMBER; c NUMBER;
+BEGIN
+  SELECT (SELECT e.event_key FROM vm116_case_event e WHERE e.header_fk=h.header_key
+          ORDER BY e.event_seq DESC,e.event_key DESC FETCH FIRST 1 ROW ONLY)
+    INTO a FROM vm116_case_header h WHERE h.header_key=801;
+  SELECT (SELECT e.event_key FROM vm116_case_event e WHERE e.header_fk=h.header_key
+          ORDER BY e.event_seq DESC,e.event_key DESC FETCH FIRST 1 ROW ONLY)
+    INTO b FROM vm116_case_header h WHERE h.header_key=802;
+  SELECT (SELECT e.event_key FROM vm116_case_event e WHERE e.header_fk=h.header_key
+          ORDER BY e.event_seq DESC,e.event_key DESC FETCH FIRST 1 ROW ONLY)
+    INTO c FROM vm116_case_header h WHERE h.header_key=803;
+  IF a IS NULL OR a<>812 OR b IS NULL OR b<>821 OR c IS NOT NULL THEN
+    RAISE_APPLICATION_ERROR(-20421,'Latest-event tie/parent/null mismatch');
+  END IF;
+END;
+/
+ROLLBACK;
+PROMPT Expected latest events 812 / 821 / NULL; Oracle manual only, no ORM execution.

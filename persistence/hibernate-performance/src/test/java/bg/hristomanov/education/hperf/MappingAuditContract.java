@@ -16,6 +16,8 @@ import org.junit.jupiter.api.TestInstance;
 
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -282,6 +284,117 @@ abstract class MappingAuditContract {
         });
         assertThat(this.<BigDecimal>tx(s -> s.find(LineView.class, 502L).getTotal()))
                 .isEqualByComparingTo("15.00");
+    }
+
+
+    @Test
+    void candidateKeyAssociationUsesUniqueBusinessCodeAndStableEquality() {
+        RegistryItem item = new RegistryItem(701L, "REG-701", "original");
+        RegistryItem equivalent = new RegistryItem(701L, "REG-701", "other description");
+        HashSet<RegistryItem> items = new HashSet<>();
+        items.add(item);
+        assertThat(item).isEqualTo(equivalent);
+        assertThat(items).contains(equivalent);
+        assertThatThrownBy(() -> new RegistryItem(702L, "", "bad"))
+                .isInstanceOf(IllegalArgumentException.class);
+        tx(s -> {
+            s.persist(item);
+            s.persist(new RegistryReference(711L, item));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            RegistryReference reference = s.createSelectionQuery("""
+                    select r from AuditRegistryReference r join fetch r.item
+                    where r.id = :id
+                    """, RegistryReference.class).setParameter("id", 711L).getSingleResult();
+            RegistryItem loaded = reference.getItem();
+            assertThat(loaded.getId()).isEqualTo(701L);
+            assertThat(loaded.getCode()).isEqualTo("REG-701");
+            assertThat(loaded).isEqualTo(item);
+            assertThat(sql).anyMatch(statement ->
+                    statement.contains("join") && statement.contains("registry_code")
+                            && statement.contains("business_code"));
+            loaded.rename("updated");
+            assertThat(items).contains(loaded);
+            s.doWork(connection -> {
+                try (PreparedStatement query = connection.prepareStatement("""
+                        select registry_code from audit_registry_reference where id=711
+                        """); ResultSet result = query.executeQuery()) {
+                    assertThat(result.next()).isTrue();
+                    assertThat(result.getString(1)).isEqualTo("REG-701");
+                }
+            });
+            return null;
+        });
+        // Verify actual database constraints; ORM annotations are not sufficient evidence.
+        for (String invalidSql : List.of(
+                "insert into audit_registry_item(id,business_code,description) values (702,'REG-701','duplicate')",
+                "insert into audit_registry_reference(id,registry_code) values (712,'MISSING')")) {
+            assertThatThrownBy(() -> tx(s -> {
+                s.doWork(connection -> {
+                    try (Statement statement = connection.createStatement()) {
+                        statement.executeUpdate(invalidSql);
+                    }
+                });
+                return null;
+            })).isInstanceOf(ConstraintViolationException.class);
+        }
+        tx(s -> {
+            assertThat(s.find(RegistryItem.class, 701L).getDescription()).isEqualTo("updated");
+            assertThat(number(s, "select count(*) from audit_registry_reference where id=712")).isZero();
+            return null;
+        });
+    }
+
+    @Test
+    void joinFormulaSelectsLatestWithDeterministicTieBreakAndRespectsParent() {
+        tx(s -> {
+            CaseHeader first = new CaseHeader(801L);
+            CaseHeader second = new CaseHeader(802L);
+            s.persist(first);
+            s.persist(second);
+            s.persist(new CaseHeader(803L));
+            s.persist(new CaseEvent(811L, first, 5));
+            s.persist(new CaseEvent(812L, first, 5));
+            s.persist(new CaseEvent(813L, first, 4));
+            s.persist(new CaseEvent(821L, second, 99));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            CaseHeader first = s.find(CaseHeader.class, 801L);
+            assertThat(first.getLatestEvent().getId()).isEqualTo(812L);
+            assertThat(s.find(CaseHeader.class, 802L).getLatestEvent().getId()).isEqualTo(821L);
+            assertThat(s.find(CaseHeader.class, 803L).getLatestEvent()).isNull();
+            assertThat(sql).anyMatch(statement ->
+                    statement.contains("audit_case_event") && statement.contains("order by")
+                            && statement.contains("event_seq") && statement.contains("event_key"));
+            return null;
+        });
+    }
+
+    @Test
+    void derivedAssociationIsASnapshotUntilPersistenceContextReload() {
+        tx(s -> {
+            CaseHeader header = new CaseHeader(901L);
+            s.persist(header);
+            s.persist(new CaseEvent(911L, header, 1));
+            return null;
+        });
+        tx(s -> {
+            CaseHeader header = s.find(CaseHeader.class, 901L);
+            assertThat(header.getLatestEvent().getId()).isEqualTo(911L);
+            s.persist(new CaseEvent(912L, header, 2));
+            s.flush();
+            // The association was loaded earlier; a formula is not a live Java reference.
+            assertThat(header.getLatestEvent().getId()).isEqualTo(911L);
+            s.clear();
+            assertThat(s.find(CaseHeader.class, 901L).getLatestEvent().getId()).isEqualTo(912L);
+            return null;
+        });
+        Long latest = tx(s -> s.find(CaseHeader.class, 901L).getLatestEvent().getId());
+        assertThat(latest).isEqualTo(912L);
     }
 
     private String updateFor(String table) {
