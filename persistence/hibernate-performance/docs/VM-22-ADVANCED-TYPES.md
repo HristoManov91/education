@@ -80,3 +80,7 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 ## Практическо надграждане — Advanced JSON
 
 [VM-22/23/04](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) adds versioned JSON schema, strict validation, SQL/JSON extraction and indexes, typed record/list mapping with @JdbcTypeCode, @DynamicUpdate and native patch refresh/version. [Isolated entity fixture](../src/test/java/bg/hristomanov/education/jsonlab/JsonRiskDocument.java), [3 real PG17 Hibernate tests](../src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java). Oracle19c storage and query differences with manual examples; no Oracle runtime claim.
+
+## Практическо надграждане — JSON collections, SQL ARRAY и native parameter binding
+
+[VM-22/17](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) — built-in Hibernate types, dirty/no-op SQL и version, stable JPA 3.2 enum codes, native JSONB binding и rollback. [7 PG17 contracts](../src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) (CI pending), [Oracle19c manual](../VM-22-ORACLE-DOMAIN-BINDING-EXERCISES.md).

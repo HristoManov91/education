@@ -84,3 +84,7 @@ Sources (selected sections inspected):
 ## Derived roots, lateral joins and correlated name resolution
 
 [VM-01/03](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) compares PG17 LATERAL vs Oracle19c APPLY and shows scalar subquery cardinality and report preaggregation. Hibernate 7.4 HQL derived roots/subquery joins are provider extensions; verify generated dialect SQL, do not assume QueryDSL JPA supports arbitrary FROM subqueries. Native PG JDBC tests, Oracle manual-only; no new HQL runtime claim. [HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/).
+
+## Native query type binding не е HQL attribute inference
+
+[VM-22/17](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) — explicit native parameter cast to jsonb, typed String binding, SQLSTATE 42883/22P02 и rollback, Oracle JSON_EXISTS/PASSING manual alternative. Без автоматично наследяване на entity mapping при native SQL и без нов custom Type runtime.
