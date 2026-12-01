@@ -196,4 +196,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## Phase AG1b1 — Custom UserType, range, INET and interval (VM-22)
 
-[Chapter](docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) · [7 PG17 integration methods](src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java) · [Oracle19c manual](VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md) · [Exercises](EXERCISES-NATIVE-DOMAIN-TYPES.md) · [NotebookLM](NOTEBOOKLM-NATIVE-DOMAIN-TYPES.md). Mutable copy/cache/dirty contract, discrete int4range and typed PGobject binding, host-only INET and fixed-second Duration. CI pending, no L2 cache runtime, Oracle runtime or Hypersistence Utils dependency. Further AG1b sources remain open.
+[Chapter](docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) · [7 PG17 integration methods](src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java) · [Oracle19c manual](VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md) · [Exercises](EXERCISES-NATIVE-DOMAIN-TYPES.md) · [NotebookLM](NOTEBOOKLM-NATIVE-DOMAIN-TYPES.md). Mutable copy/cache/dirty contract, discrete int4range and typed PGobject binding, host-only INET and fixed-second Duration. All seven tests passed in merged PR #159, no L2 cache runtime, Oracle runtime or Hypersistence Utils dependency. Further AG1b sources remain open.
+
+## AG1b2 — focused calendar/money extension (same VM-22 chapter and suite)
+
+[Existing chapter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md#6-отчетен-период-и-парична-стойност--само-новите-domain-contracts) · [Existing shared tests](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) · [Exercises](EXERCISES-DOMAIN-TYPES.md). Three additional shared tests (six executions across H2/PG, CI pending); existing methods retained. No new chapter, suite or dependency. Two new domain contracts, historical date/time and converter sources reused.
