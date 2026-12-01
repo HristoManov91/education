@@ -3,6 +3,8 @@ package bg.hristomanov.education.ormaudit;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.DialectOverride;
+import org.hibernate.annotations.JoinFormula;
 import org.hibernate.annotations.Formula;
 import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.Immutable;
@@ -10,6 +12,7 @@ import org.hibernate.annotations.SoftDelete;
 import org.hibernate.annotations.Subselect;
 import org.hibernate.annotations.Synchronize;
 import org.hibernate.type.NumericBooleanConverter;
+import org.hibernate.dialect.OracleDialect;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -224,9 +227,102 @@ public final class MappingExamples {
         public void changeInMemoryTotal(BigDecimal value) { this.total = value; }
     }
 
+
+    /**
+     * Legacy registry: business_code is a stable, non-null candidate key.
+     * The entity still has a separate primary key and persistence identity.
+     */
+    @Entity(name = "AuditRegistryItem")
+    @Table(name = "audit_registry_item")
+    public static class RegistryItem {
+        @Id private Long id;
+        @Column(name = "business_code", nullable = false, unique = true, updatable = false, length = 24)
+        private String code;
+        @Column(nullable = false) private String description;
+
+        protected RegistryItem() {}
+        public RegistryItem(long id, String code, String description) {
+            if (code == null || !code.matches("[A-Z0-9-]{1,24}")) {
+                throw new IllegalArgumentException("Expected a canonical registry code");
+            }
+            this.id = id;
+            this.code = code;
+            this.description = Objects.requireNonNull(description);
+        }
+        public Long getId() { return id; }
+        public String getCode() { return code; }
+        public String getDescription() { return description; }
+        public void rename(String value) { description = Objects.requireNonNull(value); }
+
+        // Stable key only; mutable description and associated entities are excluded.
+        @Override public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof RegistryItem item
+                    && getCode() != null && getCode().equals(item.getCode());
+        }
+        @Override public int hashCode() { return Objects.hashCode(getCode()); }
+    }
+
+    @Entity(name = "AuditRegistryReference")
+    @Table(name = "audit_registry_reference")
+    public static class RegistryReference {
+        @Id private Long id;
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "registry_code", referencedColumnName = "business_code", nullable = false)
+        private RegistryItem item;
+
+        protected RegistryReference() {}
+        public RegistryReference(long id, RegistryItem item) {
+            this.id = id;
+            this.item = Objects.requireNonNull(item);
+        }
+        public RegistryItem getItem() { return item; }
+    }
+
+    @Entity(name = "AuditCaseHeader")
+    @Table(name = "audit_case_header")
+    public static class CaseHeader {
+        @Id @Column(name = "header_key") private Long id;
+
+        // Derived read association, not a stored FK. Tie-break by unique event_key.
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinFormula("(select e.event_key from audit_case_event e "
+                + "where e.header_fk = header_key order by e.event_seq desc, e.event_key desc limit 1)")
+        @DialectOverride.JoinFormula(dialect = OracleDialect.class,
+                override = @JoinFormula("(select e.event_key from audit_case_event e "
+                        + "where e.header_fk = header_key order by e.event_seq desc, e.event_key desc fetch first 1 row only)"))
+        private CaseEvent latestEvent;
+
+        protected CaseHeader() {}
+        public CaseHeader(long id) { this.id = id; }
+        public Long getId() { return id; }
+        public CaseEvent getLatestEvent() { return latestEvent; }
+    }
+
+    @Entity(name = "AuditCaseEvent")
+    @Table(name = "audit_case_event", indexes = @Index(name = "audit_case_event_latest_idx",
+            columnList = "header_fk,event_seq,event_key"))
+    public static class CaseEvent {
+        @Id @Column(name = "event_key") private Long id;
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "header_fk", nullable = false)
+        private CaseHeader header;
+        @Column(name = "event_seq", nullable = false)
+        private int sequence;
+
+        protected CaseEvent() {}
+        public CaseEvent(long id, CaseHeader header, int sequence) {
+            this.id = id;
+            this.header = Objects.requireNonNull(header);
+            this.sequence = sequence;
+        }
+        public Long getId() { return id; }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[] { Ticket.class, Account.class, AccountSettings.class,
                 Team.class, Member.class, Membership.class, StaticProfile.class,
-                DynamicProfile.class, RetiredAsset.class, PriceLine.class, LineView.class };
+                DynamicProfile.class, RetiredAsset.class, PriceLine.class, LineView.class,
+                RegistryItem.class, RegistryReference.class, CaseHeader.class, CaseEvent.class };
     }
 }
