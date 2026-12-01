@@ -40,3 +40,34 @@ Use NOT NULL code, flag in (0,1); Oracle empty string becomes NULL. These indexe
 [MappingAuditContract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) softDeleteHidesEntityButRetainsPhysicalRowAndUniqueKey captures UPDATE not DELETE, native JDBC row and flag, fresh ORM find/HQL exclusion, duplicate code failure. H2 and PG17 intended CI evidence. No claim of cascade, restore, purge or stale-writer protection for this fixture.
 
 Sources: [Vlad — Hibernate @SoftDelete](https://vladmihalcea.com/hibernate-softdelete-annotation/), [Vlad — soft delete with version property](https://vladmihalcea.com/soft-delete-jpa-version/), [Hibernate 7.4 SoftDelete](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/SoftDelete.html), [PG partial indexes](https://www.postgresql.org/docs/17/indexes-partial.html), [Oracle CREATE INDEX](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-INDEX.html).
+
+
+## Versioned custom delete — конфликт между edit и retire
+
+Предходната unversioned @SoftDelete лаборатория доказва логическото скриване и физическия ред. Тя не доказва защита от stale writer. За legacy schema със собствен version/indicator contract разглеждаме отделен **mapping в същия fixture**, не нова глава и не default препоръка за всяка нова entity:
+
+~~~java
+@SQLRestriction("deleted_flag = 0")
+@SQLDelete(sql = """
+        update audit_versioned_retirement
+        set deleted_flag=1, version_no=version_no+1
+        where id=? and version_no=? and deleted_flag=0
+        """, verify = Expectation.RowCount.class)
+~~~
+
+[VersionedRetirement](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) има @Version и числов индикатор. Hibernate очаква JDBC bind параметрите в определен ред: PK, след него version за versioned mapping. WHERE version проверява остаряла редакция, version increment при retire обезсилва вече заредения конкурентен writer. Проверка на affected-row count е съществена: 0 реда не е успех. @SQLRestriction скрива retired entity при ORM read; native SQL и други writers не наследяват този договор. Custom UPDATE вместо DELETE трябва да се съгласува с cascades, listeners, audit, restore/purge и bulk operations; те не са доказани от този test.
+
+[Existing shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) versionedCustomDeleteRejectsStaleRemovalAndStaleWriter използва отделни transactions и сесии (read committed fixture) и проверява два сценария: edit commit преди stale remove; retire commit преди stale edit. И в двата очакваме OptimisticLockException и rollback на остарялата transaction. Fresh session и native row checks доказват спечелилото състояние. Не е конкурентен stress benchmark. Не обобщаваме този custom DML договор като version increment на native @SoftDelete: оригиналната unversioned fixture остава отделна.
+
+| Версия | Подход |
+| --- | --- |
+| Hibernate 5, статии 2017/2023 | Legacy @SQLDelete + @Where/@Loader. Историческа техника, не директен код за 7.4 |
+| Hibernate 6.3+ | @SQLRestriction е native SQL, always-on и непараметризирана |
+| Hibernate 6.4+ | @SoftDelete е вградена поддръжка; предпочитай за обичайния случай след проверка на конкретния mapping |
+| Hibernate 6.5+ | SQLDelete.check е deprecated since 6.5; използвай verify с Expectation.RowCount в 7.4 |
+| Hibernate 7.4 / JDK25 / Boot 4.1.1 BOM | Текущ custom mapping и H2/PG17 tests; CI pending. Не твърдим, че работи еднакво с всяка по-стара версия |
+
+Алтернативи: explicit domain status + versioned transition, или @SoftDelete с реално доказани predicate/locking semantics за нужния модел. Избери custom SQL само ако имаш специфичен schema/lifecycle договор и си проверил bind order/row count/read filtering. За Oracle19c numeric 0/1 + NUMBER version и същия explicit CAS SQL (без boolean колона); [manual script](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) е разширен. SQL assertions в Oracle са manual-only, не Oracle Hibernate runtime. За concurrency на друга isolation level проверявай и DB serialization/conflict errors.
+
+Източници: [2017 legacy soft delete](https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/), [2023 versioned soft delete](https://vladmihalcea.com/soft-delete-jpa-version/), [Hibernate 7.4 SQLDelete](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/SQLDelete.html), [SQLRestriction](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/SQLRestriction.html), [SoftDelete](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/SoftDelete.html). Виж и [entity listeners/audit](VM-27-ENTITY-LISTENERS-AUDITING.md) за границите на callback coverage.
+
