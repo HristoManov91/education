@@ -76,10 +76,14 @@ references:
   - id: VM-SRC-016
     title: The Spring Data findAll anti-pattern
     url: https://vladmihalcea.com/spring-data-findall-anti-pattern/
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-bounded-page-and-slice-evidence-retained
     modules: [VM-16]
   - id: VM-SRC-017
     title: The Spring Data JPA findById anti-pattern
     url: https://vladmihalcea.com/spring-data-jpa-findbyid/
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-get-reference-fk-contracts-not-authorization
     modules: [VM-16]
   - id: VM-SRC-018
     title: JOIN FETCH and Pagination with Spring
@@ -534,8 +538,8 @@ references:
     title: Custom Spring Data Base Repository
     url: https://vladmihalcea.com/spring-data-base-repository/
     published: '2022-10-19'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-modern-api-adaptation
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-scoped-container-repository-base-contracts
     modules: [VM-16]
   - id: VM-SRC-090
     title: Spring Data Exists Query
@@ -1566,6 +1570,42 @@ references:
     evidence: direct-article-reviewed-existing-build-time-enhancement-proof-runtime-ltw-manual-concept-only
     modules: [VM-09]
 
+  - id: VM-SRC-234
+    title: "The awesome BaseJpaRepository from Hypersistence Utils"
+    url: https://vladmihalcea.com/basejparepository-hypersistence-utils/
+    published: '2023-01-17'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-existing-explicit-repository-adaptation-not-hypersistence-runtime
+    modules: [VM-16]
+  - id: VM-SRC-235
+    title: "The best way to write a custom Spring Data Repository"
+    url: https://vladmihalcea.com/custom-spring-data-repository/
+    published: '2021-12-22'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-modern-fragment-discovery-container-and-bounded-projection-contracts
+    modules: [VM-16]
+  - id: VM-SRC-236
+    title: "The best Spring Data JpaRepository"
+    url: https://vladmihalcea.com/best-spring-data-jparepository/
+    published: '2022-06-07'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-content-reviewed-direct-http429-historical-api-caveats
+    modules: [VM-16]
+  - id: VM-SRC-237
+    title: "How to integrate Jakarta Data with Spring and Hibernate"
+    url: https://vladmihalcea.com/jakarta-data-spring-hibernate/
+    published: '2024-08-19'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-stateless-session-lifecycle-generated-repository-concept-only-no-runtime
+    modules: [VM-16, VM-30]
+  - id: VM-SRC-238
+    title: "The best way to use Spring Data query methods"
+    url: https://vladmihalcea.com/spring-data-query-methods/
+    published: '2023-03-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-derived-predicate-grouping-literal-like-escaping-and-tenant-contracts
+    modules: [VM-16, VM-32]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1630,7 +1670,7 @@ implementations:
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-06
@@ -1683,7 +1723,7 @@ implementations:
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
     audit_phase_d_status: implemented
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-10
@@ -1737,7 +1777,7 @@ implementations:
     audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-14
@@ -1761,9 +1801,13 @@ implementations:
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090, VM-SRC-117]
+    sources: [VM-SRC-016, VM-SRC-017, VM-SRC-089, VM-SRC-090, VM-SRC-117, VM-SRC-234, VM-SRC-235, VM-SRC-236, VM-SRC-237, VM-SRC-238]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md
     audit_phase_e_status: implemented
+    audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
+    audit_phase_z_status: implementation-in-review
+    audit_phase_z_oracle_validation: manual-only
+
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
@@ -1789,7 +1833,7 @@ implementations:
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
     audit_phase_d_status: implemented
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-18
@@ -1834,7 +1878,7 @@ implementations:
     audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-26
@@ -1856,7 +1900,7 @@ implementations:
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-20
@@ -1975,10 +2019,13 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
-    sources: [VM-SRC-038, VM-SRC-228]
+    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237]
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
-    audit_phase_y_status: implementation-in-review
+    audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+    audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
+    audit_phase_z_status: implementation-in-review
+    audit_phase_z_oracle_validation: manual-only
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md
@@ -1991,4 +2038,7 @@ implementations:
     status: implemented
     form: H2-PG17-Hibernate-and-RLS-integration-tests
     oracle_validation: manual-only
-    sources: [VM-SRC-121, VM-SRC-122, VM-SRC-123]
+    sources: [VM-SRC-121, VM-SRC-122, VM-SRC-123, VM-SRC-238]
+    audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
+    audit_phase_z_status: implementation-in-review
+    audit_phase_z_oracle_validation: manual-only

@@ -71,3 +71,7 @@ Page<PerfOrder> page = repository.findAll(PageRequest.of(0, 20, Sort.by("id")));
 ## Spring Data @Lock
 
 [Explicit lock metadata и service boundary](VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Repository API design and derived-query correctness
+
+[Repository Design](VM-16-REPOSITORY-DESIGN.md) — explicit base vs JpaRepository, actual fragment discovery, a deliberately unsafe derived OR counterexample, literal Containing vs wildcard Like, bounded DTOs, and service-level commit/rollback after flush.

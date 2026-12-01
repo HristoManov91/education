@@ -118,3 +118,7 @@ Six directly inspected articles, dates from the original pages:
 - [Spring LTW (2023-12-07)](https://vladmihalcea.com/spring-load-time-weaving/).
 
 Official: [Boot 4.1 config data](https://docs.spring.io/spring-boot/4.1/reference/features/external-config.html), [Spring 7 autowiring](https://docs.spring.io/spring-framework/reference/7.0/core/beans/annotation-config/autowired.html), [qualifiers](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html), [Bean naming](https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html), [full/lite](https://docs.spring.io/spring-framework/reference/core/beans/java/basic-concepts.html), [LTW](https://docs.spring.io/spring-framework/reference/core/aop/using-aspectj.html), [Boot 3 migration](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide), [Hibernate 7.4 guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html).
+
+## Next applied chapter: repository composition
+
+[VM-16 Repository Design](../../persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md) applies scoped bean discovery and managed resource ownership to actual Spring Data repository proxies, custom base/fragment composition and transaction boundaries. The prior configuration tests are confirmed by merged PR #150.

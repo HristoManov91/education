@@ -5,26 +5,26 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | Local ID | Group | Topic | Candidate topic | State | Catalog / source |
 | --- | --- | --- | --- | --- | --- |
 | SP-001 | Configuration | Spring 6 migration | VM-30 | REVIEWED_EXISTING | VM-SRC-228 |
-| SP-002 | Configuration | Boot application properties | Spring config | EXTENDED_PENDING_CI | VM-SRC-229 |
-| SP-003 | Configuration | Autowired lists | Spring DI | EXTENDED_PENDING_CI | VM-SRC-230 |
-| SP-004 | Configuration | Bean aliasing | Spring DI | EXTENDED_PENDING_CI | VM-SRC-231 |
+| SP-002 | Configuration | Boot application properties | Spring config | EXTENDED | VM-SRC-229 |
+| SP-003 | Configuration | Autowired lists | Spring DI | EXTENDED | VM-SRC-230 |
+| SP-004 | Configuration | Bean aliasing | Spring DI | EXTENDED | VM-SRC-231 |
 | SP-005 | Configuration | Builder pattern | Design Patterns | REVIEWED_EXISTING | VM-SRC-232 |
 | SP-006 | Configuration | Load-time weaving | VM-09 | REVIEWED_NOTE | VM-SRC-233 |
 | SP-007 | Logging | Log SQL in Spring Boot | VM-21 | REVIEWED_NOTE | VM-SRC-167 |
 | SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | REVIEWED_NOTE | VM-SRC-168 |
 | SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
-| SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | INDEXED_ONLY | — |
-| SP-011 | Repositories | Custom repository fragment | VM-16 | INDEXED_ONLY | — |
+| SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | REVIEWED_EXISTING | VM-SRC-234 |
+| SP-011 | Repositories | Custom repository fragment | VM-16 | EXTENDED_PENDING_CI | VM-SRC-235 |
 | SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED | VM-SRC-089 |
-| SP-013 | Repositories | Restricted JpaRepository | VM-16 | INDEXED_ONLY | — |
-| SP-014 | Repositories | findAll anti-pattern | VM-16 | CATALOGUED | VM-SRC-016 |
-| SP-015 | Repositories | findById anti-pattern | VM-16 | CATALOGUED | VM-SRC-017 |
-| SP-016 | Repositories | Jakarta Data integration | VM-16/30 | INDEXED_ONLY | — |
+| SP-013 | Repositories | Restricted JpaRepository | VM-16 | PARTIAL_SOURCE | VM-SRC-236 |
+| SP-014 | Repositories | findAll anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-016 |
+| SP-015 | Repositories | findById anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-017 |
+| SP-016 | Repositories | Jakarta Data integration | VM-16/30 | REVIEWED_NOTE | VM-SRC-237 |
 | SP-017 | Persistence context | Bidirectional sync methods | VM-10 | INDEXED_ONLY | — |
 | SP-018 | Persistence context | MySQL batch inserts | VM-14 | INDEXED_ONLY | — |
 | SP-019 | Persistence context | Cascade unidirectional delete with Spring Data | VM-10 | INDEXED_ONLY | — |
 | SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | INDEXED_ONLY | — |
-| SP-021 | Queries | Derived query methods | VM-16 | INDEXED_ONLY | — |
+| SP-021 | Queries | Derived query methods | VM-16 | EXTENDED_PENDING_CI | VM-SRC-238 |
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
 | SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED | VM-SRC-124 |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
@@ -125,3 +125,6 @@ SP-053/057 share SQL-109/110 canonical original URLs VM-SRC-219/220, not duplica
 
 ## Phase Y — Configuration and Dependency Injection (2026-12-01)
 Reopened public Spring index and directly inspected all six Configuration articles SP-001–006 (VM-SRC-228–233, publication dates from canonical pages). Historical Boot3 migration and XML/FlexyPool examples adapted to Boot4.1.2/Framework7 and existing pattern/migration labs. [Configuration/DI](../../../spring/boot4/06-CONFIGURATION-AND-DI.md) adds real ConfigData/typed binding, ordered collection, qualifier/primary/alias and full/lite factory contracts; SP-002/003/004 await CI. SP-001/005 retain existing evidence; SP-006 LTW is reviewed concept/manual-only, existing build-time enhancement is separate evidence. Counts (65 rows): {"REVIEWED_EXISTING":3,"EXTENDED_PENDING_CI":3,"REVIEWED_NOTE":12,"PARTIAL_SOURCE":1,"INDEXED_ONLY":23,"EXTENDED":15,"CATALOGUED":8}.
+
+## Phase Z — Spring Data JPA Repository Design (2026-12-01)
+#150 merged after four successful workflows; all ten Spring configuration tests passed (SP-002/003/004 now EXTENDED). Reviewed repository entries SP-010–016 and derived query methods SP-021. Five new canonical source records VM-SRC-234–238; rechecked VM-SRC-016/017/089 without duplication. Seven direct article reviews, one substantive indexed-content review with direct HTTP429 (SP-013 remains PARTIAL_SOURCE). [VM-16 container repository design](../../../persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md) adds seven H2/PG shared contracts (14 intended executions). SP-011/021 await CI; SP-010/014/015 retain existing evidence, SP-012 already EXTENDED, SP-016 Jakarta Data concept-only. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":18,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"EXTENDED_PENDING_CI":2,"INDEXED_ONLY":18,"CATALOGUED":6}.

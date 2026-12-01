@@ -169,3 +169,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Phase P — typed JSON and dynamic updates
 
 [Advanced JSON relational integration](../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) · [typed fixture](src/test/java/bg/hristomanov/education/jsonlab/JsonRiskDocument.java) · [3 PG17 Hibernate contracts](src/test/java/bg/hristomanov/education/hperf/PostgresJsonMappingIT.java). Native SQL JSON updates bypass managed state; refresh/version/rollback test. Oracle19c manual examples; no new dependencies.
+
+## Phase Z — Spring Data JPA Repository Design (VM-16)
+
+[Chapter](docs/VM-16-REPOSITORY-DESIGN.md) · [shared contract](src/test/java/bg/hristomanov/education/hperf/RepositoryDesignContract.java) · [exercises](EXERCISES-REPOSITORY-DESIGN.md) · [NotebookLM](NOTEBOOKLM-REPOSITORY-DESIGN.md) · [Oracle19c manual](VM-16-ORACLE-REPOSITORY-EXERCISES.md). Actual container-created repository base + fragments, scoped derived predicates and service-owned commit/rollback. Seven shared methods, 14 intended H2+PG17 executions; CI pending. No new dependency or Oracle/Jakarta Data/Hypersistence runtime claim.
