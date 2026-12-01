@@ -231,3 +231,6 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 
 ## Phase V — Database Monitoring, Diagnostics & Performance Tuning
 [VM-21/26 runbook](../../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) · [PG17 integration tests](../../../database/sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java) · [Oracle19c manual SQL](../../../database/sql-labs/sql/oracle/vm116-monitoring.sql) · [Audit](AUDIT-116.md). Phase U merged (#146); 212 catalog records, 32 VM IDs. Phase V CI pending; Oracle manual-only. No commercial tool dependency.
+
+## Phase W — Distributed SQL / distributed databases
+[SD-09/11/12](../../../system-design/08-DISTRIBUTED-SQL.md) · [manual cluster workshop](../../../system-design/DISTRIBUTED-SQL-LAB.md) · [Quorum Java model tests](../../../system-design/capacity-lab/src/test/java/bg/hristomanov/education/systemdesign/QuorumPlacementTest.java) · [PG17 prepared tests](../../../database/sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresPreparedTransactionsIT.java) · [Audit](AUDIT-116.md). Phase V merged (#147); 220 catalog records, 32 VM IDs. New evidence pending CI; YugabyteDB and Oracle19c manual-only.

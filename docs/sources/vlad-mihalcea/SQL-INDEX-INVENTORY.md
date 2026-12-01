@@ -112,14 +112,14 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | REVIEWED_NOTE | VM-SRC-209 |
 | SQL-101 | Monitoring/caching/logging | DB transaction ID MDC | 21 | REVIEWED_NOTE | VM-SRC-063 |
 | SQL-102 | Monitoring/caching/logging | Spring Boot SQL logging | 21 | REVIEWED_NOTE | VM-SRC-167 |
-| SQL-103 | Distributed SQL | Yugabyte architecture | system-design | INDEXED_ONLY | — |
-| SQL-104 | Distributed SQL | Yugabyte introduction | system-design | INDEXED_ONLY | — |
-| SQL-105 | Distributed SQL | Yugabyte consistency | system-design/06 | INDEXED_ONLY | — |
-| SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | INDEXED_ONLY | — |
-| SQL-107 | Distributed SQL | Yugabyte distributed audit log | system-design/27 | INDEXED_ONLY | — |
-| SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
-| SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | INDEXED_ONLY | — |
-| SQL-110 | Distributed SQL | Spring Data Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
+| SQL-103 | Distributed SQL | Yugabyte architecture | system-design | REVIEWED_NOTE | VM-SRC-213 |
+| SQL-104 | Distributed SQL | Yugabyte introduction | system-design | REVIEWED_NOTE | VM-SRC-214 |
+| SQL-105 | Distributed SQL | Yugabyte consistency | system-design/06 | REVIEWED_NOTE | VM-SRC-215 |
+| SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | PARTIAL_SOURCE | VM-SRC-216 |
+| SQL-107 | Distributed SQL | Yugabyte distributed audit log | system-design/27 | REVIEWED_NOTE | VM-SRC-217 |
+| SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | REVIEWED_NOTE | VM-SRC-218 |
+| SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | REVIEWED_NOTE | VM-SRC-219 |
+| SQL-110 | Distributed SQL | Spring Data Yugabyte fault tolerance | system-design | REVIEWED_NOTE | VM-SRC-220 |
 | SQL-111 | Testing | Data access testing | 21 | EXTENDED | VM-SRC-202 |
 | SQL-112 | Testing | Testcontainers database integration | 21 | EXTENDED | VM-SRC-094 |
 | SQL-113 | Testing | Faster DB integration tests | 21 | EXTENDED | VM-SRC-203 |
@@ -190,3 +190,6 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 
 ## Phase V reconciliation (2026-12-01)
 #146 merged after all four green workflows (SQL-111–114 now EXTENDED). Reviewed five original monitoring/logging articles (VM-SRC-205–209), concept-only for vendor products and offline-only SQL formatting. New [VM-21/26 monitoring chapter](../../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) with four independent PG17 contracts awaiting CI and Oracle19c manual queries. Counts: {"REVIEWED_EXISTING":16,"EXTENDED":43,"PARTIAL_SOURCE":9,"REVIEWED_NOTE":24,"CATALOGUED":9,"INDEXED_ONLY":15}. Historical counts above are snapshots.
+
+## Phase W reconciliation (2026-12-01)
+#147 merged after all four green workflows (four PG monitoring contracts verified). Reopened public SQL index Distributed SQL section; seven accessible original YB article sections (VM-SRC-213–215,217–220); SQL-106 VM-SRC-216 indexed text inspected but direct retrieval HTTP429, PARTIAL_SOURCE. New [SD-09/11/12](../../../system-design/08-DISTRIBUTED-SQL.md) covers all eight themes with explicit model/local/architecture/manual evidence. No YB or Oracle execution; reviewed notes rather than vendor-runtime coverage. Counts (116 rows): {"REVIEWED_EXISTING":16,"EXTENDED":43,"PARTIAL_SOURCE":10,"REVIEWED_NOTE":31,"CATALOGUED":9,"INDEXED_ONLY":7}.
