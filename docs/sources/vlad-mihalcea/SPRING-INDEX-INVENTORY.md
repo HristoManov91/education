@@ -37,17 +37,17 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | EXTENDED | VM-SRC-172 |
 | SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED | VM-SRC-128 |
-| SP-034 | Schema migrations | Flyway migrations | VM-25 | EXTENDED_PENDING_CI | VM-SRC-248 |
-| SP-035 | Schema migrations | DDL schema validation | VM-25/30 | EXTENDED_PENDING_CI | VM-SRC-249 |
+| SP-034 | Schema migrations | Flyway migrations | VM-25 | EXTENDED | VM-SRC-248 |
+| SP-035 | Schema migrations | DDL schema validation | VM-25/30 | EXTENDED | VM-SRC-249 |
 | SP-036 | Entity events | Entity listeners | VM-27 | REVIEWED_NOTE | VM-SRC-137 |
 | SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED | VM-SRC-138 |
 | SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
-| SP-039 | Transactions | Transactional annotation | VM-15 | INDEXED_ONLY | — |
+| SP-039 | Transactions | Transactional annotation | VM-15 | EXTENDED_PENDING_CI | VM-SRC-250 |
 | SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED | VM-SRC-086 |
-| SP-041 | Transactions | Transaction best practices | VM-15 | INDEXED_ONLY | — |
-| SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | INDEXED_ONLY | — |
-| SP-043 | Transactions | JTA | VM-15 / EC-06 | INDEXED_ONLY | — |
-| SP-044 | Transactions | Isolation levels | VM-06 | INDEXED_ONLY | — |
+| SP-041 | Transactions | Transaction best practices | VM-15 | EXTENDED_PENDING_CI | VM-SRC-251 |
+| SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | EXTENDED_PENDING_CI | VM-SRC-252 |
+| SP-043 | Transactions | JTA | VM-15 / EC-06 | EXTENDED_PENDING_CI | VM-SRC-253 |
+| SP-044 | Transactions | Isolation levels | VM-06 | EXTENDED_PENDING_CI | VM-SRC-254 |
 | SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED | VM-SRC-087 |
 | SP-046 | Transactions | Spring Data entity locking | VM-07 | EXTENDED | VM-SRC-117 |
 | SP-047 | Caching | Request memoization | VM-19 | EXTENDED | VM-SRC-092 |
@@ -137,3 +137,6 @@ Reopened public Spring index and directly inspected all six Configuration articl
 
 ## Phase AC — Flyway and ORM schema lifecycle (2026-12-01)
 #153 merged after all three green workflows and all eighteen query/projection/stream test executions passed (SP-025/026/027/029/030 now EXTENDED). Directly reviewed both schema migration entries SP-034/035, canonical records VM-SRC-248/249. [VM-25/30 chapter](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) extends existing migration/checksum/failure evidence with seven real PG17 Flyway + Hibernate/Spring validation contracts: old/new model compatibility, out-of-band column and type drift, unmapped business CHECK, nonempty unmanaged schema, real initialization order, and direct-JDBC concurrent index failure residue. Oracle manual-only; two BOM-managed Flyway artifacts already used elsewhere in repository added only at test scope to Hibernate lab. Two entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":29,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":2,"INDEXED_ONLY":7}.
+
+## Phase AD — Spring transaction boundaries (2026-12-01)
+#154 merged after all three workflows and seven PG17 schema tests passed; the checked JPA SchemaValidationException compilation failure was fixed without removing validation (SP-034/035 now EXTENDED). Directly reviewed all five remaining Spring transaction entries SP-039/041/042/043/044, records VM-SRC-250–254. [VM-05/06/15 chapter](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) adds seven real Spring/JPA/JDBC PG17 contracts and two raw pgJDBC XA participant contracts; nine intended executions, CI pending. Existing anomaly/propagation/2PC evidence linked; no JTA coordinator, multi-RM or Oracle runtime. Five entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":31,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":5,"INDEXED_ONLY":2}.
