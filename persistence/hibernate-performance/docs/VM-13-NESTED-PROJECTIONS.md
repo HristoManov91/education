@@ -66,3 +66,7 @@ Sources:
 
 ## Deep nested SQL / jOOQ MULTISET concept
 [VM-13 deep collection lab](../../../database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md) — comments with nested votes and independent labels, complete tenant key, stable arrays and root paging. PG17 runtime contracts pending CI; Oracle manual, no jOOQ runtime or benchmark.
+
+## Spring Data read DTO and explicit write command
+
+[Advanced Spring Data queries](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) reviews the original DTO/record articles and tests scalar projections through actual repository proxies. Do not merge a partial read record as a full entity graph: use explicit authorized versioned commands. Existing nested-collection and assembly evidence remains separate.

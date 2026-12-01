@@ -177,3 +177,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Phase AA — Association lifecycle and delete strategies (VM-10/14/27)
 
 [Chapter](docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) · [shared contract](src/test/java/bg/hristomanov/education/associationlifecycle/AssociationLifecycleContract.java) · [exercises](EXERCISES-ASSOCIATION-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-ASSOCIATION-LIFECYCLE.md) · [Oracle19c manual](VM-10-ORACLE-DELETE-EXERCISES.md). Reference-only insertion vs loaded inverse collection, deepest-first bulk cleanup, isolated Hibernate DELETE events and stale version rejection, DB cascade and stateless insertMultiple commit/rollback. Eight shared methods, 16 intended H2+PG17 executions; CI pending. No new dependency, global listener, Oracle/MySQL runtime or benchmark claim.
+
+## Phase AB — Advanced Spring Data queries, projections and streaming (VM-13/16/17/18)
+
+[Chapter](docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) · [shared contract](src/test/java/bg/hristomanov/education/querycontracts/AdvancedSpringQueryContract.java) · [exercises](EXERCISES-ADVANCED-SPRING-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-SPRING-QUERIES.md) · [Oracle19c manual](VM-17-18-ORACLE-QUERY-EXERCISES.md). Mandatory scope and optional OR, fluent projected Slice, QBE primitive/matchingAny counterexamples, dynamic DTO projections, stream transaction and pool lifecycle, explicit versioned write commands. Nine shared methods, 18 intended H2+PG17 executions; CI pending. No new dependency, Oracle runtime or fetch-performance claim.

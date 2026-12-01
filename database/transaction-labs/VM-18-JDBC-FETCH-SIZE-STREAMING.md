@@ -67,3 +67,7 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 ## Actual driver statement cache experiments
 
 [VM-18 JDBC statement caching](docs/VM-18-JDBC-STATEMENT-CACHING.md) — named server preparation, driver cache across physical leases, stable bind types and DDL invalidation; Oracle19c implicit/explicit cache and OPEN_CURSORS manual exercises. No inferred round-trip count.
+
+## Spring Data JPA resource-backed Stream
+
+[Advanced Spring Data queries](../../persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) adds an actual Spring repository stream and read-only service transaction, verifies active Hikari lease and cleanup after early exit/consumer failure, and compares projected DTOs to managed entity reads. Fetch-size hint is not SQL LIMIT, round-trip or peak-heap proof. Oracle19c [manual JDBC exercise](../../persistence/hibernate-performance/VM-17-18-ORACLE-QUERY-EXERCISES.md) is not runtime CI evidence.
