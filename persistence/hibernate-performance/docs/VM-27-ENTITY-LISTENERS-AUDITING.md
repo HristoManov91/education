@@ -75,3 +75,5 @@ Six common H2/PG tests: metadata/no-op, flush rollback, shared revision/delete/R
 ## Delete events, versions and rollback
 
 [Association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) demonstrates a provider-specific DELETE listener in an isolated factory. Version predicates and POST_DELETE timing are compared with bulk and DB-side cascade, which bypass child ORM notifications. Prefer explicit service ownership and outbox for external delivery; do not install the fixture globally.
+
+AG2b source recheck: първоначалната статия за entity listener и embeddable metadata и статията за embeddable callbacks са повторно прегледани. Последната описва историческо Hibernate 5.2.17 поведение; current fixture използва explicit entity listener, не претендира за portable embeddable callback test. Запазваме съществуващите actor/rollback/Envers/native bypass contracts; не добавяме дублирана auditing лаборатория.
