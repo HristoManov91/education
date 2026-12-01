@@ -9,9 +9,12 @@ import org.hibernate.annotations.Formula;
 import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.SoftDelete;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.annotations.Subselect;
 import org.hibernate.annotations.Synchronize;
 import org.hibernate.type.NumericBooleanConverter;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.dialect.OracleDialect;
 
 import java.io.Serializable;
@@ -319,10 +322,74 @@ public final class MappingExamples {
         public Long getId() { return id; }
     }
 
+
+    /**
+     * Read-only ORM representation of the SAME physical row as PriceLine.
+     * Its persistence-context identity is separate; it is not a live view of a Java object.
+     */
+    @Entity(name = "AuditPriceSummary")
+    @Table(name = "audit_price_line")
+    @Immutable
+    public static class PriceSummary {
+        @Id private Long id;
+        @Column(nullable = false) private int quantity;
+
+        protected PriceSummary() {}
+        public int getQuantity() { return quantity; }
+    }
+
+    /**
+     * Explicit versioned custom delete contract for a legacy numeric indicator.
+     * Deliberately separate from the existing unversioned @SoftDelete example.
+     * The SQL parameter order is PK then current version.
+     */
+    @Entity(name = "AuditVersionedRetirement")
+    @Table(name = "audit_versioned_retirement")
+    @SQLRestriction("deleted_flag = 0")
+    @SQLDelete(sql = """
+            update audit_versioned_retirement
+            set deleted_flag=1, version_no=version_no+1
+            where id=? and version_no=? and deleted_flag=0
+            """, verify = Expectation.RowCount.class)
+    public static class VersionedRetirement {
+        @Id private Long id;
+        @Version @Column(name = "version_no", nullable = false) private long version;
+        @Column(name = "deleted_flag", nullable = false) private int deleted;
+        @Column(nullable = false) private String title;
+
+        protected VersionedRetirement() {}
+        public VersionedRetirement(long id, String title) {
+            this.id = id;
+            this.title = Objects.requireNonNull(title);
+        }
+        public long getVersion() { return version; }
+        public String getTitle() { return title; }
+        public void rename(String value) { title = Objects.requireNonNull(value); }
+    }
+
+    // Only registered in a separate naming-strategy SessionFactory, not in entityClasses().
+    @Entity(name = "AuditNamingProbe")
+    @Table(name = "auditNamingProbe")
+    public static class NamingProbe {
+        @Id private Long id;
+        @Column(nullable = false) private String displayName;
+        @Column(name = "legacyCode", nullable = false) private String code;
+        @Column(name = "\"ExactCode\"", nullable = false) private String exact;
+
+        protected NamingProbe() {}
+        public NamingProbe(long id, String displayName, String code, String exact) {
+            this.id = id;
+            this.displayName = displayName;
+            this.code = code;
+            this.exact = exact;
+        }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[] { Ticket.class, Account.class, AccountSettings.class,
                 Team.class, Member.class, Membership.class, StaticProfile.class,
                 DynamicProfile.class, RetiredAsset.class, PriceLine.class, LineView.class,
-                RegistryItem.class, RegistryReference.class, CaseHeader.class, CaseEvent.class };
+                RegistryItem.class, RegistryReference.class, CaseHeader.class, CaseEvent.class,
+                PriceSummary.class, VersionedRetirement.class };
     }
 }

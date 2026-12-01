@@ -154,7 +154,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-081 | Arrays | HSQLDB arrays | 22/17 | PARTIAL_SOURCE | VM-SRC-282 | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
 | HIB-082 | Equality | Entity equality and string representation | 10 | REVIEWED_EXISTING | VM-SRC-283 | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
 | HIB-083 | Equality | Equality based on surrogate ID | 10 | URL_MATCH_CONFIRMED | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
-| HIB-084 | Equality | Equality based on business ID | 10 | EXTENDED_PENDING_CI | VM-SRC-284 | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
+| HIB-084 | Equality | Equality based on business ID | 10 | EXTENDED | VM-SRC-284 | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
 | HIB-085 | Associations | Relational cardinalities | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-106 | [catalog URL](https://vladmihalcea.com/database-table-relationships/) |
 | HIB-086 | Associations | Many-to-one mapping | 10/12 | URL_MATCH_CONFIRMED | VM-SRC-015 | [catalog URL](https://vladmihalcea.com/manytoone-jpa-hibernate/) |
 | HIB-087 | Associations | One-to-one entity mapping | 10 | URL_MATCH_CONFIRMED | VM-SRC-066 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/) |
@@ -167,26 +167,26 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-094 | Associations | Join entity with attributes | 10 | URL_MATCH_CONFIRMED | VM-SRC-067 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/) |
 | HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | REVIEWED_EXISTING | VM-SRC-290 | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
 | HIB-096 | Associations | Association helper methods | 10 | URL_MATCH_CONFIRMED | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
-| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | EXTENDED_PENDING_CI | VM-SRC-291 | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
+| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | EXTENDED | VM-SRC-291 | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
 | HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | PARTIAL_SOURCE | VM-SRC-292 | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
 | HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | REVIEWED_NOTE | VM-SRC-293 | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
 | HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | REVIEWED_NOTE | VM-SRC-294 | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
-| HIB-101 | Naming | Physical naming strategy | 25/30 | INDEXED_ONLY | — | — |
-| HIB-102 | Naming | Camel-to-snake naming | 25/30 | INDEXED_ONLY | — | — |
-| HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | PARTIAL_SOURCE | VM-SRC-295 | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
-| HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | EXTENDED_PENDING_CI | VM-SRC-296 | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
-| HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-107 | Advanced mappings | Alternate same-table mappings | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-108 | Advanced mappings | Dynamic update | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-068 | [catalog URL](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) |
-| HIB-109 | Advanced mappings | External XML mapping | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-110 | Advanced mappings | Transparent encryption | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-111 | Advanced mappings | SoftDelete annotation | 27 | URL_MATCH_CONFIRMED | VM-SRC-071 | [catalog URL](https://vladmihalcea.com/hibernate-softdelete-annotation/) |
-| HIB-112 | Advanced mappings | Legacy soft-delete mapping | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/) |
-| HIB-113 | Advanced mappings | Versioned soft delete | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-072 | [catalog URL](https://vladmihalcea.com/soft-delete-jpa-version/) |
-| HIB-114 | Advanced mappings | Schema type mismatch | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-115 | Advanced mappings | Embedded audit listener | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-135 | [catalog URL](https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/) |
-| HIB-116 | Advanced mappings | Embeddable callbacks | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-136 | [catalog URL](https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/) |
+| HIB-101 | Naming | Physical naming strategy | 25/30 | EXTENDED_PENDING_CI | VM-SRC-297 | [article](https://vladmihalcea.com/hibernate-physical-naming-strategy/) |
+| HIB-102 | Naming | Camel-to-snake naming | 25/30 | EXTENDED_PENDING_CI | VM-SRC-298 | [article](https://vladmihalcea.com/map-camel-case-properties-snake-case-column-names-hibernate/) |
+| HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | REVIEWED_NOTE | VM-SRC-299 | [article](https://vladmihalcea.com/fluent-api-entity-building-with-jpa-and-hibernate/) |
+| HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | REVIEWED_NOTE | VM-SRC-295 | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
+| HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | EXTENDED | VM-SRC-296 | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
+| HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | EXTENDED_PENDING_CI | VM-SRC-300 | [article](https://vladmihalcea.com/map-multiple-jpa-entities-one-table-hibernate/) |
+| HIB-107 | Advanced mappings | Alternate same-table mappings | 10/22/27 | REVIEWED_NOTE | VM-SRC-301 | [article](https://vladmihalcea.com/multiple-entities-on-same-table/) |
+| HIB-108 | Advanced mappings | Dynamic update | 14 | REVIEWED_EXISTING | VM-SRC-068 | [catalog URL](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) |
+| HIB-109 | Advanced mappings | External XML mapping | 10/22/27 | REVIEWED_NOTE | VM-SRC-302 | [article](https://vladmihalcea.com/how-to-use-external-xml-mappings-files-outside-of-jar-with-jpa-and-hibernate/) |
+| HIB-110 | Advanced mappings | Transparent encryption | 10/22/27 | REVIEWED_NOTE | VM-SRC-303 | [article](https://vladmihalcea.com/how-to-encrypt-and-decrypt-data-with-hibernate/) |
+| HIB-111 | Advanced mappings | SoftDelete annotation | 27 | REVIEWED_EXISTING | VM-SRC-071 | [catalog URL](https://vladmihalcea.com/hibernate-softdelete-annotation/) |
+| HIB-112 | Advanced mappings | Legacy soft-delete mapping | 10/22/27 | REVIEWED_NOTE | VM-SRC-304 | [article](https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/) |
+| HIB-113 | Advanced mappings | Versioned soft delete | 27 | EXTENDED_PENDING_CI | VM-SRC-072 | [catalog URL](https://vladmihalcea.com/soft-delete-jpa-version/) |
+| HIB-114 | Advanced mappings | Schema type mismatch | 10/22/27 | REVIEWED_NOTE | VM-SRC-305 | [article](https://vladmihalcea.com/how-to-fix-wrong-column-type-encountered-schema-validation-errors-with-jpa-and-hibernate/) |
+| HIB-115 | Advanced mappings | Embedded audit listener | 27 | REVIEWED_EXISTING | VM-SRC-135 | [catalog URL](https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/) |
+| HIB-116 | Advanced mappings | Embeddable callbacks | 27 | REVIEWED_EXISTING | VM-SRC-136 | [catalog URL](https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/) |
 | HIB-117 | Identifiers | Default sequence naming | 11/19 | INDEXED_ONLY | — | — |
 | HIB-118 | Identifiers | Natural vs surrogate keys | 02/11 | CATALOG_MATCH_CANDIDATE | VM-SRC-107 | [catalog URL](https://vladmihalcea.com/database-primary-key-flavors/) |
 | HIB-119 | Identifiers | Identity sequence table comparison | 11/19 | INDEXED_ONLY | — | — |
@@ -542,3 +542,25 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 193 distinct catalog-linked records; 3 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Keep #116 open.
+
+
+## AG2b — physical naming, same-table entities and versioned logical deletion (2026-12-01)
+
+#162 merged after all three workflows passed; HIB-084/097/105 -> EXTENDED. Fifteen original article sections opened and reviewed: nine new catalog sources (VM-SRC-297–305) plus six rechecks (068/071/072/135/136/295, including immutable article after earlier 429). Four sources extend three concrete contracts, four are REVIEWED_EXISTING and seven REVIEWED_NOTE. Reuse [same-table read models](../../../persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md), [versioned soft delete](../../../persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md), [naming and schema validation](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md), [existing MappingAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java), existing exercises and Oracle manual script. Three shared H2/PG17 methods (six intended executions), guard 14 per database. Same-row independent managed identities and reload; explicit versioned custom SQLDelete with row-count verification and both stale edit/remove cases; Hibernate 7.0+ PhysicalNamingStrategySnakeCaseImpl with physical names and quoted name preservation. Hibernate 6.3 SQLRestriction, 6.4 SoftDelete, 6.5 deprecated SQLDelete.check and 7.0 deprecated CamelCaseToUnderscoresNamingStrategy specified; current 7.4 tests await CI. No native SoftDelete versioning proof, Oracle runtime, benchmark, global naming change, new dependency or lesson. Historical fluent style, XML mappings, encryption, immutable bulk mode and wrong-column-type advice remain notes; audit/dynamic-update/unversioned soft delete use existing evidence. #116 open; next AG3 identifiers/inheritance after CI.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 149 |
+| CATALOG_MATCH_CANDIDATE | 125 |
+| EXTENDED | 15 |
+| REVIEWED_EXISTING | 16 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 11 |
+| REVIEWED_NOTE | 19 |
+| EXTENDED_PENDING_CI | 4 |
+| URL_RESOLVED | 2 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+202 distinct catalog-linked records; exact-match/candidate states are not content coverage. Remaining partial/indexed sources tracked for follow-up.

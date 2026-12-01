@@ -119,3 +119,30 @@ Original Vlad Mihalcea sources, selected sections directly inspected 2026-12-01:
 - [The best way to validate the DDL schema with Spring and Hibernate (2023-06-07)](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/).
 
 Primary references: [Boot database initialization](https://docs.spring.io/spring-boot/how-to/data-initialization.html), [Flyway validate](https://documentation.red-gate.com/flyway/reference/commands/validate), [history](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table), [repair](https://documentation.red-gate.com/fd/repair-277578892.html), [baseline-on-migrate](https://documentation.red-gate.com/flyway/reference/configuration/flyway-namespace/flyway-baseline-on-migrate-setting), [migration transaction handling](https://documentation.red-gate.com/fd/migration-transaction-handling-273973399.html), [script configuration](https://documentation.red-gate.com/flyway/reference/script-configuration), [PG transactional lock setting](https://documentation.red-gate.com/flyway/reference/configuration/flyway-namespace/flyway-postgresql-namespace/flyway-postgresql-transactional-lock-setting), [Jakarta Persistence 3.2 SchemaManager](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/schemamanager), [Hibernate 7.4 schema settings](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/SchemaToolingSettings.html), [PG17 CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html), [Oracle19c COMMIT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/COMMIT.html). Historical examples independently adapted to the pinned module versions.
+
+
+## Physical naming, explicit identifiers и legacy schema
+
+При migration от Java camelCase към SQL snake_case проблемът не е само визуален. ImplicitNamingStrategy (правила за логическо име, когато не е указано) и PhysicalNamingStrategy (преобразуване на логическото име към физическо) са различни етапи. Explicit @Column(name="legacyCode") също може да бъде преобразувана от physical strategy. Quoting е отделен contract. Не сменяй глобално naming strategy върху работеща схема, без inventory на mappings, views, SQL, migrations и validation.
+
+| Версия / контекст | Препоръка |
+| --- | --- |
+| Hibernate 5+ | PhysicalNamingStrategy е наличен; исторически custom strategy (2018/2021) е полезен за special rules |
+| Hibernate 7.0+ | PhysicalNamingStrategySnakeCaseImpl; старият CamelCaseToUnderscoresNamingStrategy е deprecated for removal since 7 |
+| Hibernate 7.4 / Boot 4.1.1 BOM | Изрична strategy в isolated Configuration; не променяме Boot defaults или production properties |
+| PG17 | Unquoted identifiers се fold-ват до lowercase |
+| Oracle19c | Unquoted identifiers се fold-ват до uppercase; quoted "ExactCode" остава case-sensitive |
+ 
+~~~java
+configuration.setProperty("hibernate.physical_naming_strategy",
+        PhysicalNamingStrategySnakeCaseImpl.class.getName());
+~~~
+
+[Existing MappingAuditContract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) snakeCaseStrategyTransformsLogicalNamesButPreservesQuotedIdentifier създава отделна factory с NamingProbe, записва ред и прочита display_name, legacy_code и exact quoted "ExactCode" от audit_naming_probe с JDBC. Тества implicit и explicit логически имена и quoted name preservation. Няма global setting, Hypersistence dependency или Spring Boot auto-config proof. H2/PG17 CI pending; [Oracle manual](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) показва expected identifier behavior само при изпълнение. Explicit native SQL не се rewrite-ва автоматично по Java naming rules. За legacy mixed names предпочитай explicit mappings и standard physical strategy или narrowly scoped naming implementation; validation gate е задължителен.
+
+[2018 article](https://vladmihalcea.com/map-camel-case-properties-snake-case-column-names-hibernate/) · [2021 article](https://vladmihalcea.com/hibernate-physical-naming-strategy/) · [Hibernate 7.4 PhysicalNamingStrategySnakeCaseImpl](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/boot/model/naming/PhysicalNamingStrategySnakeCaseImpl.html) · [deprecated alias](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/boot/model/naming/CamelCaseToUnderscoresNamingStrategy.html). 
+
+Две related исторически статии — без дублирана лаборатория:
+- [Wrong column type encountered (2017)](https://vladmihalcea.com/how-to-fix-wrong-column-type-encountered-schema-validation-errors-with-jpa-and-hibernate/) — legacy NUMERIC(19,0) vs Long/BIGINT. columnDefinition влияе на schema/DDL expectations; не е универсално решение на driver bind/extract или overflow. Избери реален съвместим DB type, explicit mapping, constraints и runtime round-trip; използвай вече наличните mismatch и Flyway validation tests по-горе. Oracle NUMBER(19,0) допуска стойности извън Java Long range, затова провери и domain constraint.
+- [External XML mapping (2016)](https://vladmihalcea.com/how-to-use-external-xml-mappings-files-outside-of-jar-with-jpa-and-hibernate/) — JPA 2.1 historical classpath resources vs provider-specific file URL. JPA 3.2 използва Jakarta XML namespaces; не приемай, че произволни външни URLs или hot reload са portable. Използвай version-controlled trusted mapping, startup bootstrap и schema gate. Няма runtime external XML test или network fetch; не допускай user-controlled mapping sources.
+

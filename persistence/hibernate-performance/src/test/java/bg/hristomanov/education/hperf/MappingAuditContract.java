@@ -6,6 +6,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl;
 import org.hibernate.exception.ConstraintViolationException;
 import org.hibernate.resource.jdbc.spi.StatementInspector;
 import jakarta.persistence.OptimisticLockException;
@@ -395,6 +396,139 @@ abstract class MappingAuditContract {
         });
         Long latest = tx(s -> s.find(CaseHeader.class, 901L).getLatestEvent().getId());
         assertThat(latest).isEqualTo(912L);
+    }
+
+
+    @Test
+    void sameTableReadEntityHasSeparateIdentityAndRequiresReloadAfterWrite() {
+        tx(s -> {
+            s.persist(new PriceLine(1001L, 2, new BigDecimal("3.00")));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            PriceSummary summary = s.find(PriceSummary.class, 1001L);
+            assertThat(summary.getQuantity()).isEqualTo(2);
+            assertThat(sql).anySatisfy(statement -> assertThat(statement)
+                    .contains("audit_price_line", "quantity")
+                    .doesNotContain("unit_price", "db_state"));
+            PriceLine writer = s.find(PriceLine.class, 1001L);
+            assertThat((Object) summary).isNotSameAs(writer);
+            assertThat(s.contains(summary)).isTrue();
+            assertThat(s.contains(writer)).isTrue();
+
+            writer.changeQuantity(5);
+            s.flush();
+            assertThat(number(s, "select quantity from audit_price_line where id=1001")).isEqualTo(5);
+            // Same PK and same SQL row do not imply shared managed state across entity types.
+            assertThat(summary.getQuantity()).isEqualTo(2);
+            assertThat(s.find(PriceSummary.class, 1001L)).isSameAs(summary);
+            s.clear();
+            assertThat(s.find(PriceSummary.class, 1001L).getQuantity()).isEqualTo(5);
+            return null;
+        });
+    }
+
+    @Test
+    void versionedCustomDeleteRejectsStaleRemovalAndStaleWriter() {
+        tx(s -> {
+            s.persist(new VersionedRetirement(1101L, "original"));
+            s.persist(new VersionedRetirement(1102L, "original"));
+            return null;
+        });
+        // Race A: a newer committed write wins against removal of an older version.
+        try (Session stale = factory.openSession()) {
+            Transaction transaction = stale.beginTransaction();
+            try {
+                VersionedRetirement older = stale.find(VersionedRetirement.class, 1101L);
+                assertThat(older.getVersion()).isZero();
+                tx(s -> {
+                    s.find(VersionedRetirement.class, 1101L).rename("winner");
+                    return null;
+                });
+                stale.remove(older);
+                assertThatThrownBy(stale::flush).isInstanceOf(OptimisticLockException.class);
+            } finally {
+                if (transaction.isActive()) transaction.rollback();
+            }
+        }
+        tx(s -> {
+            VersionedRetirement current = s.find(VersionedRetirement.class, 1101L);
+            assertThat(current.getTitle()).isEqualTo("winner");
+            assertThat(current.getVersion()).isEqualTo(1);
+            assertThat(number(s, "select deleted_flag from audit_versioned_retirement where id=1101"))
+                    .isZero();
+            return null;
+        });
+
+        // Race B: committed logical deletion invalidates a previously loaded writer.
+        try (Session stale = factory.openSession()) {
+            Transaction transaction = stale.beginTransaction();
+            try {
+                VersionedRetirement older = stale.find(VersionedRetirement.class, 1102L);
+                assertThat(older.getVersion()).isZero();
+                tx(s -> {
+                    VersionedRetirement current = s.find(VersionedRetirement.class, 1102L);
+                    sql.clear();
+                    s.remove(current);
+                    s.flush();
+                    String deleteUpdate = updateFor("audit_versioned_retirement");
+                    assertThat(deleteUpdate).contains("deleted_flag=1", "version_no=version_no+1",
+                            "where id=?", "version_no=?");
+                    return null;
+                });
+                older.rename("stale writer");
+                assertThatThrownBy(stale::flush).isInstanceOf(OptimisticLockException.class);
+            } finally {
+                if (transaction.isActive()) transaction.rollback();
+            }
+        }
+        tx(s -> {
+            assertThat(s.find(VersionedRetirement.class, 1102L)).isNull();
+            assertThat(s.createSelectionQuery("from AuditVersionedRetirement a where a.id=1102",
+                    VersionedRetirement.class).getResultList()).isEmpty();
+            assertThat(number(s, "select deleted_flag from audit_versioned_retirement where id=1102"))
+                    .isEqualTo(1);
+            assertThat(number(s, "select version_no from audit_versioned_retirement where id=1102"))
+                    .isEqualTo(1);
+            assertThat(number(s, "select count(*) from audit_versioned_retirement where id=1102 and title='original'"))
+                    .isEqualTo(1);
+            return null;
+        });
+    }
+
+    @Test
+    void snakeCaseStrategyTransformsLogicalNamesButPreservesQuotedIdentifier() {
+        // Use a separate factory so naming rules never change the other existing mappings.
+        Configuration configuration = new Configuration().addAnnotatedClass(NamingProbe.class);
+        configuration.setProperty("hibernate.connection.url", jdbcUrl());
+        configuration.setProperty("hibernate.connection.username", username());
+        configuration.setProperty("hibernate.connection.password", password());
+        configuration.setProperty("hibernate.hbm2ddl.auto", "create-drop");
+        configuration.setProperty("hibernate.physical_naming_strategy",
+                PhysicalNamingStrategySnakeCaseImpl.class.getName());
+        try (SessionFactory namingFactory = configuration.buildSessionFactory();
+             Session session = namingFactory.openSession()) {
+            Transaction transaction = session.beginTransaction();
+            try {
+                session.persist(new NamingProbe(1L, "display", "legacy", "quoted"));
+                session.flush();
+                session.doWork(connection -> {
+                    try (PreparedStatement query = connection.prepareStatement("""
+                            select display_name, legacy_code, "ExactCode"
+                            from audit_naming_probe where id=1
+                            """); ResultSet result = query.executeQuery()) {
+                        assertThat(result.next()).isTrue();
+                        assertThat(result.getString(1)).isEqualTo("display");
+                        assertThat(result.getString(2)).isEqualTo("legacy");
+                        assertThat(result.getString(3)).isEqualTo("quoted");
+                    }
+                });
+                transaction.commit();
+            } finally {
+                if (transaction.isActive()) transaction.rollback();
+            }
+        }
     }
 
     private String updateFor(String table) {
