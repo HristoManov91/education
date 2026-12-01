@@ -1,6 +1,6 @@
 # VM-22 — Temporal semantics, stable enum codes and AttributeConverter (P1)
 
-> [Основен VM-22](VM-22-ADVANCED-TYPES.md) · [Database index](../../../database/README.md). Java 25 / Hibernate 7.4. [TypeExamples](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java), [BusinessTime](../src/main/java/bg/hristomanov/education/typeaudit/BusinessTime.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java). H2/PG tests written; runtime evidence only after CI. Oracle19c manual-only.
+> [Основен VM-22](VM-22-ADVANCED-TYPES.md) · [Database index](../../../database/README.md). Java 25 / Hibernate 7.4. [TypeExamples](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java), [BusinessTime](../src/main/java/bg/hristomanov/education/typeaudit/BusinessTime.java), [test contract](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java). Original H2/PG contracts merged; three additional shared methods for billing month and money await CI. Oracle19c manual-only.
 
 ## 1. Production case — absolute event vs local calendar
 
@@ -59,7 +59,7 @@ Ordinal is sensitive to reordering; STRING stores enum names, so renaming needs 
 @Column(name = "state_code", nullable = false, length = 1)
 private State state;
 ```
-Converter maps known codes both ways, null explicitly, rejects unknown values; database CHECK + NOT NULL protects other writers. Don't combine @Enumerated and @Convert on same field. New code rollout: expand allowed DB codes and compatible readers before producers write them, then contract later. Do not make unknown values silently mean NEW. JPA 3.2 @EnumeratedValue is another standard option for supported enum code mappings; compare current provider behavior separately, not used in our test. Choose converter for explicit domain↔basic relational value conversion; native DB types and custom JDBC bind/extract may need Hibernate-specific types. Avoid global autoApply when same Java type has different column contracts. No claim converter works on IDs/version/relationships.
+Converter maps known codes both ways, null explicitly, rejects unknown values; database CHECK + NOT NULL protects other writers. Don't combine @Enumerated and @Convert on same field. New code rollout: expand allowed DB codes and compatible readers before producers write them, then contract later. Do not make unknown values silently mean NEW. JPA 3.2 @EnumeratedValue is a standard alternative; see [verified code/HQL contract in #158](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md). Choose converter for explicit domain↔basic relational value conversion; native DB types and custom JDBC bind/extract may need Hibernate-specific types. Avoid global autoApply when same Java type has different column contracts. No claim converter works on IDs/version/relationships.
 
 ## 5. Recurring dates and leap day
 
@@ -72,8 +72,62 @@ The 2020 AttributeConverter article illustrates a fixed sentinel year. Its speci
 | Explicit stable converter | long-lived domain code/recurring date | simple string mapping sufficient; migration and validation |
 | Native DB type | required native operators/indexes | portable schema is priority; dialect and driver coupling |
 
+## 6. Отчетен период и парична стойност — само новите domain contracts
+
+Production case: отчетният месец не е timestamp или ежегодна дата; фактурата има сума и валута. Няма нужда от нов UserType за всяка value class.
+
+**YearMonth:** използваме DATE с първия ден на месеца, без timezone. Converter и CHECK пазят canonical representation и ограничения бизнес диапазон 1900–9999. Виж [BillingMonthConverter](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java). За HQL използваме YearMonth параметри и half-open граници:
+
+```java
+where b.billingMonth >= :start and b.billingMonth < :end
+```
+
+Декември 2026 до февруари 2027 exclusive включва декември и януари. SQL колоната остава DATE и не е нужно да я обвиваме във функция за този predicate. Това не е доказателство за конкретен execution plan. При integer YYYYMM първо валидирай month 1–12; YYYYMM+1 не е валидна календарна аритметика при декември. DATE може да е удобен за DB календарни операции, INTEGER за изричен period key; storage size и index cost зависят от DB, а не само от Java типа. Не създаваме date/time лаборатория отначало.
+
+**Year/Month:** старите статии за JPA 2.2 и Hibernate 5 изискват custom Year mapping. Jakarta Persistence 3.2 вече стандартизира Year (INTEGER/SMALLINT) и Instant. Не копирай historical UserType само за Year. Month е enum: ordinal е 0–11, а Month.getValue() е 1–12. Избери STRING или изричен converter към 1–12, ако SQL contract изисква календарния номер; не прилагай @Enumerated едновременно с converter. Това е review note, не нов тест за generic enum conversion.
+
+**Money:** Article MonetaryAmount използва JavaMoney/Moneta + Hibernate CompositeType. За нашия bounded domain предпочитаме JPA @Embeddable с BigDecimal amount и String currency: две SQL колони с отделни constraints, без нова библиотека. Не използваме floating-point, Java serialization или един string за стойност и валута.
+
+```java
+@Embeddable
+class MoneyAmount {
+    @Column(precision = 19, scale = 4, nullable = false)
+    BigDecimal amount;
+    @Column(length = 3, nullable = false)
+    String currency;
+}
+```
+
+Учебният fixture допуска подписани суми в EUR/USD, нормализира scale=4 с RoundingMode.UNNECESSARY, проверява precision=19 и отказва смесени валути при събиране. Това НЕ е универсална ISO 4217 политика (различните валути/изчисления имат различни precision и rounding requirements). За production финансови правила избери rounding point, допустими валути, FX rate/source/date и размер на агрегати. SQL NUMERIC/NUMBER може да закръгли при INSERT до зададения scale; CHECK върху вече преобразуваната стойност не доказва, че всички writers са избегнали закръгляването. Constructor validation пази този Java write path, не всички възможни direct SQL writers.
+
+```sql
+SELECT price_currency, SUM(price_amount)
+FROM type_audit_billing
+GROUP BY price_currency;
+```
+
+Дори и точна сума без GROUP BY currency не е валиден общ финансов резултат при различни валути. Новият тест проверява EUR 0.1 + 0.2 - 0.05 = 0.2500 и USD 0.3000, като отделни totals, както и physical columns. За съвкупна стойност в EUR първо дефинирай explicit conversion contract; не добавяй FX API в type mapping.
+
+| Contract | PostgreSQL 17 / H2 fixture | Oracle 19c |
+| --- | --- | --- |
+| YearMonth canonical day | DATE, EXTRACT(DAY FROM ...) = 1 и bounded year | DATE включва час; billing_month = TRUNC(billing_month,'MM') и bounded range |
+| Money | NUMERIC(19,4) + VARCHAR(3) | NUMBER(19,4) + VARCHAR2(3 CHAR) |
+| DB constraints | NOT NULL и CHECK за allowed currency/period | NOT NULL, CHECK; empty VARCHAR2 = NULL |
+| Query | half-open month range, SUM per currency | същата relational semantics; Oracle SQL manual |
+
+Три нови метода в съществуващия TypeAuditContract (6 H2/PG executions в CI), без нова suite или глава. Проверяват bound month range/physical DATE, exact grouped money/physical columns и rejection на неканонична дата, unsupported currency и silent precision loss по Java write path. [Oracle manual SQL](../../../database/sql-labs/sql/oracle/vm116-domain-types.sql) е разширен в същия файл. Oracle runtime остава manual-only; няма runtime MonetaryAmount/Moneta/CompositeType claim.
+
+### Source decisions — без дублиране
+
+- [Date/Timestamp (2020)](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) и [JPA 2.2 Java time (2017)](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/): REVIEWED_EXISTING — sections 1–3 и предходните tests покриват актуалната date/time semantics; не възпроизвеждаме legacy Timestamp/SimpleDateFormat примерите.
+- [AttributeConverter (2020)](https://vladmihalcea.com/jpa-attributeconverter/), [offset column (2024)](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) и [Oracle TSTZ (2025)](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/): rechecked; no duplicate labs. Oracle exact JDBC region mapping remains manual/concept-only.
+- [YearMonth (2018)](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) и [MonetaryAmount (2022)](https://vladmihalcea.com/monetaryamount-jpa-hibernate/): new calendar/amount domain invariants above.
+- [Year/Month (2018)](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/): REVIEWED_NOTE; compare current Jakarta Persistence 3.2.
+- [Jakarta Persistence 3.2 spec](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html), [PostgreSQL 17 numeric](https://www.postgresql.org/docs/17/datatype-numeric.html), [Oracle19c TRUNC(date)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/TRUNC-date.html), [Oracle19c Data Types](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html).
+
+
 ## Evidence
-[Shared tests](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) verify UUID/stable code round trip and JPQL bind, invalid code, leap day/null, distinct overlap instants and exact source offset, business-day range and gaps. [PG-only tests](../src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) verify native UUID and timezone display. Test expectations, not measured performance. Oracle manual-only.
+[Shared tests](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) verify UUID/stable code round trip and JPQL bind, invalid code, leap day/null, distinct overlap instants and exact source offset, business-day range and gaps; AG1b2 adds three calendar/money methods (CI pending). [PG-only tests](../src/test/java/bg/hristomanov/education/hperf/PostgresTypeAuditIT.java) verify native UUID and timezone display. Test expectations, not measured performance. Oracle manual-only.
 
 ## Sources
 - [Vlad JDBC UTC (2017)](https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/), [offset storage](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/), [Oracle timestamp mapping](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/), [web timezones](https://vladmihalcea.com/time-zones-java-web-application/) (historical fixed offset example; region policy is our extension).

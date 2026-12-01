@@ -6,6 +6,19 @@ Oracle 19c няма общ SQL BOOLEAN или native PostgreSQL JSONB equivalent
 
 [Подробно сравнение, примери и доказателства](../../../database/sql-labs/docs/VM-20-SQL-TYPES-CONSTRAINTS.md#types) · [Индекс по DB теми](../../../database/README.md). Oracle runtime: manual-only, освен ако изрично е посочено реално изпълнение.
 
+## Карта на VM-22 — къде да търся
+
+| Ако търся | Канонична глава |
+| --- | --- |
+| Основен JSON/enum/time mapping, избор на SQL type | Тази глава |
+| Date/time, DST, converters, YearMonth, money | [Temporal and domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) |
+| Formula, Generated, immutable read model | [Calculated and read models](VM-22-CALCULATED-AND-READ-MODELS.md) |
+| SQL/JSON schema, indexing, patch | [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) |
+| JSON/ARRAY ORM, mutable/no-op, stable enum codes, native bind | [Domain types and JSON binding](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) |
+| Custom UserType/JavaType/JdbcType, INET/RANGE/INTERVAL | [Custom and native domain types](VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) |
+
+Това са разширения на един VM модул, не отделни курсове. Новите източници се прикачват към каноничната глава; не се дублират определения и tests, ако няма нов contract.
+
 ## Production казус
 
 В REST API записваме metadata за риск assessment и времето на събитието. На Java страната metadata е `Map<String,Object>`, статусът е enum, а времето е `Instant`. След миграция от Oracle към PostgreSQL сериализацията изглежда същата, но JSON query операторите, индексирането и timezone semantics не са идентични.
@@ -75,7 +88,7 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 
 ## Практическо надграждане — temporal and domain types
 
-[Time zones, DST, stable enum codes and converters](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) — Java/ORM/DB contracts, H2/PG tests and Oracle19c SQL comparison.
+[Time zones, DST, stable enum codes, converters, billing month and money](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) — Java/ORM/DB contracts, H2/PG tests and Oracle19c SQL comparison.
 
 ## Практическо надграждане — Advanced JSON
 
@@ -87,4 +100,4 @@ PostgreSQL `'null'::jsonb` е JSON scalar и **не е** SQL NULL. JSONB и `tex
 
 ## Практическо надграждане — UserType, native RANGE, INET и INTERVAL
 
-[VM-22 Custom and Native Domain Types](VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) — JavaType/JdbcType/UserType decision, mutable snapshot and copy/cache contract, finite half-open int4range, built-in InetAddress host mapping и fixed-second Duration. [7 PG17 integration methods](../src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java) (CI pending), [Oracle19c manual](../VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md).
+[VM-22 Custom and Native Domain Types](VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) — JavaType/JdbcType/UserType decision, mutable snapshot and copy/cache contract, finite half-open int4range, built-in InetAddress host mapping и fixed-second Duration. [7 PG17 integration methods](../src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java) (PR #159 passed), [Oracle19c manual](../VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md).

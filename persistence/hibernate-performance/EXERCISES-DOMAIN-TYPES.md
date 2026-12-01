@@ -13,3 +13,7 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 - Demonstrate Feb 29 conversion with year 1 vs 2000; choose scheduling rule independently.
 - Compare UUID/sequence/identity and actual PG scalar widths; never infer table size or latency.
 - Run [Oracle manual SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) only in disposable schema; record actual results. Compare native TSTZ, RAW, NUMBER/DATE. Oracle ORM execution separate and not performed here.
+
+- Define YearMonth vs MonthDay vs Year; run half-open month query across December/January, prove first-day DATE and reject noncanonical direct SQL.
+- Explain JPA 3.2 Year support and Month ordinal (0–11) vs calendar number (1–12). Do not reproduce an obsolete custom Year mapping.
+- Demonstrate exact 0.1 + 0.2, signed amounts, invalid currency/precision; group SQL totals by currency, no implicit FX. Compare NUMERIC/NUMBER rounding and Oracle DATE midnight constraint. Extend existing exercises only.

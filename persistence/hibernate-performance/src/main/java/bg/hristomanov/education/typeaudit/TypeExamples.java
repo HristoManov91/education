@@ -6,6 +6,8 @@ import org.hibernate.annotations.TimeZoneColumn;
 import org.hibernate.annotations.TimeZoneStorage;
 import org.hibernate.annotations.TimeZoneStorageType;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.*;
 import java.util.Objects;
 import java.util.UUID;
@@ -99,5 +101,93 @@ public final class TypeExamples {
         public OffsetDateTime getObservedAt() { return observedAt; }
         public String getZoneName() { return zoneName; }
         public void complete() { state = State.COMPLETED; }
+    }
+
+    /** Calendar month, represented by the first civil day; intentionally bounded billing domain. */
+    @Converter
+    public static class BillingMonthConverter implements AttributeConverter<YearMonth, LocalDate> {
+        @Override public LocalDate convertToDatabaseColumn(YearMonth value) {
+            if (value == null) return null;
+            if (value.getYear() < 1900 || value.getYear() > 9999) {
+                throw new IllegalArgumentException("Billing year outside supported range");
+            }
+            return value.atDay(1);
+        }
+
+        @Override public YearMonth convertToEntityAttribute(LocalDate value) {
+            if (value == null) return null;
+            var month = YearMonth.from(value);
+            if (!value.equals(convertToDatabaseColumn(month))) {
+                throw new IllegalArgumentException("Expected first day of billing month");
+            }
+            return month;
+        }
+    }
+
+    /** Teaching domain: signed amount in EUR/USD, scale 4, precision 19. No implicit FX or rounding. */
+    @Embeddable
+    public static class MoneyAmount {
+        @Column(name = "price_amount", nullable = false, precision = 19, scale = 4)
+        private BigDecimal amount;
+
+        @Column(name = "price_currency", nullable = false, length = 3)
+        private String currency;
+
+        protected MoneyAmount() {}
+
+        public MoneyAmount(BigDecimal amount, String currency) {
+            if (!"EUR".equals(currency) && !"USD".equals(currency)) {
+                throw new IllegalArgumentException("Unsupported billing currency");
+            }
+            this.amount = Objects.requireNonNull(amount).setScale(4, RoundingMode.UNNECESSARY);
+            if (this.amount.precision() > 19) {
+                throw new IllegalArgumentException("Amount outside NUMERIC(19,4)");
+            }
+            this.currency = currency;
+        }
+
+        public BigDecimal getAmount() { return amount; }
+        public String getCurrency() { return currency; }
+
+        public MoneyAmount plus(MoneyAmount other) {
+            if (!currency.equals(other.currency)) {
+                throw new IllegalArgumentException("Currency mismatch");
+            }
+            return new MoneyAmount(amount.add(other.amount), currency);
+        }
+
+        @Override public boolean equals(Object other) {
+            return other instanceof MoneyAmount value
+                    && amount.equals(value.amount) && currency.equals(value.currency);
+        }
+
+        @Override public int hashCode() { return Objects.hash(amount, currency); }
+    }
+
+    @Entity(name = "AuditBillingRecord")
+    @Table(name = "type_audit_billing")
+    @Check(constraints = "extract(day from billing_month) = 1"
+            + " and extract(year from billing_month) between 1900 and 9999"
+            + " and price_currency in ('EUR','USD')")
+    public static class BillingRecord {
+        @Id private Long id;
+
+        @Convert(converter = BillingMonthConverter.class)
+        @Column(name = "billing_month", nullable = false)
+        private YearMonth billingMonth;
+
+        @Embedded
+        private MoneyAmount price;
+
+        protected BillingRecord() {}
+
+        public BillingRecord(long id, YearMonth billingMonth, MoneyAmount price) {
+            this.id = id;
+            this.billingMonth = Objects.requireNonNull(billingMonth);
+            this.price = Objects.requireNonNull(price);
+        }
+
+        public YearMonth getBillingMonth() { return billingMonth; }
+        public MoneyAmount getPrice() { return price; }
     }
 }

@@ -11,9 +11,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
+import java.math.BigDecimal;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.time.*;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -31,9 +33,11 @@ abstract class TypeAuditContract {
     protected abstract String password();
 
     @BeforeAll void initialize() {
-        var config = new Configuration().addAnnotatedClass(TimedRecord.class);
+        var config = new Configuration().addAnnotatedClass(TimedRecord.class)
+                .addAnnotatedClass(BillingRecord.class);
         config.addAttributeConverter(StateConverter.class);
         config.addAttributeConverter(MonthDayConverter.class);
+        config.addAttributeConverter(BillingMonthConverter.class);
         config.setProperty("hibernate.connection.url", jdbcUrl());
         config.setProperty("hibernate.connection.username", username());
         config.setProperty("hibernate.connection.password", password());
@@ -152,6 +156,116 @@ abstract class TypeAuditContract {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThat(BusinessTime.resolve(FIRST.toLocalDateTime(),SOFIA,FIRST.getOffset())).isEqualTo(FIRST.toInstant());
         assertThat(BusinessTime.resolve(SECOND.toLocalDateTime(),SOFIA,SECOND.getOffset())).isEqualTo(SECOND.toInstant());
+    }
+
+
+    @Test void billingMonthUsesFirstCivilDayAndSupportsBoundQueriesAcrossYearBoundary() {
+        var december = YearMonth.of(2026, 12);
+        var january = YearMonth.of(2027, 1);
+        var february = YearMonth.of(2027, 2);
+        tx(s -> {
+            s.persist(new BillingRecord(101L, december, money("10", "EUR")));
+            s.persist(new BillingRecord(102L, january, money("20", "EUR")));
+            s.persist(new BillingRecord(103L, february, money("30", "EUR")));
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(BillingRecord.class, 102L).getBillingMonth()).isEqualTo(january);
+            assertThat(s.createQuery("""
+                            select b.id from AuditBillingRecord b
+                            where b.id between 101 and 103
+                              and b.billingMonth >= :start and b.billingMonth < :end
+                            order by b.billingMonth
+                            """, Long.class)
+                    .setParameter("start", december).setParameter("end", february)
+                    .getResultList()).containsExactly(101L, 102L);
+            s.doWork(c -> {
+                try (var q = c.prepareStatement("select billing_month from type_audit_billing where id=101");
+                     var r = q.executeQuery()) {
+                    assertThat(r.next()).isTrue();
+                    assertThat(r.getObject(1, LocalDate.class)).isEqualTo(LocalDate.of(2026, 12, 1));
+                }
+            });
+            return null;
+        });
+    }
+
+    @Test void exactMoneyUsesSeparateColumnsAndAggregatesOnlyWithinCurrency() {
+        var month = YearMonth.of(2030, 1);
+        tx(s -> {
+            s.persist(new BillingRecord(201L, month, money("0.1", "EUR")));
+            s.persist(new BillingRecord(202L, month, money("0.2", "EUR")));
+            s.persist(new BillingRecord(203L, month, money("-0.05", "EUR")));
+            s.persist(new BillingRecord(204L, month, money("0.3", "USD")));
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(BillingRecord.class, 201L).getPrice()).isEqualTo(money("0.1000", "EUR"));
+            var totals = s.createQuery("""
+                    select b.price.currency, sum(b.price.amount)
+                    from AuditBillingRecord b where b.id between 201 and 204
+                    group by b.price.currency order by b.price.currency
+                    """, Object[].class).getResultList();
+            assertThat(totals).hasSize(2);
+            assertThat(totals.get(0)[0]).isEqualTo("EUR");
+            assertThat((BigDecimal) totals.get(0)[1]).isEqualByComparingTo("0.2500");
+            assertThat(totals.get(1)[0]).isEqualTo("USD");
+            assertThat((BigDecimal) totals.get(1)[1]).isEqualByComparingTo("0.3000");
+            s.doWork(c -> {
+                try (var q = c.prepareStatement("""
+                        select price_amount, price_currency from type_audit_billing where id=204
+                        """); var r = q.executeQuery()) {
+                    assertThat(r.next()).isTrue();
+                    assertThat(r.getBigDecimal(1)).isEqualByComparingTo("0.3000");
+                    assertThat(r.getString(2)).isEqualTo("USD");
+                }
+            });
+            return null;
+        });
+        assertThat(money("0.1", "EUR").plus(money("0.2", "EUR")))
+                .isEqualTo(money("0.3", "EUR"));
+        assertThatThrownBy(() -> money("0.1", "EUR").plus(money("0.2", "USD")))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test void billingDomainRejectsBadDatesCurrencyAndSilentPrecisionLoss() throws SQLException {
+        var converter = new BillingMonthConverter();
+        assertThat(converter.convertToDatabaseColumn(null)).isNull();
+        assertThat(converter.convertToEntityAttribute(null)).isNull();
+        assertThatThrownBy(() -> converter.convertToEntityAttribute(LocalDate.of(2027, 1, 2)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> converter.convertToDatabaseColumn(YearMonth.of(1899, 12)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> money("1.23456", "EUR")).isInstanceOf(ArithmeticException.class);
+        assertThatThrownBy(() -> money("1000000000000000", "EUR")).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> money("1", "XYZ")).isInstanceOf(IllegalArgumentException.class);
+
+        tx(s -> {
+            s.persist(new BillingRecord(301L, YearMonth.of(2027, 1), money("1", "EUR")));
+            return null;
+        });
+        // Isolate each failed statement: PostgreSQL aborts a failed transaction.
+        for (String update : List.of(
+                "update type_audit_billing set billing_month=date '2027-01-02' where id=301",
+                "update type_audit_billing set price_currency='XYZ' where id=301")) {
+            try (var c = DriverManager.getConnection(jdbcUrl(), username(), password());
+                 var stmt = c.createStatement()) {
+                c.setAutoCommit(false);
+                assertThatThrownBy(() -> stmt.executeUpdate(update)).isInstanceOf(SQLException.class)
+                        .satisfies(e -> assertThat(((SQLException) e).getSQLState()).isIn("23513", "23514"));
+                c.rollback();
+            }
+        }
+        tx(s -> {
+            var record = s.find(BillingRecord.class, 301L);
+            assertThat(record.getBillingMonth()).isEqualTo(YearMonth.of(2027, 1));
+            assertThat(record.getPrice()).isEqualTo(money("1", "EUR"));
+            return null;
+        });
+    }
+
+    private static MoneyAmount money(String amount, String currency) {
+        return new MoneyAmount(new BigDecimal(amount), currency);
     }
 
     protected UUID create(State state, MonthDay renewal, OffsetDateTime time) {
