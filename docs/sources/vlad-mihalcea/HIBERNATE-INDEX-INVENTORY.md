@@ -127,31 +127,31 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-054 | Basic types | PG inet | 22 | EXTENDED | VM-SRC-263 | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
 | HIB-055 | Basic types | PG range | 22 | PARTIAL_SOURCE | VM-SRC-264 | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
 | HIB-056 | Basic types | Oracle timestamp zone | 22 | REVIEWED_NOTE | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
-| HIB-057 | Basic types | YearMonth conversion | 22 | EXTENDED_PENDING_CI | VM-SRC-268 | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
+| HIB-057 | Basic types | YearMonth conversion | 22 | EXTENDED | VM-SRC-268 | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
 | HIB-058 | Basic types | Year and Month conversion | 22 | REVIEWED_NOTE | VM-SRC-269 | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
 | HIB-059 | Basic types | PG interval Duration | 22 | EXTENDED | VM-SRC-265 | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
-| HIB-060 | Basic types | Money and currency | 22 | EXTENDED_PENDING_CI | VM-SRC-270 | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
+| HIB-060 | Basic types | Money and currency | 22 | EXTENDED | VM-SRC-270 | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
 | HIB-061 | Basic types | Identifier quoting | 22 | PARTIAL_SOURCE | VM-SRC-273 | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
-| HIB-062 | JSON | Generic JSON mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
-| HIB-063 | JSON | JSON string mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
-| HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | URL_MATCH_CONFIRMED | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
+| HIB-062 | JSON | Generic JSON mapping | 22 | REVIEWED_EXISTING | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
+| HIB-063 | JSON | JSON string mapping | 22 | REVIEWED_NOTE | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
+| HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | REVIEWED_EXISTING | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
 | HIB-065 | JSON | JSON collection mapping | 22 | EXTENDED | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
 | HIB-066 | JSON | JSON Map mapping | 22 | EXTENDED | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
-| HIB-067 | JSON | Record JSON mapping | 22/14 | URL_MATCH_CONFIRMED | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
-| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
-| HIB-069 | JSON | Encrypted JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
-| HIB-070 | JSON | JSON DynamicUpdate | 14 | URL_MATCH_CONFIRMED | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
-| HIB-071 | JSON | Oracle JSON | 22/23 | URL_MATCH_CONFIRMED | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
-| HIB-072 | JSON | SQL Server JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/sql-server-json-hibernate/) |
-| HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
-| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
-| HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
+| HIB-067 | JSON | Record JSON mapping | 22/14 | REVIEWED_EXISTING | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
+| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | EXTENDED_PENDING_CI | VM-SRC-274 | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
+| HIB-069 | JSON | Encrypted JSON | 22/14/17 | REVIEWED_NOTE | VM-SRC-275 | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
+| HIB-070 | JSON | JSON DynamicUpdate | 14 | REVIEWED_EXISTING | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
+| HIB-071 | JSON | Oracle JSON | 22/23 | REVIEWED_NOTE | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
+| HIB-072 | JSON | SQL Server JSON | 22/14/17 | PARTIAL_SOURCE | VM-SRC-276 | [article](https://vladmihalcea.com/sql-server-json-hibernate/) |
+| HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | REVIEWED_NOTE | VM-SRC-277 | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
+| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | PARTIAL_SOURCE | VM-SRC-278 | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
+| HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | REVIEWED_NOTE | VM-SRC-279 | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
 | HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | PARTIAL_SOURCE | VM-SRC-261 | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
 | HIB-077 | Arrays | PG array as List | 22/17 | EXTENDED | VM-SRC-259 | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
 | HIB-078 | Arrays | Java and SQL array mapping | 22/17 | EXTENDED | VM-SRC-260 | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
-| HIB-079 | Arrays | PG enum array | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
-| HIB-080 | Arrays | Multidimensional arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
-| HIB-081 | Arrays | HSQLDB arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
+| HIB-079 | Arrays | PG enum array | 22/17 | PARTIAL_SOURCE | VM-SRC-280 | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
+| HIB-080 | Arrays | Multidimensional arrays | 22/17 | EXTENDED_PENDING_CI | VM-SRC-281 | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
+| HIB-081 | Arrays | HSQLDB arrays | 22/17 | PARTIAL_SOURCE | VM-SRC-282 | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
 | HIB-082 | Equality | Entity equality and string representation | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
 | HIB-083 | Equality | Equality based on surrogate ID | 10 | URL_MATCH_CONFIRMED | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
 | HIB-084 | Equality | Equality based on business ID | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
@@ -480,7 +480,7 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 
 162 distinct catalog-linked records, 34 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Next AG1b2: temporal/money, native enum/specialized arrays and advanced JSON sources before AG2. #116 remains open.
 
-## AG1b2 — focused calendar/money pass; current article dispositions (2026-12-01)
+## AG1b2 — focused calendar/money pass; historical article dispositions (2026-12-01)
 
 #159 merged after both workflows and all seven PG methods passed; HIB-041/054/059 -> EXTENDED. Eight original articles' selected sections directly inspected (five new URLs, three existing source rechecks); four are REVIEWED_EXISTING, two REVIEWED_NOTE, two EXTENDED_PENDING_CI. Reuse the [existing VM-22 temporal/domain chapter](../../../persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) and [existing shared contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) rather than a new chapter or suite. HIB-046/048 old temporal APIs add no separate lesson; HIB-042/049 already have real tests; HIB-056 Oracle region mapping remains manual/concept-only; HIB-058 corrects historical Year support and Month encoding. Only YearMonth first-day/date predicates and exact multi-column money add new contracts (3 shared methods, six intended H2/PG executions). Three newly attempted URLs remain partial after HTTP429 (HIB-047/050/061), existing HIB-052 retry unavailable; no content-review claim. No new dependency, module, JavaMoney or Oracle runtime.
 
@@ -500,3 +500,24 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 170 distinct catalog-linked records, 26 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Remaining advanced JSON/native enum and specialized arrays require selective gap review, not mandatory new tests for every source. Then AG2. #116 remains open.
+
+## AG1b3 — selective specialized JSON/ENUM/ARRAY review (2026-12-01)
+
+#160 merged after all three workflows passed, including repeated CI after the version-applicability contract; HIB-057/060 -> EXTENDED. Nine remaining JSON/array URLs checked: five original articles' selected sections directly inspected (polymorphic JSON, encrypted JSON, custom ObjectMapper, native scalar type resolution and multidimensional arrays), four returned HTTP429. Five already-catalogued original JSON sources directly rechecked; EAV/JsonNode recheck returned 429, so HIB-064 retains the documented Phase P content review rather than claiming a new read. Existing generic/record/EAV and DynamicUpdate material reused; String and Oracle JSON mapping are existing notes. Only two newly read articles justify an extension: polymorphic JSON and multidimensional SQL shape. Scalar native enum/typed JDBC array evidence comes independently from official Hibernate 6.3/7.4 and PG17 docs, original enum-array article remains PARTIAL_SOURCE. [Existing VM-22/17 chapter](../../../persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) · [Existing PG17 contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java). Three additional methods, 10 total, CI pending. No new lesson, suite, dependency, custom serializer, encryption or Oracle runtime. No claimed ORM enum-array/multidimensional mapping. Version-specific table added, including Hibernate 6.0/6.3/6.5/7.4 and Jackson 2/3.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| EXTENDED | 10 |
+| REVIEWED_EXISTING | 8 |
+| URL_MATCH_CONFIRMED | 10 |
+| PARTIAL_SOURCE | 10 |
+| REVIEWED_NOTE | 7 |
+| EXTENDED_PENDING_CI | 2 |
+| URL_RESOLVED | 17 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+179 distinct catalog-linked records, 17 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Remaining inaccessible and previously matched type sources tracked for follow-up; next AG2 mapping/association/equality gap review, no mandatory lab per article. #116 remains open.
