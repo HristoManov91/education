@@ -138,7 +138,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-065 | JSON | JSON collection mapping | 22 | EXTENDED | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
 | HIB-066 | JSON | JSON Map mapping | 22 | EXTENDED | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
 | HIB-067 | JSON | Record JSON mapping | 22/14 | REVIEWED_EXISTING | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
-| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | EXTENDED_PENDING_CI | VM-SRC-274 | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
+| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | EXTENDED | VM-SRC-274 | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
 | HIB-069 | JSON | Encrypted JSON | 22/14/17 | REVIEWED_NOTE | VM-SRC-275 | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
 | HIB-070 | JSON | JSON DynamicUpdate | 14 | REVIEWED_EXISTING | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
 | HIB-071 | JSON | Oracle JSON | 22/23 | REVIEWED_NOTE | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
@@ -150,32 +150,32 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-077 | Arrays | PG array as List | 22/17 | EXTENDED | VM-SRC-259 | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
 | HIB-078 | Arrays | Java and SQL array mapping | 22/17 | EXTENDED | VM-SRC-260 | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
 | HIB-079 | Arrays | PG enum array | 22/17 | PARTIAL_SOURCE | VM-SRC-280 | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
-| HIB-080 | Arrays | Multidimensional arrays | 22/17 | EXTENDED_PENDING_CI | VM-SRC-281 | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
+| HIB-080 | Arrays | Multidimensional arrays | 22/17 | EXTENDED | VM-SRC-281 | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
 | HIB-081 | Arrays | HSQLDB arrays | 22/17 | PARTIAL_SOURCE | VM-SRC-282 | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
-| HIB-082 | Equality | Entity equality and string representation | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
+| HIB-082 | Equality | Entity equality and string representation | 10 | REVIEWED_EXISTING | VM-SRC-283 | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
 | HIB-083 | Equality | Equality based on surrogate ID | 10 | URL_MATCH_CONFIRMED | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
-| HIB-084 | Equality | Equality based on business ID | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
+| HIB-084 | Equality | Equality based on business ID | 10 | EXTENDED_PENDING_CI | VM-SRC-284 | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
 | HIB-085 | Associations | Relational cardinalities | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-106 | [catalog URL](https://vladmihalcea.com/database-table-relationships/) |
 | HIB-086 | Associations | Many-to-one mapping | 10/12 | URL_MATCH_CONFIRMED | VM-SRC-015 | [catalog URL](https://vladmihalcea.com/manytoone-jpa-hibernate/) |
 | HIB-087 | Associations | One-to-one entity mapping | 10 | URL_MATCH_CONFIRMED | VM-SRC-066 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/) |
-| HIB-088 | Associations | List versus Set for bidirectional collections | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/set-bidirectional-onetomany/) |
-| HIB-089 | Associations | Shared PK column naming | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/) |
-| HIB-090 | Associations | Optional one-to-one | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/best-way-onetoone-optional/) |
+| HIB-088 | Associations | List versus Set for bidirectional collections | 10/12/14 | REVIEWED_NOTE | VM-SRC-285 | [article](https://vladmihalcea.com/set-bidirectional-onetomany/) |
+| HIB-089 | Associations | Shared PK column naming | 10/12/14 | REVIEWED_EXISTING | VM-SRC-286 | [article](https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/) |
+| HIB-090 | Associations | Optional one-to-one | 10/12/14 | REVIEWED_NOTE | VM-SRC-287 | [article](https://vladmihalcea.com/best-way-onetoone-optional/) |
 | HIB-091 | Associations | Relational one-to-one | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-201 | [catalog URL](https://vladmihalcea.com/one-to-one-table-relationships/) |
-| HIB-092 | Associations | One-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/) |
-| HIB-093 | Associations | Many-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/) |
+| HIB-092 | Associations | One-to-many mapping | 10/12/14 | REVIEWED_EXISTING | VM-SRC-288 | [article](https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/) |
+| HIB-093 | Associations | Many-to-many mapping | 10/12/14 | REVIEWED_NOTE | VM-SRC-289 | [article](https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/) |
 | HIB-094 | Associations | Join entity with attributes | 10 | URL_MATCH_CONFIRMED | VM-SRC-067 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/) |
-| HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
+| HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | REVIEWED_EXISTING | VM-SRC-290 | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
 | HIB-096 | Associations | Association helper methods | 10 | URL_MATCH_CONFIRMED | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
-| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
-| HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
-| HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
-| HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
+| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | EXTENDED_PENDING_CI | VM-SRC-291 | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
+| HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | PARTIAL_SOURCE | VM-SRC-292 | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
+| HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | REVIEWED_NOTE | VM-SRC-293 | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
+| HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | REVIEWED_NOTE | VM-SRC-294 | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
 | HIB-101 | Naming | Physical naming strategy | 25/30 | INDEXED_ONLY | — | — |
 | HIB-102 | Naming | Camel-to-snake naming | 25/30 | INDEXED_ONLY | — | — |
 | HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | INDEXED_ONLY | — | — |
-| HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
-| HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
+| HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | PARTIAL_SOURCE | VM-SRC-295 | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
+| HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | EXTENDED_PENDING_CI | VM-SRC-296 | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
 | HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | INDEXED_ONLY | — | — |
 | HIB-107 | Advanced mappings | Alternate same-table mappings | 10/22/27 | INDEXED_ONLY | — | — |
 | HIB-108 | Advanced mappings | Dynamic update | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-068 | [catalog URL](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) |
@@ -521,3 +521,24 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 179 distinct catalog-linked records, 17 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Remaining inaccessible and previously matched type sources tracked for follow-up; next AG2 mapping/association/equality gap review, no mandatory lab per article. #116 remains open.
+
+## AG2a — candidate keys and derived associations (2026-12-01)
+
+#161 merged after all three workflows passed, including 10-method PG type suite guard. HIB-068/080 -> EXTENDED. Reviewed selected sections of 12 original association/equality articles (11 directly opened, non-PK ManyToOne from substantive indexed article content after direct HTTP429); two other article URLs remained partial (custom JOIN ON and immutable entity). Four REVIEWED_EXISTING, five REVIEWED_NOTE, three EXTENDED_PENDING_CI. Reuse [existing VM-10 chapter](../../../persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) and [shared MappingAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java). Three additional shared methods, six intended H2/PG executions: stable business-key equality, unique non-PK FK and real constraint rejection; deterministic latest-child formula with parent scope and null result; stale managed association after flush, clear/reload. JPA 3.2 optional non-PK support, Hibernate-specific JoinFormula (2017 historical example) and DialectOverride.JoinFormula since 6.0; PG17 LIMIT and Oracle19c FETCH FIRST manual. No new lesson, suite, dependency, module or Oracle runtime. CI pending. Remaining AG2 naming, alternate same-table mapping, soft-delete/audit and association candidates require selective source comparison.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| EXTENDED | 12 |
+| REVIEWED_EXISTING | 12 |
+| URL_MATCH_CONFIRMED | 10 |
+| PARTIAL_SOURCE | 12 |
+| REVIEWED_NOTE | 12 |
+| EXTENDED_PENDING_CI | 3 |
+| URL_RESOLVED | 3 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+193 distinct catalog-linked records; 3 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Keep #116 open.
