@@ -86,3 +86,7 @@
 
 ## Historical Spring 6 → current Spring 7 migration bridge
 [Configuration & DI](06-CONFIGURATION-AND-DI.md) reviews the original 2022 Spring 6/Hibernate 6 article and contrasts Jakarta migration, Java SE javax.sql, fetch de-duplication, driver-specific properties and existing real-DB validation. No new old-version migration runtime claimed.
+
+## Database schema compatibility during application rollout
+
+[VM-25/30 Flyway and schema lifecycle](../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) explains Boot database-initialization ordering and tests explicit Spring migration-before-Hibernate validation against PG17. Separate expand and contract releases; verify old/new mappings and actual invariants before retiring old writers. Oracle19c implicit-commit behavior is manual-only.

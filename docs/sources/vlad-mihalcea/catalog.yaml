@@ -1671,6 +1671,21 @@ references:
     evidence: direct-article-reviewed-read-model-versus-explicit-versioned-write-command-no-partial-merge
     modules: [VM-13, VM-16]
 
+  - id: VM-SRC-248
+    title: "Flyway Database Schema Migrations"
+    url: https://vladmihalcea.com/flyway-database-schema-migrations/
+    published: '2020-06-30'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-explicit-baseline-safety-versioned-migrations-old-new-model-compatibility-and-real-schema-history
+    modules: [VM-25]
+  - id: VM-SRC-249
+    title: "The best way to validate the DDL schema with Spring and Hibernate"
+    url: https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/
+    published: '2023-06-07'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-public-JPA32-schema-manager-Hibernate74-validation-and-unmapped-invariant-counterexample-no-timing-claim
+    modules: [VM-25, VM-30]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1848,7 +1863,7 @@ implementations:
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
-    audit_phase_ab_status: implementation-in-review
+    audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
 
   - id: VM-14
@@ -1882,7 +1897,7 @@ implementations:
     audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
-    audit_phase_ab_status: implementation-in-review
+    audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
 
   - id: VM-17
@@ -1903,7 +1918,7 @@ implementations:
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
-    audit_phase_ab_status: implementation-in-review
+    audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
 
   - id: VM-15
@@ -1929,7 +1944,7 @@ implementations:
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
-    audit_phase_ab_status: implementation-in-review
+    audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
 
   - id: VM-21
@@ -2050,7 +2065,7 @@ implementations:
   - id: VM-25
     chapter: database/sql-labs/docs/VM-25-FLYWAY-MIGRATIONS.md
     status: implemented
-    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094]
+    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
@@ -2060,6 +2075,9 @@ implementations:
     audit_phase_u_chapter: database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md
     audit_phase_u_status: implemented
     audit_phase_u_oracle_validation: manual-only
+    audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
+    audit_phase_ac_status: implementation-in-review
+    audit_phase_ac_oracle_validation: manual-only
 
   - id: VM-27
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
@@ -2105,13 +2123,16 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
-    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237]
+    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237, VM-SRC-249]
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
     audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
+    audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
+    audit_phase_ac_status: implementation-in-review
+    audit_phase_ac_oracle_validation: manual-only
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md

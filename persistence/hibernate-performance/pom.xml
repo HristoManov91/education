@@ -35,6 +35,18 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
+        <!-- VM-25: reuse the existing SQL-labs Flyway stack for PG-only migration + ORM validation.
+             No Boot Flyway starter/auto-configuration and no production dependency. -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Test-only provider: production code does not require L2 cache. -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
