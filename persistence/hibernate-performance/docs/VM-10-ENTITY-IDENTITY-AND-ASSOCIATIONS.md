@@ -92,3 +92,7 @@ Manual Oracle shared-PK/composite-PK example: [vm116-orm-mappings.sql](../../../
 - [Vlad — association with extra columns](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/).
 - [Hibernate 7.4 guide: entities, identifiers, associations](https://docs.hibernate.org/orm/7.4/userguide/html_single/). The equality article's old Session.update example is not copied into Hibernate 7 code.
 - [Oracle 19c constraints](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html), [PostgreSQL 17 constraints](https://www.postgresql.org/docs/17/ddl-constraints.html).
+
+## Relational one-to-one is a DB invariant, not an annotation
+
+[Advanced modeling and integrity](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) contrasts plain FK, unique FK and shared PK; proves reverse optionality remains, compares split-table lifecycle/version trade-offs, composite FK matching, ownership and actual PG17 constraints. Oracle19c manual-only. Existing @MapsId mapping tests remain separate.

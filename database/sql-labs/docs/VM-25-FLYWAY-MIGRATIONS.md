@@ -75,3 +75,7 @@ PostgreSQL обичайно поддържа transactional DDL, но някои 
 ## Data migration / repeatable import boundary
 
 [Advanced bulk import](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) separates schema migration from restartable data chunks. PG temporary stage ON COMMIT DROP, Oracle pre-created GTT/ordinary stage and implicit DDL commits; receipt and target apply atomically, deterministic source revision and conflict handling. PG17 tests; Oracle manual-only.
+
+## Introducing constraints over existing invalid data
+
+[Advanced integrity](VM-02-ADVANCED-MODELING-INTEGRITY.md) demonstrates PG17 CHECK NOT VALID, new-write enforcement, failed validation, approved repair and final convalidated flag. Oracle19c ENABLE NOVALIDATE / ENABLE VALIDATE manual counterpart with DDL implicit commits and USER_CONSTRAINTS. No blanket zero-lock claim.
