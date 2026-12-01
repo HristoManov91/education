@@ -101,3 +101,6 @@ mvn -pl database/sql-labs -Ppostgres-integration verify
 ## Продължение: advanced SQL dialects
 
 [VM-20 — PostgreSQL 17 / Oracle 19c advanced comparison](VM-20-ADVANCED-POSTGRESQL-ORACLE.md), [manual SQL](../sql/oracle/vm116-advanced-sql.sql) — Phase A/B of #116, dialect-specific alternatives and evidence boundaries.
+
+## Physical layout and nested projection portability
+[VM-13/04/21](VM-13-NESTED-SQL-AND-IDENTITY.md) covers JSONB vs Oracle19c JSON_ARRAYAGG/CLOB, PG heap CLUSTER vs Oracle IOT, and xid8 vs local Oracle transaction ID. SQL Server Unicode/clustered-index/lock notes are explicit non-executed comparisons.

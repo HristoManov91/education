@@ -63,3 +63,6 @@ Sources:
 ## SQL fanout and aggregate grain are separate from object mapping
 
 [VM-01/03](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) proves inflated SUM and incorrect SUM DISTINCT from independent child joins. Preaggregate each child relation on full parent key before joining, or use separate nested projections when child rows are required. PG17 SQL tests, Oracle19c manual-only.
+
+## Deep nested SQL / jOOQ MULTISET concept
+[VM-13 deep collection lab](../../../database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md) — comments with nested votes and independent labels, complete tenant key, stable arrays and root paging. PG17 runtime contracts pending CI; Oracle manual, no jOOQ runtime or benchmark.

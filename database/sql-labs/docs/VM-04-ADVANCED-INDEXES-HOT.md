@@ -63,3 +63,6 @@ Decision card: HOT/fillfactor настройка има смисъл при из
 Oracle 19c: B-tree, bitmap, function-based и domain indexes имат различен storage/opclass model; няма пряк еквивалент на PostgreSQL USING GIN/GiST/BRIN или INCLUDE. Conditional uniqueness може да се постигне с unique function-based index върху CASE (NULL за inactive); PCTFREE резервира място за растеж на редовете, но **не** е HOT. Oracle използва undo за consistent reads; не търси pg_stat_xact_user_tables или HOT counters. Bitmap indexes обикновено са лош избор за concurrent OLTP updates.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#indexes). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Physical table organization
+[VM-04/20](VM-13-NESTED-SQL-AND-IDENTITY.md) distinguishes PG heap + one-time CLUSTER, Oracle heap/IOT and SQL Server clustered rowstore; separate PK/index metadata contract, no universal throughput claim. Oracle manual-only.

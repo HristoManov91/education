@@ -61,6 +61,7 @@
 | DB slow query, wait events, actual plans, Hikari, replication | [VM-21](../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) | [Advanced diagnostics](sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics) |
 | Database monitoring, wait events, blocker graph, SQL counter deltas, CPU/memory/I/O, Hikari, ASH/AWR licensing | [VM-21/26](sql-labs/docs/VM-21-DATABASE-MONITORING.md) | [PG17 tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java), [Oracle19c manual](sql-labs/sql/oracle/vm116-monitoring.sql) |
 | Distributed SQL, sharding, Raft/quorum, distributed transactions/2PC, YugabyteDB, Oracle RAC/Data Guard/Sharding | [SD-09/11/12](../system-design/08-DISTRIBUTED-SQL.md) | [PG17 prepared transaction tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresPreparedTransactionsIT.java), [manual cluster lab](../system-design/DISTRIBUTED-SQL-LAB.md) |
+| Deep nested read projections, parent paging, transaction identity, heap vs IOT and clustered index | [VM-04/12/13/20/21](sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md) | [PG17 integration tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresNestedReadAndIdentityIT.java), [Oracle19c manual lab](sql-labs/sql/oracle/vm116-nested-sql-identity.sql) |
 
 ## Практически лаборатории
 

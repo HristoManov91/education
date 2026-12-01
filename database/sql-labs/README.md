@@ -188,3 +188,6 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 
 ## Phase W — Distributed SQL / 2PC
 [System Design distributed SQL](../../system-design/08-DISTRIBUTED-SQL.md) · [3 PG17 prepared participant tests](src/test/java/bg/hristomanov/education/sql/PostgresPreparedTransactionsIT.java) · [manual YugabyteDB and Oracle19c lab](../../system-design/DISTRIBUTED-SQL-LAB.md). Dedicated disposable PG container; no cross-server coordinator, consensus, YB or Oracle runtime proof. CI pending.
+
+## Phase X — deep nested SQL projections, storage layout and XID
+[VM-13 extension](docs/VM-13-NESTED-SQL-AND-IDENTITY.md) · [6 PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresNestedReadAndIdentityIT.java) · [Oracle manual SQL](sql/oracle/vm116-nested-sql-identity.sql) · [Exercises](EXERCISES-NESTED-SQL-IDENTITY.md) · [NotebookLM](NOTEBOOKLM-NESTED-SQL-IDENTITY.md). Full tenant key, child-of-child aggregation, root paging, XID allocation/rollback, CLUSTER metadata; no new dependencies or jOOQ/Oracle runtime claim. CI pending.

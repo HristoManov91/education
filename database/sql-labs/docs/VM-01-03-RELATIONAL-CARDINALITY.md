@@ -186,3 +186,6 @@ Run `mvn -pl database/sql-labs -Ppostgres-integration verify` (Docker). [Eight P
 - [PG17 table expressions](https://www.postgresql.org/docs/17/queries-table-expressions.html), [subqueries](https://www.postgresql.org/docs/17/functions-subquery.html), [SELECT/sampling](https://www.postgresql.org/docs/17/sql-select.html); [Oracle19c SELECT/APPLY/USING/SAMPLE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html), [scalar subqueries](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Scalar-Subquery-Expressions.html), [using subqueries](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Using-Subqueries.html).
 
 - [Hibernate 7.4 HQL guide: derived roots and subqueries in joins](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), provider-specific mapping guidance, not a new HQL test.
+
+## Deep nested read models and parent pagination
+[VM-13/04/21](VM-13-NESTED-SQL-AND-IDENTITY.md) extends the fanout example to independently aggregated child-of-child collections, ordered JSON, root paging, nullable child fields and complete tenant keys. Six new PG contracts await CI. SQL ANY source directly re-opened on 2026-12-01; existing three-valued logic evidence retained.
