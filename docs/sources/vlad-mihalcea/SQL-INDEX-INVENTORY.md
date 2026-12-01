@@ -31,7 +31,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-019 | JOIN | Hash Join | 03 | EXTENDED | VM-SRC-048 |
 | SQL-020 | JOIN | Merge Join | 03 | EXTENDED | VM-SRC-049 |
 | SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | REVIEWED_EXISTING | VM-SRC-025 |
-| SQL-022 | Subqueries/CTE | ANY operator | 03 | PARTIAL_SOURCE | VM-SRC-050 |
+| SQL-022 | Subqueries/CTE | ANY operator | 03 | REVIEWED_EXISTING | VM-SRC-050 |
 | SQL-023 | Subqueries/CTE | All children match | 03 | CATALOGUED | VM-SRC-041 |
 | SQL-024 | Subqueries/CTE | Derived table | 03 | EXTENDED | VM-SRC-197 |
 | SQL-025 | Subqueries/CTE | CTE | 03 | REVIEWED_EXISTING | VM-SRC-109 |
@@ -42,22 +42,22 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | EXTENDED | VM-SRC-187 |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
 | SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED | VM-SRC-020 |
-| SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
+| SQL-033 | Plans/indexes | SQL Server plan | 20 | REVIEWED_NOTE | VM-SRC-221 |
 | SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 04/18/21 | EXTENDED | VM-SRC-140 |
 | SQL-035 | Plans/indexes | Auto Explain | 21 | REVIEWED_NOTE | VM-SRC-061 |
-| SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | PARTIAL_SOURCE | VM-SRC-053 |
+| SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | REVIEWED_EXISTING | VM-SRC-053 |
 | SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
 | SQL-038 | Plans/indexes | PG index types | 04 | CATALOGUED | VM-SRC-042 |
 | SQL-039 | Plans/indexes | HOT update | 04 | CATALOGUED | VM-SRC-043 |
-| SQL-040 | Plans/indexes | Clustered index | 04/20 | INDEXED_ONLY | — |
-| SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | INDEXED_ONLY | — |
+| SQL-040 | Plans/indexes | Clustered index | 04/20 | EXTENDED_PENDING_CI | VM-SRC-222 |
+| SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | REVIEWED_NOTE | VM-SRC-223 |
 | SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
 | SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | REVIEWED_NOTE | VM-SRC-188 |
 | SQL-044 | Batching/fetching | SQL Server bulk copy batch | 14/20 | REVIEWED_NOTE | VM-SRC-189 |
 | SQL-045 | Batching/fetching | Pagination practices | 13 | REVIEWED_NOTE | VM-SRC-169 |
 | SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED | VM-SRC-170 |
 | SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED | VM-SRC-171 |
-| SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | INDEXED_ONLY | — |
+| SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | EXTENDED_PENDING_CI | VM-SRC-224 |
 | SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | REVIEWED_NOTE | VM-SRC-173 |
 | SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | REVIEWED_NOTE | VM-SRC-174 |
 | SQL-051 | JSON/security | PG JSON property | 22 | EXTENDED | VM-SRC-175 |
@@ -67,10 +67,10 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-055 | Transactions | Flexcoin race | 06/07 | EXTENDED | VM-SRC-141 |
 | SQL-056 | Transactions | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 |
 | SQL-057 | Transactions | Optimistic vs pessimistic | 07 | EXTENDED | VM-SRC-120 |
-| SQL-058 | Transactions | Deadlock | 07 | PARTIAL_SOURCE | VM-SRC-143 |
+| SQL-058 | Transactions | Deadlock | 07 | REVIEWED_EXISTING | VM-SRC-143 |
 | SQL-059 | Transactions | 2PL | 06 | REVIEWED_EXISTING | VM-SRC-144 |
 | SQL-060 | Transactions | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 |
-| SQL-061 | Transactions | Transaction ID | 21 | INDEXED_ONLY | — |
+| SQL-061 | Transactions | Transaction ID | 21 | EXTENDED_PENDING_CI | VM-SRC-225 |
 | SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
 | SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
 | SQL-064 | Transactions | NOWAIT | 07 | REVIEWED_EXISTING | VM-SRC-146 |
@@ -87,17 +87,17 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-075 | Transactions | Logical vs physical clock | 07 | EXTENDED | VM-SRC-154 |
 | SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
 | SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED | VM-SRC-058 |
-| SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | INDEXED_ONLY | — |
-| SQL-079 | Transactions | SQL Server FK locking | 20 | INDEXED_ONLY | — |
+| SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | PARTIAL_SOURCE | VM-SRC-226 |
+| SQL-079 | Transactions | SQL Server FK locking | 20 | REVIEWED_NOTE | VM-SRC-227 |
 | SQL-080 | Procedures/audit | JPA stored procedure | 23 | EXTENDED | VM-SRC-155 |
-| SQL-081 | Procedures/audit | SQL Server jOOQ procedure | 23 | PARTIAL_SOURCE | VM-SRC-156 |
+| SQL-081 | Procedures/audit | SQL Server jOOQ procedure | 23 | REVIEWED_NOTE | VM-SRC-156 |
 | SQL-082 | Procedures/audit | jOOQ/PG function cache sync | 23 | EXTENDED | VM-SRC-157 |
 | SQL-083 | Procedures/audit | Oracle JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-158 |
 | SQL-084 | Procedures/audit | SQL Server JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-159 |
 | SQL-085 | Procedures/audit | PG JPA function | 23 | EXTENDED | VM-SRC-160 |
 | SQL-086 | Procedures/audit | MySQL JPA procedure | 23 | REVIEWED_NOTE | VM-SRC-161 |
 | SQL-087 | Procedures/audit | CDC introduction | 27 | EXTENDED | VM-SRC-183 |
-| SQL-088 | Procedures/audit | PG audit triggers | 27 | PARTIAL_SOURCE | VM-SRC-060 |
+| SQL-088 | Procedures/audit | PG audit triggers | 27 | REVIEWED_EXISTING | VM-SRC-060 |
 | SQL-089 | Procedures/audit | MySQL audit triggers | 27 | REVIEWED_NOTE | VM-SRC-184 |
 | SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | REVIEWED_NOTE | VM-SRC-185 |
 | SQL-091 | Procedures/audit | MySQL Kafka Debezium | 27 | REVIEWED_NOTE | VM-SRC-186 |
@@ -115,7 +115,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-103 | Distributed SQL | Yugabyte architecture | system-design | REVIEWED_NOTE | VM-SRC-213 |
 | SQL-104 | Distributed SQL | Yugabyte introduction | system-design | REVIEWED_NOTE | VM-SRC-214 |
 | SQL-105 | Distributed SQL | Yugabyte consistency | system-design/06 | REVIEWED_NOTE | VM-SRC-215 |
-| SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | PARTIAL_SOURCE | VM-SRC-216 |
+| SQL-106 | Distributed SQL | Yugabyte column locks | system-design/07 | REVIEWED_NOTE | VM-SRC-216 |
 | SQL-107 | Distributed SQL | Yugabyte distributed audit log | system-design/27 | REVIEWED_NOTE | VM-SRC-217 |
 | SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | REVIEWED_NOTE | VM-SRC-218 |
 | SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | REVIEWED_NOTE | VM-SRC-219 |
@@ -193,3 +193,6 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 
 ## Phase W reconciliation (2026-12-01)
 #147 merged after all four green workflows (four PG monitoring contracts verified). Reopened public SQL index Distributed SQL section; seven accessible original YB article sections (VM-SRC-213–215,217–220); SQL-106 VM-SRC-216 indexed text inspected but direct retrieval HTTP429, PARTIAL_SOURCE. New [SD-09/11/12](../../../system-design/08-DISTRIBUTED-SQL.md) covers all eight themes with explicit model/local/architecture/manual evidence. No YB or Oracle execution; reviewed notes rather than vendor-runtime coverage. Counts (116 rows): {"REVIEWED_EXISTING":16,"EXTENDED":43,"PARTIAL_SOURCE":10,"REVIEWED_NOTE":31,"CATALOGUED":9,"INDEXED_ONLY":7}.
+
+## Phase X reconciliation (2026-12-01)
+#148 merged after all five green workflows (8 model + 3 PG tests). All 7 previously indexed-only entries inspected; 10 earlier partial entries rechecked. Six formerly partial sources directly accessible; four original articles and SQL-078 trace flags available as substantive indexed copies but direct access still returned HTTP429. Five rows retain PARTIAL_SOURCE strictly for direct canonical retrieval follow-up (SQL-003/068/070/076/078); their content-level review is not missing. Three new EXTENDED_PENDING_CI rows are linked to [new nested SQL, layout and identity contracts](../../../database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md); vendor-specific SQL Server material reviewed conceptually. Counts (116 rows): {"REVIEWED_EXISTING":20,"EXTENDED":43,"PARTIAL_SOURCE":5,"REVIEWED_NOTE":36,"CATALOGUED":9,"EXTENDED_PENDING_CI":3}. Zero INDEXED_ONLY. Do not equate content reviewed / existing evidence / manual notes / CI pending / direct retrieval with one another.

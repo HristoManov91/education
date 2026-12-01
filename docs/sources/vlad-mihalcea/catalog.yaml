@@ -256,9 +256,9 @@ references:
   - id: VM-SRC-050
     title: SQL ANY operator
     url: https://vladmihalcea.com/sql-any-operator/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary
+    published: '2020-08-18'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-2026-12-01-existing-pg-three-valued-logic-empty-set-tests
     modules: [VM-03]
   - id: VM-SRC-051
     title: SQL PERCENTILE_CONT
@@ -277,9 +277,9 @@ references:
   - id: VM-SRC-053
     title: Default key indexing
     url: https://vladmihalcea.com/default-database-key-indexing/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary
+    published: '2021-12-16'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-2026-12-01-existing-pg-composite-fk-index-metadata-and-oracle-constraint-caveats
     latest_recheck: '2026-12-01 indexed article excerpt inspected; direct retrieval HTTP 429; remains partial'
     modules: [VM-02, VM-07]
   - id: VM-SRC-054
@@ -306,9 +306,9 @@ references:
   - id: VM-SRC-057
     title: PostgreSQL trigger consistency
     url: https://vladmihalcea.com/postgresql-trigger-consistency-check/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary
+    published: '2019-11-19'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-trigger-write-skew-counterexample
     modules: [VM-06]
   - id: VM-SRC-058
     title: PostgreSQL triggers and isolation
@@ -327,9 +327,9 @@ references:
   - id: VM-SRC-060
     title: PostgreSQL audit triggers
     url: https://vladmihalcea.com/postgresql-audit-logging-triggers/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary
+    published: '2020-08-25'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-2026-12-01-existing-audit-contracts-corrected-timestamp-identity-actor-scope
     modules: [VM-27]
   - id: VM-SRC-061
     title: PostgreSQL Auto Explain
@@ -355,9 +355,9 @@ references:
   - id: VM-SRC-064
     title: Single-primary database replication
     url: https://vladmihalcea.com/single-primary-database-replication/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary-concept-note
+    published: '2020-05-26'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-ack-vs-apply-corrected
     modules: [VM-26]
 
   - id: VM-SRC-065
@@ -918,9 +918,9 @@ references:
   - id: VM-SRC-143
     title: "A beginner's guide to database deadlock"
     url: https://vladmihalcea.com/database-deadlock/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-429-current-db-docs-primary
+    published: '2019-10-29'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-2026-12-01-existing-real-pg-deadlock-contract-oracle-statement-rollback
     modules: [VM-07]
   - id: VM-SRC-144
     title: "How does the 2PL (Two-Phase Locking) algorithm work"
@@ -960,9 +960,9 @@ references:
   - id: VM-SRC-149
     title: "A beginner's guide to Dirty Read anomaly"
     url: https://vladmihalcea.com/dirty-read/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-429-current-db-docs-primary
+    published: '2018-05-23'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-read-uncommitted-tests
     modules: [VM-06]
   - id: VM-SRC-150
     title: "A beginner's guide to Non-Repeatable Read anomaly"
@@ -974,9 +974,9 @@ references:
   - id: VM-SRC-151
     title: "A beginner's guide to Phantom Read anomaly"
     url: https://vladmihalcea.com/phantom-read/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-429-current-db-docs-primary
+    published: '2018-06-27'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-phantom-tests
     modules: [VM-06]
   - id: VM-SRC-152
     title: "A beginner's guide to Serializability"
@@ -1010,9 +1010,9 @@ references:
   - id: VM-SRC-156
     title: "The best way to call SQL Server stored procedures with jOOQ"
     url: https://vladmihalcea.com/jooq-sql-server-stored-procedures/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-429-not-individually-reviewed
+    published: '2023-04-19'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-2026-12-01-sql-server-jooq-routine-codegen-concept-no-runtime
     modules: [VM-23]
   - id: VM-SRC-157
     title: "Cache synchronization using jOOQ and PostgreSQL functions"
@@ -1442,7 +1442,7 @@ references:
     url: https://vladmihalcea.com/yugabytedb-column-level-locking/
     published: '2022-10-12'
     reviewed_at: '2026-12-01'
-    evidence: partial-source-indexed-text-inspected-direct-http429-official-docdb-lock-docs-used
+    evidence: direct-article-sections-reviewed-2026-12-01-yb-version-and-dynamicupdate-caveat-no-runtime
     modules: [VM-07]
   - id: VM-SRC-217
     title: "Building a Distributed Audit Log with YugabyteDB"
@@ -1472,6 +1472,56 @@ references:
     reviewed_at: '2026-12-01'
     evidence: accessible-article-sections-reviewed-read-retry-vs-unknown-write-outcome-no-yb-runtime
     modules: [VM-06, VM-26]
+
+  - id: VM-SRC-221
+    title: "How to get the query execution plan on SQL Server"
+    url: https://vladmihalcea.com/execution-plan-sql-server/
+    published: '2019-09-23'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-sql-server-not-executed-actual-plan-comparison
+    modules: [VM-20, VM-21]
+  - id: VM-SRC-222
+    title: "Clustered Index"
+    url: https://vladmihalcea.com/clustered-index/
+    published: '2021-04-20'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-corrected-pk-default-and-key-range-pg-heap-cluster-oracle-iot
+    modules: [VM-04, VM-20]
+  - id: VM-SRC-223
+    title: "SQL Server JDBC – Set sendStringParametersAsUnicode to false"
+    url: https://vladmihalcea.com/sql-server-jdbc-sendstringparametersasunicode/
+    published: '2021-04-13'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-microsoft-driver-docs-unicode-roundtrip-boundary-no-global-setting
+    modules: [VM-20, VM-21]
+  - id: VM-SRC-224
+    title: "How to fetch multiple to-many relationships with jOOQ MULTISET"
+    url: https://vladmihalcea.com/fetch-multiple-to-many-jooq-multiset/
+    published: '2023-06-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-deep-nested-pg-json-projection-oracle-manual-no-jooq-runtime
+    modules: [VM-12, VM-13]
+  - id: VM-SRC-225
+    title: "How to get the current database transaction id"
+    url: https://vladmihalcea.com/current-database-transaction-id/
+    published: '2019-01-16'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-xid8-allocation-savepoint-scope-pg-contracts-oracle-plsql-manual
+    modules: [VM-21]
+  - id: VM-SRC-226
+    title: "SQL Server deadlock trace flags"
+    url: https://vladmihalcea.com/sql-server-deadlock-trace-flags/
+    published: '2021-03-31'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-substantive-indexed-article-reviewed-direct-followup-http429-modern-extended-events-docs
+    modules: [VM-20, VM-21]
+  - id: VM-SRC-227
+    title: "SQL Server Foreign Key Locking"
+    url: https://vladmihalcea.com/sql-server-foreign-key-locking/
+    published: '2021-05-11'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-sections-reviewed-rcsi-fk-column-update-dynamicupdate-no-sql-server-runtime
+    modules: [VM-07, VM-20]
 
 implementations:
   - id: VM-01
@@ -1511,7 +1561,7 @@ implementations:
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
     status: implemented
-    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043, VM-SRC-140, VM-SRC-170, VM-SRC-171, VM-SRC-176]
+    sources: [VM-SRC-020, VM-SRC-021, VM-SRC-042, VM-SRC-043, VM-SRC-140, VM-SRC-170, VM-SRC-171, VM-SRC-176, VM-SRC-222]
     extension_chapter: database/sql-labs/docs/VM-04-ADVANCED-INDEXES-HOT.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
@@ -1523,6 +1573,9 @@ implementations:
     audit_phase_p_chapter: database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
@@ -1544,14 +1597,14 @@ implementations:
     audit_phase_l_status: implemented
     audit_phase_l_oracle_validation: manual-only
     audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
-    audit_phase_w_status: implementation-in-review
+    audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154, VM-SRC-216]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154, VM-SRC-216, VM-SRC-227]
     audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
     audit_phase_g_status: implemented
     oracle_validation: manual-only
@@ -1566,9 +1619,12 @@ implementations:
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
     audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
-    audit_phase_w_status: implementation-in-review
+    audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
 
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
@@ -1604,15 +1660,19 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
     audit_phase_d_status: implemented
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
+
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
@@ -1623,6 +1683,9 @@ implementations:
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
     audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
 
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
@@ -1690,7 +1753,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1708,9 +1771,12 @@ implementations:
     audit_phase_v_status: implemented
     audit_phase_v_oracle_validation: manual-only
     audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
-    audit_phase_w_status: implementation-in-review
+    audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
@@ -1727,7 +1793,7 @@ implementations:
     audit_phase_v_status: implemented
     audit_phase_v_oracle_validation: manual-only
     audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
-    audit_phase_w_status: implementation-in-review
+    audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
 
@@ -1735,13 +1801,16 @@ implementations:
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
     status: implemented
     oracle_validation: manual-only
-    sources: [VM-SRC-020, VM-SRC-196]
+    sources: [VM-SRC-020, VM-SRC-196, VM-SRC-221, VM-SRC-222, VM-SRC-223, VM-SRC-226, VM-SRC-227]
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
     audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
+    audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
+    audit_phase_x_status: implementation-in-review
+    audit_phase_x_oracle_validation: manual-only
 
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
@@ -1823,7 +1892,7 @@ implementations:
     audit_phase_q_oracle_validation: manual-only
     audit_phase_q_connector_validation: manual-concept-only
     audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
-    audit_phase_w_status: implementation-in-review
+    audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
 
