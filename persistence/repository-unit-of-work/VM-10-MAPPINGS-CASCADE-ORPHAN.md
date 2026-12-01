@@ -81,3 +81,7 @@ Order aggregate има списък с order lines. Developer добавя `@One
 ## ORM lifecycle vs database referential actions
 
 [Advanced integrity](../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) compares CascadeType.REMOVE/orphanRemoval with DB CASCADE, SET NULL and default restriction, including actual PG17 rollback/ownership and Oracle19c selective nullable reference modeling. No Oracle ORM runtime claim.
+
+## Advanced association lifecycle and deletion
+
+[VM-10/14/27 — Association lifecycle](../hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) builds on the helper/orphan tests: insert a child by reference without loading its parent, demonstrate stale inverse state, compare bulk/ORM/DB cascades and versioned rollback. H2/PG tests await CI; Oracle19c manual exercises are separate.

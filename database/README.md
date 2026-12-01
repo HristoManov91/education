@@ -78,3 +78,6 @@
 
 ## Repository surface, predicates and service transaction
 [VM-16 Repository Design](../persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md) compares bounded projection, AND/OR grouping, LIKE literal/pattern semantics and atomic document/receipt publication; real H2/PG test contracts and separate [Oracle19c manual SQL](../persistence/hibernate-performance/VM-16-ORACLE-REPOSITORY-EXERCISES.md).
+
+## Association deletion and foreign-key lifecycle
+[VM-10/14/27](../persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) compares restrictive FK, explicit ordered bulk delete, versioned Hibernate removal and ON DELETE CASCADE; [Oracle19c manual exercises](../persistence/hibernate-performance/VM-10-ORACLE-DELETE-EXERCISES.md) cover ORA-02292, affected-row counts, cascade and rollback. H2 and PG runtime contracts await CI.

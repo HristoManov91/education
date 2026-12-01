@@ -96,3 +96,7 @@ Manual Oracle shared-PK/composite-PK example: [vm116-orm-mappings.sql](../../../
 ## Relational one-to-one is a DB invariant, not an annotation
 
 [Advanced modeling and integrity](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) contrasts plain FK, unique FK and shared PK; proves reverse optionality remains, compares split-table lifecycle/version trade-offs, composite FK matching, ownership and actual PG17 constraints. Oracle19c manual-only. Existing @MapsId mapping tests remain separate.
+
+## Practical deletion and synchronization decisions
+
+[Association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) adds reference-only insertion versus initialized inverse collection, orphan removal, unidirectional aggregate bulk cleanup and a scoped Hibernate event listener. Compare ORM and actual database cascade; Oracle19c is manual-only.
