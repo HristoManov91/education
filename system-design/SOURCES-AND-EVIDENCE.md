@@ -39,3 +39,6 @@
 - If no runnable lab exists, label it **concept-only / architectural workshop** and link existing executable proof where applicable.
 - Never claim a throughput number, availability percentage, exact DB behavior or security property without measuring it in a representative environment.
 - For an assessment, only demonstrated user answers update [PROGRESS](../docs/learning/PROGRESS.md); CI green is not a personal learning score.
+
+## Distributed SQL evidence boundary
+[Quorum arithmetic](capacity-lab/src/test/java/bg/hristomanov/education/systemdesign/QuorumPlacementTest.java) is deterministic model evidence only. [PG17 prepared transactions](../database/sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresPreparedTransactionsIT.java) are real local participant contracts; no XA coordinator, cross-server snapshot, cluster or crash-durability proof. [Manual workshop](DISTRIBUTED-SQL-LAB.md) requires actual YugabyteDB and Oracle environments; no vendor benchmark adopted.

@@ -82,3 +82,7 @@ DB transaction: business state + outbox row
 - user-visible `WAITING / SIGNED` status.
 
 Избери **две различни idempotency boundaries** и negative tests. Не предполагай distributed transaction.
+
+## Distributed SQL — architecture and transaction boundaries
+
+[SD-09/11/12 · Distributed SQL](08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.

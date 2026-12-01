@@ -1,6 +1,6 @@
 # VM-21/26 — Database Monitoring, Diagnostics & Performance Tuning
 
-> P1 · PostgreSQL 17 (real JDBC contracts, CI pending) / Oracle 19c (manual-only). Не създаваме нов VM ID. [SQL observability](../../../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) · [execution plans](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) · [pool sizing](../../transaction-labs/VM-26-POOL-BACKPRESSURE.md) · [DB index](../../README.md).
+> P1 · PostgreSQL 17 (real JDBC contracts, CI passed in merged PR #147) / Oracle 19c (manual-only). Не създаваме нов VM ID. [SQL observability](../../../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) · [execution plans](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) · [pool sizing](../../transaction-labs/VM-26-POOL-BACKPRESSURE.md) · [DB index](../../README.md).
 
 ## 1. Production problem: справката е бавна, но кое точно?
 
@@ -95,3 +95,7 @@ Oracle 19c manual: само disposable schema и DBA-approved monitoring account
 - PG17 [monitoring statistics](https://www.postgresql.org/docs/17/monitoring-stats.html), [pg_stat_statements](https://www.postgresql.org/docs/17/pgstatstatements.html), [information functions](https://www.postgresql.org/docs/17/functions-info.html), [timeouts](https://www.postgresql.org/docs/17/runtime-config-client.html).
 - Oracle19c [V$SESSION](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SESSION.html), [V$SQL](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL.html), [V$SYSTEM_EVENT](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SYSTEM_EVENT.html), [V$SYS_TIME_MODEL](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SYS_TIME_MODEL.html), [licensing](https://docs.oracle.com/en/database/oracle/oracle-database/19/dblic/Licensing-Information.html).
 - Spring Boot [metrics](https://docs.spring.io/spring-boot/reference/actuator/metrics.html), [endpoints and exposure](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html).
+
+## Distributed SQL — architecture and transaction boundaries
+
+[SD-09/11/12 · Distributed SQL](../../../system-design/08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.

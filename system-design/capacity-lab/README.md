@@ -61,3 +61,6 @@ No Docker, Redis, cloud service or DB needed. JDK25 and Maven required.
 - [Microsoft — Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
 
 **Related chapter:** [Workload & Capacity](../02-CAPACITY-PERFORMANCE.md) · [Failure/Operations](../05-FAILURE-AND-OPERATIONS.md).
+
+## Distributed SQL extension — fixed-membership quorum arithmetic
+[QuorumPlacement](src/main/java/bg/hristomanov/education/systemdesign/QuorumPlacement.java) · [8 JUnit tests](src/test/java/bg/hristomanov/education/systemdesign/QuorumPlacementTest.java) · [SD-09/11/12 chapter](../08-DISTRIBUTED-SQL.md). Assess per-voter group for one mutually communicating live component; NOT a Raft simulation, election, DB deployment, or availability benchmark.
