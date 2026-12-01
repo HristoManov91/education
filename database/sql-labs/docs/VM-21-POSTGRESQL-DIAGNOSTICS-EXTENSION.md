@@ -57,3 +57,7 @@ Oracle 19c: за действително изпълнен SQL използва�
 ### Практическа Oracle диагностика (VM-04/18/21)
 
 [Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.
+
+## Database monitoring — live waits and interval diagnostics (VM-21/26)
+
+[Practical PostgreSQL 17 / Oracle 19c runbook](VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.

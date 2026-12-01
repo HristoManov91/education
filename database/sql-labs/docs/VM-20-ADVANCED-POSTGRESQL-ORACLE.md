@@ -170,3 +170,7 @@ Run [single-session Oracle script](../sql/oracle/vm116-advanced-sql.sql) only in
 ## Practical relational cardinality comparison
 
 [VM-01/03](VM-01-03-RELATIONAL-CARDINALITY.md) compares PG17/Oracle19c JOIN USING qualifier rules, null-safe reconciliation, scalar cardinality errors, LATERAL/APPLY, rate precision and random/sampling syntax with eight real PG tests and Oracle manual SQL. No Oracle runtime.
+
+## Database monitoring — live waits and interval diagnostics (VM-21/26)
+
+[Practical PostgreSQL 17 / Oracle 19c runbook](VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.

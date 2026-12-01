@@ -182,3 +182,6 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase U — Database integration testing and CI isolation
 
 [VM-21/25](docs/VM-21-DATABASE-INTEGRATION-TESTING.md) · [6 PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresIntegrationIsolationIT.java) · [Oracle19c manual JDBC harness](manual/oracle/OracleIntegrationBoundaryLab.java) · [Exercises](EXERCISES-DATABASE-INTEGRATION-TESTING.md) · [NotebookLM](NOTEBOOKLM-DATABASE-INTEGRATION-TESTING.md). Target metadata, owned schemas, independent commit, temporary table lifecycle, legacy Flyway upgrade/failure, H2 Oracle-mode comparison. Same six contracts run on default storage and opt-in tmpfs with report guards; no speedup, durability or Oracle runtime claim.
+
+## Phase V — Database monitoring and incident diagnosis (VM-21/26)
+[Runbook](docs/VM-21-DATABASE-MONITORING.md) · [PG SQL](sql/postgresql/vm116-monitoring.sql) · [Oracle19c manual SQL](sql/oracle/vm116-monitoring.sql) · [4 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java) · [Exercises](EXERCISES-DATABASE-MONITORING.md) · [NotebookLM](NOTEBOOKLM-DATABASE-MONITORING.md). No new VM ID, dependency, Oracle runtime or benchmark. CI pending.

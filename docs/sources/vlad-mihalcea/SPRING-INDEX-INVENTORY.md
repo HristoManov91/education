@@ -57,15 +57,15 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
 | SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
 | SP-053 | Tuning/scaling | Yugabyte scaling | system-design | INDEXED_ONLY | — |
-| SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | INDEXED_ONLY | — |
+| SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | REVIEWED_NOTE | VM-SRC-210 |
 | SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED | VM-SRC-088 |
-| SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | INDEXED_ONLY | — |
+| SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | REVIEWED_NOTE | VM-SRC-211 |
 | SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
 | SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | CATALOGUED | VM-SRC-081 |
-| SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | INDEXED_ONLY | — |
+| SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | REVIEWED_NOTE | VM-SRC-212 |
 | SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
-| SP-061 | Tuning/scaling | MySQL Releem | VM-26 | INDEXED_ONLY | — |
-| SP-062 | Testing | Data access testing | VM-21 | EXTENDED_PENDING_CI | VM-SRC-202 |
+| SP-061 | Tuning/scaling | MySQL Releem | VM-26 | REVIEWED_NOTE | VM-SRC-207 |
+| SP-062 | Testing | Data access testing | VM-21 | EXTENDED | VM-SRC-202 |
 | SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED | VM-SRC-093 |
 | SP-064 | Testing | Tunnel localhost | infrastructure | INDEXED_ONLY | — |
 | SP-065 | Testing | Testcontainers integration | VM-21 / Testcontainers | REVIEWED_EXISTING | VM-SRC-094 |
@@ -116,3 +116,6 @@ SP-032 original Spring keyset article VM-SRC-172 reviewed. It uses Blaze-Persist
 ## Phase U reconciliation (2026-12-01)
 
 SP-062 previously inaccessible source re-opened successfully and linked to shared VM-SRC-202, now EXTENDED_PENDING_CI. SP-065 existing Testcontainers source VM-SRC-094 rechecked and linked to new isolation/storage extension; prior tested evidence retained. Counts (65 rows): INDEXED_ONLY=35; REVIEWED_NOTE=5; PARTIAL_SOURCE=1; EXTENDED=14; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1.
+
+## Phase V reconciliation (2026-12-01)
+#146 merged after all four green workflows (SP-062 now EXTENDED). Three original Spring monitoring/tuning articles reviewed, VM-SRC-210–212; SP-061 shares SQL-095/VM-SRC-207. SP-051 article opened from index but repeated direct content retrieval HTTP429; remains INDEXED_ONLY, not claimed read. Counts: {"INDEXED_ONLY":31,"REVIEWED_NOTE":9,"PARTIAL_SOURCE":1,"EXTENDED":15,"CATALOGUED":8,"REVIEWED_EXISTING":1}.

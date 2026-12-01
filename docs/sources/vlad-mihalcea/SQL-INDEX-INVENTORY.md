@@ -101,15 +101,15 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-089 | Procedures/audit | MySQL audit triggers | 27 | REVIEWED_NOTE | VM-SRC-184 |
 | SQL-090 | Procedures/audit | SQL Server audit triggers | 27 | REVIEWED_NOTE | VM-SRC-185 |
 | SQL-091 | Procedures/audit | MySQL Kafka Debezium | 27 | REVIEWED_NOTE | VM-SRC-186 |
-| SQL-092 | Monitoring/caching/logging | Percona PMM | 21 | INDEXED_ONLY | — |
-| SQL-093 | Monitoring/caching/logging | MySQL performance schema | 21 | INDEXED_ONLY | — |
+| SQL-092 | Monitoring/caching/logging | Percona PMM | 21 | REVIEWED_NOTE | VM-SRC-205 |
+| SQL-093 | Monitoring/caching/logging | MySQL performance schema | 21 | REVIEWED_NOTE | VM-SRC-206 |
 | SQL-094 | Monitoring/caching/logging | PG tuning settings | 26 | REVIEWED_NOTE | VM-SRC-062 |
-| SQL-095 | Monitoring/caching/logging | MySQL Releem tuning | 26 | INDEXED_ONLY | — |
-| SQL-096 | Monitoring/caching/logging | MySQL Releem query tuning | 21 | INDEXED_ONLY | — |
+| SQL-095 | Monitoring/caching/logging | MySQL Releem tuning | 26 | REVIEWED_NOTE | VM-SRC-207 |
+| SQL-096 | Monitoring/caching/logging | MySQL Releem query tuning | 21 | REVIEWED_NOTE | VM-SRC-208 |
 | SQL-097 | Monitoring/caching/logging | PG JDBC statement cache | 18 | EXTENDED | VM-SRC-163 |
 | SQL-098 | Monitoring/caching/logging | plan_cache_mode | 18 | CATALOGUED | VM-SRC-045 |
 | SQL-099 | Monitoring/caching/logging | MySQL statement cache | 18 | REVIEWED_NOTE | VM-SRC-166 |
-| SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | INDEXED_ONLY | — |
+| SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | REVIEWED_NOTE | VM-SRC-209 |
 | SQL-101 | Monitoring/caching/logging | DB transaction ID MDC | 21 | REVIEWED_NOTE | VM-SRC-063 |
 | SQL-102 | Monitoring/caching/logging | Spring Boot SQL logging | 21 | REVIEWED_NOTE | VM-SRC-167 |
 | SQL-103 | Distributed SQL | Yugabyte architecture | system-design | INDEXED_ONLY | — |
@@ -120,10 +120,10 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
 | SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | INDEXED_ONLY | — |
 | SQL-110 | Distributed SQL | Spring Data Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
-| SQL-111 | Testing | Data access testing | 21 | EXTENDED_PENDING_CI | VM-SRC-202 |
-| SQL-112 | Testing | Testcontainers database integration | 21 | EXTENDED_PENDING_CI | VM-SRC-094 |
-| SQL-113 | Testing | Faster DB integration tests | 21 | EXTENDED_PENDING_CI | VM-SRC-203 |
-| SQL-114 | Testing | Docker tmpfs integration tests | 21 | EXTENDED_PENDING_CI | VM-SRC-204 |
+| SQL-111 | Testing | Data access testing | 21 | EXTENDED | VM-SRC-202 |
+| SQL-112 | Testing | Testcontainers database integration | 21 | EXTENDED | VM-SRC-094 |
+| SQL-113 | Testing | Faster DB integration tests | 21 | EXTENDED | VM-SRC-203 |
+| SQL-114 | Testing | Docker tmpfs integration tests | 21 | EXTENDED | VM-SRC-204 |
 | SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | EXTENDED | VM-SRC-190 |
 | SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | EXTENDED | VM-SRC-191 |
 
@@ -187,3 +187,6 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase U reconciliation (2026-12-01)
 
 #145 merged after all four green workflows, including a correction to the older temporary-slot cleanup test (SQL-009/011 -> EXTENDED). Reviewed four original testing articles, VM-SRC-202–204 and existing VM-SRC-094 (publication date confirmed); SQL-111–114 extended pending CI. Historical speed claims and relaxed durability settings are not adopted. [VM-21/25](../../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) adds six actual PG17 contracts in normal and opt-in tmpfs modes, existing Spring lifecycle material and Oracle19c manual JDBC harness. Counts (116 rows): REVIEWED_EXISTING=16; EXTENDED=39; PARTIAL_SOURCE=9; REVIEWED_NOTE=19; CATALOGUED=9; INDEXED_ONLY=20; EXTENDED_PENDING_CI=4. Earlier snapshot counts historical.
+
+## Phase V reconciliation (2026-12-01)
+#146 merged after all four green workflows (SQL-111–114 now EXTENDED). Reviewed five original monitoring/logging articles (VM-SRC-205–209), concept-only for vendor products and offline-only SQL formatting. New [VM-21/26 monitoring chapter](../../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) with four independent PG17 contracts awaiting CI and Oracle19c manual queries. Counts: {"REVIEWED_EXISTING":16,"EXTENDED":43,"PARTIAL_SOURCE":9,"REVIEWED_NOTE":24,"CATALOGUED":9,"INDEXED_ONLY":15}. Historical counts above are snapshots.

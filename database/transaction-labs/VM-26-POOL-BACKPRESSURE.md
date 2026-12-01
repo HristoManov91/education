@@ -117,3 +117,7 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 ## Connection and cursor capacity across pods
 
 [VM-05/18/21/26](docs/VM-18-JDBC-STATEMENT-CACHING.md) — PG max_connections/reserved slots vs Oracle V$RESOURCE_LIMIT processes/sessions, per-physical driver cache budgets, rolling deployment surge, no universal pool size.
+
+## Database monitoring — live waits and interval diagnostics (VM-21/26)
+
+[Practical PostgreSQL 17 / Oracle 19c runbook](../sql-labs/docs/VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.
