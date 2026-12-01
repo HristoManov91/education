@@ -173,3 +173,7 @@ mvn -pl spring/security/bootiful-security -Dspring-boot.run.profiles=local-demo 
 ## P2 допълнение: Privacy-Preserving Computation
 
 [Homomorphic Encryption / OpenFHE lab](../privacy-preserving-computation/README.md) показва различен trust boundary: външният compute worker обработва ciphertext **без** secret key. Това не замества вече описаните AuthN/AuthZ, CSRF, OAuth/OIDC, audit и key-management изисквания; схемите BFV/CKKS/TFHE имат отделни математически ограничения. Не дублираме Spring Security механизмите.
+
+## Management endpoints: Actuator access/exposure/authorization
+
+[Safe diagnostics](../../boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) · [ActuatorExposureTest](src/test/java/bg/hristomanov/education/actuatorcontracts/ActuatorExposureTest.java). Five isolated Boot MVC/security tests for authentication/authorization, bounded summary, global read-only cap, excluded endpoints and deny fallback. The Actuator starter is test-only; the existing application's security configuration and main dependencies are unchanged. CI pending. No public listener or management deployment proof.

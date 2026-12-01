@@ -12,11 +12,11 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-006 | Configuration | Load-time weaving | VM-09 | REVIEWED_NOTE | VM-SRC-233 |
 | SP-007 | Logging | Log SQL in Spring Boot | VM-21 | REVIEWED_NOTE | VM-SRC-167 |
 | SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | REVIEWED_NOTE | VM-SRC-168 |
-| SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
+| SP-009 | Logging | MDC transaction logging | VM-21 | EXTENDED_PENDING_CI | VM-SRC-255 |
 | SP-010 | Repositories | Hypersistence BaseJpaRepository | VM-16 | REVIEWED_EXISTING | VM-SRC-234 |
 | SP-011 | Repositories | Custom repository fragment | VM-16 | EXTENDED | VM-SRC-235 |
 | SP-012 | Repositories | Custom base repository | VM-16 | EXTENDED | VM-SRC-089 |
-| SP-013 | Repositories | Restricted JpaRepository | VM-16 | PARTIAL_SOURCE | VM-SRC-236 |
+| SP-013 | Repositories | Restricted JpaRepository | VM-16 | REVIEWED_EXISTING | VM-SRC-236 |
 | SP-014 | Repositories | findAll anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-016 |
 | SP-015 | Repositories | findById anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-017 |
 | SP-016 | Repositories | Jakarta Data integration | VM-16/30 | REVIEWED_NOTE | VM-SRC-237 |
@@ -27,7 +27,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-021 | Queries | Derived query methods | VM-16 | EXTENDED | VM-SRC-238 |
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
 | SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED | VM-SRC-124 |
-| SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
+| SP-024 | Queries | JOIN FETCH and pagination | VM-13 | REVIEWED_EXISTING | VM-SRC-018 |
 | SP-025 | Queries | Specification | VM-17 | EXTENDED | VM-SRC-243 |
 | SP-026 | Queries | JPA Stream methods | VM-18 | EXTENDED | VM-SRC-244 |
 | SP-027 | Queries | Query by Example | VM-16/17 | EXTENDED | VM-SRC-245 |
@@ -41,33 +41,33 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-035 | Schema migrations | DDL schema validation | VM-25/30 | EXTENDED | VM-SRC-249 |
 | SP-036 | Entity events | Entity listeners | VM-27 | REVIEWED_NOTE | VM-SRC-137 |
 | SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED | VM-SRC-138 |
-| SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
-| SP-039 | Transactions | Transactional annotation | VM-15 | EXTENDED_PENDING_CI | VM-SRC-250 |
+| SP-038 | Transactions | Transaction and connection management | VM-05/15 | REVIEWED_EXISTING | VM-SRC-019 |
+| SP-039 | Transactions | Transactional annotation | VM-15 | EXTENDED | VM-SRC-250 |
 | SP-040 | Transactions | LazyConnectionDataSourceProxy | VM-05 | EXTENDED | VM-SRC-086 |
-| SP-041 | Transactions | Transaction best practices | VM-15 | EXTENDED_PENDING_CI | VM-SRC-251 |
-| SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | EXTENDED_PENDING_CI | VM-SRC-252 |
-| SP-043 | Transactions | JTA | VM-15 / EC-06 | EXTENDED_PENDING_CI | VM-SRC-253 |
-| SP-044 | Transactions | Isolation levels | VM-06 | EXTENDED_PENDING_CI | VM-SRC-254 |
+| SP-041 | Transactions | Transaction best practices | VM-15 | EXTENDED | VM-SRC-251 |
+| SP-042 | Transactions | RESOURCE_LOCAL | VM-05/15 | EXTENDED | VM-SRC-252 |
+| SP-043 | Transactions | JTA | VM-15 / EC-06 | EXTENDED | VM-SRC-253 |
+| SP-044 | Transactions | Isolation levels | VM-06 | EXTENDED | VM-SRC-254 |
 | SP-045 | Transactions | Read/write routing | VM-26 | EXTENDED | VM-SRC-087 |
 | SP-046 | Transactions | Spring Data entity locking | VM-07 | EXTENDED | VM-SRC-117 |
 | SP-047 | Caching | Request memoization | VM-19 | EXTENDED | VM-SRC-092 |
 | SP-048 | Audit | Spring Data Envers | VM-27 | REVIEWED_NOTE | VM-SRC-139 |
-| SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | CATALOGUED | VM-SRC-046 |
+| SP-049 | Partitioning | Spring/Hibernate table partitioning | VM-31 | REVIEWED_NOTE | VM-SRC-046 |
 | SP-050 | Best practices | Web time zones | VM-22 | EXTENDED | VM-SRC-099 |
-| SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
-| SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
+| SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | EXTENDED_PENDING_CI | VM-SRC-256 |
+| SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | REVIEWED_EXISTING | VM-SRC-001 |
 | SP-053 | Tuning/scaling | Yugabyte scaling | system-design | REVIEWED_NOTE | VM-SRC-219 |
 | SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | REVIEWED_NOTE | VM-SRC-210 |
 | SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED | VM-SRC-088 |
 | SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | REVIEWED_NOTE | VM-SRC-211 |
 | SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | REVIEWED_NOTE | VM-SRC-220 |
-| SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | CATALOGUED | VM-SRC-081 |
+| SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | REVIEWED_EXISTING | VM-SRC-081 |
 | SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | REVIEWED_NOTE | VM-SRC-212 |
-| SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
+| SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | REVIEWED_NOTE | VM-SRC-062 |
 | SP-061 | Tuning/scaling | MySQL Releem | VM-26 | REVIEWED_NOTE | VM-SRC-207 |
 | SP-062 | Testing | Data access testing | VM-21 | EXTENDED | VM-SRC-202 |
 | SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED | VM-SRC-093 |
-| SP-064 | Testing | Tunnel localhost | infrastructure | INDEXED_ONLY | — |
+| SP-064 | Testing | Tunnel localhost | infrastructure | REVIEWED_NOTE | VM-SRC-257 |
 | SP-065 | Testing | Testcontainers integration | VM-21 / Testcontainers | REVIEWED_EXISTING | VM-SRC-094 |
 
 **Counts:** INDEXED_ONLY=46; PARTIAL_SOURCE=2; EXTENDED_PENDING_CI=8; CATALOGUED=8; REVIEWED_EXISTING=1. Eight extension articles were opened and selected sections read; Testcontainers article inspected and mapped to existing labs. Remaining article-specific dates, canonical URLs, relevance/coverage and obsolete-version checks must be verified before closing #116. Cross-listed SQL/Hibernate sources should share one canonical URL record. Do not copy paid course content or add a new lesson merely because an index has an entry.
@@ -140,3 +140,19 @@ Reopened public Spring index and directly inspected all six Configuration articl
 
 ## Phase AD — Spring transaction boundaries (2026-12-01)
 #154 merged after all three workflows and seven PG17 schema tests passed; the checked JPA SchemaValidationException compilation failure was fixed without removing validation (SP-034/035 now EXTENDED). Directly reviewed all five remaining Spring transaction entries SP-039/041/042/043/044, records VM-SRC-250–254. [VM-05/06/15 chapter](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) adds seven real Spring/JPA/JDBC PG17 contracts and two raw pgJDBC XA participant contracts; nine intended executions, CI pending. Existing anomaly/propagation/2PC evidence linked; no JTA coordinator, multi-RM or Oracle runtime. Five entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":31,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":5,"INDEXED_ONLY":2}.
+
+## Phase AE — Spring inventory reconciliation (2026-12-01)
+#155 merged after all three workflows and nine PG17 tests passed (SP-039/041/042/043/044 now EXTENDED). Reopened public Spring index; four remaining entries directly reviewed. SP-009 and SP-013 previously HTTP429 now accessible; SP-051 initial direct HTTP429, subsequent canonical index click and article sections succeeded; SP-064 directly read. New records VM-SRC-255–257; VM-SRC-236 updated without duplication. [Safe diagnostics](../../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) adds real Boot Actuator/Security MVC and PostgreSQL MDC contracts; SP-009/051 await CI. SP-013 uses existing explicit repository evidence; SP-064 is a security/decision runbook only, no tunnel started.
+
+### Previously catalogued entries directly rechecked
+All six remaining CATALOGUED entries were also reopened on 2026-12-01. No extra duplicate tests needed:
+| ID | Source | Decision and existing evidence |
+| --- | --- | --- |
+| SP-024 | VM-SRC-018 | [VM-13 bounded fetch](../../../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md) — older Hibernate in-memory pagination diagnosis, current Hibernate 7.4 SQL proof; dense_rank on nonunique timestamp selects ties, not necessarily exactly N parents. |
+| SP-038 | VM-SRC-019 | [VM-05](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) and [VM-15](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) — explicit late acquisition/lease and isolation contracts; historical handling-mode tradeoffs are version-dependent. |
+| SP-049 | VM-SRC-046 | [VM-31](../../../database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md) proves physical partition and composite key semantics; historical Hibernate filter/persist listener remains conceptual, not authorization or implemented ORM partition fixture. |
+| SP-052 | VM-SRC-001 | [VM-26](../../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md) — workload-specific pool budget and admission control; no FlexyPool strategy or author benchmark reproduced. |
+| SP-058 | VM-SRC-081 | [VM-15](../../../persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md) — current read-only entity/flush/DB enforcement separation, no heap claim. |
+| SP-060 | VM-SRC-062 | [VM-21/26 monitoring](../../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) — PG settings as hypotheses, work_mem per operation and concurrency, effective_cache_size estimate, not fixed production values. |
+
+Counts (65 rows): {"REVIEWED_EXISTING":11,"EXTENDED":36,"REVIEWED_NOTE":16,"EXTENDED_PENDING_CI":2}. All inventory entries have a content-level disposition; zero INDEXED_ONLY, PARTIAL_SOURCE or CATALOGUED. This is coverage of the enumerated public Spring index, not paid-course or identical implementation coverage. Two extensions await CI; only after merge is Phase AE implemented.

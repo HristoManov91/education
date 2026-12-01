@@ -57,6 +57,17 @@ jobs:
           print('Ten Spring configuration contracts executed')
           PY
 
+      - name: Guard Actuator exposure contracts
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = 'spring/security/bootiful-security/target/surefire-reports/TEST-bg.hristomanov.education.actuatorcontracts.ActuatorExposureTest.xml'
+          suite = ET.parse(path).getroot()
+          assert int(suite.get('tests', '0')) == 5
+          assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors'))
+          print('Five Actuator exposure contracts executed')
+          PY
+
       - name: Validate JMH executable harness
         run: |
           JMH_JAR="java/jvm/performance-evolution-benchmarks/target/benchmarks.jar"

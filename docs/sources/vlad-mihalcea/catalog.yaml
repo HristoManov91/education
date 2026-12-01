@@ -13,6 +13,9 @@ references:
   - id: VM-SRC-001
     title: The best way to determine the optimal connection pool size
     url: https://vladmihalcea.com/optimal-connection-pool-size/
+    published: '2024-11-07'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-pool-admission-and-budget-evidence-no-FlexyPool-auto-increment-or-timing-reproduction
     modules: [VM-05, VM-26]
   - id: VM-SRC-002
     title: The JPA and Hibernate first-level cache
@@ -88,10 +91,16 @@ references:
   - id: VM-SRC-018
     title: JOIN FETCH and Pagination with Spring
     url: https://vladmihalcea.com/join-fetch-pagination-spring/
+    published: '2023-03-22'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-bounded-Hibernate74-fetch-and-two-phase-pagination-dense_rank-tie-caveat
     modules: [VM-13]
   - id: VM-SRC-019
     title: Spring Transaction and Connection Management
     url: https://vladmihalcea.com/spring-transaction-connection-management/
+    published: '2023-04-29'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-lazy-connection-and-transaction-lease-contracts-no-provider-promise-without-verification
     modules: [VM-05, VM-15]
   - id: VM-SRC-020
     title: How to get the SQL execution plan on Oracle
@@ -232,8 +241,8 @@ references:
     title: Table partitioning with Spring and Hibernate
     url: https://vladmihalcea.com/table-partitioning-spring-hibernate/
     published: '2023-11-09'
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed-db-range-adaptation
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-PG-partition-and-composite-key-evidence-ORM-filter-listener-example-concept-only
     modules: [VM-31]
 
   - id: VM-SRC-047
@@ -345,9 +354,9 @@ references:
   - id: VM-SRC-062
     title: PostgreSQL performance tuning
     url: https://vladmihalcea.com/postgresql-performance-tuning-settings/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed-manual-runbook
+    published: '2024-02-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-PG-monitoring-tuning-runbook-no-fixed-settings-or-benchmark
     modules: [VM-26]
   - id: VM-SRC-063
     title: Database transaction ID and MDC
@@ -481,8 +490,8 @@ references:
     title: Spring read-only transaction Hibernate optimization
     url: https://vladmihalcea.com/spring-read-only-transaction-hibernate-optimization/
     published: '2018-09-25'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-current-hibernate-7-4-api-verified
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-read-only-entity-snapshot-and-DB-enforcement-boundaries
     modules: [VM-15]
   - id: VM-SRC-082
     title: Hibernate JPQL and native query plan cache
@@ -1589,7 +1598,7 @@ references:
     url: https://vladmihalcea.com/best-spring-data-jparepository/
     published: '2022-06-07'
     reviewed_at: '2026-12-01'
-    evidence: partial-source-substantive-indexed-content-reviewed-direct-http429-historical-api-caveats
+    evidence: direct-article-rechecked-2026-12-01-after-http429-existing-explicit-repository-and-managed-dirty-checking-no-removed-session-update
     modules: [VM-16]
   - id: VM-SRC-237
     title: "How to integrate Jakarta Data with Spring and Hibernate"
@@ -1722,6 +1731,28 @@ references:
     evidence: direct-article-reviewed-real-outer-required-isolation-and-strict-validation-pg-oracle-jta-custom-isolation-caveats
     modules: [VM-06, VM-15]
 
+  - id: VM-SRC-255
+    title: "Spring MDC Transaction Logging"
+    url: https://vladmihalcea.com/spring-mdc-transaction-logging/
+    published: '2022-12-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-after-prior-http429-lexical-MDC-scope-PG-assigned-XID-and-nested-worker-cleanup-no-global-listener
+    modules: [VM-21]
+  - id: VM-SRC-256
+    title: "Custom Spring Boot Actuator Endpoint"
+    url: https://vladmihalcea.com/custom-spring-boot-actuator-endpoint/
+    published: '2024-08-26'
+    reviewed_at: '2026-12-01'
+    evidence: indexed-content-and-canonical-direct-retry-reviewed-after-http429-current-boot-access-exposure-security-fixture-no-optimizer-runtime
+    modules: [VM-21]
+  - id: VM-SRC-257
+    title: "How to tunnel localhost to the public Internet"
+    url: https://vladmihalcea.com/tunnel-localhost-public-internet/
+    published: '2021-11-18'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-approved-sandbox-ingress-decision-and-security-runbook-no-public-tunnel-or-provider-runtime
+    modules: [VM-21]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1789,7 +1820,7 @@ implementations:
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
-    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_status: implemented
     audit_phase_ad_oracle_validation: manual-only
     audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
@@ -1807,7 +1838,7 @@ implementations:
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
     audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
-    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_status: implemented
     audit_phase_ad_oracle_validation: manual-only
     audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
@@ -1975,7 +2006,7 @@ implementations:
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
-    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_status: implemented
     audit_phase_ad_oracle_validation: manual-only
     audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
@@ -1999,7 +2030,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -2026,6 +2057,10 @@ implementations:
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+    audit_phase_ae_chapter: spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md
+    audit_phase_ae_status: implementation-in-review
+    audit_phase_ae_oracle_validation: manual-only
+    audit_phase_ae_tunnel_validation: conceptual-no-public-exposure
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md

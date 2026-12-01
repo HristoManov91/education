@@ -135,3 +135,7 @@ curl -i -H "X-Dogs-Version: 2.0" http://localhost:8080/dogs
 
 ## P1 extension — Configuration & Dependency Injection (#116)
 [Chapter](06-CONFIGURATION-AND-DI.md) · [10 real Spring configuration contracts](src/test/java/bg/hristomanov/education/configuration/ConfigurationContractsTest.java) · [Exercises](EXERCISES-CONFIGURATION-AND-DI.md) · [NotebookLM](NOTEBOOKLM-CONFIGURATION-AND-DI.md). ConfigData precedence, profile list replacement/map merge, typed validation, ordered DI, aliases, full/lite factory lifecycle. Spring Boot 4.1.2 retained; no dependency or production configuration changes. CI pending.
+
+## Phase AE — Safe diagnostics and development integration (VM-21/16)
+
+[Chapter](07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) · [exercises](EXERCISES-SAFE-DIAGNOSTICS.md) · [NotebookLM](NOTEBOOKLM-SAFE-DIAGNOSTICS.md) · [Actuator/Security MVC tests](../security/bootiful-security/src/test/java/bg/hristomanov/education/actuatorcontracts/ActuatorExposureTest.java) · [real PG17 MDC contracts](../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/observabilitycontracts/PostgresTransactionMdcIT.java). Endpoint access/exposure/authorization, bounded diagnostic response, explicit operation/transaction ID context, nested scope restoration and worker cleanup, safe callback sandbox/tunnel decisions. Nine tests await CI; no deployed endpoint, public tunnel or Oracle runtime.

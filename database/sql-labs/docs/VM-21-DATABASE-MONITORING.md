@@ -102,3 +102,7 @@ Oracle 19c manual: само disposable schema и DBA-approved monitoring account
 
 ## Transaction identity is not a request ID
 [VM-21](VM-13-NESTED-SQL-AND-IDENTITY.md) demonstrates non-allocating xid8 lookup, explicit allocation, top-level savepoint identity, concurrent transactions and rollback. Oracle19c PL/SQL DBMS_TRANSACTION.LOCAL_TRANSACTION_ID(FALSE) alternative. SQL Server diagnostics are reviewed notes.
+
+## Scoped application correlation and management access
+
+[Safe diagnostics](../../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) complements database metrics with actual PG17 MDC transaction-scope tests and secured Actuator summary contracts. Oracle LOCAL_TRANSACTION_ID(FALSE) is a manual PL/SQL/JDBC diagnostic; do not generate XIDs just for logging, conflate them with trace IDs or expose raw advisor messages. CI pending for the new tests.

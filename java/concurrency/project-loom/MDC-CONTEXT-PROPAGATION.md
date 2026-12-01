@@ -84,3 +84,7 @@ mvn -pl java/concurrency/project-loom/loom-labs -am test
 - [JEP 506 — Scoped Values](https://openjdk.org/jeps/506)
 - [JEP 505 — Structured Concurrency JDK 25](https://openjdk.org/jeps/505)
 - [Java 25 Thread API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html)
+
+## Actual SLF4J MDC in a transaction-owning worker
+
+[VM-21 Safe diagnostics](../../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) uses real SLF4J MDC and Hikari/Spring JDBC/PG17: restore only owned keys at lexical scope close, distinguish logical invocation from assigned DB XID, verify REQUIRES_NEW restoration and cleanup on a reused worker. This is separate from the existing pure-Java virtual-thread bridge. Do not copy DB XIDs, transactions or EntityManagers across workers.

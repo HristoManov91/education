@@ -147,3 +147,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Database monitoring — live waits and interval diagnostics (VM-21/26)
 
 [Practical PostgreSQL 17 / Oracle 19c runbook](../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.
+
+## Safe diagnostics endpoint and scoped transaction logging
+
+[VM-21 Safe diagnostics](../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) adds real Actuator/Security MVC evidence and [four PG17 MDC tests](src/test/java/bg/hristomanov/education/observabilitycontracts/PostgresTransactionMdcIT.java): operation vs physical XID, explicit nonallocating sample, REQUIRES_NEW scope restoration, worker cleanup after failure. The original MDC article was directly accessible on recheck. Oracle19c PL/SQL/JDBC diagnostic is manual-only. No global session listener, optimizer runtime or log-export proof.
