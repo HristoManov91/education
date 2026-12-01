@@ -43,6 +43,8 @@ jobs:
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresRepositoryDesignIT.xml', 7),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.associationlifecycle.AssociationLifecycleTest.xml', 8),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.associationlifecycle.PostgresAssociationLifecycleIT.xml', 8),
+              ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.querycontracts.AdvancedSpringQueryTest.xml', 9),
+              ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.querycontracts.PostgresAdvancedSpringQueryIT.xml', 9),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresSpringPersistenceAuditIT.xml', 9),
               ('persistence/hibernate-performance/target/surefire-reports/TEST-bg.hristomanov.education.hperf.TypeAuditTest.xml', 5),
               ('persistence/hibernate-performance/target/failsafe-reports/TEST-bg.hristomanov.education.hperf.PostgresTypeAuditIT.xml', 7),
