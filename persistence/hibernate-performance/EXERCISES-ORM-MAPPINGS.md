@@ -19,6 +19,9 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 | Candidate key | Check stable equality after description update, actual FK references business_code (not PK); reject duplicate target/missing reference; JPA optional support. |
 | Derived association | Predict 812/821/null for the tie/parent/empty examples. Insert newer event, explain stale association after flush and clear/reload. Compare LIMIT and Oracle FETCH FIRST. |
 | Collection decisions | Distinguish List/Set, @OrderBy/@OrderColumn, hash collisions and Cartesian fetch; explain why old timing results are not our benchmark. |
+| Same-table read model | Load PriceLine and PriceSummary for same PK, prove omitted columns and stale summary until clear/reload. Prefer DTO unless entity API is required. |
+| Versioned soft delete | Show stale retire and stale edit in separate transactions; verify affected-row expectation, version and native row. Distinguish custom SQLDelete from native SoftDelete. |
+| Naming | Compare implicit logical name, explicit unquoted mapping and quoted identifier with the 7.0+ built-in strategy; explain Oracle vs PG folding and migration validation. |
 | Oracle | Use [manual SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) in disposable Oracle 19c schema; compare PK/FK, numeric indicator, function-based uniqueness, explicit version update and view/default. No Oracle ORM evidence without executing same contracts with a real driver. |
 
 Answer each: what problem, when use/not, trade-off, alternative and evidence. H2 is framework-oriented; PostgreSQL 17 ITs verify actual PG behavior; Oracle manual is expected behavior until run. No fake benchmarks.
