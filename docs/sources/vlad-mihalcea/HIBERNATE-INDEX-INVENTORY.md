@@ -10,6 +10,8 @@ Source: [original public Hibernate index](https://vladmihalcea.com/tutorials/hib
 - `CATALOG_PARTIAL_CANDIDATE`: same candidate match with known prior partial article evidence.
 - `URL_RESOLVED`: index destination opened successfully, not yet individually reviewed against implementation; no source ID until audit decision.
 - `DUPLICATE_ALIAS`: two visible labels lead to the same resolved URL; retain both index positions, review once.
+- `REVIEWED_EXISTING`: selected original sections inspected and matched to a current canonical chapter/contract; no duplicate implementation.
+- `REVIEWED_NOTE`: reviewed compatibility, architecture or manual/vendor-specific note; no new runtime claim.
 - `EXTENDED`: article sections inspected, extension merged and runtime CI passed.
 - `EXTENDED_PENDING_CI`: article sections inspected; extension written; runtime evidence awaits CI.
 - `PARTIAL_SOURCE`: exact source URL known, direct article content unavailable (e.g. HTTP429); independent official API/DB evidence does not mark the article as read.
@@ -109,27 +111,27 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-038 | Schema | Flyway migrations | 25 | CATALOG_MATCH_CANDIDATE | VM-SRC-248 | [catalog URL](https://vladmihalcea.com/flyway-database-schema-migrations/) |
 | HIB-039 | Schema | Schema generation settings | 25/30 | INDEXED_ONLY | — | — |
 | HIB-040 | Schema | DDL validation | 25/30 | CATALOG_MATCH_CANDIDATE | VM-SRC-249 | [catalog URL](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/) |
-| HIB-041 | Basic types | Custom UserType | 22 | EXTENDED_PENDING_CI | VM-SRC-262 | [article](https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/) |
-| HIB-042 | Basic types | Attribute conversion | 22 | URL_MATCH_429 | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
+| HIB-041 | Basic types | Custom UserType | 22 | EXTENDED | VM-SRC-262 | [article](https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/) |
+| HIB-042 | Basic types | Attribute conversion | 22 | REVIEWED_EXISTING | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
 | HIB-043 | Basic types | Computed Formula | 22 | URL_MATCH_CONFIRMED | VM-SRC-073 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/) |
 | HIB-044 | Basic types | DB-generated attributes | 22 | URL_MATCH_CONFIRMED | VM-SRC-074 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/) |
 | HIB-045 | Basic types | Historical actor generator | 27 | URL_MATCH_CONFIRMED | VM-SRC-138 | [catalog URL](https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/) |
-| HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) |
-| HIB-047 | Basic types | Direct JDBC Java time | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
-| HIB-048 | Basic types | JPA 2.2 temporal support | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
-| HIB-049 | Basic types | Offset storage | 22 | URL_MATCH_CONFIRMED | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
-| HIB-050 | Basic types | Optional accessor mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
+| HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | REVIEWED_EXISTING | VM-SRC-266 | [article](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) |
+| HIB-047 | Basic types | Direct JDBC Java time | 22 | PARTIAL_SOURCE | VM-SRC-271 | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
+| HIB-048 | Basic types | JPA 2.2 temporal support | 22 | REVIEWED_EXISTING | VM-SRC-267 | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
+| HIB-049 | Basic types | Offset storage | 22 | REVIEWED_EXISTING | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
+| HIB-050 | Basic types | Optional accessor mapping | 22 | PARTIAL_SOURCE | VM-SRC-272 | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
 | HIB-051 | Basic types | Enum mapping | 22 | EXTENDED | VM-SRC-258 | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
-| HIB-052 | Basic types | Stable custom enum values | 22 | URL_MATCH_429 | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
+| HIB-052 | Basic types | Stable custom enum values | 22 | PARTIAL_SOURCE | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
 | HIB-053 | Basic types | View/subquery entity | 22 | URL_MATCH_CONFIRMED | VM-SRC-075 | [catalog URL](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/) |
-| HIB-054 | Basic types | PG inet | 22 | EXTENDED_PENDING_CI | VM-SRC-263 | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
+| HIB-054 | Basic types | PG inet | 22 | EXTENDED | VM-SRC-263 | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
 | HIB-055 | Basic types | PG range | 22 | PARTIAL_SOURCE | VM-SRC-264 | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
-| HIB-056 | Basic types | Oracle timestamp zone | 22 | URL_MATCH_CONFIRMED | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
-| HIB-057 | Basic types | YearMonth conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
-| HIB-058 | Basic types | Year and Month conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
-| HIB-059 | Basic types | PG interval Duration | 22 | EXTENDED_PENDING_CI | VM-SRC-265 | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
-| HIB-060 | Basic types | Money and currency | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
-| HIB-061 | Basic types | Identifier quoting | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
+| HIB-056 | Basic types | Oracle timestamp zone | 22 | REVIEWED_NOTE | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
+| HIB-057 | Basic types | YearMonth conversion | 22 | EXTENDED_PENDING_CI | VM-SRC-268 | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
+| HIB-058 | Basic types | Year and Month conversion | 22 | REVIEWED_NOTE | VM-SRC-269 | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
+| HIB-059 | Basic types | PG interval Duration | 22 | EXTENDED | VM-SRC-265 | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
+| HIB-060 | Basic types | Money and currency | 22 | EXTENDED_PENDING_CI | VM-SRC-270 | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
+| HIB-061 | Basic types | Identifier quoting | 22 | PARTIAL_SOURCE | VM-SRC-273 | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
 | HIB-062 | JSON | Generic JSON mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
 | HIB-063 | JSON | JSON string mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
 | HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | URL_MATCH_CONFIRMED | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
@@ -458,7 +460,7 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 
 158 catalog-linked candidate/reviewed records, 38 unresolved-review but URL-resolved entries, 157 indexed-only entries, one alias. Exact-match and candidate counts are not content coverage. Remaining AG1b: other domain types, named enum, temporal/interval, custom JDBC types and advanced JSON; then AG2 mappings. Keep #116 open.
 
-## Phase AG1b1 — current article dispositions (2026-12-01)
+## Phase AG1b1 — historical article dispositions (2026-12-01)
 
 #158 merged after Verify and Hibernate Performance/PostgreSQL & QueryDSL workflows passed; seven PG17 methods and mandatory no-skip report guard passed. HIB-051/065/066/077/078 -> EXTENDED. Three original articles' selected sections inspected (HIB-041/054/059; VM-SRC-262/263/265); HIB-055/VM-SRC-264 remains partial after HTTP429, official PG17 range documentation used independently. [New chapter](../../../persistence/hibernate-performance/docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) · [7 PG17 methods](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java) · [Oracle manual](../../../persistence/hibernate-performance/VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md). No new dependencies or module IDs; no Oracle runtime, L2 runtime or benchmark. CI pending for AG1b1.
 
@@ -477,3 +479,24 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 162 distinct catalog-linked records, 34 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Next AG1b2: temporal/money, native enum/specialized arrays and advanced JSON sources before AG2. #116 remains open.
+
+## AG1b2 — focused calendar/money pass; current article dispositions (2026-12-01)
+
+#159 merged after both workflows and all seven PG methods passed; HIB-041/054/059 -> EXTENDED. Eight original articles' selected sections directly inspected (five new URLs, three existing source rechecks); four are REVIEWED_EXISTING, two REVIEWED_NOTE, two EXTENDED_PENDING_CI. Reuse the [existing VM-22 temporal/domain chapter](../../../persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) and [existing shared contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) rather than a new chapter or suite. HIB-046/048 old temporal APIs add no separate lesson; HIB-042/049 already have real tests; HIB-056 Oracle region mapping remains manual/concept-only; HIB-058 corrects historical Year support and Month encoding. Only YearMonth first-day/date predicates and exact multi-column money add new contracts (3 shared methods, six intended H2/PG executions). Three newly attempted URLs remain partial after HTTP429 (HIB-047/050/061), existing HIB-052 retry unavailable; no content-review claim. No new dependency, module, JavaMoney or Oracle runtime.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| EXTENDED | 8 |
+| REVIEWED_EXISTING | 4 |
+| URL_MATCH_CONFIRMED | 16 |
+| PARTIAL_SOURCE | 6 |
+| REVIEWED_NOTE | 2 |
+| EXTENDED_PENDING_CI | 2 |
+| URL_RESOLVED | 26 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+170 distinct catalog-linked records, 26 URL-resolved entries still awaiting content review, 157 indexed-only positions, one alias. Exact-match/candidate states are not content coverage. Remaining advanced JSON/native enum and specialized arrays require selective gap review, not mandatory new tests for every source. Then AG2. #116 remains open.
