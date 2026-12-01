@@ -3,6 +3,7 @@ package bg.hristomanov.education.schemalifecycle;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.SchemaValidationException;
 import jakarta.persistence.Table;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
@@ -122,7 +123,7 @@ class PostgresSchemaLifecycleIT {
                 + "and table_name='edu_ac_document' and column_name='title' and data_type='integer'")).isEqualTo(1);
     }
 
-    @Test void mappingAndHistoryValidationAreNotProofOfBusinessConstraints() throws SQLException {
+    @Test void mappingAndHistoryValidationAreNotProofOfBusinessConstraints() throws SQLException, SchemaValidationException {
         var f = flyway("3");
         f.migrate();
         var rejected = assertThrows(SQLException.class,
@@ -152,7 +153,7 @@ class PostgresSchemaLifecycleIT {
                 + "and table_name='edu_ac_document'")).isZero();
     }
 
-    @Test void springExplicitInitializationDependencyMigratesBeforeEntityManagerFactoryValidation() throws SQLException {
+    @Test void springExplicitInitializationDependencyMigratesBeforeEntityManagerFactoryValidation() throws SQLException, SchemaValidationException {
         // Manual Spring configuration, not Boot Flyway auto-configuration.
         try(var context = new AnnotationConfigApplicationContext()) {
             var target = flyway("3");
