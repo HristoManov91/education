@@ -717,3 +717,7 @@ named reusable predicates
 ## Advanced seek pagination
 
 [VM-17](VM-17-PAGE-SLICE-COUNT.md) now has typed forward-only QueryDSL cursor paging with existing filters, size+1 and no COUNT; [SQL evidence and PostgreSQL/Oracle comparison](../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md).
+
+## Advanced Spring Data query composition (VM-13/16/17/18)
+
+[Advanced Spring Data queries](../hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) complements this module's Specification/QueryDSL implementation with a separate scoped H2/PG fixture: mandatory tenant AND optional OR, projected fluent Slice, QBE defaults and matchingAny negative example, DTO SQL shape and transaction-owned streaming. No duplicate QueryDSL implementation.

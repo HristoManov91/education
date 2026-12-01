@@ -81,3 +81,6 @@
 
 ## Association deletion and foreign-key lifecycle
 [VM-10/14/27](../persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) compares restrictive FK, explicit ordered bulk delete, versioned Hibernate removal and ON DELETE CASCADE; [Oracle19c manual exercises](../persistence/hibernate-performance/VM-10-ORACLE-DELETE-EXERCISES.md) cover ORA-02292, affected-row counts, cascade and rollback. H2 and PG runtime contracts await CI.
+
+## Advanced Spring Data filtering, projections and streaming
+[VM-13/16/17/18](../persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) compares Specification/QBE, projection and stream boundaries with PostgreSQL17/Oracle19c fetch-size and null semantics. Real H2/PG contracts await CI; [Oracle19c manual](../persistence/hibernate-performance/VM-17-18-ORACLE-QUERY-EXERCISES.md) is separate.

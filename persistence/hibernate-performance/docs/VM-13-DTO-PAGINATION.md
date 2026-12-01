@@ -97,3 +97,7 @@ Spring Data `Page<T>` обичайно има total count и може да из�
 ## Практическо надграждане — Advanced pagination
 
 [VM-03/04/13/17](../../../database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md) — real PG17 deep-page plan, mixed directions, nullable sort, Top-N/WITH TIES, previous page, concurrent insert/delete/mutable-key anomalies and exact parent/group COUNT. Oracle19c manual SQL and two-session exercises. QueryDSL internal typed cursor added in VM-17.
+
+## Advanced Spring Data projections and fluent paging
+
+[VM-13/16/17/18](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) adds real Spring Data dynamic interface/record and constructor queries, projected Specification Slice with SQL/hydration checks and separate read/write contracts. It complements the existing keyset, WindowIterator and nested DTO tests; Oracle manual-only.
