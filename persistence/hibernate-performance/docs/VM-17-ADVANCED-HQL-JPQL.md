@@ -80,3 +80,7 @@ Sources (selected sections inspected):
 ## HQL conflict clause is not JPA merge or identical DB concurrency
 
 [Advanced UPSERT/MERGE](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) distinguishes modern Hibernate 7.4 HQL insert ... on conflict (provider extension; illustrative only here), JPA EntityManager.merge state copy, and actual PG17 / Oracle19c SQL contracts. Check generated SQL and dialect; PG17 native SQL tests, Oracle manual-only.
+
+## Derived roots, lateral joins and correlated name resolution
+
+[VM-01/03](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) compares PG17 LATERAL vs Oracle19c APPLY and shows scalar subquery cardinality and report preaggregation. Hibernate 7.4 HQL derived roots/subquery joins are provider extensions; verify generated dialect SQL, do not assume QueryDSL JPA supports arbitrary FROM subqueries. Native PG JDBC tests, Oracle manual-only; no new HQL runtime claim. [HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/).

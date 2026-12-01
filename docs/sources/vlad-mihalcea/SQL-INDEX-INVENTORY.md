@@ -13,7 +13,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-001 | Basics | SQL operation order | 01 | REVIEWED_EXISTING | VM-SRC-105 |
 | SQL-002 | Basics | SQL and prepared statement execution | 18 | EXTENDED | VM-SRC-162 |
 | SQL-003 | Basics | Single-primary replication | 26 | PARTIAL_SOURCE | VM-SRC-064 |
-| SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | INDEXED_ONLY | — |
+| SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | EXTENDED_PENDING_CI | VM-SRC-192 |
 | SQL-005 | Modeling | Table relationships | 02 | REVIEWED_EXISTING | VM-SRC-106 |
 | SQL-006 | Modeling | Natural/surrogate keys | 02 | REVIEWED_EXISTING | VM-SRC-107 |
 | SQL-007 | Modeling | Compact columns | 02 | EXTENDED | VM-SRC-102 |
@@ -21,25 +21,25 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | INDEXED_ONLY | — |
 | SQL-010 | Modeling | MariaDB sequences | 11 | INDEXED_ONLY | — |
 | SQL-011 | Modeling | One-to-one table relationship | 10 | INDEXED_ONLY | — |
-| SQL-012 | JOIN | CROSS JOIN | 01 | INDEXED_ONLY | — |
-| SQL-013 | JOIN | INNER JOIN | 01 | INDEXED_ONLY | — |
+| SQL-012 | JOIN | CROSS JOIN | 01 | EXTENDED_PENDING_CI | VM-SRC-193 |
+| SQL-013 | JOIN | INNER JOIN | 01 | EXTENDED_PENDING_CI | VM-SRC-194 |
 | SQL-014 | JOIN | LEFT JOIN | 01 | REVIEWED_EXISTING | VM-SRC-108 |
-| SQL-015 | JOIN | JOIN USING | 01 | INDEXED_ONLY | — |
-| SQL-016 | JOIN | LATERAL JOIN | 03 | CATALOGUED | VM-SRC-040 |
-| SQL-017 | JOIN | CROSS APPLY | 03/20 | INDEXED_ONLY | — |
+| SQL-015 | JOIN | JOIN USING | 01 | EXTENDED_PENDING_CI | VM-SRC-195 |
+| SQL-016 | JOIN | LATERAL JOIN | 03 | REVIEWED_EXISTING | VM-SRC-040 |
+| SQL-017 | JOIN | CROSS APPLY | 03/20 | EXTENDED_PENDING_CI | VM-SRC-196 |
 | SQL-018 | JOIN | Nested Loop | 03 | EXTENDED | VM-SRC-047 |
 | SQL-019 | JOIN | Hash Join | 03 | EXTENDED | VM-SRC-048 |
 | SQL-020 | JOIN | Merge Join | 03 | EXTENDED | VM-SRC-049 |
-| SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | CATALOGUED | VM-SRC-025 |
+| SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | REVIEWED_EXISTING | VM-SRC-025 |
 | SQL-022 | Subqueries/CTE | ANY operator | 03 | PARTIAL_SOURCE | VM-SRC-050 |
 | SQL-023 | Subqueries/CTE | All children match | 03 | CATALOGUED | VM-SRC-041 |
-| SQL-024 | Subqueries/CTE | Derived table | 03 | INDEXED_ONLY | — |
+| SQL-024 | Subqueries/CTE | Derived table | 03 | EXTENDED_PENDING_CI | VM-SRC-197 |
 | SQL-025 | Subqueries/CTE | CTE | 03 | REVIEWED_EXISTING | VM-SRC-109 |
 | SQL-026 | Subqueries/CTE | Recursive CTE | 03/29 | CATALOGUED | VM-SRC-023 |
-| SQL-027 | Ordering/analytics | Random sort | 03 | INDEXED_ONLY | — |
+| SQL-027 | Ordering/analytics | Random sort | 03 | EXTENDED_PENDING_CI | VM-SRC-198 |
 | SQL-028 | Ordering/analytics | Window functions | 03 | CATALOGUED | VM-SRC-022 |
 | SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
-| SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | EXTENDED_PENDING_CI | VM-SRC-187 |
+| SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | EXTENDED | VM-SRC-187 |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
 | SQL-032 | Plans/indexes | Oracle plan | 04/18/20/21 | EXTENDED | VM-SRC-020 |
 | SQL-033 | Plans/indexes | SQL Server plan | 20 | INDEXED_ONLY | — |
@@ -124,8 +124,8 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-112 | Testing | Testcontainers database integration | 21 | INDEXED_ONLY | — |
 | SQL-113 | Testing | Faster DB integration tests | 21 | INDEXED_ONLY | — |
 | SQL-114 | Testing | Docker tmpfs integration tests | 21 | INDEXED_ONLY | — |
-| SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | EXTENDED_PENDING_CI | VM-SRC-190 |
-| SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | EXTENDED_PENDING_CI | VM-SRC-191 |
+| SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | EXTENDED | VM-SRC-190 |
+| SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | EXTENDED | VM-SRC-191 |
 
 **Next:** resolve canonical URLs and publication/version for remaining entries; compare with chapter, tests and actual evidence; mark covered/extended/new/outdated/out-of-scope only after review. Separate other DB vendor material, paid/promotional and architecture-only articles; do not assume all vendor-specific topics need executable PostgreSQL analogues. Hibernate and Spring index inventories are separate.
 
@@ -175,3 +175,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase R reconciliation (2026-11-30)
 
 #142 merged after three green workflows (SQL-087 now EXTENDED). Reopened public SQL index and read selected sections of five original articles VM-SRC-187–191. The 2017 UPSERT article predates PG15 MERGE; compare current PG17 MERGE/INSERT and Oracle19c MERGE, HQL 7.4 conflict clause and JPA merge. MySQL/SQL Server driver-specific batch articles reviewed notes only. Historical server-file CSV import/export and benchmark replaced by a client-side pgJDBC lab, no reproduction of original benchmark. [VM-14/23/24/25](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds eight PG17 tests and Oracle manual script. Counts (116 rows): REVIEWED_EXISTING=14; EXTENDED=27; PARTIAL_SOURCE=9; INDEXED_ONLY=34; CATALOGUED=11; EXTENDED_PENDING_CI=3; REVIEWED_NOTE=18. Earlier snapshot counts historical.
+
+## Phase S reconciliation (2026-11-30)
+
+#143 merged with four green workflows (SQL-030/115/116 -> EXTENDED). Reopened public SQL index and read selected sections of seven new sources VM-SRC-192–198, plus existing EXISTS and LATERAL (SQL-016/021 -> REVIEWED_EXISTING, existing evidence retained; new extension under review). SQL-022 ANY and SQL-023 all children match returned HTTP429 on repeat opening; prior status/evidence preserved, no new review claimed. [VM-01/03](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) adds eight PG17 tests for report grain and correlated queries; Oracle19c manual lab. Counts (116 rows): REVIEWED_EXISTING=16; EXTENDED=30; PARTIAL_SOURCE=9; EXTENDED_PENDING_CI=7; INDEXED_ONLY=27; CATALOGUED=9; REVIEWED_NOTE=18. Earlier snapshot counts historical.

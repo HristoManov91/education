@@ -115,6 +115,9 @@ references:
   - id: VM-SRC-025
     title: SQL EXISTS and NOT EXISTS
     url: https://vladmihalcea.com/sql-exists/
+    published: '2020-01-28'
+    reviewed_at: '2026-11-30'
+    evidence: article-rechecked-existing-semi-anti-join-and-new-scope-contract
     modules: [VM-01, VM-03]
   - id: VM-SRC-026
     title: Hibernate Scrollable Results
@@ -191,6 +194,8 @@ references:
     reviewed_at: '2026-11-30'
     evidence: article-reviewed
     modules: [VM-03]
+    latest_recheck: '2026-11-30 HTTP 429; earlier review retained, not newly verified'
+
   - id: VM-SRC-042
     title: PostgreSQL Index Types
     url: https://vladmihalcea.com/postgresql-index-types/
@@ -1259,14 +1264,67 @@ references:
     evidence: selected-sections-reviewed-client-stream-csv-roundtrip-not-author-benchmark
     modules: [VM-14, VM-23]
 
+  - id: VM-SRC-192
+    title: "Time to break free from the SQL-92 mindset"
+    url: https://vladmihalcea.com/time-to-break-free-from-the-sql-92-mindset/
+    published: '2014-05-12'
+    reviewed_at: '2026-11-30'
+    evidence: reviewed-historical-window-rate-concept-extended-reset-and-zero-duration
+    modules: [VM-01, VM-03]
+  - id: VM-SRC-193
+    title: "SQL CROSS JOIN"
+    url: https://vladmihalcea.com/sql-cross-join/
+    published: '2019-12-12'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-bounded-grid-and-fanout
+    modules: [VM-01, VM-03]
+  - id: VM-SRC-194
+    title: "SQL INNER JOIN"
+    url: https://vladmihalcea.com/sql-inner-join/
+    published: '2020-04-07'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-complete-composite-key-contract
+    modules: [VM-01]
+  - id: VM-SRC-195
+    title: "SQL JOIN USING"
+    url: https://vladmihalcea.com/sql-join-using/
+    published: '2020-07-21'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-using-vs-natural-oracle-qualifier-rule
+    modules: [VM-01]
+  - id: VM-SRC-196
+    title: "SQL CROSS APPLY"
+    url: https://vladmihalcea.com/sql-cross-apply/
+    published: '2021-09-07'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-chained-pg-lateral-oracle-apply-manual
+    modules: [VM-03, VM-20]
+  - id: VM-SRC-197
+    title: "SQL Derived Table or Inline View"
+    url: https://vladmihalcea.com/sql-derived-table-inline-view/
+    published: '2021-08-23'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-derived-grain-and-preaggregation
+    modules: [VM-03, VM-13]
+  - id: VM-SRC-198
+    title: "SQL ORDER BY RANDOM"
+    url: https://vladmihalcea.com/sql-order-by-random/
+    published: '2019-07-23'
+    reviewed_at: '2026-11-30'
+    evidence: selected-sections-reviewed-exact-top-n-versus-probabilistic-sample
+    modules: [VM-03]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
     status: implemented
-    sources: [VM-SRC-025, VM-SRC-105, VM-SRC-108, VM-SRC-164]
+    sources: [VM-SRC-025, VM-SRC-105, VM-SRC-108, VM-SRC-164, VM-SRC-192, VM-SRC-193, VM-SRC-194, VM-SRC-195]
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
+    audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
+    audit_phase_s_status: implementation-in-review
+    audit_phase_s_oracle_validation: manual-only
 
   - id: VM-02
     chapter: database/sql-labs/docs/VM-02-RELATIONAL-CONSTRAINTS.md
@@ -1275,7 +1333,7 @@ implementations:
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109, VM-SRC-131, VM-SRC-170]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-040, VM-SRC-041, VM-SRC-047, VM-SRC-048, VM-SRC-049, VM-SRC-050, VM-SRC-051, VM-SRC-052, VM-SRC-109, VM-SRC-131, VM-SRC-170, VM-SRC-192, VM-SRC-193, VM-SRC-196, VM-SRC-197, VM-SRC-198]
     audit_phase_b_chapter: database/sql-labs/docs/VM-03-JOIN-ALGORITHMS-ANALYTICS.md
     audit_phase_b_status: implemented
     extension_chapter: database/sql-labs/docs/VM-03-ADVANCED-RELATIONAL-QUERIES.md
@@ -1283,6 +1341,9 @@ implementations:
     audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
     audit_phase_o_status: implemented
     audit_phase_o_oracle_validation: manual-only
+    audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
+    audit_phase_s_status: implementation-in-review
+    audit_phase_s_oracle_validation: manual-only
 
   - id: VM-04
     chapter: database/sql-labs/docs/VM-04-INDEXES-AND-PLANS.md
@@ -1370,7 +1431,7 @@ implementations:
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
@@ -1378,6 +1439,9 @@ implementations:
     audit_phase_o_chapter: database/sql-labs/docs/VM-13-ADVANCED-PAGINATION.md
     audit_phase_o_status: implemented
     audit_phase_o_oracle_validation: manual-only
+    audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
+    audit_phase_s_status: implementation-in-review
+    audit_phase_s_oracle_validation: manual-only
 
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
@@ -1394,7 +1458,7 @@ implementations:
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_r_status: implementation-in-review
+    audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
 
   - id: VM-16
@@ -1418,7 +1482,7 @@ implementations:
     audit_phase_o_status: implemented
     audit_phase_o_oracle_validation: manual-only
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_r_status: implementation-in-review
+    audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
 
   - id: VM-15
@@ -1473,7 +1537,10 @@ implementations:
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
     status: implemented
     oracle_validation: manual-only
-    sources: [VM-SRC-020]
+    sources: [VM-SRC-020, VM-SRC-196]
+    audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
+    audit_phase_s_status: implementation-in-review
+    audit_phase_s_oracle_validation: manual-only
 
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
@@ -1509,7 +1576,7 @@ implementations:
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_r_status: implementation-in-review
+    audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
 
   - id: VM-24
@@ -1518,7 +1585,7 @@ implementations:
     oracle_validation: manual-only
     sources: [VM-SRC-031, VM-SRC-032, VM-SRC-187, VM-SRC-190]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_r_status: implementation-in-review
+    audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
 
   - id: VM-25
@@ -1526,7 +1593,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_r_status: implementation-in-review
+    audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
 
   - id: VM-27

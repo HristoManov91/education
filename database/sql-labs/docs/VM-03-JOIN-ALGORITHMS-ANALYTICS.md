@@ -73,3 +73,7 @@ Sources: [Nested Loop](https://vladmihalcea.com/nested-loop-join-algorithm/), [H
 Oracle 19c също има nested loops/hash/sort merge, но различни CBO оценки и hints (USE_NL, USE_HASH, USE_MERGE са заявки към optimizer, не гаранция); използвай actual DBMS_XPLAN plan, не PG enable_* settings. ANY/ALL и NULL/empty set имат същата основна логика; използвай CASE за показване на truth values и SELECT FROM dual, защото Oracle 19c SQL не проектира Boolean predicates като PostgreSQL. PERCENTILE_CONT/DISC работят и като aggregate, и като analytic в Oracle; conditional CASE aggregation или PIVOT замества PG FILTER. Не превръщай missing в 0 и не допускай implicit grouping по случайна колона в PIVOT.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#analytics). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Cardinality before choosing physical join algorithm
+
+[VM-01/03](VM-01-03-RELATIONAL-CARDINALITY.md) demonstrates missing composite-key predicate, cross-product fanout, FULL JOIN presence markers, preaggregation and scalar/LATERAL cardinality. Existing ANY/ALL and join-plan tests retained; no inferred performance from result counts.

@@ -166,3 +166,7 @@ Run [single-session Oracle script](../sql/oracle/vm116-advanced-sql.sql) only in
 ### Практическа Oracle диагностика (VM-04/18/21)
 
 [Oracle 19c execution diagnostics ↔ PG17](VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) — actual cursor, SQL_ID/child, E-Rows/A-Rows/Starts, bind peeking/ACS, histograms, waits, SQL predicates, safe manual SQL and real PG integration contracts. Oracle manual-only.
+
+## Practical relational cardinality comparison
+
+[VM-01/03](VM-01-03-RELATIONAL-CARDINALITY.md) compares PG17/Oracle19c JOIN USING qualifier rules, null-safe reconciliation, scalar cardinality errors, LATERAL/APPLY, rate precision and random/sampling syntax with eight real PG tests and Oracle manual SQL. No Oracle runtime.
