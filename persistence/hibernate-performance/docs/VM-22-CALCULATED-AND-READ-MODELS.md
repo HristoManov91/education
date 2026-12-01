@@ -55,3 +55,34 @@ Arithmetic expression in fixture and literal default work on both, but SQL resul
 [MappingAuditContract](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) databaseGeneratedDefaultIsReadBackAndFormulaIsCalculatedOnLoad checks default hydration, computed total and refresh after quantity change. synchronizedSubselectAutoFlushesButImmutableIsNotJavaImmutability tests actual auto-flush before HQL projection, attempted in-memory mutation ignored by ORM and fresh persisted total unchanged. H2 and PG17 intended CI. Does not prove arbitrary native expressions or Oracle generated value retrieval.
 
 Sources: [Vlad @Formula](https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/), [Vlad @Generated](https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/), [Vlad View/Subselect](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/). Modern APIs and synchronization caveat: [Generated](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/Generated.html), [Subselect](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/Subselect.html), [Synchronize](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/Synchronize.html). [PG generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html), [Oracle CREATE TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html).
+
+
+## Допълнение: две entity представяния на един физически ред
+
+При отчетите понякога са нужни само няколко колони, докато командите използват цялата entity. [PriceSummary](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) е @Immutable entity, която чете само id и quantity от същата audit_price_line таблица, използвана от PriceLine. Това е директно @Table mapping, не @Subselect, DTO или inheritance.
+
+~~~java
+@Entity(name = "AuditPriceSummary")
+@Table(name = "audit_price_line")
+@Immutable
+public static class PriceSummary {
+    @Id private Long id;
+    @Column(nullable = false) private int quantity;
+}
+~~~
+
+Hibernate различава identity по entity mapping и identifier, не само по physical table/PK. Двете instances могат да бъдат managed едновременно. Ако променим writer и flush-нем, SQL редът е актуален, но вече зареденият summary остава със старата стойност. Повторно find на summary в същата session връща същия instance; clear + reload чете актуалната стойност. Flush не е refresh. @Immutable предотвратява обичайното dirty update на summary, но не синхронизира неговите полета с writer.
+
+~~~mermaid
+flowchart LR
+  P["PriceLine / id=1001"] -->|"UPDATE + flush"| T["audit_price_line: quantity=5"]
+  S["PriceSummary / id=1001: quantity=2"] -. "stale managed instance" .-> T
+  T -->|"clear + reload"| F["New PriceSummary: quantity=5"]
+~~~
+
+**Decision:** първо предпочитай DTO projection или explicit read query. Допълнителна entity е оправдана при реална нужда от entity API и устойчив отделен read contract. Избягвай два конкурентни writable mappings; отделните managed snapshots, version policies и L2 cache regions могат да създадат несъгласуваност. Не прави бизнес проверка върху остарял summary. Не приемай @Immutable за забрана на insert/remove/bulk/native SQL или database grant. След refresh/clear внимавай с неприключени промени, които clear би откачил. Не създаваме нова query-count или performance лаборатория: SQL shape и stale-state contract са достатъчни за този пропуск.
+
+[Existing shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) sameTableReadEntityHasSeparateIdentityAndRequiresReloadAfterWrite проверява избраните колони, две managed identities, physical UPDATE, stale find и clear/reload. H2 и PG17 await CI. L2 disabled. Не доказва кеш-инвалидация, подобрение в latency, избягване на конкретен OneToOne N+1 или безопасност на всички same-table mappings.
+
+Версии: статиите от [2019](https://vladmihalcea.com/map-multiple-jpa-entities-one-table-hibernate/) и [2023](https://vladmihalcea.com/multiple-entities-on-same-table/) разглеждат ограничен read model/асоциации; примерът е адаптиран за Hibernate 7.4 / JDK25. Историческата [immutable entity статия](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) посочва промяната в Hibernate 5.2.17 към warning за bulk update. В текущия provider провери настройката hibernate.query.immutable_entity_update_query_handling_mode и избери exception, ако искаш да откажеш HQL update на immutable entity. Настройката е review note, не нов runtime test. Това не блокира произволен SQL. [7.4 Immutable](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/Immutable.html) и [Subselect](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/Subselect.html). PG/Oracle принципът за identity е общ; SQL/driver differences остават в съществуващото сравнение. Oracle runtime manual-only.
+
