@@ -50,3 +50,7 @@ Checklist: enlisted resources; commit order; known vs unknown; durable recovery;
 ## Оригинални източници
 
 [Emanuel Trandafir — Consistency Patterns in Event Driven Architecture](https://www.youtube.com/watch?v=8JuQaWFKk4w) · [Spring Kafka transactions](https://docs.spring.io/spring-kafka/reference/kafka/transactions.html) · [Spring Kafka EOS](https://docs.spring.io/spring-kafka/reference/kafka/exactly-once.html) · [PostgreSQL 2PC](https://www.postgresql.org/docs/18/two-phase.html) · [PREPARE TRANSACTION](https://www.postgresql.org/docs/18/sql-prepare-transaction.html) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+## XA participant evidence — distinct from JTA coordinator proof
+
+[PGXADataSource lab](../../../../database/transaction-labs/src/test/java/bg/hristomanov/education/tx/PostgresXaResourceIT.java) adds two actual pgJDBC XAResource prepare/recover/resolve contracts using fresh handles and generated Xids, one database only. [Transaction boundaries](../../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) explains JTA integration requirements, durable decision and recovery; no actual coordinator, multi-RM, crash/restart or Oracle XA proof. CI pending. Existing PostgreSQL SQL-level 2PC evidence remains separate.

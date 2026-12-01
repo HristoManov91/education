@@ -1686,6 +1686,42 @@ references:
     evidence: direct-article-reviewed-public-JPA32-schema-manager-Hibernate74-validation-and-unmapped-invariant-counterexample-no-timing-claim
     modules: [VM-25, VM-30]
 
+  - id: VM-SRC-250
+    title: "The best way to use the Spring Transactional annotation"
+    url: https://vladmihalcea.com/spring-transactional-annotation/
+    published: '2022-01-19'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-service-boundary-entry-propagation-modern-all-exceptions-rollback-contract
+    modules: [VM-15]
+  - id: VM-SRC-251
+    title: "Spring Transaction Best Practices"
+    url: https://vladmihalcea.com/spring-transaction-best-practices/
+    published: '2022-06-22'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-atomicity-vs-stale-authorization-and-existing-pg-anomaly-evidence
+    modules: [VM-06, VM-15]
+  - id: VM-SRC-252
+    title: "RESOURCE_LOCAL JPA Transaction Type"
+    url: https://vladmihalcea.com/resource_local-jpa-transaction-type/
+    published: '2024-10-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-actual-Spring-JPA-JDBC-backend-and-xid-participation-independent-local-commit-counterexample
+    modules: [VM-05, VM-15]
+  - id: VM-SRC-253
+    title: "JTA Transaction Type"
+    url: https://vladmihalcea.com/jta-transaction-type/
+    published: '2024-11-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-coordinator-vs-XA-resource-two-pgjdbc-participant-tests-no-JTA-provider-oracle-runtime
+    modules: [VM-05, VM-15]
+  - id: VM-SRC-254
+    title: "A beginner's guide to transaction isolation levels in enterprise Java"
+    url: https://vladmihalcea.com/a-beginners-guide-to-transaction-isolation-levels-in-enterprise-java/
+    published: '2014-12-23'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-real-outer-required-isolation-and-strict-validation-pg-oracle-jta-custom-isolation-caveats
+    modules: [VM-06, VM-15]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1743,7 +1779,7 @@ implementations:
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165, VM-SRC-229, VM-SRC-230, VM-SRC-231, VM-SRC-232]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165, VM-SRC-229, VM-SRC-230, VM-SRC-231, VM-SRC-232, VM-SRC-252, VM-SRC-253]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
     audit_phase_e_status: implemented
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
@@ -1752,11 +1788,15 @@ implementations:
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+    audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
+    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_oracle_validation: manual-only
+    audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152, VM-SRC-213, VM-SRC-215, VM-SRC-220]
+    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152, VM-SRC-213, VM-SRC-215, VM-SRC-220, VM-SRC-251, VM-SRC-254]
     audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
     audit_phase_b_status: implemented
     audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
@@ -1766,6 +1806,10 @@ implementations:
     audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
+    audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
+    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_oracle_validation: manual-only
+    audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
@@ -1924,12 +1968,16 @@ implementations:
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
     status: implemented
-    sources: [VM-SRC-019, VM-SRC-081, VM-SRC-119, VM-SRC-229]
+    sources: [VM-SRC-019, VM-SRC-081, VM-SRC-119, VM-SRC-229, VM-SRC-250, VM-SRC-251, VM-SRC-252, VM-SRC-253, VM-SRC-254]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
     audit_phase_d_status: implemented
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+    audit_phase_ad_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
+    audit_phase_ad_status: implementation-in-review
+    audit_phase_ad_oracle_validation: manual-only
+    audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
 
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
@@ -2076,7 +2124,7 @@ implementations:
     audit_phase_u_status: implemented
     audit_phase_u_oracle_validation: manual-only
     audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
-    audit_phase_ac_status: implementation-in-review
+    audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
 
   - id: VM-27
@@ -2131,7 +2179,7 @@ implementations:
     audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
     audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
-    audit_phase_ac_status: implementation-in-review
+    audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
 
   - id: VM-31

@@ -179,3 +179,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Actual test-boundary and cleanup contracts
 
 [VM-21/25 integration testing](../sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) adds separate-session commit/rollback, schema/temp table lifecycle and PG17 upgrade/failure tests, plus Oracle19c manual JDBC visibility/statement-error/DDL-commit harness. H2 modes, tmpfs and container/context reuse are explicitly scoped.
+
+## Advanced Spring transaction boundaries and XA
+
+[VM-05/06/15](../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) links actual same-resource JPA/JDBC participation, local transaction boundaries, isolation validation and two pgJDBC XA participant contracts; [Oracle19c manual](../../persistence/hibernate-performance/VM-15-ORACLE-TRANSACTION-BOUNDARY-EXERCISES.md) distinguishes actual session identity, supported isolation levels and XA recovery planning. No real Oracle or JTA coordinator execution.

@@ -87,3 +87,6 @@
 
 ## Schema evolution and validation
 [VM-25/30](../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) — Flyway history, Hibernate schema validation, expand/contract compatibility, baseline guard, PG concurrent-index residue and [Oracle19c manual DDL/implicit-commit exercise](../persistence/hibernate-performance/VM-25-ORACLE-MIGRATION-EXERCISES.md). Seven real PostgreSQL integration contracts await CI.
+
+## Spring transaction ownership and JTA/XA
+[VM-05/06/15](../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) — local JPA/JDBC participation, propagation, isolation and actual XA participant recovery. Nine real PG17 tests await CI; [Oracle19c manual](../persistence/hibernate-performance/VM-15-ORACLE-TRANSACTION-BOUNDARY-EXERCISES.md), no JTA coordinator runtime.
