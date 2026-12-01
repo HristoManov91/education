@@ -84,3 +84,7 @@ Oracle **не** предлага напълно идентична на PostgreS
 ## Transaction anomalies — practical PG17 / Oracle19c comparison
 
 [VM-06/07 extension](VM-06-07-TRANSACTION-ANOMALIES.md): conditional debit, read skew/phantoms, error recovery and timestamp vs numeric versions. Seven PG17 integration tests; Oracle manual-only.
+
+## Spring isolation requests versus actual database isolation
+
+[VM-05/06/15](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) adds real PG17 checks that inner REQUIRED inherits outer READ COMMITTED despite declaring SERIALIZABLE; strict manager validation rejects the mismatch. Independent transaction isolation and pool reset are checked. Oracle19c isolation differences and JTA custom-isolation caveats are documented separately.

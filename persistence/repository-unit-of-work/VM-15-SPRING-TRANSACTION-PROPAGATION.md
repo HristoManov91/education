@@ -188,3 +188,7 @@ mvn -pl persistence/repository-unit-of-work test
 ## Повторение след optimistic conflict
 
 [Fresh persistence context и retry извън transaction boundary](../hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [Spring Data @Lock и транзакционна граница](../hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## Advanced resource-local and XA transaction boundaries
+
+[VM-05/06/15 — Transaction Boundaries](../hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) extends the six H2 propagation tests with seven actual PG17 Spring JPA/JDBC methods: shared backend/XID, local commit counterexample, NEVER/MANDATORY, NOT_SUPPORTED, strict REQUIRED isolation and modern ALL_EXCEPTIONS rollback policy. Two raw XA participant tests are separate from a real JTA manager. Oracle19c manual-only.

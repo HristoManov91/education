@@ -83,3 +83,7 @@ Multi-tenancy и транзакциите: tenant selection, connection state an
 ## Phase N — JDBC statement caching and cursor budgets
 
 [VM-05/18/21/26 chapter](docs/VM-18-JDBC-STATEMENT-CACHING.md) · [7 PG17 integration tests](src/test/java/bg/hristomanov/education/tx/PostgresStatementCachingIT.java) · [Oracle19c manual Java](manual/oracle/OracleStatementCacheLab.java) · [Oracle diagnostic SQL](../sql-labs/sql/oracle/vm116-statement-cursors.sql) · [Exercises](EXERCISES-STATEMENT-CACHING.md) · [NotebookLM](NOTEBOOKLM-STATEMENT-CACHING.md). Driver vs server caches, connection pool ownership, typed binds, DDL metadata failure, SQL safety and resource budgets. No Oracle execution or benchmark.
+
+## Advanced local and XA transaction contracts
+
+[VM-05/06/15](../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) and [PostgresXaResourceIT](src/test/java/bg/hristomanov/education/tx/PostgresXaResourceIT.java): two pgJDBC prepared-branch recovery/commit/rollback tests, plus seven real Spring PG17 contracts in the Hibernate lab. No durable coordinator, crash/restart or multi-resource runtime claim.
