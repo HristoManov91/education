@@ -1201,16 +1201,16 @@ references:
   - id: VM-SRC-181
     title: "How to map a JSON collection using JPA and Hibernate"
     url: https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-partial-source
+    published: '2017-12-27'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-retrieved-after-429-built-in-JSON-list-and-mutable-value-contract-no-Hypersistence-runtime
     modules: [VM-22]
   - id: VM-SRC-182
     title: "How to map a Java Map entity property as a JSON column with JPA and Hibernate"
     url: https://vladmihalcea.com/java-map-json-jpa-hibernate/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-429-partial-source
+    published: '2020-06-23'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-retrieved-after-429-built-in-JSON-map-and-mutable-value-contract-no-Hypersistence-runtime
     modules: [VM-22]
 
   - id: VM-SRC-183
@@ -1752,6 +1752,34 @@ references:
     reviewed_at: '2026-12-01'
     evidence: direct-article-reviewed-approved-sandbox-ingress-decision-and-security-runbook-no-public-tunnel-or-provider-runtime
     modules: [VM-21]
+  - id: VM-SRC-258
+    title: "Enum mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/
+    published: '2017-09-19'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-reviewed-current-JPA-3.2-stable-enum-code-and-HQL-bind-extension-not-native-enum-runtime
+    modules: [VM-22]
+  - id: VM-SRC-259
+    title: "PostgreSQL ARRAY to Java List"
+    url: https://vladmihalcea.com/postgresql-array-java-list/
+    published: '2020-02-05'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-reviewed-current-built-in-basic-array-mapping-not-Hypersistence-Utils-runtime
+    modules: [VM-22]
+  - id: VM-SRC-260
+    title: "Java and SQL array mapping"
+    url: https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/
+    published: '2017-06-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-reviewed-current-built-in-basic-array-mapping-not-Hypersistence-Utils-runtime
+    modules: [VM-22]
+  - id: VM-SRC-261
+    title: "Native query parameter typing with JPA and Hibernate"
+    url: https://vladmihalcea.com/jpa-query-setparameter-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-native-query-API-and-PG17-operator-contract-independently-verified
+    modules: [VM-17, VM-22]
 
 implementations:
   - id: VM-01
@@ -1978,7 +2006,7 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245, VM-SRC-261]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
@@ -1995,6 +2023,9 @@ implementations:
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
     audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
+    audit_phase_ag1a_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
+    audit_phase_ag1a_status: implementation-in-review
+    audit_phase_ag1a_oracle_validation: manual-only
 
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
@@ -2113,7 +2144,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2122,6 +2153,9 @@ implementations:
     audit_phase_p_chapter: database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
+    audit_phase_ag1a_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
+    audit_phase_ag1a_status: implementation-in-review
+    audit_phase_ag1a_oracle_validation: manual-only
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
