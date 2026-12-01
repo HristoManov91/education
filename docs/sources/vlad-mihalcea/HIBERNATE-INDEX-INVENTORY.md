@@ -10,11 +10,13 @@ Source: [original public Hibernate index](https://vladmihalcea.com/tutorials/hib
 - `CATALOG_PARTIAL_CANDIDATE`: same candidate match with known prior partial article evidence.
 - `URL_RESOLVED`: index destination opened successfully, not yet individually reviewed against implementation; no source ID until audit decision.
 - `DUPLICATE_ALIAS`: two visible labels lead to the same resolved URL; retain both index positions, review once.
+- `EXTENDED_PENDING_CI`: article sections inspected; extension written; runtime evidence awaits CI.
+- `PARTIAL_SOURCE`: exact source URL known, direct article content unavailable (e.g. HTTP429); independent official API/DB evidence does not mark the article as read.
 - `INDEXED_ONLY`: visible item, unresolved destination; no guessed URLs, no inferred article coverage.
 
 The web view exposes a limited number of link targets on the long index. Direct HTML fetch and WordPress API retrieval were unavailable in this session. Thus this is a full **visible-entry** inventory, not yet full canonical URL reconciliation. The JSONB parameter error entry and the query parameter guide point to the same URL; keep the two labels but one source review. The visible JSON tree label resolves to the already catalogued schema-less EAV article (VM-SRC-178), not a newly invented JsonNode source. No existing source records duplicated and no paid material reproduced.
 
-## Snapshot counts
+## Phase AF snapshot counts (historical)
 
 | Status | Entries |
 | --- | ---: |
@@ -116,7 +118,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-048 | Basic types | JPA 2.2 temporal support | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
 | HIB-049 | Basic types | Offset storage | 22 | URL_MATCH_CONFIRMED | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
 | HIB-050 | Basic types | Optional accessor mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
-| HIB-051 | Basic types | Enum mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
+| HIB-051 | Basic types | Enum mapping | 22 | EXTENDED_PENDING_CI | VM-SRC-258 | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
 | HIB-052 | Basic types | Stable custom enum values | 22 | URL_MATCH_429 | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
 | HIB-053 | Basic types | View/subquery entity | 22 | URL_MATCH_CONFIRMED | VM-SRC-075 | [catalog URL](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/) |
 | HIB-054 | Basic types | PG inet | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
@@ -130,8 +132,8 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-062 | JSON | Generic JSON mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
 | HIB-063 | JSON | JSON string mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
 | HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | URL_MATCH_CONFIRMED | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
-| HIB-065 | JSON | JSON collection mapping | 22 | URL_MATCH_429 | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
-| HIB-066 | JSON | JSON Map mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
+| HIB-065 | JSON | JSON collection mapping | 22 | EXTENDED_PENDING_CI | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
+| HIB-066 | JSON | JSON Map mapping | 22 | EXTENDED_PENDING_CI | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
 | HIB-067 | JSON | Record JSON mapping | 22/14 | URL_MATCH_CONFIRMED | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
 | HIB-068 | JSON | Polymorphic JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
 | HIB-069 | JSON | Encrypted JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
@@ -141,9 +143,9 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
 | HIB-074 | JSON | Custom JSON serializer | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
 | HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
-| HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
-| HIB-077 | Arrays | PG array as List | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
-| HIB-078 | Arrays | Java and SQL array mapping | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
+| HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | PARTIAL_SOURCE | VM-SRC-261 | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
+| HIB-077 | Arrays | PG array as List | 22/17 | EXTENDED_PENDING_CI | VM-SRC-259 | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
+| HIB-078 | Arrays | Java and SQL array mapping | 22/17 | EXTENDED_PENDING_CI | VM-SRC-260 | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
 | HIB-079 | Arrays | PG enum array | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
 | HIB-080 | Arrays | Multidimensional arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
 | HIB-081 | Arrays | HSQLDB arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
@@ -435,3 +437,22 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | AJ | All | Reconcile remaining URL matches, review previously catalogued/partial SQL articles, verify cross-links, CI evidence and source dates; keep #116 open until complete. |
 
 Rules: don't treat an existing topic name as sufficient evidence; inspect the original and the current Hibernate/JPA API. Extend existing modules unless a genuine independent topic requires a new one. Record original URL/date where verified, current API version, runtime/concept/manual-only disposition, test and docs links; no Oracle runtime claim without execution, no author benchmark claims.
+
+## Phase AG1a — current article dispositions (2026-12-01)
+
+#157 merged after Verify passed. Five original articles had selected sections inspected (HIB-051/065/066/077/078), including two previously partial JSON articles. VM-SRC-258–260 added, VM-SRC-181/182 evidence refreshed. HIB-076/270 is one native parameter source VM-SRC-261, still HTTP429 and PARTIAL_SOURCE; HIB-052 custom enum still HTTP429. Official current JPA/Hibernate and PG17/Oracle19c docs supply independent technical evidence. The [new chapter](../../../persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) and [7 PG17 test methods](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) await CI. No duplicate paid/course material, no new dependencies.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| URL_RESOLVED | 38 |
+| URL_MATCH_429 | 2 |
+| URL_MATCH_CONFIRMED | 18 |
+| EXTENDED_PENDING_CI | 5 |
+| PARTIAL_SOURCE | 1 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+158 catalog-linked candidate/reviewed records, 38 unresolved-review but URL-resolved entries, 157 indexed-only entries, one alias. Exact-match and candidate counts are not content coverage. Remaining AG1b: other domain types, named enum, temporal/interval, custom JDBC types and advanced JSON; then AG2 mappings. Keep #116 open.
