@@ -200,4 +200,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AG1b2 — focused calendar/money extension (same VM-22 chapter and suite)
 
-[Existing chapter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md#6-отчетен-период-и-парична-стойност--само-новите-domain-contracts) · [Existing shared tests](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) · [Exercises](EXERCISES-DOMAIN-TYPES.md). Three additional shared tests (six executions across H2/PG, CI pending); existing methods retained. No new chapter, suite or dependency. Two new domain contracts, historical date/time and converter sources reused.
+[Existing chapter](docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md#6-отчетен-период-и-парична-стойност--само-новите-domain-contracts) · [Existing shared tests](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-domain-types.sql) · [Exercises](EXERCISES-DOMAIN-TYPES.md). Three additional shared tests (six executions across H2/PG, passed in #160); existing methods retained. No new chapter, suite or dependency. Two new domain contracts, historical date/time and converter sources reused.
+
+## AG1b3 — selective specialized JSON/ENUM/ARRAY review (same VM-22/17)
+
+[Existing chapter](docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) · [Existing PG contract](src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) · [Oracle19c manual](VM-22-ORACLE-DOMAIN-BINDING-EXERCISES.md). Three additional methods (10 total) await CI: explicit logical JSON kind/unknown rejection, scalar named enum + typed JDBC enum array, multidimensional SQL shape. Historical encryption, mapper and scalar extraction notes only. No new dependency or lesson.
