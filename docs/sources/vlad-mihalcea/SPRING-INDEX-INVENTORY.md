@@ -20,20 +20,20 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-014 | Repositories | findAll anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-016 |
 | SP-015 | Repositories | findById anti-pattern | VM-16 | REVIEWED_EXISTING | VM-SRC-017 |
 | SP-016 | Repositories | Jakarta Data integration | VM-16/30 | REVIEWED_NOTE | VM-SRC-237 |
-| SP-017 | Persistence context | Bidirectional sync methods | VM-10 | EXTENDED_PENDING_CI | VM-SRC-239 |
-| SP-018 | Persistence context | MySQL batch inserts | VM-14 | EXTENDED_PENDING_CI | VM-SRC-240 |
-| SP-019 | Persistence context | Cascade unidirectional delete with Spring Data | VM-10 | EXTENDED_PENDING_CI | VM-SRC-241 |
-| SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | EXTENDED_PENDING_CI | VM-SRC-242 |
+| SP-017 | Persistence context | Bidirectional sync methods | VM-10 | EXTENDED | VM-SRC-239 |
+| SP-018 | Persistence context | MySQL batch inserts | VM-14 | EXTENDED | VM-SRC-240 |
+| SP-019 | Persistence context | Cascade unidirectional delete with Spring Data | VM-10 | EXTENDED | VM-SRC-241 |
+| SP-020 | Persistence context | Cascade unidirectional delete with events | VM-10 | EXTENDED | VM-SRC-242 |
 | SP-021 | Queries | Derived query methods | VM-16 | EXTENDED | VM-SRC-238 |
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
 | SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED | VM-SRC-124 |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
-| SP-025 | Queries | Specification | VM-17 | INDEXED_ONLY | — |
-| SP-026 | Queries | JPA Stream methods | VM-18 | INDEXED_ONLY | — |
-| SP-027 | Queries | Query by Example | VM-16/17 | INDEXED_ONLY | — |
+| SP-025 | Queries | Specification | VM-17 | EXTENDED_PENDING_CI | VM-SRC-243 |
+| SP-026 | Queries | JPA Stream methods | VM-18 | EXTENDED_PENDING_CI | VM-SRC-244 |
+| SP-027 | Queries | Query by Example | VM-16/17 | EXTENDED_PENDING_CI | VM-SRC-245 |
 | SP-028 | Queries | Blaze MULTISET | VM-12/13 | REVIEWED_NOTE | VM-SRC-125 |
-| SP-029 | Projection/pagination | DTO projection | VM-13 | INDEXED_ONLY | — |
-| SP-030 | Projection/pagination | Java records | VM-13 | INDEXED_ONLY | — |
+| SP-029 | Projection/pagination | DTO projection | VM-13 | EXTENDED_PENDING_CI | VM-SRC-246 |
+| SP-030 | Projection/pagination | Java records | VM-13 | EXTENDED_PENDING_CI | VM-SRC-247 |
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | EXTENDED | VM-SRC-172 |
 | SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED | VM-SRC-128 |
@@ -131,3 +131,6 @@ Reopened public Spring index and directly inspected all six Configuration articl
 
 ## Phase AA — Persistence context and association lifecycle (2026-12-01)
 #151 merged after all three workflows passed, with a precise repository exception-translation assertion fix (SP-011/021 now EXTENDED). Initial Verify failure was also a GitHub action archive timeout; retry/new commit passed. Directly reviewed all four Persistence context entries SP-017–020, new records VM-SRC-239–242. [VM-10/14/27 chapter](../../../persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) adds eight shared H2/PG17 contracts (16 intended executions). The historical MySQL IDENTITY workaround is reviewed, but only current Hibernate stateless semantics and prior PG/H2 batching evidence are used; no MySQL execution. The bulk delete example uses Hibernate mutation queries; new listener uses isolated factory SPI, not Spring-wide registration. Four entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":20,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"EXTENDED_PENDING_CI":4,"CATALOGUED":6,"INDEXED_ONLY":14}.
+
+## Phase AB — Advanced Spring Data queries (2026-12-01)
+#152 merged after all three green workflows and all sixteen association lifecycle executions passed (SP-017–020 now EXTENDED). Directly reviewed five original Spring query/projection articles SP-025/026/027/029/030, new canonical records VM-SRC-243–247. [VM-13/16/17/18 chapter](../../../persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) adds nine actual Spring Data JPA shared contracts on H2 and PG17: mandatory scope and optional OR, projected fluent Slice, QBE primitive trap and matchingAny counterexample, closed interface/record/constructor projections, stream transaction requirement and connection cleanup on early exit/failure, explicit versioned write command. Existing JDBC/QueryDSL/nested projection evidence remains separate. Oracle manual-only; no new dependencies. Five entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":24,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":5,"INDEXED_ONLY":9}.
