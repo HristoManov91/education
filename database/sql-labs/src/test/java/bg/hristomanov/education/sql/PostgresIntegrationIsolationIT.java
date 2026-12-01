@@ -148,9 +148,9 @@ class PostgresIntegrationIsolationIT {
                 execute(a,"CREATE TEMP TABLE edu_temp_probe(id int) ON COMMIT DROP");
                 execute(a,"INSERT INTO edu_temp_probe VALUES(1)");
                 assertThat(rows(a,"SELECT id FROM edu_temp_probe")).containsExactly("1");
-                assertThat(rows(b,"SELECT to_regclass('pg_temp.edu_temp_probe') IS NULL")).containsExactly("t");
+                assertThat(rows(b,"SELECT CASE WHEN to_regclass('pg_temp.edu_temp_probe') IS NULL THEN 'ABSENT' ELSE 'PRESENT' END")).containsExactly("ABSENT");
                 a.commit();
-                assertThat(rows(a,"SELECT to_regclass('pg_temp.edu_temp_probe') IS NULL")).containsExactly("t");
+                assertThat(rows(a,"SELECT CASE WHEN to_regclass('pg_temp.edu_temp_probe') IS NULL THEN 'ABSENT' ELSE 'PRESENT' END")).containsExactly("ABSENT");
             } finally { a.rollback(); }
         }
     }
