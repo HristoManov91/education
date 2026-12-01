@@ -1606,6 +1606,35 @@ references:
     evidence: direct-article-reviewed-derived-predicate-grouping-literal-like-escaping-and-tenant-contracts
     modules: [VM-16, VM-32]
 
+  - id: VM-SRC-239
+    title: "The best way to use JPA bidirectional sync methods"
+    url: https://vladmihalcea.com/jpa-bidirectional-sync-methods/
+    published: '2023-08-16'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-reference-only-insert-and-loaded-inverse-sync-contracts
+    modules: [VM-10]
+  - id: VM-SRC-240
+    title: "How to batch INSERT statements with MySQL and Hibernate"
+    url: https://vladmihalcea.com/batch-insert-mysql-hibernate/
+    published: '2023-10-18'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-historical-identity-workaround-modern-stateless-insertMultiple-semantics-no-mysql-runtime
+    modules: [VM-14]
+  - id: VM-SRC-241
+    title: "How to cascade DELETE unidirectional associations with Spring Data JPA"
+    url: https://vladmihalcea.com/cascade-delete-unidirectional-associations-spring/
+    published: '2023-10-26'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-ordered-bulk-mutations-stale-persistence-context-no-new-spring-proxy-test
+    modules: [VM-10, VM-14]
+  - id: VM-SRC-242
+    title: "How to cascade DELETE with Spring and Hibernate events"
+    url: https://vladmihalcea.com/cascade-delete-hibernate-events/
+    published: '2023-11-15'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-scoped-hibernate-delete-listener-version-conflict-and-rollback-contracts
+    modules: [VM-10, VM-27]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1729,13 +1758,16 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
+    audit_phase_aa_chapter: persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md
+    audit_phase_aa_status: implementation-in-review
+    audit_phase_aa_oracle_validation: manual-only
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
@@ -1783,7 +1815,7 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085, VM-SRC-118, VM-SRC-179, VM-SRC-188, VM-SRC-189, VM-SRC-190, VM-SRC-191]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085, VM-SRC-118, VM-SRC-179, VM-SRC-188, VM-SRC-189, VM-SRC-190, VM-SRC-191, VM-SRC-240, VM-SRC-241]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
     audit_phase_d_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
@@ -1797,6 +1829,9 @@ implementations:
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
+    audit_phase_aa_chapter: persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md
+    audit_phase_aa_status: implementation-in-review
+    audit_phase_aa_oracle_validation: manual-only
 
   - id: VM-16
     chapter: persistence/hibernate-performance/docs/VM-16-SPRING-DATA-TRAPS.md
@@ -1805,7 +1840,7 @@ implementations:
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-16-EXPLICIT-REPOSITORY-EXISTS.md
     audit_phase_e_status: implemented
     audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
-    audit_phase_z_status: implementation-in-review
+    audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
 
   - id: VM-17
@@ -1982,7 +2017,7 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-and-trigger-tests-plus-PG-logical-decoding-and-local-sink-tests
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
     audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
@@ -2001,6 +2036,9 @@ implementations:
     audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
+    audit_phase_aa_chapter: persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md
+    audit_phase_aa_status: implementation-in-review
+    audit_phase_aa_oracle_validation: manual-only
 
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
@@ -2024,7 +2062,7 @@ implementations:
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
-    audit_phase_z_status: implementation-in-review
+    audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
 
   - id: VM-31
@@ -2040,5 +2078,5 @@ implementations:
     oracle_validation: manual-only
     sources: [VM-SRC-121, VM-SRC-122, VM-SRC-123, VM-SRC-238]
     audit_phase_z_chapter: persistence/hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md
-    audit_phase_z_status: implementation-in-review
+    audit_phase_z_status: implemented
     audit_phase_z_oracle_validation: manual-only
