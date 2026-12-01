@@ -1,0 +1,5 @@
+# NotebookLM — VM-22 Custom and native domain types
+
+Източници: [глава](docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md), [тестове](src/test/java/bg/hristomanov/education/typecontracts/PostgresNativeDomainTypesIT.java), [Oracle manual](VM-22-ORACLE-NATIVE-DOMAIN-EXERCISES.md), [упражнения](EXERCISES-NATIVE-DOMAIN-TYPES.md).
+
+Обясни на български с domain flags, range, IP и elapsed time. Сравни AttributeConverter, JavaType/JdbcType, UserType, embeddable и built-in type. Покажи защо mutable snapshot/deepCopy, equality, cache representation и replace са различни от JDBC binding. Покажи SQL/version negative/no-op, finite half-open discrete range canonicalization и adjacent ranges, host-only InetAddress vs inet/cidr, fixed seconds vs calendar intervals. Обясни границите на лабораторията: L2 disabled, explicit fixture, Oracle manual-only, range article HTTP429, no benchmark. Не обобщавай ограничените custom codecs и interval тестове. Завърши с диагностични задачи и PostgreSQL/Oracle alternatives.
