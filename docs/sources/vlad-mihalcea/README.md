@@ -15,6 +15,7 @@ Vlad Mihalcea публикува стотици статии за JDBC, SQL, JPA
 
 - [Карта на темите, пропуските и реда на реализация](TOPIC-MAP.md)
 - [Проверени оригинални статии и тематични индекси](catalog.yaml)
+- Инвентари на публикациите: [Hibernate](HIBERNATE-INDEX-INVENTORY.md) · [SQL](SQL-INDEX-INVENTORY.md) · [Spring](SPRING-INDEX-INVENTORY.md)
 - [Стандарт за всеки учебен модул](../../LEARNING-MODULE-TEMPLATE.md)
 - [План за системно учене (DB-01–DB-16)](../../learning/ROADMAP.md)
 
@@ -258,3 +259,11 @@ Follow the [advanced PostgreSQL 17 / Oracle 19c comparison](../../../database/sq
 
 ## Phase AE — Spring closing pass: safe diagnostics and local integration
 [Chapter](../../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) · [five Actuator/Security MVC tests](../../../spring/security/bootiful-security/src/test/java/bg/hristomanov/education/actuatorcontracts/ActuatorExposureTest.java) · [four PG17 MDC tests](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/observabilitycontracts/PostgresTransactionMdcIT.java) · [Exercises](../../../spring/boot4/EXERCISES-SAFE-DIAGNOSTICS.md) · [NotebookLM](../../../spring/boot4/NOTEBOOKLM-SAFE-DIAGNOSTICS.md) · [Spring inventory](SPRING-INDEX-INVENTORY.md). Phase AD merged (#155), 257 unique sources / 32 VM IDs. Four remaining plus six previously catalogued articles directly rechecked; all 65 Spring rows classified, two pending CI, none indexed-only/partial/catalogued. Oracle manual-only; no public tunnel, deployed endpoint or paid optimizer. Next: Hibernate URL inventory; #116 remains open.
+
+
+**Phase AE final:** #156 merged after five green workflows; Spring 65/65 content-disposition complete (38 extended, 11 reviewed existing, 16 reviewed notes). SQL still has 102 reviewed, 9 catalogued without individual recheck, 5 partial. Do not equate 111 non-partial entries with 111 individually reviewed sources.
+
+
+## Phase AF — Hibernate inventory and Spring merge reconciliation (2026-12-01)
+
+[Hibernate article inventory](HIBERNATE-INDEX-INVENTORY.md) enumerates 354 visible positions in 30 groups. 154 existing catalog candidates (19 exact destination confirmations, 3 exact destinations returning HTTP429, 129 title/concept candidates and 3 historically partial candidates), 42 newly resolved article destinations, 157 still unresolved positions, one duplicate alias. A visible JSON tree label resolves to the existing EAV source VM-SRC-178; the JSONB parameter error and query parameter guide share one destination. Existing catalog remains at 257 unique sources and 32 VM IDs; no unreviewed sources added to the catalog. All basic types, JSON and arrays destinations are resolved, with the three prior 429 retries recorded separately. Equality/association candidates still need exact-link reconciliation where not explicitly confirmed. This is inventory coverage, not content or full canonical URL coverage. Direct HTML and WP API retrieval unavailable; web link target limit means more index entries must be resolved individually. Next: AG1 typed parameters, advanced domain/JSON/array/temporal mapping with version-specific current Hibernate contracts and PostgreSQL runtime plus Oracle manual comparisons; then associations/generators, internals, advanced performance, caching, locking and final reconciliation. No new runtime tests or production dependencies in this documentation-only phase. #116 remains open.
