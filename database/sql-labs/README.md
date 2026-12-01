@@ -178,3 +178,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase T — Advanced database modeling and integrity
 
 [VM-02/07/10/11/25/28](docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresDataIntegrityIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-modeling-integrity.sql) · [Exercises](EXERCISES-MODELING-INTEGRITY.md) · [NotebookLM](NOTEBOOKLM-MODELING-INTEGRITY.md). One-to-one constraints and optionality, composite FK null matching, ownership and cascades, SINGLE_TABLE CHECK and JOINED subtype limits, deferred unique/commit, NOT VALID vs ENABLE NOVALIDATE, FK index coverage. No new dependencies, Oracle runtime or benchmark.
+
+## Phase U — Database integration testing and CI isolation
+
+[VM-21/25](docs/VM-21-DATABASE-INTEGRATION-TESTING.md) · [6 PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresIntegrationIsolationIT.java) · [Oracle19c manual JDBC harness](manual/oracle/OracleIntegrationBoundaryLab.java) · [Exercises](EXERCISES-DATABASE-INTEGRATION-TESTING.md) · [NotebookLM](NOTEBOOKLM-DATABASE-INTEGRATION-TESTING.md). Target metadata, owned schemas, independent commit, temporary table lifecycle, legacy Flyway upgrade/failure, H2 Oracle-mode comparison. Same six contracts run on default storage and opt-in tmpfs with report guards; no speedup, durability or Oracle runtime claim.

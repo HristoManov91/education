@@ -358,3 +358,7 @@ docker volume ls
 ## Lab 19 — SBOM component identity и missing-transitive negative proof
 
 [P1 SBOM Accuracy](SBOM-ACCURACY.md) — генерирай Maven/Syft BOM ръчно, сравни versioned PURL identities и пусни 5 offline Python теста. Изисква само Python 3 за fixtures; реалните scanner-и не са част от default Maven build.
+
+## Database-specific integration evidence (VM-21/25)
+
+[PG17 isolation lab and exercises](../../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) — six distinct contracts, normal storage and optional tmpfs CI run. Oracle19c manual JDBC harness, no Oracle runtime claim. See actual test reports, not a promised speedup.
