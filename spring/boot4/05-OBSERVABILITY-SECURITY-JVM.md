@@ -91,3 +91,6 @@ Josh демонстрира starter за OpenTelemetry и готов Grafana set
 - [Project Leyden — OpenJDK](https://openjdk.org/projects/leyden/).
 - [JDK 25 — JEP 519 Compact Object Headers](https://openjdk.org/jeps/519).
 
+## Practical extension: safe custom Actuator and transaction MDC
+
+[VM-21 Safe diagnostics](07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) distinguishes Actuator access, exposure and authorization, tests a read-only synthetic summary under Spring Security, and adds real PostgreSQL17 transaction MDC scopes with nonallocating XID lookup and cleanup. Separate sandbox tunnel runbook is manual-only; no external endpoint, new collector or paid optimizer.

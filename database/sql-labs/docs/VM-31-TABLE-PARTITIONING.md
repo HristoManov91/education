@@ -57,3 +57,7 @@ Oracle 19c RANGE syntax е `PARTITION ... VALUES LESS THAN (...)` с implicit lo
 ## Partitioning versus tenant isolation
 
 Partitioning е физическа организация, не access control. За discriminator, separate schema/database и RLS/VPD виж независимия урок. [VM-32 — Multi-tenancy](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) — PostgreSQL 17 / Oracle 19c, evidence per engine; Oracle manual-only.
+
+## Spring article recheck (VM-SRC-046)
+
+The original list-partitioning article uses an ORM filter and provider-specific persist listener for partition key propagation. This lab retains actual JDBC physical partition/composite-key evidence, not that Hibernate listener implementation. Partition pruning, ORM filtering and authorization are distinct; a missing filter or native/direct-ID access must not leak other tenants. See [VM-32 tenant boundaries](../../../persistence/hibernate-performance/docs/VM-32-MULTI-TENANCY.md) and [Spring inventory reconciliation](../../../docs/sources/vlad-mihalcea/SPRING-INDEX-INVENTORY.md).

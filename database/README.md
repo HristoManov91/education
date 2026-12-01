@@ -90,3 +90,6 @@
 
 ## Spring transaction ownership and JTA/XA
 [VM-05/06/15](../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) — local JPA/JDBC participation, propagation, isolation and actual XA participant recovery. Nine real PG17 tests await CI; [Oracle19c manual](../persistence/hibernate-performance/VM-15-ORACLE-TRANSACTION-BOUNDARY-EXERCISES.md), no JTA coordinator runtime.
+
+## Safe SQL observability, transaction correlation and management endpoints
+[VM-21 Safe diagnostics](../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) — operation vs transaction identity, PostgreSQL nonallocating XID, Oracle19c manual LOCAL_TRANSACTION_ID(FALSE), nested MDC restoration, secured bounded Actuator summaries and sandbox ingress decisions. Nine new tests await CI; no Oracle runtime or public tunnel.

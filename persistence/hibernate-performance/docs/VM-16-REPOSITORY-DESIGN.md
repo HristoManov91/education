@@ -134,3 +134,7 @@ No Oracle runtime, benchmark, Hypersistence runtime, Jakarta Data runtime or dep
 ## Query by Example and composed Specification scope
 
 [Advanced Spring Data queries](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) extends the tenant/AND-OR counterexample with QBE primitive defaults and matchingAny, a grouped Specification, dynamic projections and a transaction-owned stream. Nine shared H2/PG tests await CI; Oracle manual-only.
+
+## Source recheck — restricted JpaRepository
+
+The original restricted JpaRepository article (VM-SRC-236) was directly reopened on 2026-12-01 after the previous HTTP429. Its deliberate persist/merge design is already covered by this chapter and the existing explicit repository lab. Its historical Session.update and override examples are not recipes for Hibernate 7.4. No duplicate repository or Hypersistence dependency is needed. [Spring inventory reconciliation](../../../docs/sources/vlad-mihalcea/SPRING-INDEX-INVENTORY.md).
