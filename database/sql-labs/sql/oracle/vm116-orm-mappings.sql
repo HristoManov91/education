@@ -233,3 +233,48 @@ END;
 /
 ROLLBACK;
 PROMPT Expected latest events 812 / 821 / NULL; Oracle manual only, no ORM execution.
+
+-- AG2b: versioned retirement CAS and physical identifier contract. Manual SQL only.
+CREATE TABLE vm116_versioned_retire (
+  id NUMBER(19) PRIMARY KEY,
+  version_no NUMBER(19) NOT NULL,
+  deleted_flag NUMBER(1) NOT NULL CHECK(deleted_flag IN (0,1)),
+  title VARCHAR2(100 CHAR) NOT NULL
+);
+INSERT INTO vm116_versioned_retire VALUES(1101,0,0,'original');
+INSERT INTO vm116_versioned_retire VALUES(1102,0,0,'original');
+COMMIT;
+DECLARE n NUMBER;
+BEGIN
+  UPDATE vm116_versioned_retire SET title='winner',version_no=version_no+1
+    WHERE id=1101 AND version_no=0;
+  IF SQL%ROWCOUNT<>1 THEN RAISE_APPLICATION_ERROR(-20422,'Expected winner edit'); END IF;
+  UPDATE vm116_versioned_retire SET deleted_flag=1,version_no=version_no+1
+    WHERE id=1101 AND version_no=0 AND deleted_flag=0;
+  IF SQL%ROWCOUNT<>0 THEN RAISE_APPLICATION_ERROR(-20423,'Stale retire changed row'); END IF;
+  UPDATE vm116_versioned_retire SET deleted_flag=1,version_no=version_no+1
+    WHERE id=1102 AND version_no=0 AND deleted_flag=0;
+  IF SQL%ROWCOUNT<>1 THEN RAISE_APPLICATION_ERROR(-20424,'Expected retire'); END IF;
+  UPDATE vm116_versioned_retire SET title='stale writer',version_no=version_no+1
+    WHERE id=1102 AND version_no=0;
+  IF SQL%ROWCOUNT<>0 THEN RAISE_APPLICATION_ERROR(-20425,'Stale edit changed row'); END IF;
+  SELECT COUNT(*) INTO n FROM vm116_versioned_retire WHERE id=1102
+    AND deleted_flag=1 AND version_no=1 AND title='original';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20426,'Retired physical row mismatch'); END IF;
+END;
+/
+ROLLBACK;
+-- This models expected affected rows, not two Oracle sessions or Hibernate row checking.
+CREATE TABLE vm116_naming_probe (
+  id NUMBER(19) PRIMARY KEY,
+  display_name VARCHAR2(40 CHAR),
+  legacy_code VARCHAR2(40 CHAR),
+  "ExactCode" VARCHAR2(40 CHAR)
+);
+INSERT INTO vm116_naming_probe VALUES(1,'display','legacy','quoted');
+SELECT display_name,legacy_code,"ExactCode" FROM vm116_naming_probe WHERE id=1;
+SELECT column_name FROM user_tab_columns WHERE table_name='VM116_NAMING_PROBE'
+  ORDER BY column_id;
+-- Expected DISPLAY_NAME, LEGACY_CODE and ExactCode (quoted), not PG lower-case folding.
+ROLLBACK;
+PROMPT AG2b manual-only SQL; no Oracle ORM or concurrency runtime.
