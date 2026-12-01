@@ -56,3 +56,36 @@ Inheritance strategies са JPA concepts. Oracle NUMBER/CHAR/DATE/Boolean conven
 ## Database-enforced subtype invariants
 
 [Advanced modeling](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) proves weak SINGLE_TABLE CHECK accepts UNKNOWN, strong explicit branches reject missing/incompatible subtype data, JOINED discriminator-aware composite FK rejects wrong subtype but permits base-only row. Native PG17 SQL tests, Oracle19c manual-only; this schema is a deliberate design, not an automatic Hibernate DDL guarantee.
+
+
+## AG3a — Embeddable inheritance (Hibernate 6.6+)
+
+### Различно от entity inheritance
+
+Канал за доставка е value object на DeliveryPlan: имаме общ label и различни атрибути за EMAIL и SMS. Ако каналът няма собствен identity, repository и независим lifecycle, не го превръщай в отделна entity само заради полиморфизма. [DeliveryPlan/Destination](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) използват root @Embeddable, @DiscriminatorColumn(name="delivery_kind") и два @Embeddable subclasses с explicit @DiscriminatorValue. В owner table се записват discriminator, общи и subtype-specific колони.
+
+~~~mermaid
+flowchart TD
+  O["DeliveryPlan: entity identity"] --> D["Destination: embedded value"]
+  D --> E["EmailDestination / EMAIL"]
+  D --> S["SmsDestination / SMS"]
+  E --> T["audit_delivery_plan: delivery_kind, label, email, phone"]
+  S --> T
+~~~
+
+[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) polymorphicEmbeddableHasDiscriminatorAndOwnerLifecycle проверява две subtype instances при fresh load, физическия EMAIL discriminator и NULL phone, подмяната на EMAIL със SMS, flush/clear/reload и SQL row със SMS discriminator, NULL email и нов phone. След remove на owner няма самостоятелен destination record за намиране; вторият owner остава. H2/PG17 intended tests, CI pending. Това е singular @Embedded вариант, не тест на оригиналната @ElementCollection mapping, query type()/treat() или всички mutable combinations.
+
+| Версия | Поведение и препоръка |
+| --- | --- |
+| Hibernate преди 6.6 | Няма същия discriminator-based embeddable contract; обикновена composition, отделни columns с explicit kind или entity inheritance |
+| Hibernate 6.6+ | Hibernate-specific polymorphic @Embedded и @ElementCollection values; @DiscriminatorColumn / @DiscriminatorValue |
+| Hibernate 7.4 | Текущият учебен mapping, explicit names, no independent identity; проверяваме конкретния owner lifecycle |
+| JPA 3.2 portability | Не приемай Hibernate embeddable hierarchy за общ стандарт; entity inheritance е отделна концепция |
+
+Не използвай тази функционалност за @EmbeddedId, embeddable @IdClass или custom @CompositeType — 7.4 guide изключва тези случаи. При две embedded properties с една hierarchy, explicit root discriminator name може да се сблъска; per-property overrides включително {discriminator} се проверяват според текущия API. Не копирай Hibernate 6.6 workaround към стари версии. [Vlad — 2024-09-10](https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/) · [6.6 migration guide](https://docs.hibernate.org/orm/6.6/migration-guide/) · [7.4 user guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/).
+
+### PostgreSQL17 ↔ Oracle19c
+
+Схемата е single-row value, не JOINED entity mapping. EMAIL/SMS column types, discriminator length, NULL handling и constraints трябва да се контролират в migration. PG empty string е стойност, Oracle VARCHAR2 empty string става NULL. CHECK може да приеме UNKNOWN; при задължителни values използвай explicit IS NOT NULL и NOT NULL discriminator, не разчитай само на Java constructor. [Existing subtype integrity lab](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) вече обяснява тази SQL семантика. [Oracle manual example](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) добавя discriminator CHECK и subtype transition; не е Oracle ORM runtime или автоматично генериран Hibernate DDL.
+
+**Кога:** ограничен набор от value subtypes, обвързан с един owner. **Кога не:** независими entity identities, споделени values, множество динамични subtypes или portable provider requirement. **Алтернативи:** composition + explicit type, separate entity association или versioned JSON с безопасен logical kind. Цената е nullable subtype columns, migration complexity и provider coupling. Не създаваме нова VM тема за вече изучаваното entity inheritance.
