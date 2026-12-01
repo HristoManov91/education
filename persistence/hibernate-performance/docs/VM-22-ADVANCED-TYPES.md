@@ -14,7 +14,7 @@ Oracle 19c няма общ SQL BOOLEAN или native PostgreSQL JSONB equivalent
 | Date/time, DST, converters, YearMonth, money | [Temporal and domain types](VM-22-TEMPORAL-AND-DOMAIN-TYPES.md) |
 | Formula, Generated, immutable read model | [Calculated and read models](VM-22-CALCULATED-AND-READ-MODELS.md) |
 | SQL/JSON schema, indexing, patch | [Advanced JSON SQL](../../../database/sql-labs/docs/VM-22-23-ADVANCED-JSON.md) |
-| JSON/ARRAY ORM, mutable/no-op, stable enum codes, native bind | [Domain types and JSON binding](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) |
+| JSON/ARRAY ORM, mutable/no-op, stable/native enum, polymorphic JSON, native bind, array shape | [Domain types and JSON binding](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) |
 | Custom UserType/JavaType/JdbcType, INET/RANGE/INTERVAL | [Custom and native domain types](VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md) |
 
 Това са разширения на един VM модул, не отделни курсове. Новите източници се прикачват към каноничната глава; не се дублират определения и tests, ако няма нов contract.
