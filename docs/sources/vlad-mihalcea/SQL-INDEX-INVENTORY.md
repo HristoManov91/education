@@ -18,9 +18,9 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-006 | Modeling | Natural/surrogate keys | 02 | REVIEWED_EXISTING | VM-SRC-107 |
 | SQL-007 | Modeling | Compact columns | 02 | EXTENDED | VM-SRC-102 |
 | SQL-008 | Modeling | UUID PK type | 11 | EXTENDED | VM-SRC-101 |
-| SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | EXTENDED_PENDING_CI | VM-SRC-199 |
+| SQL-009 | Modeling | MySQL CHECK for inheritance | 28 | EXTENDED | VM-SRC-199 |
 | SQL-010 | Modeling | MariaDB sequences | 11 | REVIEWED_NOTE | VM-SRC-200 |
-| SQL-011 | Modeling | One-to-one table relationship | 10 | EXTENDED_PENDING_CI | VM-SRC-201 |
+| SQL-011 | Modeling | One-to-one table relationship | 10 | EXTENDED | VM-SRC-201 |
 | SQL-012 | JOIN | CROSS JOIN | 01 | EXTENDED | VM-SRC-193 |
 | SQL-013 | JOIN | INNER JOIN | 01 | EXTENDED | VM-SRC-194 |
 | SQL-014 | JOIN | LEFT JOIN | 01 | REVIEWED_EXISTING | VM-SRC-108 |
@@ -120,10 +120,10 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-108 | Distributed SQL | Yugabyte connection pooling | system-design/26 | INDEXED_ONLY | — |
 | SQL-109 | Distributed SQL | Spring scaling with YugabyteDB | system-design | INDEXED_ONLY | — |
 | SQL-110 | Distributed SQL | Spring Data Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
-| SQL-111 | Testing | Data access testing | 21 | INDEXED_ONLY | — |
-| SQL-112 | Testing | Testcontainers database integration | 21 | INDEXED_ONLY | — |
-| SQL-113 | Testing | Faster DB integration tests | 21 | INDEXED_ONLY | — |
-| SQL-114 | Testing | Docker tmpfs integration tests | 21 | INDEXED_ONLY | — |
+| SQL-111 | Testing | Data access testing | 21 | EXTENDED_PENDING_CI | VM-SRC-202 |
+| SQL-112 | Testing | Testcontainers database integration | 21 | EXTENDED_PENDING_CI | VM-SRC-094 |
+| SQL-113 | Testing | Faster DB integration tests | 21 | EXTENDED_PENDING_CI | VM-SRC-203 |
+| SQL-114 | Testing | Docker tmpfs integration tests | 21 | EXTENDED_PENDING_CI | VM-SRC-204 |
 | SQL-115 | Import/export | CSV import into PostgreSQL | 23/25 | EXTENDED | VM-SRC-190 |
 | SQL-116 | Import/export | PostgreSQL COPY query result to file | 23/25 | EXTENDED | VM-SRC-191 |
 
@@ -183,3 +183,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 ## Phase T reconciliation (2026-12-01)
 
 #144 merged with three green workflows (SQL-004/012/013/015/017/024/027 -> EXTENDED). Reviewed accessible article sections for SQL-009/010/011, VM-SRC-199–201; historical MariaDB sequence article reviewed conceptually and linked to existing tests, not MariaDB execution. SQL-036 VM-SRC-053: indexed excerpt inspected; direct retrieval HTTP429 again, PARTIAL_SOURCE retained. [Advanced modeling](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) adds eight PG17 JDBC tests and Oracle19c manual lab; CI pending. Counts (116 rows): REVIEWED_EXISTING=16; EXTENDED=37; PARTIAL_SOURCE=9; EXTENDED_PENDING_CI=2; REVIEWED_NOTE=19; CATALOGUED=9; INDEXED_ONLY=24. Earlier snapshot counts historical.
+
+## Phase U reconciliation (2026-12-01)
+
+#145 merged after all four green workflows, including a correction to the older temporary-slot cleanup test (SQL-009/011 -> EXTENDED). Reviewed four original testing articles, VM-SRC-202–204 and existing VM-SRC-094 (publication date confirmed); SQL-111–114 extended pending CI. Historical speed claims and relaxed durability settings are not adopted. [VM-21/25](../../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) adds six actual PG17 contracts in normal and opt-in tmpfs modes, existing Spring lifecycle material and Oracle19c manual JDBC harness. Counts (116 rows): REVIEWED_EXISTING=16; EXTENDED=39; PARTIAL_SOURCE=9; REVIEWED_NOTE=19; CATALOGUED=9; INDEXED_ONLY=20; EXTENDED_PENDING_CI=4. Earlier snapshot counts historical.

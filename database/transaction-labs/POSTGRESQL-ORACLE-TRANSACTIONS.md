@@ -175,3 +175,7 @@ Tenant context е отделен от isolation. PostgreSQL transaction-local se
 ## Bulk import failure and MERGE concurrency
 
 [VM-24 advanced bulk import](../sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) verifies PG17 actual unique lock wait with ON CONFLICT success versus MERGE 23505, COPY conversion versus constraint error, atomic target/receipt rollback. Oracle19c manual MERGE race and FORALL SAVE EXCEPTIONS (partial pending work), explicit rollback; no Oracle runtime evidence.
+
+## Actual test-boundary and cleanup contracts
+
+[VM-21/25 integration testing](../sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) adds separate-session commit/rollback, schema/temp table lifecycle and PG17 upgrade/failure tests, plus Oracle19c manual JDBC visibility/statement-error/DDL-commit harness. H2 modes, tmpfs and container/context reuse are explicitly scoped.

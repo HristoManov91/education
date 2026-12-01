@@ -65,7 +65,7 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | INDEXED_ONLY | — |
 | SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
 | SP-061 | Tuning/scaling | MySQL Releem | VM-26 | INDEXED_ONLY | — |
-| SP-062 | Testing | Data access testing | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/test-data-access-layer/) |
+| SP-062 | Testing | Data access testing | VM-21 | EXTENDED_PENDING_CI | VM-SRC-202 |
 | SP-063 | Testing | Test data cleanup | VM-21 | EXTENDED | VM-SRC-093 |
 | SP-064 | Testing | Tunnel localhost | infrastructure | INDEXED_ONLY | — |
 | SP-065 | Testing | Testcontainers integration | VM-21 / Testcontainers | REVIEWED_EXISTING | VM-SRC-094 |
@@ -112,3 +112,7 @@ SP-032 original Spring keyset article VM-SRC-172 reviewed. It uses Blaze-Persist
 ## Phase P status reconciliation (2026-11-30)
 
 #140 merged with green CI after service-boundary validation fix, SP-032 now EXTENDED. Counts (65 rows): INDEXED_ONLY=35; REVIEWED_NOTE=5; PARTIAL_SOURCE=2; EXTENDED=14; CATALOGUED=8; REVIEWED_EXISTING=1. No new Spring source review in JSON batch.
+
+## Phase U reconciliation (2026-12-01)
+
+SP-062 previously inaccessible source re-opened successfully and linked to shared VM-SRC-202, now EXTENDED_PENDING_CI. SP-065 existing Testcontainers source VM-SRC-094 rechecked and linked to new isolation/storage extension; prior tested evidence retained. Counts (65 rows): INDEXED_ONLY=35; REVIEWED_NOTE=5; PARTIAL_SOURCE=1; EXTENDED=14; CATALOGUED=8; EXTENDED_PENDING_CI=1; REVIEWED_EXISTING=1.

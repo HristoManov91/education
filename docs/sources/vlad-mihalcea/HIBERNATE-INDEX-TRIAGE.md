@@ -63,3 +63,7 @@ VM-SRC-135–139 selected public sections inspected; [VM-27](../../../persistenc
 ## Phase R — bulk and HQL conflict boundaries
 
 [VM-24 advanced bulk import](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) ties historical UPSERT and driver batch articles to current Hibernate 7.4 HQL conflict clause (concept only), native PG17 SQL tests and Oracle19c manual comparisons. Not a new Hibernate article inventory or runtime HQL upsert test.
+
+## Phase U — data access testing and lifecycle
+
+[VM-21/25](../../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) covers four reviewed testing articles from the shared SQL/Hibernate/Spring index (VM-SRC-094, VM-SRC-202–204), real PG17 isolation/storage contracts and existing Spring lifecycle evidence. Additional Hibernate-only testing articles remain to be individually assessed; no full inventory claim.

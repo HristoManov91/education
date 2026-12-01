@@ -52,7 +52,7 @@ Do not treat LSN as an event ID or SCN as a per-row unique monotonically increas
 
 ## 3. Actual logical decoding lab, not a mock change stream
 
-PG uses an isolated Testcontainers server with wal_level=logical, max_replication_slots=8 and max_wal_senders=8. The supplied PostgreSQL example output plugin test_decoding emits textual records through the SQL API; it is **not the Debezium wire protocol or envelope**. Reader uses a temporary slot, writer a separate physical connection. No permanent production settings. No tests are skipped if the plugin/fixture fails. All checks use fixed synthetic IDs, no sleeps and bounded SQL timeouts.
+PG uses an isolated Testcontainers server with wal_level=logical, max_replication_slots=8 and max_wal_senders=8. The supplied PostgreSQL example output plugin test_decoding emits textual records through the SQL API; it is **not the Debezium wire protocol or envelope**. Reader uses a temporary slot, writer a separate physical connection. No permanent production settings. No tests are skipped if the plugin/fixture fails. Checks use fixed synthetic IDs and bounded SQL timeouts. Temporary-slot cleanup is observed with bounded polling after disconnect (not a fixed-delay assertion); the backend may still be terminating.
 
 ~~~sql
 -- Disposable PostgreSQL instance; same reader connection for the temporary slot.
@@ -147,3 +147,7 @@ Original articles inspected 2026-11-30:
 - [PG audit triggers](https://vladmihalcea.com/postgresql-audit-logging-triggers/) still HTTP429 on repeat opening; partial source VM-SRC-060, not marked reviewed.
 
 Primary technical docs: [PG17 test_decoding](https://www.postgresql.org/docs/17/test-decoding.html), [logical decoding example](https://www.postgresql.org/docs/17/logicaldecoding-example.html), [concepts](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html), [SQL admin functions](https://www.postgresql.org/docs/17/functions-admin.html), [replication slots](https://www.postgresql.org/docs/17/view-pg-replication-slots.html), [Oracle19c LogMiner](https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-logminer-utility.html), [DBMS_LOGMNR](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_LOGMNR.html), [Debezium PostgreSQL](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), [Debezium Oracle](https://debezium.io/documentation/reference/stable/connectors/oracle.html), [Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html). Connector docs change; select and pin a supported release for actual rollout.
+
+## Test reliability: observe backend cleanup
+
+PR #145 corrected a flaky assertion that expected temporary slot cleanup immediately after JDBC close. [VM-21 integration testing](VM-21-DATABASE-INTEGRATION-TESTING.md) explains why the new test verifies existence first and polls actual absence within a bounded deadline. No slot deletion, skipped test or false success.

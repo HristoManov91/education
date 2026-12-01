@@ -51,6 +51,7 @@ jobs:
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresBulkImportIT.xml'), 8),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresRelationalCardinalityIT.xml'), 8),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresDataIntegrityIT.xml'), 8),
+              (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresIntegrationIsolationIT.xml'), 6),
           ]
           for report, minimum in expected:
               if not report.is_file():
@@ -63,4 +64,19 @@ jobs:
               print(f'{report.name}: tests={tests} skipped={skipped} failures={failures} errors={errors}')
               if tests < minimum or skipped or failures or errors:
                   raise SystemExit(f'Tests not fully executed: {report}')
+          PY
+
+      - name: Verify the same isolation contracts on disposable tmpfs
+        run: mvn --batch-mode --no-transfer-progress -pl database/sql-labs -Ppostgres-integration -Dit.test=PostgresIntegrationIsolationIT -Deducation.pg.tmpfs=true verify
+      - name: Guard tmpfs run (no missing or skipped suite)
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresIntegrationIsolationIT.xml')
+          suite = ET.parse(path).getroot()
+          assert int(suite.get('tests','0')) == 6
+          assert all(int(suite.get(k,'0')) == 0 for k in ('skipped','failures','errors'))
+          assert any(p.get('name') == 'education.pg.tmpfs' and p.get('value') == 'true' for p in suite.findall('./properties/property'))
+          print('Six PG17 tmpfs contracts executed with explicit opt-in')
           PY

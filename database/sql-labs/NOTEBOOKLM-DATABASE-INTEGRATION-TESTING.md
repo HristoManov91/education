@@ -1,0 +1,5 @@
+# NotebookLM — Database Integration Testing
+
+Use [chapter](docs/VM-21-DATABASE-INTEGRATION-TESTING.md), [exercises](EXERCISES-DATABASE-INTEGRATION-TESTING.md), [Spring Testcontainers](../../spring/testing/testcontainers/README.md), [VM-21 boundaries](../../persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md), [Flyway](docs/VM-25-FLYWAY-MIGRATIONS.md) and linked sources.
+
+Prompt (Bulgarian audio lesson): Start with an H2 test that passes but a real Oracle19c query fails. Explain evidence layers, Testcontainers 2.x and Spring lifecycle/context cache, owned schema/transaction cleanup, independent commit and temp tables, Flyway existing-data upgrade and failure, PostgreSQL vs Oracle DDL/transaction differences, actual CDC slot cleanup regression. Explain safe speed optimization, measured startup vs query costs, opt-in tmpfs and why durability flags on memory storage do not prove crash recovery. Oracle Free/XE version boundary and approved 19c harness. Include problem, when/not, trade-offs, alternatives, practical quiz, six real PG test contracts in two modes and Oracle manual-only; no invented speedup.

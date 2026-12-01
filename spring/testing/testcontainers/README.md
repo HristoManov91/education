@@ -771,3 +771,7 @@ JUnit управлява test lifecycle
 ## Практическо надграждане — Spring Persistence
 
 [Actual commit/rollback and vendor-specific evidence](../../../persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md) — актуален Spring Data/JDBC contract, H2/PG test contracts and Oracle19c comparison where applicable.
+
+## Practical database integration testing and CI optimization
+
+[VM-21/25](../../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) builds on this lesson: per-class/static vs Spring context-owned/singleton lifecycle, test data ownership, real transaction/migration assertions, H2 compatibility-mode boundary, and safe opt-in tmpfs with six PG17 contracts executed in both modes. Actual Oracle19c requires approved infrastructure and driver; Oracle Free/XE newer versions do not prove 19c. Manual harness only. Existing Spring tests remain unchanged.

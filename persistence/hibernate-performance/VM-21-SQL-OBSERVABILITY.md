@@ -139,3 +139,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## SQL preparation vs execution and cursor pressure
 
 [VM-18](../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) — SQL log/StatementInspector boundaries, scoped source attribution, PG protocol-created names, Oracle parse/cursor diagnostics and driver caches. No assumption that preparation logs count batch execution or wire round trips.
+
+## Database integration test evidence and CI
+
+[VM-21/25 integration testing](../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) distinguishes mock/H2/real DB/system evidence, schema and context lifecycle, migration failures, actual settings and tmpfs. The real PG contracts and Oracle19c manual JDBC harness extend the existing test-boundary lesson; no production benchmark.

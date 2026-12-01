@@ -79,3 +79,7 @@ PostgreSQL обичайно поддържа transactional DDL, но някои 
 ## Introducing constraints over existing invalid data
 
 [Advanced integrity](VM-02-ADVANCED-MODELING-INTEGRITY.md) demonstrates PG17 CHECK NOT VALID, new-write enforcement, failed validation, approved repair and final convalidated flag. Oracle19c ENABLE NOVALIDATE / ENABLE VALIDATE manual counterpart with DDL implicit commits and USER_CONSTRAINTS. No blanket zero-lock claim.
+
+## Integration-test upgrade path, not just an empty schema
+
+[VM-21/25](VM-21-DATABASE-INTEGRATION-TESTING.md) adds real PG17 V1 existing-data → V2 required status → failing V3 transactional DDL and data/history assertions. Oracle19c DDL implicit commit requires a separately verified repair/upgrade path on actual Oracle; manual JDBC boundary harness, not Oracle Flyway execution.
