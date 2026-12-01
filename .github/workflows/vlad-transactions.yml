@@ -32,6 +32,7 @@ jobs:
               ('database/transaction-labs/target/surefire-reports/TEST-bg.hristomanov.education.tx.ConnectionLeaseTest.xml', 2),
               ('database/transaction-labs/target/failsafe-reports/TEST-bg.hristomanov.education.tx.PostgresTransactionLabIT.xml', 9),
               ('database/transaction-labs/target/failsafe-reports/TEST-bg.hristomanov.education.tx.PostgresTransactionAnomaliesIT.xml', 7),
+              ('database/transaction-labs/target/failsafe-reports/TEST-bg.hristomanov.education.tx.PostgresXaResourceIT.xml', 2),
               ('database/transaction-labs/target/surefire-reports/TEST-bg.hristomanov.education.tx.PoolAdmissionGateTest.xml', 3),
               ('database/transaction-labs/target/failsafe-reports/TEST-bg.hristomanov.education.tx.PostgresFetchingLabIT.xml', 3),
               ('database/transaction-labs/target/failsafe-reports/TEST-bg.hristomanov.education.tx.PostgresStatementCachingIT.xml', 7),
