@@ -115,7 +115,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 | @Formula, @Generated, @Subselect, @Immutable | [VM-22](docs/VM-22-CALCULATED-AND-READ-MODELS.md) |
 | @SoftDelete, uniqueness and lifecycle | [VM-27](docs/VM-27-SOFT-DELETE.md) |
 
-[Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [8 shared contracts](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
+[Production-like mapping fixtures](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) are explicitly registered in an isolated SessionFactory, outside the existing Spring entity scan. [11 shared contracts (3 new methods await CI)](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) run in H2 and real PostgreSQL IT, plus [Natural ID cache](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) on H2; dedicated CI checks reports. No new dependencies. [Exercises](EXERCISES-ORM-MAPPINGS.md) · [NotebookLM](NOTEBOOKLM-ORM-MAPPINGS.md) · [Oracle SQL manual examples](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Every lesson contains Oracle19c/PG17 comparison and limitations.
 
 ## Advanced Hibernate performance — #116 Phase D
 
@@ -204,4 +204,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AG1b3 — selective specialized JSON/ENUM/ARRAY review (same VM-22/17)
 
-[Existing chapter](docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) · [Existing PG contract](src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) · [Oracle19c manual](VM-22-ORACLE-DOMAIN-BINDING-EXERCISES.md). Three additional methods (10 total) await CI: explicit logical JSON kind/unknown rejection, scalar named enum + typed JDBC enum array, multidimensional SQL shape. Historical encryption, mapper and scalar extraction notes only. No new dependency or lesson.
+[Existing chapter](docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) · [Existing PG contract](src/test/java/bg/hristomanov/education/typecontracts/PostgresDomainTypeContractIT.java) · [Oracle19c manual](VM-22-ORACLE-DOMAIN-BINDING-EXERCISES.md). Three additional methods (10 total) passed in #161: explicit logical JSON kind/unknown rejection, scalar named enum + typed JDBC enum array, multidimensional SQL shape. Historical encryption, mapper and scalar extraction notes only. No new dependency or lesson.
+
+## AG2a — candidate keys and derived associations (existing VM-10)
+
+[Existing chapter](docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) · [MappingExamples](src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) · [MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Three new shared H2/PG methods, six intended executions, CI pending. No new lesson/suite/dependency; existing equality, shared PK and lifecycle sources reused.
