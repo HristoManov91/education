@@ -99,3 +99,6 @@ Oracle 19c manual: само disposable schema и DBA-approved monitoring account
 ## Distributed SQL — architecture and transaction boundaries
 
 [SD-09/11/12 · Distributed SQL](../../../system-design/08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.
+
+## Transaction identity is not a request ID
+[VM-21](VM-13-NESTED-SQL-AND-IDENTITY.md) demonstrates non-allocating xid8 lookup, explicit allocation, top-level savepoint identity, concurrent transactions and rollback. Oracle19c PL/SQL DBMS_TRANSACTION.LOCAL_TRANSACTION_ID(FALSE) alternative. SQL Server diagnostics are reviewed notes.
