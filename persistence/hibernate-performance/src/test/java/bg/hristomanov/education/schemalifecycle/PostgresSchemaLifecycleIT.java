@@ -170,6 +170,44 @@ class PostgresSchemaLifecycleIT {
         }
     }
 
+    @Test void concurrentUniqueIndexFailureCanLeaveAnInvalidPhysicalIndex() throws SQLException {
+        var f = flyway("3");
+        f.migrate();
+        execute("insert into edu_ac_document(id,title) values (1,'duplicate'),(2,'duplicate')");
+        // CREATE INDEX CONCURRENTLY is not legal inside a transaction block.
+        try(var c = open(); var stmt = c.createStatement()) {
+            c.setAutoCommit(false);
+            var rejected = assertThrows(SQLException.class,
+                    () -> stmt.execute("create index concurrently edu_ac_bad_tx on edu_ac_document(title)"));
+            assertThat(rejected.getSQLState()).isEqualTo("25001");
+            c.rollback();
+        }
+
+        // Direct JDBC/autocommit experiment, NOT Flyway nontransactional execution.
+        var duplicate = assertThrows(SQLException.class,
+                () -> execute("create unique index concurrently edu_ac_failed_uq on edu_ac_document(title)"));
+        assertThat(duplicate.getSQLState()).isEqualTo("23505");
+        assertThat(scalar("""
+                select count(*) from pg_index i
+                join pg_class idx on idx.oid=i.indexrelid
+                join pg_namespace n on n.oid=idx.relnamespace
+                where n.nspname=current_schema() and idx.relname='edu_ac_failed_uq' and not i.indisvalid
+                """)).isEqualTo(1);
+        assertThat(f.validateWithResult().validationSuccessful).isTrue();
+
+        // Inspect first; cleanup only the exact disposable index from this test.
+        execute("drop index edu_ac_failed_uq");
+        execute("update edu_ac_document set title='distinct' where id=2");
+        execute("create unique index concurrently edu_ac_failed_uq on edu_ac_document(title)");
+        assertThat(scalar("""
+                select count(*) from pg_index i
+                join pg_class idx on idx.oid=i.indexrelid
+                join pg_namespace n on n.oid=idx.relnamespace
+                where n.nspname=current_schema() and idx.relname='edu_ac_failed_uq'
+                  and i.indisvalid and i.indisready and i.indisunique
+                """)).isEqualTo(1);
+    }
+
     private void missingColumn(Class<?> model,String column) {
         assertThatThrownBy(() -> { try(var ignored = factory(model,"validate")) {} })
                 .isInstanceOf(SchemaManagementException.class)
