@@ -99,3 +99,5 @@ service DogService {
 - [ ] Сравнихме ли разхода за инфраструктура и лицензи?
 - [ ] Защо динамична DI регистрация вместо обикновено `@Bean`?
 
+## Static bean wiring before programmatic registration
+[Configuration & DI](06-CONFIGURATION-AND-DI.md) demonstrates ordered list/map injection, primary/qualifier resolution, alias identity/collision and full/lite factory semantics with real context tests. Choose these simpler contracts for static definitions before BeanRegistrar. This is not a new BeanRegistrar runtime experiment.

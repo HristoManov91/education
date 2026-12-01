@@ -63,3 +63,6 @@ Baseline Java/Spring/Jakarta/Hibernate versions
 - [Hibernate ORM migration guides](https://docs.hibernate.org/orm/7.4/migration-guide/migration-guide.html)
 - [Spring Boot dependency management](https://docs.spring.io/spring-boot/reference/using/build-systems.html)
 - [Jakarta Persistence 3.2 specification](https://jakarta.ee/specifications/persistence/3.2/)
+
+## Spring Framework migration and configuration regression
+[Spring Configuration & DI](../../../spring/boot4/06-CONFIGURATION-AND-DI.md) maps historical Boot3/Hibernate6 advice to current Boot4/Framework7, typed config and bean identity contracts, driver-specific properties and existing database regression gates.

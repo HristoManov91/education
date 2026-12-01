@@ -72,3 +72,6 @@
 - Oracle 19c: [SQL manual exercises](sql-labs/sql/oracle/), [transaction manual guide](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#manual), [advanced examples](sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md). No Oracle runtime execution is claimed unless separate evidence is recorded.
 
 [Учебна карта DB-01–16](../docs/learning/ROADMAP.md) · [Vlad source catalog](../docs/sources/vlad-mihalcea/README.md) · [общ учебен стандарт](../docs/LEARNING-MODULE-TEMPLATE.md). Този индекс е navigation layer; детайлът остава в canonical topic chapters.
+
+## Spring configuration as a database-resource boundary
+[Spring Configuration & DI](../spring/boot4/06-CONFIGURATION-AND-DI.md) — profiles and typed pool/driver settings, managed DataSource wiring, aliases, JDBC/ORM and PG17/Oracle19c distinctions. New tests are Spring-only; prior actual PG evidence and manual Oracle boundaries unchanged.
