@@ -583,9 +583,9 @@ abstract class MappingAuditContract {
                 return ids;
             });
             assertThat(rest).containsExactly(2L, 3L, 4L, 5L, 16L);
-            assertThat(tx(second, s -> s.createSelectionQuery(
-                    "select e.id from AuditPooledEntry e order by e.id", Long.class).getResultList()))
-                    .containsExactly(1L, 2L, 3L, 4L, 5L, 6L, 11L, 16L);
+            List<Long> persisted = tx(second, s -> s.createSelectionQuery(
+                    "select e.id from AuditPooledEntry e order by e.id", Long.class).getResultList());
+            assertThat(persisted).containsExactly(1L, 2L, 3L, 4L, 5L, 6L, 11L, 16L);
         }
     }
 
@@ -624,7 +624,8 @@ abstract class MappingAuditContract {
             assertThat(loaded.getId()).isEqualTo(id);
             return null;
         });
-        assertThat(tx(s -> s.find(ExternalReference.class, id).getTitle())).isEqualTo("updated");
+        String updatedTitle = tx(s -> s.find(ExternalReference.class, id).getTitle());
+        assertThat(updatedTitle).isEqualTo("updated");
     }
 
     @Test
