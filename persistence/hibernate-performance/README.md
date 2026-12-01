@@ -173,3 +173,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Phase Z — Spring Data JPA Repository Design (VM-16)
 
 [Chapter](docs/VM-16-REPOSITORY-DESIGN.md) · [shared contract](src/test/java/bg/hristomanov/education/hperf/RepositoryDesignContract.java) · [exercises](EXERCISES-REPOSITORY-DESIGN.md) · [NotebookLM](NOTEBOOKLM-REPOSITORY-DESIGN.md) · [Oracle19c manual](VM-16-ORACLE-REPOSITORY-EXERCISES.md). Actual container-created repository base + fragments, scoped derived predicates and service-owned commit/rollback. Seven shared methods, 14 intended H2+PG17 executions; CI pending. No new dependency or Oracle/Jakarta Data/Hypersistence runtime claim.
+
+## Phase AA — Association lifecycle and delete strategies (VM-10/14/27)
+
+[Chapter](docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) · [shared contract](src/test/java/bg/hristomanov/education/associationlifecycle/AssociationLifecycleContract.java) · [exercises](EXERCISES-ASSOCIATION-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-ASSOCIATION-LIFECYCLE.md) · [Oracle19c manual](VM-10-ORACLE-DELETE-EXERCISES.md). Reference-only insertion vs loaded inverse collection, deepest-first bulk cleanup, isolated Hibernate DELETE events and stale version rejection, DB cascade and stateless insertMultiple commit/rollback. Eight shared methods, 16 intended H2+PG17 executions; CI pending. No new dependency, global listener, Oracle/MySQL runtime or benchmark claim.

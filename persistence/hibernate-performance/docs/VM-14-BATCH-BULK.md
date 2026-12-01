@@ -101,3 +101,7 @@ PerfOrder fresh = em.find(PerfOrder.class, id); // total = 990
 ## Advanced bulk imports beyond ORM
 
 [VM-14/23/24/25](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) compares actual PG COPY/ON CONFLICT/MERGE and Oracle standard JDBC batch/FORALL/SQL*Loader, explicit error policy, staging, versioned upsert and receipt. No new dependency or Oracle runtime claim. Native writes bypass ORM lifecycle/managed state; keep version and audit/invalidation policy.
+
+## Modern stateless operations and the historical MySQL IDENTITY workaround
+
+[Association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) reviews the original MySQL batching approach, replaces internal generator/session techniques with current Hibernate 7.4 public API examples and tests stateless insertMultiple transaction semantics with assigned IDs. This is not new MySQL runtime or batch-count evidence; existing stateful batch instrumentation remains distinct. Includes ordered bulk delete and stale persistence-context example.
