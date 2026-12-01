@@ -1,0 +1,5 @@
+# NotebookLM — advanced data integrity
+
+Use [chapter](docs/VM-02-ADVANCED-MODELING-INTEGRITY.md), [exercises](EXERCISES-MODELING-INTEGRITY.md), [VM-02](docs/VM-02-RELATIONAL-CONSTRAINTS.md), [VM-10](../../persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md), [VM-28](../../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) and original/official source links.
+
+Prompt (Bulgarian audio lesson): Start with protocol optional details, tenant-scoped users and subtype attributes. Explain cardinality and stable/natural identity, shared PK vs UNIQUE FK and absent parent-side child, MATCH SIMPLE/FULL and Oracle all-or-none CHECK, CASCADE/SET NULL vs independent entity, JPA cascade distinction. Explain CHECK UNKNOWN, discriminator and JOINED total participation, sequences vs identity allocation, deferrable uniqueness and commit failure, NOT VALID/ENABLE NOVALIDATE migration, FK index leading keys and actual metadata. Include when/not, trade-offs, alternatives, quiz on exact fixtures and code review. PG17 actual tests, Oracle19c manual only; existing Hibernate tests separately scoped. No new runtime or performance claims.
