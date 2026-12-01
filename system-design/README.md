@@ -88,3 +88,6 @@
 Използвай [16 диагностични сценария](ASSESSMENT-CASES.md), [практическо end-to-end упражнение](07-REPORTING-PLATFORM-CASE.md) и [ADR template](06-C4-ADR-REVIEWS.md). Един въпрос наведнъж, без отговор предварително. След реален отговор техническа оценка + професионален изказ, D+1/D+7/D+30 — [assessment protocol](../docs/learning/ASSESSMENT-PROTOCOL.md). Не създавай фалшиви оценки в PROGRESS.
 
 **Източници:** [първични/официални стандарти и evidence map](SOURCES-AND-EVIDENCE.md) — Google SRE, AWS Well-Architected, Microsoft Azure Architecture Center, Simon Brown C4, Martin Fowler, Cockburn, Government Digital Service ADR. Новите сметки са **примерни**, не реално измерен production traffic.
+
+## P1 extension — Distributed SQL & distributed databases (SD-09/11/12)
+[Main chapter](08-DISTRIBUTED-SQL.md) · [Manual YugabyteDB/Oracle workshop](DISTRIBUTED-SQL-LAB.md) · [Exercises](EXERCISES-DISTRIBUTED-SQL.md) · [NotebookLM](NOTEBOOKLM-DISTRIBUTED-SQL.md). 8 deterministic Java quorum tests and 3 real local PG17 prepared-transaction tests; CI pending. No new SD/VM ID, dependency or automatic Yugabyte/Oracle runtime claim.

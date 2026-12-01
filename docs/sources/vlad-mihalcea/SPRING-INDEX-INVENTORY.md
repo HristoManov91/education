@@ -56,11 +56,11 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-050 | Best practices | Web time zones | VM-22 | EXTENDED | VM-SRC-099 |
 | SP-051 | Tuning/scaling | Custom Actuator endpoint | VM-21 | INDEXED_ONLY | — |
 | SP-052 | Tuning/scaling | Connection pool sizing | VM-26 | CATALOGUED | VM-SRC-001 |
-| SP-053 | Tuning/scaling | Yugabyte scaling | system-design | INDEXED_ONLY | — |
+| SP-053 | Tuning/scaling | Yugabyte scaling | system-design | REVIEWED_NOTE | VM-SRC-219 |
 | SP-054 | Tuning/scaling | Spring Boot performance tuning | VM-21/26 | REVIEWED_NOTE | VM-SRC-210 |
 | SP-055 | Tuning/scaling | Provider disables autocommit | VM-05 | EXTENDED | VM-SRC-088 |
 | SP-056 | Tuning/scaling | Spring Boot monitoring | VM-21 | REVIEWED_NOTE | VM-SRC-211 |
-| SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | INDEXED_ONLY | — |
+| SP-057 | Tuning/scaling | Yugabyte fault tolerance | system-design | REVIEWED_NOTE | VM-SRC-220 |
 | SP-058 | Tuning/scaling | Read-only Hibernate optimization | VM-15 | CATALOGUED | VM-SRC-081 |
 | SP-059 | Tuning/scaling | Petclinic Hypersistence Optimizer | VM-21 / webinar | REVIEWED_NOTE | VM-SRC-212 |
 | SP-060 | Tuning/scaling | PostgreSQL tuning | VM-26 | CATALOGUED | VM-SRC-062 |
@@ -119,3 +119,6 @@ SP-062 previously inaccessible source re-opened successfully and linked to share
 
 ## Phase V reconciliation (2026-12-01)
 #146 merged after all four green workflows (SP-062 now EXTENDED). Three original Spring monitoring/tuning articles reviewed, VM-SRC-210–212; SP-061 shares SQL-095/VM-SRC-207. SP-051 article opened from index but repeated direct content retrieval HTTP429; remains INDEXED_ONLY, not claimed read. Counts: {"INDEXED_ONLY":31,"REVIEWED_NOTE":9,"PARTIAL_SOURCE":1,"EXTENDED":15,"CATALOGUED":8,"REVIEWED_EXISTING":1}.
+
+## Phase W reconciliation (2026-12-01)
+SP-053/057 share SQL-109/110 canonical original URLs VM-SRC-219/220, not duplicate records. Both reviewed notes (historical Spring YB scaling/read retry examples); current smart-driver/Connection Manager docs cross-check. Counts (65 rows): {"INDEXED_ONLY":29,"REVIEWED_NOTE":11,"PARTIAL_SOURCE":1,"EXTENDED":15,"CATALOGUED":8,"REVIEWED_EXISTING":1}.

@@ -29,3 +29,14 @@ jobs:
 
       - name: Test System Design capacity lab
         run: mvn -B --no-transfer-progress -f system-design/capacity-lab/pom.xml test
+
+      - name: Guard eight deterministic quorum tests
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = 'system-design/capacity-lab/target/surefire-reports/TEST-bg.hristomanov.education.systemdesign.QuorumPlacementTest.xml'
+          suite = ET.parse(path).getroot()
+          assert int(suite.get('tests', '0')) == 8
+          assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors'))
+          print('Eight quorum placement model contracts executed')
+          PY

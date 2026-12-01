@@ -185,3 +185,6 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 
 ## Phase V — Database monitoring and incident diagnosis (VM-21/26)
 [Runbook](docs/VM-21-DATABASE-MONITORING.md) · [PG SQL](sql/postgresql/vm116-monitoring.sql) · [Oracle19c manual SQL](sql/oracle/vm116-monitoring.sql) · [4 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java) · [Exercises](EXERCISES-DATABASE-MONITORING.md) · [NotebookLM](NOTEBOOKLM-DATABASE-MONITORING.md). No new VM ID, dependency, Oracle runtime or benchmark. CI pending.
+
+## Phase W — Distributed SQL / 2PC
+[System Design distributed SQL](../../system-design/08-DISTRIBUTED-SQL.md) · [3 PG17 prepared participant tests](src/test/java/bg/hristomanov/education/sql/PostgresPreparedTransactionsIT.java) · [manual YugabyteDB and Oracle19c lab](../../system-design/DISTRIBUTED-SQL-LAB.md). Dedicated disposable PG container; no cross-server coordinator, consensus, YB or Oracle runtime proof. CI pending.

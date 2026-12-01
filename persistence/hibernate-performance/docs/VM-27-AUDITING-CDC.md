@@ -76,3 +76,7 @@ Envers и Outbox са ORM/architecture concepts. PG logical decoding/WAL/LSN vs 
 ## Practical CDC extension — log extraction and replay
 
 [VM-27 CDC log decoding and recovery](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) extends the previous architecture-only CDC section with actual PG17 non-streaming test_decoding contracts, committed versus rolled-back changes, source transaction grouping, replica identity, replay and late commits; separate local SQL inbox/full-state projection and multi-row audit tests. [PG/Oracle operations runbook](../../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) covers pgoutput versus LogMiner, retention/snapshot, connector configuration and recovery. Oracle manual-only; the test does not execute Debezium/Kafka or Oracle.
+
+## Distributed SQL — architecture and transaction boundaries
+
+[SD-09/11/12 · Distributed SQL](../../../system-design/08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.

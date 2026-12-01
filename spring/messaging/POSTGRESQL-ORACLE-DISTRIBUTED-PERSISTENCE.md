@@ -66,3 +66,7 @@ Existing [Outbox/Inbox](outbox-inbox/README.md), [Event-driven consistency](inte
 ## Restartable state synchronization via bounded imports
 
 [VM-24 advanced bulk import](../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds PG17 actual ON CONFLICT vs MERGE race, deterministic source revision dedupe and same-transaction job receipt. Full-state import differs from deltas/CDC; Oracle19c MERGE and FORALL manual-only. No whole-job/external exactly-once claim.
+
+## Distributed SQL — architecture and transaction boundaries
+
+[SD-09/11/12 · Distributed SQL](../../system-design/08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.

@@ -121,3 +121,7 @@ mvn -pl database/transaction-labs -Ppostgres-integration verify
 ## Database monitoring — live waits and interval diagnostics (VM-21/26)
 
 [Practical PostgreSQL 17 / Oracle 19c runbook](../sql-labs/docs/VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.
+
+## Distributed SQL — architecture and transaction boundaries
+
+[SD-09/11/12 · Distributed SQL](../../system-design/08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.

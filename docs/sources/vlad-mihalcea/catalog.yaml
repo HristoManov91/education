@@ -1416,6 +1416,63 @@ references:
     evidence: accessible-article-sections-reviewed-historical-automated-orm-regression-concept
     modules: [VM-21]
 
+  - id: VM-SRC-213
+    title: "YugabyteDB Architecture"
+    url: https://vladmihalcea.com/yugabytedb-architecture/
+    published: '2023-02-23'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-historical-architecture-cross-checked-with-current-docs-sponsored-context
+    modules: [VM-06, VM-26]
+  - id: VM-SRC-214
+    title: "A beginner's guide to YugabyteDB"
+    url: https://vladmihalcea.com/yugabytedb/
+    published: '2022-09-08'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-historical-install-and-jdbc-compatibility-no-yb-runtime
+    modules: [VM-21, VM-26]
+  - id: VM-SRC-215
+    title: "Strong Consistency with YugabyteDB"
+    url: https://vladmihalcea.com/strong-consistency-yugabytedb/
+    published: '2022-09-22'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-isolation-version-caveat-existing-pg-invariant-tests
+    modules: [VM-06]
+  - id: VM-SRC-216
+    title: "YugabyteDB column-level locking"
+    url: https://vladmihalcea.com/yugabytedb-column-level-locking/
+    published: '2022-10-12'
+    reviewed_at: '2026-12-01'
+    evidence: partial-source-indexed-text-inspected-direct-http429-official-docdb-lock-docs-used
+    modules: [VM-07]
+  - id: VM-SRC-217
+    title: "Building a Distributed Audit Log with YugabyteDB"
+    url: https://vladmihalcea.com/audit-log-yugabytedb/
+    published: '2022-10-25'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-audit-hash-identity-hotspot-concept-only
+    modules: [VM-27]
+  - id: VM-SRC-218
+    title: "YugabyteDB Connection Pooling"
+    url: https://vladmihalcea.com/yugabytedb-connection-pooling/
+    published: '2023-01-11'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-connection-acquisition-no-historical-benchmark
+    modules: [VM-26]
+  - id: VM-SRC-219
+    title: "Scaling a Spring application with a YugabyteDB cluster"
+    url: https://vladmihalcea.com/scaling-spring-yugabytedb-cluster/
+    published: '2023-01-24'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-smart-driver-and-pool-budget-concept-only
+    modules: [VM-26]
+  - id: VM-SRC-220
+    title: "Fault Tolerance with Spring Data and YugabyteDB"
+    url: https://vladmihalcea.com/fault-tolerance-spring-yugabytedb/
+    published: '2023-02-08'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-read-retry-vs-unknown-write-outcome-no-yb-runtime
+    modules: [VM-06, VM-26]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1480,17 +1537,21 @@ implementations:
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152]
+    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152, VM-SRC-213, VM-SRC-215, VM-SRC-220]
     audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
     audit_phase_b_status: implemented
     audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
     audit_phase_l_status: implemented
     audit_phase_l_oracle_validation: manual-only
+    audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
+    audit_phase_w_status: implementation-in-review
+    audit_phase_w_oracle_validation: manual-only
+    audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154, VM-SRC-216]
     audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
     audit_phase_g_status: implemented
     oracle_validation: manual-only
@@ -1504,6 +1565,10 @@ implementations:
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
+    audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
+    audit_phase_w_status: implementation-in-review
+    audit_phase_w_oracle_validation: manual-only
+    audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
@@ -1625,7 +1690,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1640,13 +1705,17 @@ implementations:
     audit_phase_u_status: implemented
     audit_phase_u_oracle_validation: manual-only
     audit_phase_v_chapter: database/sql-labs/docs/VM-21-DATABASE-MONITORING.md
-    audit_phase_v_status: implementation-in-review
+    audit_phase_v_status: implemented
     audit_phase_v_oracle_validation: manual-only
+    audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
+    audit_phase_w_status: implementation-in-review
+    audit_phase_w_oracle_validation: manual-only
+    audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165, VM-SRC-207, VM-SRC-210]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165, VM-SRC-207, VM-SRC-210, VM-SRC-213, VM-SRC-214, VM-SRC-218, VM-SRC-219, VM-SRC-220]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1655,8 +1724,12 @@ implementations:
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
     audit_phase_v_chapter: database/sql-labs/docs/VM-21-DATABASE-MONITORING.md
-    audit_phase_v_status: implementation-in-review
+    audit_phase_v_status: implemented
     audit_phase_v_oracle_validation: manual-only
+    audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
+    audit_phase_w_status: implementation-in-review
+    audit_phase_w_oracle_validation: manual-only
+    audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-20
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
@@ -1734,7 +1807,7 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-and-trigger-tests-plus-PG-logical-decoding-and-local-sink-tests
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
     audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
@@ -1749,6 +1822,10 @@ implementations:
     audit_phase_q_status: implemented
     audit_phase_q_oracle_validation: manual-only
     audit_phase_q_connector_validation: manual-concept-only
+    audit_phase_w_chapter: system-design/08-DISTRIBUTED-SQL.md
+    audit_phase_w_status: implementation-in-review
+    audit_phase_w_oracle_validation: manual-only
+    audit_phase_w_yugabyte_validation: manual-only
 
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
