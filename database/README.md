@@ -59,7 +59,6 @@
 | WAL logical decoding, redo/LogMiner, LSN/SCN, slots and replay, audit actors, versioned CDC projection | [VM-27 CDC](sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) · [Operations runbook](sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) | [PG17 actual decoder and sink tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresCdcIT.java), [Oracle19c manual lab](sql-labs/sql/oracle/vm116-cdc-audit.sql) |
 | Audit/CDC, replication, Outbox/Inbox, idempotency, Event Sourcing | [VM-27](../persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md), [Outbox](../spring/messaging/outbox-inbox/README.md), [Idempotency](../spring/reliability/idempotency/README.md), [Event Sourcing](../spring/architecture/event-sourcing/README.md) | [Distributed persistence](../spring/messaging/POSTGRESQL-ORACLE-DISTRIBUTED-PERSISTENCE.md) |
 | DB slow query, wait events, actual plans, Hikari, replication | [VM-21](../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) | [Advanced diagnostics](sql-labs/docs/VM-20-ADVANCED-POSTGRESQL-ORACLE.md#diagnostics) |
-
 | Database monitoring, wait events, blocker graph, SQL counter deltas, CPU/memory/I/O, Hikari, ASH/AWR licensing | [VM-21/26](sql-labs/docs/VM-21-DATABASE-MONITORING.md) | [PG17 tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java), [Oracle19c manual](sql-labs/sql/oracle/vm116-monitoring.sql) |
 
 ## Практически лаборатории
