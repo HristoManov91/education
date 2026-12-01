@@ -401,8 +401,8 @@ references:
     title: Hibernate DynamicUpdate
     url: https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/
     published: '2016-10-11'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-rechecked-existing-dynamic-update-and-version-evidence
     modules: [VM-14]
   - id: VM-SRC-069
     title: DynamicUpdate for JSON properties
@@ -422,15 +422,15 @@ references:
     title: Hibernate SoftDelete annotation
     url: https://vladmihalcea.com/hibernate-softdelete-annotation/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-rechecked-native-SoftDelete-since-6.4-existing-unversioned-contract
     modules: [VM-27]
   - id: VM-SRC-072
     title: Soft delete and JPA version property
     url: https://vladmihalcea.com/soft-delete-jpa-version/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    published: '2023-07-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-rechecked-2023-versioned-SQLDelete-modern-verify-RowCount-custom-DML-stale-race-contract
     modules: [VM-27]
   - id: VM-SRC-073
     title: Calculated properties with Formula
@@ -877,15 +877,15 @@ references:
     title: JPA entity listeners and reusable embeddable audit fields
     url: https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-current-api-adaptation
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-rechecked-existing-entity-listener-actor-and-rollback-evidence
     modules: [VM-27]
   - id: VM-SRC-136
     title: PrePersist and PreUpdate on embeddables
     url: https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/
     published: '2018-05-02'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-current-api-adaptation
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-rechecked-historical-Hibernate-5.2.17-embeddable-callback-note-existing-entity-listener-tests
     modules: [VM-27]
   - id: VM-SRC-137
     title: Spring Data Hibernate entity listeners
@@ -2019,7 +2019,7 @@ references:
     url: https://vladmihalcea.com/immutable-entity-jpa-hibernate/
     published: null
     reviewed_at: '2026-12-01'
-    evidence: direct-http-429-existing-immutable-lab-not-a-new-article-read
+    evidence: direct-sections-rechecked-after-prior-429-immutable-dirty-update-and-bulk-policy-note-no-duplicate-runtime
     modules: [VM-22]
   - id: VM-SRC-296
     title: "Latest child with JoinFormula"
@@ -2028,6 +2028,69 @@ references:
     reviewed_at: '2026-12-01'
     evidence: selected-sections-deterministic-latest-event-parent-scope-null-and-clear-reload-contract
     modules: [VM-10]
+  - id: VM-SRC-297
+    title: "Hibernate Physical Naming Strategy"
+    url: https://vladmihalcea.com/hibernate-physical-naming-strategy/
+    published: '2021-06-28'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-historical-custom-strategy-current-Hibernate-7-SnakeCaseImpl-physical-schema-contract
+    modules: [VM-25, VM-30]
+  - id: VM-SRC-298
+    title: "Map camelCase properties to snake_case column names"
+    url: https://vladmihalcea.com/map-camel-case-properties-snake-case-column-names-hibernate/
+    published: '2018-11-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-same-naming-contract-shared-test-no-duplicate-custom-implementation
+    modules: [VM-25, VM-30]
+  - id: VM-SRC-299
+    title: "Fluent API entity building"
+    url: https://vladmihalcea.com/fluent-api-entity-building-with-jpa-and-hibernate/
+    published: '2016-08-09'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-field-access-vs-portable-property-access-existing-association-helper-evidence
+    modules: [VM-10]
+  - id: VM-SRC-300
+    title: "Map multiple JPA entities to one database table"
+    url: https://vladmihalcea.com/map-multiple-jpa-entities-one-table-hibernate/
+    published: '2019-08-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-same-table-summary-and-separate-managed-identity-stale-state-contract
+    modules: [VM-22]
+  - id: VM-SRC-301
+    title: "Multiple entities on the same table"
+    url: https://vladmihalcea.com/multiple-entities-on-same-table/
+    published: '2023-12-15'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-same-table-summary-alternative-existing-one-to-one-evidence-no-N-plus-one-benchmark
+    modules: [VM-22, VM-10]
+  - id: VM-SRC-302
+    title: "External XML mappings files"
+    url: https://vladmihalcea.com/how-to-use-external-xml-mappings-files-outside-of-jar-with-jpa-and-hibernate/
+    published: '2016-10-13'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-historical-JPA-2.1-classpath-vs-Hibernate-specific-file-URL-trusted-startup-mapping-note
+    modules: [VM-25, VM-30]
+  - id: VM-SRC-303
+    title: "Encrypt and decrypt data with Hibernate"
+    url: https://vladmihalcea.com/how-to-encrypt-and-decrypt-data-with-hibernate/
+    published: '2017-02-24'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-ColumnTransformer-PG-crypto-example-key-management-and-plaintext-boundaries-no-new-crypto-runtime
+    modules: [VM-22]
+  - id: VM-SRC-304
+    title: "Soft delete with Hibernate legacy mapping"
+    url: https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/
+    published: '2017-03-08'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-historical-SQLDelete-Loader-Where-vs-current-6.3-6.4-and-versioned-custom-contract
+    modules: [VM-27]
+  - id: VM-SRC-305
+    title: "Wrong column type encountered schema validation errors"
+    url: https://vladmihalcea.com/how-to-fix-wrong-column-type-encountered-schema-validation-errors-with-jpa-and-hibernate/
+    published: '2017-05-23'
+    reviewed_at: '2026-12-01'
+    evidence: direct-sections-legacy-numeric-BIGINT-columnDefinition-existing-validation-tests-and-driver-domain-caveat
+    modules: [VM-25, VM-30]
 
 implementations:
   - id: VM-01
@@ -2160,7 +2223,7 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296, VM-SRC-299, VM-SRC-301]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -2171,7 +2234,7 @@ implementations:
     audit_phase_aa_status: implemented
     audit_phase_aa_oracle_validation: manual-only
     audit_phase_ag2a_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
-    audit_phase_ag2a_status: implementation-in-review
+    audit_phase_ag2a_status: implemented
     audit_phase_ag2a_oracle_validation: manual-only
 
   - id: VM-11
@@ -2395,7 +2458,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273, VM-SRC-274, VM-SRC-275, VM-SRC-276, VM-SRC-277, VM-SRC-278, VM-SRC-279, VM-SRC-280, VM-SRC-281, VM-SRC-282, VM-SRC-295]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273, VM-SRC-274, VM-SRC-275, VM-SRC-276, VM-SRC-277, VM-SRC-278, VM-SRC-279, VM-SRC-280, VM-SRC-281, VM-SRC-282, VM-SRC-295, VM-SRC-300, VM-SRC-301, VM-SRC-303]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2416,6 +2479,9 @@ implementations:
     audit_phase_ag1b3_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
     audit_phase_ag1b3_status: implemented
     audit_phase_ag1b3_oracle_validation: manual-only
+    audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
+    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
@@ -2443,7 +2509,7 @@ implementations:
   - id: VM-25
     chapter: database/sql-labs/docs/VM-25-FLYWAY-MIGRATIONS.md
     status: implemented
-    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249]
+    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
@@ -2456,12 +2522,15 @@ implementations:
     audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
     audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
+    audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
+    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-27
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-and-trigger-tests-plus-PG-logical-decoding-and-local-sink-tests
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242, VM-SRC-304]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
     audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
@@ -2483,6 +2552,9 @@ implementations:
     audit_phase_aa_chapter: persistence/hibernate-performance/docs/VM-10-ASSOCIATION-DELETE-LIFECYCLE.md
     audit_phase_aa_status: implemented
     audit_phase_aa_oracle_validation: manual-only
+    audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
+    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
@@ -2501,7 +2573,7 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
-    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237, VM-SRC-249]
+    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305]
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
@@ -2511,6 +2583,9 @@ implementations:
     audit_phase_ac_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
     audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
+    audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
+    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md
