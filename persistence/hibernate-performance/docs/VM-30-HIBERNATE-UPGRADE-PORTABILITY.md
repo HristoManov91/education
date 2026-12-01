@@ -66,3 +66,7 @@ Baseline Java/Spring/Jakarta/Hibernate versions
 
 ## Spring Framework migration and configuration regression
 [Spring Configuration & DI](../../../spring/boot4/06-CONFIGURATION-AND-DI.md) maps historical Boot3/Hibernate6 advice to current Boot4/Framework7, typed config and bean identity contracts, driver-specific properties and existing database regression gates.
+
+## Real migration and mapping validation gate
+
+[VM-25/30 Schema Lifecycle](VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) tests actual PG17 Flyway migration and Hibernate mapping validation, including missing/wrong-type columns and an unmapped business CHECK counterexample. Jakarta Persistence 3.2 SchemaManager and Hibernate 7.4 configurable index/unique-key validation are discussed; no complete-schema or Oracle runtime guarantee.

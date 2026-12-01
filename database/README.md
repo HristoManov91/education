@@ -84,3 +84,6 @@
 
 ## Advanced Spring Data filtering, projections and streaming
 [VM-13/16/17/18](../persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) compares Specification/QBE, projection and stream boundaries with PostgreSQL17/Oracle19c fetch-size and null semantics. Real H2/PG contracts await CI; [Oracle19c manual](../persistence/hibernate-performance/VM-17-18-ORACLE-QUERY-EXERCISES.md) is separate.
+
+## Schema evolution and validation
+[VM-25/30](../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) — Flyway history, Hibernate schema validation, expand/contract compatibility, baseline guard, PG concurrent-index residue and [Oracle19c manual DDL/implicit-commit exercise](../persistence/hibernate-performance/VM-25-ORACLE-MIGRATION-EXERCISES.md). Seven real PostgreSQL integration contracts await CI.

@@ -181,3 +181,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Phase AB — Advanced Spring Data queries, projections and streaming (VM-13/16/17/18)
 
 [Chapter](docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) · [shared contract](src/test/java/bg/hristomanov/education/querycontracts/AdvancedSpringQueryContract.java) · [exercises](EXERCISES-ADVANCED-SPRING-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-SPRING-QUERIES.md) · [Oracle19c manual](VM-17-18-ORACLE-QUERY-EXERCISES.md). Mandatory scope and optional OR, fluent projected Slice, QBE primitive/matchingAny counterexamples, dynamic DTO projections, stream transaction and pool lifecycle, explicit versioned write commands. Nine shared methods, 18 intended H2+PG17 executions; CI pending. No new dependency, Oracle runtime or fetch-performance claim.
+
+## Phase AC — Flyway, schema lifecycle and validation (VM-25/30)
+
+[Chapter](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [seven real PG17 contracts](src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) · [exercises](EXERCISES-SCHEMA-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-SCHEMA-LIFECYCLE.md) · [Oracle19c manual](VM-25-ORACLE-MIGRATION-EXERCISES.md). Actual Flyway migrations followed by Hibernate validation, V1/V2/V3 old/new compatibility, history vs physical drift vs business constraints, explicit Spring initialization and concurrent-index failure residue. CI pending. Existing BOM-managed Flyway artifacts reused at test scope; no new production dependency, Oracle runtime or zero-downtime claim.

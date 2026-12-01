@@ -83,3 +83,7 @@ PostgreSQL обичайно поддържа transactional DDL, но някои 
 ## Integration-test upgrade path, not just an empty schema
 
 [VM-21/25](VM-21-DATABASE-INTEGRATION-TESTING.md) adds real PG17 V1 existing-data → V2 required status → failing V3 transactional DDL and data/history assertions. Oracle19c DDL implicit commit requires a separately verified repair/upgrade path on actual Oracle; manual JDBC boundary harness, not Oracle Flyway execution.
+
+## Actual ORM schema validation and old/new compatibility
+
+[VM-25/30 Schema Lifecycle](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) extends the existing Flyway tests with real PG17 migration plus Hibernate validation, old/new mapping compatibility across expand/contract, out-of-band drift and explicit Spring startup ordering. It also demonstrates direct-JDBC concurrent-index failure residue. [Oracle19c manual exercises](../../../persistence/hibernate-performance/VM-25-ORACLE-MIGRATION-EXERCISES.md) distinguish implicit DDL commits and partial migration recovery. No Oracle or nontransactional Flyway execution claim.
