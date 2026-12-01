@@ -1,5 +1,7 @@
 package bg.hristomanov.education.typecontracts;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -22,7 +24,11 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+import java.sql.Array;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -50,6 +56,27 @@ class PostgresDomainTypeContractIT {
         Decision(String code) { this.code = code; }
     }
 
+
+    // Имената на DB enum labels са отделен schema contract от stable code A/P/R.
+    enum Vm116ReviewStage { RECEIVED, VALIDATED, APPROVED }
+
+    // Persisted logical identifiers, not Java class names or global default typing.
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind")
+    @JsonSubTypes({
+            @JsonSubTypes.Type(value = ScoreRule.class, name = "score"),
+            @JsonSubTypes.Type(value = ChannelRule.class, name = "channel")
+    })
+    public sealed interface Rule permits ScoreRule, ChannelRule {}
+    public record ScoreRule(int minimum) implements Rule {}
+    public record ChannelRule(String channel) implements Rule {}
+    public record RuleSet(List<Rule> rules) {
+        public RuleSet { rules = List.copyOf(rules); }
+    }
+
+    private static RuleSet rules() {
+        return new RuleSet(List.of(new ScoreRule(7), new ChannelRule("WEB")));
+    }
+
     @Entity(name = "TypeContractDocument")
     @Table(name = "vm116_type_contract")
     @DynamicUpdate
@@ -60,6 +87,15 @@ class PostgresDomainTypeContractIT {
         @Enumerated(EnumType.STRING)
         @Column(name = "decision_code", nullable = false, length = 1)
         Decision decision;
+
+        @Enumerated(EnumType.STRING)
+        @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+        @Column(name = "review_stage", nullable = false)
+        Vm116ReviewStage stage;
+
+        @JdbcTypeCode(SqlTypes.JSON)
+        @Column(name = "rule_set", nullable = false)
+        RuleSet ruleSet;
 
         @JdbcTypeCode(SqlTypes.JSON)
         @Column(name = "attributes", nullable = false)
@@ -82,6 +118,8 @@ class PostgresDomainTypeContractIT {
         Document(long id) {
             this.id = id;
             decision = Decision.PENDING_REVIEW;
+            stage = Vm116ReviewStage.RECEIVED;
+            ruleSet = rules();
             attributes = new LinkedHashMap<>(Map.of("source", "O'Reilly", "risk", "low"));
             steps = new ArrayList<>(List.of("received", "validated"));
             labels = new ArrayList<>(List.of("red", "blue", "red"));
@@ -96,10 +134,11 @@ class PostgresDomainTypeContractIT {
         config.setProperty("hibernate.connection.password", POSTGRES.getPassword());
         config.setProperty("hibernate.hbm2ddl.auto", "create-drop");
         config.setProperty("hibernate.cache.use_second_level_cache", "false");
+        config.setProperty("hibernate.type.json_format_mapper", "jackson3");
         config.setStatementInspector(sql -> { SQL.add(sql); return sql; });
         factory = config.buildSessionFactory();
         tx(s -> {
-            for (long id = 1; id <= 7; id++) s.persist(new Document(id));
+            for (long id = 1; id <= 10; id++) s.persist(new Document(id));
         });
     }
 
@@ -251,6 +290,138 @@ class PostgresDomainTypeContractIT {
             assertThat(d.decision).isEqualTo(Decision.PENDING_REVIEW);
             assertThat(d.version).isZero();
         });
+    }
+
+
+    @Test void namedEnumIsARealSqlTypeAndTypedEnumArrayBindingUsesItsElementType() {
+        tx(s -> s.find(Document.class, 8L).stage = Vm116ReviewStage.APPROVED);
+        tx(s -> {
+            Document document = s.find(Document.class, 8L);
+            assertThat(document.stage).isEqualTo(Vm116ReviewStage.APPROVED);
+            assertThat(s.createSelectionQuery("""
+                    select d.id from TypeContractDocument d
+                    where d.id=8 and d.stage=:stage
+                    """, Long.class).setParameter("stage", Vm116ReviewStage.APPROVED).getResultList())
+                    .containsExactly(8L);
+            s.doWork(c -> {
+                String enumType;
+                try (PreparedStatement q = c.prepareStatement("""
+                        select t.typname, t.typtype, cast(d.review_stage as text)
+                        from vm116_type_contract d
+                        join pg_type t on t.oid=pg_typeof(d.review_stage)
+                        where d.id=8
+                        """); ResultSet rs = q.executeQuery()) {
+                    assertThat(rs.next()).isTrue();
+                    enumType = rs.getString(1);
+                    assertThat(rs.getString(2)).isEqualTo("e");
+                    assertThat(rs.getString(3)).isEqualTo("APPROVED");
+                }
+                // JDBC array uses the actual SQL enum name, not varchar or Java class inference.
+                Array stages = c.createArrayOf(enumType, new String[]{"RECEIVED", "APPROVED"});
+                try {
+                    try (PreparedStatement q = c.prepareStatement("""
+                            select id from vm116_type_contract
+                            where id=8 and review_stage = any(?)
+                            """)) {
+                        q.setArray(1, stages);
+                        try (ResultSet rs = q.executeQuery()) {
+                            assertThat(rs.next()).isTrue();
+                            assertThat(rs.getLong(1)).isEqualTo(8L);
+                            assertThat(rs.next()).isFalse();
+                        }
+                    }
+                } finally {
+                    stages.free();
+                }
+            });
+        });
+        assertThatThrownBy(() -> tx(s -> s.doWork(c -> {
+            try (Statement stmt = c.createStatement()) {
+                stmt.executeUpdate("update vm116_type_contract set review_stage='UNKNOWN' where id=8");
+            }
+        }))).satisfies(e -> assertSqlState(e, "22P02"));
+        tx(s -> assertThat(s.find(Document.class, 8L).stage).isEqualTo(Vm116ReviewStage.APPROVED));
+    }
+
+    @Test void polymorphicJsonUsesStableAllowlistedNamesAndRejectsAnUnknownDiscriminator() {
+        tx(s -> {
+            Document document = s.find(Document.class, 9L);
+            assertThat(document.ruleSet).isEqualTo(rules());
+            s.doWork(c -> {
+                try (PreparedStatement q = c.prepareStatement("""
+                        select rule_set->'rules'->0->>'kind',
+                               rule_set->'rules'->1->>'kind',
+                               rule_set->'rules'->0->>'minimum'
+                        from vm116_type_contract where id=9
+                        """); ResultSet rs = q.executeQuery()) {
+                    assertThat(rs.next()).isTrue();
+                    assertThat(rs.getString(1)).isEqualTo("score");
+                    assertThat(rs.getString(2)).isEqualTo("channel");
+                    assertThat(rs.getString(3)).isEqualTo("7");
+                }
+            });
+        });
+        // Valid JSON can still violate the application schema. Use a disposable row.
+        tx(s -> s.doWork(c -> {
+            try (PreparedStatement q = c.prepareStatement("""
+                    update vm116_type_contract set rule_set=cast(? as jsonb) where id=9
+                    """)) {
+                q.setString(1, "{\"rules\":[{\"kind\":\"not-registered\",\"minimum\":7}]}");
+                assertThat(q.executeUpdate()).isEqualTo(1);
+            }
+        }));
+        assertThatThrownBy(() -> tx(s -> s.find(Document.class, 9L)))
+                .hasStackTraceContaining("not-registered");
+        // Correct the document before subsequent reads, rather than silently accepting an unknown subtype.
+        tx(s -> s.doWork(c -> {
+            try (PreparedStatement q = c.prepareStatement("""
+                    update vm116_type_contract set rule_set=cast(? as jsonb) where id=9
+                    """)) {
+                q.setString(1, "{\"rules\":[{\"kind\":\"score\",\"minimum\":7},{\"kind\":\"channel\",\"channel\":\"WEB\"}]}");
+                assertThat(q.executeUpdate()).isEqualTo(1);
+            }
+        }));
+        tx(s -> assertThat(s.find(Document.class, 9L).ruleSet).isEqualTo(rules()));
+    }
+
+    @Test void postgresArrayDimensionsNeedAnExplicitShapeConstraint() {
+        // The declared [2][2] dimensions are documentation, not a PostgreSQL constraint.
+        tx(s -> s.doWork(c -> {
+            try (Statement stmt = c.createStatement()) {
+                stmt.execute("create temp table vm116_grid (id integer primary key, grid integer[2][2]) on commit drop");
+                stmt.executeUpdate("insert into vm116_grid values (1, array[1,2]), (2, array[[1,2],[3,4]])");
+                try (ResultSet rs = stmt.executeQuery("""
+                        select array_ndims(grid), cardinality(grid), grid[2][1]
+                        from vm116_grid order by id
+                        """)) {
+                    assertThat(rs.next()).isTrue();
+                    assertThat(rs.getInt(1)).isEqualTo(1);
+                    assertThat(rs.getInt(2)).isEqualTo(2);
+                    assertThat(rs.next()).isTrue();
+                    assertThat(rs.getInt(1)).isEqualTo(2);
+                    assertThat(rs.getInt(2)).isEqualTo(4);
+                    assertThat(rs.getInt(3)).isEqualTo(3);
+                }
+            }
+        }));
+        assertThatThrownBy(() -> tx(s -> s.doWork(c -> {
+            try (Statement stmt = c.createStatement()) {
+                stmt.execute("select cast('{{1,2},{3}}' as integer[])");
+            }
+        }))).satisfies(e -> assertSqlState(e, "22P02"));
+        // IS TRUE is important: CHECK alone also accepts SQL UNKNOWN (e.g. empty array).
+        assertThatThrownBy(() -> tx(s -> s.doWork(c -> {
+            try (Statement stmt = c.createStatement()) {
+                stmt.execute("""
+                        create temp table vm116_grid_checked (grid integer[] not null,
+                          check ((array_ndims(grid)=2 and array_length(grid,1)=2
+                              and array_length(grid,2)=2 and array_lower(grid,1)=1
+                              and array_lower(grid,2)=1) is true)) on commit drop
+                        """);
+                stmt.executeUpdate("insert into vm116_grid_checked values (array[[1,2],[3,4]])");
+                stmt.executeUpdate("insert into vm116_grid_checked values ('{}')");
+            }
+        }))).satisfies(e -> assertSqlState(e, "23514"));
     }
 
     private static void assertSqlState(Throwable error, String expected) {
