@@ -8,6 +8,7 @@ Date: 2026-11-30. [Issue #116](https://github.com/HristoManov91/education/issues
 - Extend the existing canonical chapter, exercise set and test suite when a genuinely distinct domain/SQL/ORM contract is missing. Add a new chapter only if the topic is independently useful and not navigable as an in-place section; add a VM ID only for a genuinely independent module.
 - Historical APIs, alternative custom types, vendor-only implementation or commercial tooling receive a concise decision note and existing evidence links when a runtime reproduction would duplicate knowledge or add low-value dependencies.
 - Keep one concept navigation entry per canonical topic; source inventory records traceability separately. No claimed source coverage from titles/URLs, no learned status from merges. Preserve PostgreSQL/Oracle differences and distinguish manual-only from runtime.
+- Follow the [version applicability contract](../../LEARNING-MODULE-TEMPLATE.md#version-differences--задължително-при-version-dependent-поведение): separate source-era behavior, verified minimum/supported versions, actual test stack, current alternative and fallback. Cite official version-specific references; never invent introduction/removal dates or infer support from article titles. Explain meaningful differences in the same canonical lesson rather than duplicate it.
 
 ## Phase A — all three index landing pages, selected SQL article review
 
