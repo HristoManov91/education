@@ -597,22 +597,22 @@ references:
     title: JPA AttributeConverter
     url: https://vladmihalcea.com/jpa-attributeconverter/
     published: '2020-08-04'
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-leap-day-adaptation
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-after-429-existing-leap-year-sentinel-converter-contract
     modules: [VM-22]
   - id: VM-SRC-097
     title: OffsetDateTime and TimeZoneColumn
     url: https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-offset-storage
+    published: '2024-02-27'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-separate-offset-storage-and-round-trip
     modules: [VM-22]
   - id: VM-SRC-098
     title: Oracle TIMESTAMP WITH TIME ZONE and JPA
     url: https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-manual-oracle
+    published: '2025-03-18'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-Oracle-region-vs-offset-note-manual-only-no-JDBC-runtime
     modules: [VM-22]
   - id: VM-SRC-099
     title: Web application time zones
@@ -646,8 +646,8 @@ references:
     title: Enum custom storage values
     url: https://vladmihalcea.com/java-enum-custom-values/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: partial-http-429-official-api-primary
+    reviewed_at: '2026-12-01'
+    evidence: prior-http-429-retry-unavailable-existing-official-enum-contract-no-article-read-claim
     modules: [VM-22]
   - id: VM-SRC-104
     title: JVM or database generated UUID
@@ -1808,6 +1808,62 @@ references:
     reviewed_at: '2026-12-01'
     evidence: direct-selected-sections-historical-custom-interval-type-current-built-in-fixed-second-Duration-contract
     modules: [VM-22]
+  - id: VM-SRC-266
+    title: "Date and Timestamp mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/date-timestamp-jpa-hibernate/
+    published: '2020-04-28'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-existing-temporal-semantics-no-legacy-fixture-duplication
+    modules: [VM-22]
+  - id: VM-SRC-267
+    title: "JPA 2.2 Java 8 Date and Time Types"
+    url: https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/
+    published: '2017-06-26'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-existing-temporal-chapter-historical-support-matrix-corrected-for-JPA-3.2
+    modules: [VM-22]
+  - id: VM-SRC-268
+    title: "YearMonth mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/java-yearmonth-jpa-hibernate/
+    published: '2018-10-16'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-first-day-DATE-adapted-with-bounded-domain-CHECK-and-bound-period-query
+    modules: [VM-22]
+  - id: VM-SRC-269
+    title: "Year and Month mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/java-time-year-month-jpa-hibernate/
+    published: '2018-10-23'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-note-JPA-3.2-Year-standard-Month-ordinal-vs-calendar-code-no-custom-Year-test
+    modules: [VM-22]
+  - id: VM-SRC-270
+    title: "MonetaryAmount mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/monetaryamount-jpa-hibernate/
+    published: '2022-07-26'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-multi-column-money-concept-adapted-to-JPA-embeddable-exact-scale-currency-aggregate-no-Moneta-runtime
+    modules: [VM-22]
+  - id: VM-SRC-271
+    title: "Direct JDBC Java time mapping"
+    url: https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    modules: [VM-22]
+  - id: VM-SRC-272
+    title: "Optional entity attribute mapping"
+    url: https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    modules: [VM-22]
+  - id: VM-SRC-273
+    title: "Escaping reserved SQL identifiers with JPA and Hibernate"
+    url: https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    modules: [VM-22]
 
 implementations:
   - id: VM-01
@@ -2172,7 +2228,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2185,8 +2241,11 @@ implementations:
     audit_phase_ag1a_status: implemented
     audit_phase_ag1a_oracle_validation: manual-only
     audit_phase_ag1b1_chapter: persistence/hibernate-performance/docs/VM-22-CUSTOM-AND-NATIVE-DOMAIN-TYPES.md
-    audit_phase_ag1b1_status: implementation-in-review
+    audit_phase_ag1b1_status: implemented
     audit_phase_ag1b1_oracle_validation: manual-only
+    audit_phase_ag1b2_calendar_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
+    audit_phase_ag1b2_calendar_status: implementation-in-review
+    audit_phase_ag1b2_calendar_oracle_validation: manual-only
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
