@@ -1359,6 +1359,63 @@ references:
     evidence: accessible-article-reviewed-adapted-opt-in-pg17-tmpfs-no-speed-or-crash-durability-claim
     modules: [VM-21]
 
+  - id: VM-SRC-205
+    title: "Percona PMM - A beginner's guide"
+    url: https://vladmihalcea.com/percona-pmm-beginner-guide/
+    published: '2020-11-26'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-historical-pmm2-monitoring-concept-no-deployment
+    modules: [VM-21]
+  - id: VM-SRC-206
+    title: "MySQL Query Profiling Using Performance Schema"
+    url: https://vladmihalcea.com/mysql-query-profiling-performance-schema/
+    published: '2021-02-25'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-mysql-instrumentation-concept-only
+    modules: [VM-21]
+  - id: VM-SRC-207
+    title: "MySQL Performance Tuning with Releem"
+    url: https://vladmihalcea.com/mysql-performance-tuning-releem/
+    published: '2025-02-10'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-vendor-agent-tuning-concept-no-installation-or-data-egress
+    modules: [VM-26]
+  - id: VM-SRC-208
+    title: "MySQL Query Optimization with Releem"
+    url: https://vladmihalcea.com/mysql-query-optimization-releem/
+    published: '2025-05-12'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-query-and-os-correlation-no-mysql-benchmark
+    modules: [VM-21]
+  - id: VM-SRC-209
+    title: "How to format SQL using the command line"
+    url: https://vladmihalcea.com/format-sql-command-line/
+    published: '2022-03-30'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-on-demand-formatting-adapted-offline-only
+    modules: [VM-21]
+  - id: VM-SRC-210
+    title: "Spring Boot performance tuning"
+    url: https://vladmihalcea.com/spring-boot-performance-tuning/
+    published: '2019-11-05'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-historical-target-engine-optimizer-example-concept
+    modules: [VM-21, VM-26]
+  - id: VM-SRC-211
+    title: "Spring Boot performance monitoring"
+    url: https://vladmihalcea.com/spring-boot-performance-monitoring/
+    published: '2020-09-22'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-session-flush-budget-concept-no-commercial-runtime
+    modules: [VM-21]
+  - id: VM-SRC-212
+    title: "Tuning Spring Petclinic JPA and Hibernate configuration with Hypersistence Optimizer"
+    url: https://vladmihalcea.com/spring-petclinic-hypersistence-optimizer/
+    published: '2019-06-03'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-article-sections-reviewed-historical-automated-orm-regression-concept
+    modules: [VM-21]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1568,7 +1625,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1580,13 +1637,16 @@ implementations:
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
     audit_phase_u_chapter: database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md
-    audit_phase_u_status: implementation-in-review
+    audit_phase_u_status: implemented
     audit_phase_u_oracle_validation: manual-only
+    audit_phase_v_chapter: database/sql-labs/docs/VM-21-DATABASE-MONITORING.md
+    audit_phase_v_status: implementation-in-review
+    audit_phase_v_oracle_validation: manual-only
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165, VM-SRC-207, VM-SRC-210]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1594,6 +1654,9 @@ implementations:
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
+    audit_phase_v_chapter: database/sql-labs/docs/VM-21-DATABASE-MONITORING.md
+    audit_phase_v_status: implementation-in-review
+    audit_phase_v_oracle_validation: manual-only
 
   - id: VM-20
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
@@ -1664,7 +1727,7 @@ implementations:
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
     audit_phase_u_chapter: database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md
-    audit_phase_u_status: implementation-in-review
+    audit_phase_u_status: implemented
     audit_phase_u_oracle_validation: manual-only
 
   - id: VM-27

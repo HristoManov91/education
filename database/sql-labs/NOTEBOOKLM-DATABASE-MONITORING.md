@@ -1,0 +1,5 @@
+# NotebookLM — VM-21/26 Database Monitoring
+
+Използвай [урока](docs/VM-21-DATABASE-MONITORING.md), [PG tests](src/test/java/bg/hristomanov/education/sql/PostgresMonitoringIT.java), [Oracle SQL](sql/oracle/vm116-monitoring.sql), [упражненията](EXERCISES-DATABASE-MONITORING.md) и оригиналните източници от урока. Допълни с [execution diagnostics](docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md) и [Hikari](../transaction-labs/VM-26-POOL-BACKPRESSURE.md).
+
+Подготви технически аудио урок на български за Java backend developer. Започни с production incident, разграничи pool wait, lock wait, DB CPU/I/O и fetch/mapping. Обясни live vs cumulative, reset/eviction, SQL shape vs Oracle child cursor, units и Δtotal/Δcalls, защо p99 не е mean. Сравни PostgreSQL 17 и Oracle 19c за всяка съществена разлика. Обясни четирите реални PG contracts и ръчната Oracle лаборатория, без да представяш Oracle като автоматично тестван. ASH/AWR licensing gate, минимални права, no external SQL/log export, safe mitigation. Завърши с 3 диагностични въпроса и decision contract. Не приписвай измерени performance numbers или vendor runtime на тази лаборатория.

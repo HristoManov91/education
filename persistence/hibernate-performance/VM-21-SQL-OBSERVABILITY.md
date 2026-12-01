@@ -143,3 +143,7 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Database integration test evidence and CI
 
 [VM-21/25 integration testing](../../database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md) distinguishes mock/H2/real DB/system evidence, schema and context lifecycle, migration failures, actual settings and tmpfs. The real PG contracts and Oracle19c manual JDBC harness extend the existing test-boundary lesson; no production benchmark.
+
+## Database monitoring — live waits and interval diagnostics (VM-21/26)
+
+[Practical PostgreSQL 17 / Oracle 19c runbook](../../database/sql-labs/docs/VM-21-DATABASE-MONITORING.md) — blocker graph, SQL counter deltas, CPU/I/O/memory, timeout boundaries, Hikari metrics and Oracle licensing. Oracle manual-only; PG integration tests await CI.
