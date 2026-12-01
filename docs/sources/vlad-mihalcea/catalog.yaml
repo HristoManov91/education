@@ -124,6 +124,9 @@ references:
   - id: VM-SRC-024
     title: How to map JSON objects using generic Hibernate Types
     url: https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/
+    published: '2016-06-20'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-JSON-value-round-trip-and-built-in-Hibernate-mapping
     modules: [VM-22]
   - id: VM-SRC-025
     title: SQL EXISTS and NOT EXISTS
@@ -404,9 +407,9 @@ references:
   - id: VM-SRC-069
     title: DynamicUpdate for JSON properties
     url: https://vladmihalcea.com/hibernate-dynamic-update-json-properties/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    published: '2021-06-02'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-dynamic-update-JSON-SQL-and-version-contract
     modules: [VM-14]
   - id: VM-SRC-070
     title: NaturalId business key and cache
@@ -1174,8 +1177,8 @@ references:
     title: "How to map a String JPA property to a JSON column using Hibernate"
     url: https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/
     published: '2019-02-06'
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-historical-type-api-current-built-in-json-note
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-historical-string-JSON-type-current-built-in-JSON-note-no-duplicate-string-ORM-test
     modules: [VM-22]
   - id: VM-SRC-178
     title: "How to store schema-less EAV (Entity-Attribute-Value) data using JSON and Hibernate"
@@ -1188,15 +1191,15 @@ references:
     title: "Mapping Java Records to JSON columns using Hibernate"
     url: https://vladmihalcea.com/java-records-json-hibernate/
     published: '2020-11-18'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-built-in-hibernate-json-record-adaptation-pg-ci
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-record-JSON-round-trip-immutable-value-contract
     modules: [VM-22, VM-14]
   - id: VM-SRC-180
     title: "How to map Oracle JSON columns using JPA and Hibernate"
     url: https://vladmihalcea.com/oracle-json-jpa-hibernate/
     published: '2019-09-17'
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-oracle19c-storage-21c-version-boundary-manual-only
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-rechecked-existing-Oracle19c-storage-21c-version-boundary-manual-only
     modules: [VM-22, VM-23]
   - id: VM-SRC-181
     title: "How to map a JSON collection using JPA and Hibernate"
@@ -1864,6 +1867,69 @@ references:
     reviewed_at: '2026-12-01'
     evidence: partial-http-429-content-unavailable-no-new-review-claim
     modules: [VM-22]
+  - id: VM-SRC-274
+    title: "Polymorphic JSON objects with JPA and Hibernate"
+    url: https://vladmihalcea.com/polymorphic-json-objects-hibernate/
+    published: '2021-10-28'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-historical-default-typing-adapted-to-explicit-logical-kind-and-allowed-subtypes-current-Hibernate-Jackson3
+    modules: [VM-22]
+  - id: VM-SRC-275
+    title: "Encrypt and decrypt JSON properties with JPA"
+    url: https://vladmihalcea.com/encrypt-decrypt-json-jpa/
+    published: '2020-09-02'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-note-lifecycle-mutation-risk-explicit-encryption-boundary-no-crypto-runtime
+    modules: [VM-22]
+  - id: VM-SRC-276
+    title: "SQL Server JSON columns with Hibernate"
+    url: https://vladmihalcea.com/sql-server-json-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-review-claim
+    modules: [VM-22]
+  - id: VM-SRC-277
+    title: "Customize the Jackson ObjectMapper used by Hibernate Types"
+    url: https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/
+    published: '2018-03-08'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-note-Hypersistence-property-vs-Hibernate-format-mapper-Jackson3-no-global-custom-mapper-runtime
+    modules: [VM-22]
+  - id: VM-SRC-278
+    title: "Customize the JSON serializer used by Hibernate Types"
+    url: https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-review-claim
+    modules: [VM-22]
+  - id: VM-SRC-279
+    title: "Fix the Hibernate No Dialect mapping for JDBC type issue"
+    url: https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/
+    published: '2018-08-22'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-reviewed-note-legacy-Types-OTHER-native-scalar-result-mapping-not-parameter-binding-no-new-scalar-test
+    modules: [VM-22]
+  - id: VM-SRC-280
+    title: "Map PostgreSQL enum array entity property"
+    url: https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-independent-official-PG17-Hibernate-6.3-7.4-named-enum-and-typed-JDBC-array-contract-no-ORM-array-claim
+    modules: [VM-22]
+  - id: VM-SRC-281
+    title: "Multidimensional array mapping with JPA and Hibernate"
+    url: https://vladmihalcea.com/multidimensional-array-jpa-hibernate/
+    published: '2020-01-14'
+    reviewed_at: '2026-12-01'
+    evidence: direct-selected-sections-historical-Hypersistence-2.9-multidimensional-mapping-adapted-to-PG17-SQL-shape-check-no-ORM-multidimensional-proof
+    modules: [VM-22]
+  - id: VM-SRC-282
+    title: "HSQLDB array mapping with Hibernate"
+    url: https://vladmihalcea.com/hibernate-hsqldb-array-type/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: partial-http-429-content-unavailable-no-review-claim
+    modules: [VM-22]
 
 implementations:
   - id: VM-01
@@ -2228,7 +2294,7 @@ implementations:
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
     status: implemented
-    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273]
+    sources: [VM-SRC-024, VM-SRC-073, VM-SRC-074, VM-SRC-075, VM-SRC-095, VM-SRC-096, VM-SRC-097, VM-SRC-098, VM-SRC-099, VM-SRC-103, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-176, VM-SRC-177, VM-SRC-178, VM-SRC-179, VM-SRC-180, VM-SRC-181, VM-SRC-182, VM-SRC-258, VM-SRC-259, VM-SRC-260, VM-SRC-261, VM-SRC-262, VM-SRC-263, VM-SRC-264, VM-SRC-265, VM-SRC-266, VM-SRC-267, VM-SRC-268, VM-SRC-269, VM-SRC-270, VM-SRC-271, VM-SRC-272, VM-SRC-273, VM-SRC-274, VM-SRC-275, VM-SRC-276, VM-SRC-277, VM-SRC-278, VM-SRC-279, VM-SRC-280, VM-SRC-281, VM-SRC-282]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
     audit_phase_f_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
@@ -2244,8 +2310,11 @@ implementations:
     audit_phase_ag1b1_status: implemented
     audit_phase_ag1b1_oracle_validation: manual-only
     audit_phase_ag1b2_calendar_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
-    audit_phase_ag1b2_calendar_status: implementation-in-review
+    audit_phase_ag1b2_calendar_status: implemented
     audit_phase_ag1b2_calendar_oracle_validation: manual-only
+    audit_phase_ag1b3_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
+    audit_phase_ag1b3_status: implementation-in-review
+    audit_phase_ag1b3_oracle_validation: manual-only
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
