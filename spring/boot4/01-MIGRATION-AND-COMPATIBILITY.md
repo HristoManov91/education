@@ -84,3 +84,5 @@
 - [Spring Boot 4.1 release notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes).
 - [Оригиналната Devoxx лекция](https://www.youtube.com/watch?v=1PtdpItmzTo).
 
+## Historical Spring 6 → current Spring 7 migration bridge
+[Configuration & DI](06-CONFIGURATION-AND-DI.md) reviews the original 2022 Spring 6/Hibernate 6 article and contrasts Jakarta migration, Java SE javax.sql, fetch de-duplication, driver-specific properties and existing real-DB validation. No new old-version migration runtime claimed.

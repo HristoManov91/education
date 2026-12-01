@@ -380,3 +380,6 @@ Base workflow трябва да остави subclass/plugin да избере p
   https://refactoring.guru/design-patterns/creational-patterns
 - Spring Framework — Bean Scopes:  
   https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
+
+## Builder and managed Spring resources
+[Spring Configuration & DI](../../spring/boot4/06-CONFIGURATION-AND-DI.md) adapts Vlad's historical FlexyPool builder article to a modern @Bean with dependency parameters. Keep builders construction-local and immutable products distinct from singleton service lifecycle. Reuse ReportRequest and its tests; no new FlexyPool dependency.

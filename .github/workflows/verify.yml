@@ -46,6 +46,17 @@ jobs:
       - name: Verify
         run: mvn --no-transfer-progress verify
 
+      - name: Guard Spring configuration contracts
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = 'spring/boot4/target/surefire-reports/TEST-bg.hristomanov.education.configuration.ConfigurationContractsTest.xml'
+          suite = ET.parse(path).getroot()
+          assert int(suite.get('tests', '0')) == 10
+          assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors'))
+          print('Ten Spring configuration contracts executed')
+          PY
+
       - name: Validate JMH executable harness
         run: |
           JMH_JAR="java/jvm/performance-evolution-benchmarks/target/benchmarks.jar"

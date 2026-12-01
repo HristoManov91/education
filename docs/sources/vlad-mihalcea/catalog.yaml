@@ -1,7 +1,7 @@
 # Curated original sources. Public references, not copied course content.
 # The public official indexes contain hundreds of articles; this is a verified starter map.
 version: 1
-reviewed_at: '2026-11-30'
+reviewed_at: '2026-12-01'
 coverage: curated-start-not-exhaustive
 official_indexes:
   hibernate: https://vladmihalcea.com/tutorials/hibernate/
@@ -1523,6 +1523,49 @@ references:
     evidence: direct-article-sections-reviewed-rcsi-fk-column-update-dynamicupdate-no-sql-server-runtime
     modules: [VM-07, VM-20]
 
+  - id: VM-SRC-228
+    title: "The best way to do the Spring 6 migration"
+    url: https://vladmihalcea.com/spring-6-migration/
+    published: '2022-11-22'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-historical-boot3-jakarta-hibernate6-context-existing-modern-migration-and-dialect-evidence
+    modules: [VM-13, VM-30]
+  - id: VM-SRC-229
+    title: "Spring Boot Application Properties"
+    url: https://vladmihalcea.com/spring-boot-application-properties/
+    published: '2022-02-09'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-configdata-typed-validation-profile-merge-contracts-no-mysql-settings-copied
+    modules: [VM-05, VM-15, VM-21, VM-26]
+  - id: VM-SRC-230
+    title: "Why I like Spring @Autowired for List types"
+    url: https://vladmihalcea.com/why-i-like-spring-autowired-for-list-types/
+    published: '2013-09-30'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-constructor-injection-ordered-candidates-qualified-list-and-optional-provider-contracts
+    modules: [VM-05]
+  - id: VM-SRC-231
+    title: "Why I like Spring bean aliasing"
+    url: https://vladmihalcea.com/why-i-like-spring-bean-aliasing/
+    published: '2013-12-15'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-alias-identity-not-definition-override-negative-collision-contracts
+    modules: [VM-05]
+  - id: VM-SRC-232
+    title: "The Builder pattern and the Spring framework"
+    url: https://vladmihalcea.com/the-builder-pattern-and-the-spring-framework/
+    published: '2014-03-24'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-existing-builder-pattern-and-modern-bean-factory-wiring-no-flexypool-dependency
+    modules: [VM-05]
+  - id: VM-SRC-233
+    title: "Spring Load-Time Weaving"
+    url: https://vladmihalcea.com/spring-load-time-weaving/
+    published: '2023-12-07'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-existing-build-time-enhancement-proof-runtime-ltw-manual-concept-only
+    modules: [VM-09]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1574,18 +1617,21 @@ implementations:
     audit_phase_p_status: implemented
     audit_phase_p_oracle_validation: manual-only
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
 
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165, VM-SRC-229, VM-SRC-230, VM-SRC-231, VM-SRC-232]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
     audit_phase_e_status: implemented
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
@@ -1623,7 +1669,7 @@ implementations:
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
 
   - id: VM-08
@@ -1633,9 +1679,13 @@ implementations:
   - id: VM-09
     chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
     status: implemented
-    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078]
+    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078, VM-SRC-233]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
     audit_phase_d_status: implemented
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
@@ -1666,13 +1716,13 @@ implementations:
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
     audit_phase_d_status: implemented
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
 
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224, VM-SRC-228]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
@@ -1684,8 +1734,11 @@ implementations:
     audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
@@ -1732,9 +1785,12 @@ implementations:
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
     status: implemented
-    sources: [VM-SRC-019, VM-SRC-081, VM-SRC-119]
+    sources: [VM-SRC-019, VM-SRC-081, VM-SRC-119, VM-SRC-229]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-15-READ-ONLY-ENTITIES.md
     audit_phase_d_status: implemented
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
@@ -1753,7 +1809,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1775,13 +1831,16 @@ implementations:
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165, VM-SRC-207, VM-SRC-210, VM-SRC-213, VM-SRC-214, VM-SRC-218, VM-SRC-219, VM-SRC-220]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-062, VM-SRC-064, VM-SRC-087, VM-SRC-165, VM-SRC-207, VM-SRC-210, VM-SRC-213, VM-SRC-214, VM-SRC-218, VM-SRC-219, VM-SRC-220, VM-SRC-229]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -1796,6 +1855,9 @@ implementations:
     audit_phase_w_status: implemented
     audit_phase_w_oracle_validation: manual-only
     audit_phase_w_yugabyte_validation: manual-only
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-20
     chapter: database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md
@@ -1809,7 +1871,7 @@ implementations:
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
-    audit_phase_x_status: implementation-in-review
+    audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
 
   - id: VM-19
@@ -1913,7 +1975,10 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
-    sources: [VM-SRC-038]
+    sources: [VM-SRC-038, VM-SRC-228]
+    audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
+    audit_phase_y_status: implementation-in-review
+    audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md

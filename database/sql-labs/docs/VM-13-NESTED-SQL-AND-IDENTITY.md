@@ -1,6 +1,6 @@
 # VM-04/12/13/20/21 — Nested SQL read models, physical layout and transaction identity
 
-> P1 · Existing VM lessons, no new ID. [Nested ORM projections](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [Relational cardinality](VM-01-03-RELATIONAL-CARDINALITY.md) · [Database index](../../README.md). Six new real PG17 JDBC contracts await CI. Oracle19c manual-only. jOOQ and SQL Server are reviewed source notes, not additional executed stacks.
+> P1 · Existing VM lessons, no new ID. [Nested ORM projections](../../../persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md) · [Relational cardinality](VM-01-03-RELATIONAL-CARDINALITY.md) · [Database index](../../README.md). Six new real PG17 JDBC contracts passed in merged PR #149. Oracle19c manual-only. jOOQ and SQL Server are reviewed source notes, not additional executed stacks.
 
 ## 1. Production case — one protocol with multiple independent children
 

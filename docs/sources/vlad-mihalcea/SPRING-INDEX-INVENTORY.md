@@ -4,12 +4,12 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 
 | Local ID | Group | Topic | Candidate topic | State | Catalog / source |
 | --- | --- | --- | --- | --- | --- |
-| SP-001 | Configuration | Spring 6 migration | VM-30 | INDEXED_ONLY | — |
-| SP-002 | Configuration | Boot application properties | Spring config | INDEXED_ONLY | — |
-| SP-003 | Configuration | Autowired lists | Spring DI | INDEXED_ONLY | — |
-| SP-004 | Configuration | Bean aliasing | Spring DI | INDEXED_ONLY | — |
-| SP-005 | Configuration | Builder pattern | Design Patterns | INDEXED_ONLY | — |
-| SP-006 | Configuration | Load-time weaving | VM-09 | INDEXED_ONLY | — |
+| SP-001 | Configuration | Spring 6 migration | VM-30 | REVIEWED_EXISTING | VM-SRC-228 |
+| SP-002 | Configuration | Boot application properties | Spring config | EXTENDED_PENDING_CI | VM-SRC-229 |
+| SP-003 | Configuration | Autowired lists | Spring DI | EXTENDED_PENDING_CI | VM-SRC-230 |
+| SP-004 | Configuration | Bean aliasing | Spring DI | EXTENDED_PENDING_CI | VM-SRC-231 |
+| SP-005 | Configuration | Builder pattern | Design Patterns | REVIEWED_EXISTING | VM-SRC-232 |
+| SP-006 | Configuration | Load-time weaving | VM-09 | REVIEWED_NOTE | VM-SRC-233 |
 | SP-007 | Logging | Log SQL in Spring Boot | VM-21 | REVIEWED_NOTE | VM-SRC-167 |
 | SP-008 | Logging | Trace Spring Data generated SQL | VM-21 | REVIEWED_NOTE | VM-SRC-168 |
 | SP-009 | Logging | MDC transaction logging | VM-21 | PARTIAL_SOURCE | [429](https://vladmihalcea.com/spring-mdc-transaction-logging/) |
@@ -122,3 +122,6 @@ SP-062 previously inaccessible source re-opened successfully and linked to share
 
 ## Phase W reconciliation (2026-12-01)
 SP-053/057 share SQL-109/110 canonical original URLs VM-SRC-219/220, not duplicate records. Both reviewed notes (historical Spring YB scaling/read retry examples); current smart-driver/Connection Manager docs cross-check. Counts (65 rows): {"INDEXED_ONLY":29,"REVIEWED_NOTE":11,"PARTIAL_SOURCE":1,"EXTENDED":15,"CATALOGUED":8,"REVIEWED_EXISTING":1}.
+
+## Phase Y — Configuration and Dependency Injection (2026-12-01)
+Reopened public Spring index and directly inspected all six Configuration articles SP-001–006 (VM-SRC-228–233, publication dates from canonical pages). Historical Boot3 migration and XML/FlexyPool examples adapted to Boot4.1.2/Framework7 and existing pattern/migration labs. [Configuration/DI](../../../spring/boot4/06-CONFIGURATION-AND-DI.md) adds real ConfigData/typed binding, ordered collection, qualifier/primary/alias and full/lite factory contracts; SP-002/003/004 await CI. SP-001/005 retain existing evidence; SP-006 LTW is reviewed concept/manual-only, existing build-time enhancement is separate evidence. Counts (65 rows): {"REVIEWED_EXISTING":3,"EXTENDED_PENDING_CI":3,"REVIEWED_NOTE":12,"PARTIAL_SOURCE":1,"INDEXED_ONLY":23,"EXTENDED":15,"CATALOGUED":8}.

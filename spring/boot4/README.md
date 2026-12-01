@@ -133,3 +133,5 @@ curl -i -H "X-Dogs-Version: 2.0" http://localhost:8080/dogs
 - [Core Spring Resilience Features](https://spring.io/blog/2025/09/09/core-spring-resilience-features/).
 - [Spring Boot JDBC lazy fetch](https://docs.spring.io/spring-boot/reference/data/sql.html#data.sql.datasource.connection-fetch).
 
+## P1 extension — Configuration & Dependency Injection (#116)
+[Chapter](06-CONFIGURATION-AND-DI.md) · [10 real Spring configuration contracts](src/test/java/bg/hristomanov/education/configuration/ConfigurationContractsTest.java) · [Exercises](EXERCISES-CONFIGURATION-AND-DI.md) · [NotebookLM](NOTEBOOKLM-CONFIGURATION-AND-DI.md). ConfigData precedence, profile list replacement/map merge, typed validation, ordered DI, aliases, full/lite factory lifecycle. Spring Boot 4.1.2 retained; no dependency or production configuration changes. CI pending.

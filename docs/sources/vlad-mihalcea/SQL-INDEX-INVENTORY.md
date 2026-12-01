@@ -49,7 +49,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
 | SQL-038 | Plans/indexes | PG index types | 04 | CATALOGUED | VM-SRC-042 |
 | SQL-039 | Plans/indexes | HOT update | 04 | CATALOGUED | VM-SRC-043 |
-| SQL-040 | Plans/indexes | Clustered index | 04/20 | EXTENDED_PENDING_CI | VM-SRC-222 |
+| SQL-040 | Plans/indexes | Clustered index | 04/20 | EXTENDED | VM-SRC-222 |
 | SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | REVIEWED_NOTE | VM-SRC-223 |
 | SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
 | SQL-043 | Batching/fetching | MySQL batch rewrite | 14/20 | REVIEWED_NOTE | VM-SRC-188 |
@@ -57,7 +57,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-045 | Batching/fetching | Pagination practices | 13 | REVIEWED_NOTE | VM-SRC-169 |
 | SQL-046 | Batching/fetching | Top-N | 13 | EXTENDED | VM-SRC-170 |
 | SQL-047 | Batching/fetching | Seek pagination | 13 | EXTENDED | VM-SRC-171 |
-| SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | EXTENDED_PENDING_CI | VM-SRC-224 |
+| SQL-048 | Batching/fetching | jOOQ MULTISET | 12/13 | EXTENDED | VM-SRC-224 |
 | SQL-049 | JSON/security | MySQL JSON_TABLE | 22/23 | REVIEWED_NOTE | VM-SRC-173 |
 | SQL-050 | JSON/security | SQL Server OPENJSON | 22/23 | REVIEWED_NOTE | VM-SRC-174 |
 | SQL-051 | JSON/security | PG JSON property | 22 | EXTENDED | VM-SRC-175 |
@@ -70,7 +70,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-058 | Transactions | Deadlock | 07 | REVIEWED_EXISTING | VM-SRC-143 |
 | SQL-059 | Transactions | 2PL | 06 | REVIEWED_EXISTING | VM-SRC-144 |
 | SQL-060 | Transactions | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 |
-| SQL-061 | Transactions | Transaction ID | 21 | EXTENDED_PENDING_CI | VM-SRC-225 |
+| SQL-061 | Transactions | Transaction ID | 21 | EXTENDED | VM-SRC-225 |
 | SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
 | SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
 | SQL-064 | Transactions | NOWAIT | 07 | REVIEWED_EXISTING | VM-SRC-146 |
@@ -196,3 +196,6 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 
 ## Phase X reconciliation (2026-12-01)
 #148 merged after all five green workflows (8 model + 3 PG tests). All 7 previously indexed-only entries inspected; 10 earlier partial entries rechecked. Six formerly partial sources directly accessible; four original articles and SQL-078 trace flags available as substantive indexed copies but direct access still returned HTTP429. Five rows retain PARTIAL_SOURCE strictly for direct canonical retrieval follow-up (SQL-003/068/070/076/078); their content-level review is not missing. Three new EXTENDED_PENDING_CI rows are linked to [new nested SQL, layout and identity contracts](../../../database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md); vendor-specific SQL Server material reviewed conceptually. Counts (116 rows): {"REVIEWED_EXISTING":20,"EXTENDED":43,"PARTIAL_SOURCE":5,"REVIEWED_NOTE":36,"CATALOGUED":9,"EXTENDED_PENDING_CI":3}. Zero INDEXED_ONLY. Do not equate content reviewed / existing evidence / manual notes / CI pending / direct retrieval with one another.
+
+## Phase Y reconciliation (2026-12-01)
+#149 merged after all four green workflows, including six new PG17 tests (SQL-040/048/061 now EXTENDED). SQL inventory remains 116 rows, zero indexed-only and five partial direct-page follow-ups. Counts: {"REVIEWED_EXISTING":20,"EXTENDED":46,"PARTIAL_SOURCE":5,"REVIEWED_NOTE":36,"CATALOGUED":9}. No additional SQL source retrieval claimed.
