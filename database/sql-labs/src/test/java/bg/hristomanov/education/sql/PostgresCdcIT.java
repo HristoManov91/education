@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -159,7 +160,7 @@ class PostgresCdcIT {
         }
     }
 
-    @Test void peekReplaysWithoutConfirmationWhileGetConsumesAndTemporarySlotClosesWithSession() throws SQLException {
+    @Test void peekReplaysWithoutConfirmationWhileGetConsumesAndTemporarySlotClosesWithSession() throws Exception {
         String name="vm116_cdc_replay_slot";
         try(var reader=open();var writer=open()) {
             slot(reader,name);
@@ -175,9 +176,20 @@ class PostgresCdcIT {
             assertThat(scalar(reader,"SELECT pg_wal_lsn_diff(CAST(? AS pg_lsn),CAST(? AS pg_lsn))",
                     confirmed(reader,name),baseline)).isPositive();
             assertThat(table(peek(reader,name),"vm116_cdc_replay")).isEmpty();
+            assertThat(scalar(reader,"SELECT count(*) FROM pg_replication_slots WHERE slot_name=? AND temporary",name)).isEqualTo(1);
         }
         try(var observer=open()) {
-            assertThat(scalar(observer,"SELECT count(*) FROM pg_replication_slots WHERE slot_name=?",name)).isZero();
+            // JDBC close sends termination; server backend cleanup is asynchronous.
+            // Observe eventual absence of the temporary slot, not a race with close().
+            long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
+            long remaining;
+            do {
+                remaining=scalar(observer,"SELECT count(*) FROM pg_replication_slots WHERE slot_name=?",name);
+                if(remaining==0) break;
+                if(System.nanoTime()>=deadline) break;
+                Thread.sleep(20);
+            } while(true);
+            assertThat(remaining).as("temporary slot released by terminated backend").isZero();
         }
     }
 

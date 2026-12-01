@@ -48,3 +48,7 @@ Sources: [Vlad FOR UPDATE vs NO KEY UPDATE (2024)](https://vladmihalcea.com/post
 Oracle 19c: foreign key не създава автоматично child-side index; unindexed FK при parent key modification/delete (или MERGE) може да предизвика child-table lock и contention. Oracle няма четирите PostgreSQL row lock strengths и FOR NO KEY UPDATE syntax. Използвай SELECT FOR UPDATE [NOWAIT / WAIT n / SKIP LOCKED], или условен UPDATE според инварианта. ORA-00054/ORA-30006/ORA-00060 трябва да се обработват с оглед конкретния failure; Oracle row_limiting_clause не се комбинира с FOR UPDATE. Не копирай PG LIMIT ... FOR UPDATE SKIP LOCKED.
 
 [Подробно PostgreSQL 17 ↔ Oracle 19c сравнение, Oracle SQL и проверими ръчни сценарии](VM-20-ADVANCED-POSTGRESQL-ORACLE.md#fk). **Oracle validation: manual-only**; PostgreSQL tests не доказват Oracle behavior.
+
+## Composite FK index metadata: leading key versus INCLUDE
+
+[Advanced modeling](VM-02-ADVANCED-MODELING-INTEGRITY.md) adds actual PG17 catalog fixture: valid complete leading B-tree keys in either equality order, versus INCLUDE/trailing/partial variants. This is index candidate metadata, not plan or lock proof. Oracle19c USER_INDEXES/USER_IND_COLUMNS and different FK locking reviewed; manual-only.

@@ -280,7 +280,8 @@ references:
     published: null
     reviewed_at: '2026-11-30'
     evidence: index-linked-follow-up-429-pg17-docs-primary
-    modules: [VM-07]
+    latest_recheck: '2026-12-01 indexed article excerpt inspected; direct retrieval HTTP 429; remains partial'
+    modules: [VM-02, VM-07]
   - id: VM-SRC-054
     title: PostgreSQL FOR UPDATE vs FOR NO KEY UPDATE
     url: https://vladmihalcea.com/postgresql-for-no-key-update/
@@ -1314,6 +1315,28 @@ references:
     evidence: selected-sections-reviewed-exact-top-n-versus-probabilistic-sample
     modules: [VM-03]
 
+  - id: VM-SRC-199
+    title: "MySQL 8 support for custom SQL CHECK constraints"
+    url: https://vladmihalcea.com/mysql-custom-sql-check-constraints/
+    published: '2019-07-03'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-source-sections-reviewed-pg17-oracle19c-discriminator-invariants-not-mysql-runtime
+    modules: [VM-02, VM-28]
+  - id: VM-SRC-200
+    title: "MariaDB 10.3 supports database sequences"
+    url: https://vladmihalcea.com/mariadb-10-3-database-sequences/
+    published: '2018-06-06'
+    reviewed_at: '2026-12-01'
+    evidence: accessible-source-sections-reviewed-historical-sequence-allocation-concept-existing-pg-hibernate-tests-not-mariadb-runtime
+    modules: [VM-11]
+  - id: VM-SRC-201
+    title: "The best way to use one-to-one table relationships"
+    url: https://vladmihalcea.com/one-to-one-table-relationships/
+    published: '2023-06-14'
+    reviewed_at: '2026-12-01'
+    evidence: article-sections-reviewed-shared-pk-unique-fk-optional-child-and-lifecycle-tradeoffs
+    modules: [VM-02, VM-10]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -1323,13 +1346,17 @@ implementations:
     audit_phase_n_status: implemented
     audit_phase_n_oracle_validation: manual-only
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
-    audit_phase_s_status: implementation-in-review
+    audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
 
   - id: VM-02
     chapter: database/sql-labs/docs/VM-02-RELATIONAL-CONSTRAINTS.md
     status: implemented
-    sources: [VM-SRC-021, VM-SRC-102, VM-SRC-106, VM-SRC-107]
+    sources: [VM-SRC-021, VM-SRC-102, VM-SRC-106, VM-SRC-107, VM-SRC-199, VM-SRC-201, VM-SRC-053]
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
+
   - id: VM-03
     chapter: database/sql-labs/docs/VM-03-CTE-WINDOWS.md
     status: implemented
@@ -1342,7 +1369,7 @@ implementations:
     audit_phase_o_status: implemented
     audit_phase_o_oracle_validation: manual-only
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
-    audit_phase_s_status: implementation-in-review
+    audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
 
   - id: VM-04
@@ -1395,6 +1422,9 @@ implementations:
     audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
     audit_phase_l_status: implemented
     audit_phase_l_oracle_validation: manual-only
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
 
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
@@ -1409,17 +1439,24 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107, VM-SRC-200]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md
     audit_phase_f_status: implemented
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
+
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
@@ -1440,7 +1477,7 @@ implementations:
     audit_phase_o_status: implemented
     audit_phase_o_oracle_validation: manual-only
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
-    audit_phase_s_status: implementation-in-review
+    audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
 
   - id: VM-14
@@ -1539,8 +1576,11 @@ implementations:
     oracle_validation: manual-only
     sources: [VM-SRC-020, VM-SRC-196]
     audit_phase_s_chapter: database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md
-    audit_phase_s_status: implementation-in-review
+    audit_phase_s_status: implemented
     audit_phase_s_oracle_validation: manual-only
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
 
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
@@ -1595,6 +1635,9 @@ implementations:
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
 
   - id: VM-27
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
@@ -1619,7 +1662,11 @@ implementations:
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
     status: implemented
-    sources: [VM-SRC-037]
+    sources: [VM-SRC-037, VM-SRC-199]
+    audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
+    audit_phase_t_status: implementation-in-review
+    audit_phase_t_oracle_validation: manual-only
+
   - id: VM-29
     chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
     status: implemented

@@ -100,3 +100,7 @@ Flyway: PostgreSQL many DDL statements rollback with migration TX, except nontra
 ## Advanced source cardinality, MERGE and bulk loading
 
 [VM-24](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) adds PG17 real concurrent absent-key race, conditional conflict update, duplicate source rejection, scoped complete snapshot and staged revision/receipt contract. Oracle19c MERGE no RETURNING, DELETE WHERE semantics, FORALL and manual SQL; Oracle execution not claimed.
+
+## Advanced integrity comparison
+
+[VM-02/07/10/11/25/28](VM-02-ADVANCED-MODELING-INTEGRITY.md) compares PG17 MATCH FULL and selective SET NULL with Oracle19c explicit all-or-none check and independent nullable FK pair; shared-PK optionality, subtype invariants, deferred uniqueness, staged constraint validation and FK index metadata. Real PG tests and Oracle manual assertions.

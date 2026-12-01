@@ -50,6 +50,7 @@ jobs:
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresCdcIT.xml'), 8),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresBulkImportIT.xml'), 8),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresRelationalCardinalityIT.xml'), 8),
+              (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresDataIntegrityIT.xml'), 8),
           ]
           for report, minimum in expected:
               if not report.is_file():

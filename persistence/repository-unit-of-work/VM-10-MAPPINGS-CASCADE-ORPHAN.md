@@ -77,3 +77,7 @@ Order aggregate има списък с order lines. Developer добавя `@One
 ## Версия на entity срещу версия на aggregate root
 
 [Root coordination при child changes](../hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md). Общи JPA принципи, PostgreSQL 17 / Oracle 19c различия, practically verifiable H2/PG contracts; Oracle SQL е manual-only.
+
+## ORM lifecycle vs database referential actions
+
+[Advanced integrity](../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) compares CascadeType.REMOVE/orphanRemoval with DB CASCADE, SET NULL and default restriction, including actual PG17 rollback/ownership and Oracle19c selective nullable reference modeling. No Oracle ORM runtime claim.

@@ -181,3 +181,7 @@ Hibernate @TenantId, tenant-aware provider, PG schemas/database/RLS, Oracle sche
 ## Relational report grain and correlation
 
 [VM-01/03](../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md) — complete composite join keys, independent collection preaggregation, FULL reconciliation, PG null-safe equality vs Oracle19c explicit predicates, scalar errors and LATERAL/APPLY. PG17 JDBC runtime, Oracle manual examples; ORM translation must be tested separately.
+
+## Advanced relationship integrity
+
+[VM-02/07/10/11/25/28](../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) — one-to-one constraints, composite FK null semantics, ownership, subtype integrity, deferred unique and staged validation, FK index coverage. Real PG17 JDBC tests and manual-only Oracle19c SQL; existing ORM mapping tests linked separately.

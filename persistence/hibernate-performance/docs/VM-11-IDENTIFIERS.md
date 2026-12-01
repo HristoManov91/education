@@ -82,3 +82,7 @@ Import-ът получава обяснение: не „Hibernate е бавен
 ## Практическо надграждане — UUID and physical storage
 
 [UUID, numeric key storage, TSID decisions](VM-11-UUID-AND-KEY-STORAGE.md) — PG scalar width evidence, Oracle RAW/NUMBER differences, no index benchmark.
+
+## Historical MariaDB sequence article and current relational key contract
+
+[Advanced modeling](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) links MariaDB 10.3 sequence introduction to existing tested PG/ORM sequence allocation, not legacy dialect-class advice. Stable surrogate and business unique keys, deferrable reorder versus immediate UPSERT arbiter; Oracle19c manual differences. No MariaDB runtime claim.

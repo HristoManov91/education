@@ -52,3 +52,7 @@ Inheritance strategies са JPA concepts. Oracle NUMBER/CHAR/DATE/Boolean conven
 - [Vlad Mihalcea — Hibernate tutorials](https://vladmihalcea.com/tutorials/hibernate/)
 - [Hibernate ORM 7.4 — Inheritance](https://docs.hibernate.org/orm/7.4/userguide/html_single/#entity-inheritance)
 - [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/)
+
+## Database-enforced subtype invariants
+
+[Advanced modeling](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) proves weak SINGLE_TABLE CHECK accepts UNKNOWN, strong explicit branches reject missing/incompatible subtype data, JOINED discriminator-aware composite FK rejects wrong subtype but permits base-only row. Native PG17 SQL tests, Oracle19c manual-only; this schema is a deliberate design, not an automatic Hibernate DDL guarantee.

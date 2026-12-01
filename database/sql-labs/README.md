@@ -174,3 +174,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 ## Phase S — Advanced relational semantics and report cardinality
 
 [VM-01/03](docs/VM-01-03-RELATIONAL-CARDINALITY.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresRelationalCardinalityIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-relational-cardinality.sql) · [Exercises](EXERCISES-RELATIONAL-CARDINALITY.md) · [NotebookLM](NOTEBOOKLM-RELATIONAL-CARDINALITY.md). Composite-key joins, CROSS grid, USING/NATURAL, FULL reconciliation, independent child fanout, scalar and chained LATERAL/APPLY, unqualified outer reference, NOT IN/EXISTS, window-derived counter rate and sampling. No Oracle execution or benchmark.
+
+## Phase T — Advanced database modeling and integrity
+
+[VM-02/07/10/11/25/28](docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) · [8 real PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresDataIntegrityIT.java) · [Oracle19c manual SQL](sql/oracle/vm116-modeling-integrity.sql) · [Exercises](EXERCISES-MODELING-INTEGRITY.md) · [NotebookLM](NOTEBOOKLM-MODELING-INTEGRITY.md). One-to-one constraints and optionality, composite FK null matching, ownership and cascades, SINGLE_TABLE CHECK and JOINED subtype limits, deferred unique/commit, NOT VALID vs ENABLE NOVALIDATE, FK index coverage. No new dependencies, Oracle runtime or benchmark.
