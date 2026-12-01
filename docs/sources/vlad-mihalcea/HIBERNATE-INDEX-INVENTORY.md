@@ -12,21 +12,21 @@ Source: [original public Hibernate index](https://vladmihalcea.com/tutorials/hib
 - `DUPLICATE_ALIAS`: two visible labels lead to the same resolved URL; retain both index positions, review once.
 - `INDEXED_ONLY`: visible item, unresolved destination; no guessed URLs, no inferred article coverage.
 
-The web view exposes a limited number of link targets on the long index. Direct HTML fetch and WordPress API retrieval were unavailable in this session. Thus this is a full **visible-entry** inventory, not yet full canonical URL reconciliation. The JSONB parameter error entry and the query parameter guide point to the same URL; keep the two labels but one source review. No existing source records duplicated and no paid material reproduced.
+The web view exposes a limited number of link targets on the long index. Direct HTML fetch and WordPress API retrieval were unavailable in this session. Thus this is a full **visible-entry** inventory, not yet full canonical URL reconciliation. The JSONB parameter error entry and the query parameter guide point to the same URL; keep the two labels but one source review. The visible JSON tree label resolves to the already catalogued schema-less EAV article (VM-SRC-178), not a newly invented JsonNode source. No existing source records duplicated and no paid material reproduced.
 
 ## Snapshot counts
 
 | Status | Entries |
 | --- | ---: |
-| INDEXED_ONLY | 186 |
-| CATALOG_MATCH_CANDIDATE | 140 |
-| URL_RESOLVED | 14 |
+| INDEXED_ONLY | 157 |
+| CATALOG_MATCH_CANDIDATE | 129 |
+| URL_RESOLVED | 42 |
 | URL_MATCH_429 | 3 |
-| URL_MATCH_CONFIRMED | 7 |
+| URL_MATCH_CONFIRMED | 19 |
 | CATALOG_PARTIAL_CANDIDATE | 3 |
 | DUPLICATE_ALIAS | 1 |
 
-**153 distinct catalog candidate records** (including confirmed matches), **14 newly resolved distinct destinations**, 10 clicked existing matches. These are reconciliation counts, not content coverage. The denominator for unique canonical URLs will be established only after unresolved and candidate matches have been checked.
+**154 distinct catalog candidate records** (including confirmed matches), **42 newly resolved distinct destinations**, 22 clicked existing matches. These are reconciliation counts, not content coverage. The denominator for unique canonical URLs will be established only after unresolved and candidate matches have been checked.
 
 | Group | Visible entries | Catalog matches | New resolved | Unresolved | Duplicate alias |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -34,11 +34,11 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | Performance | 15 | 4 | 0 | 11 | 0 |
 | Bootstrap | 9 | 1 | 0 | 8 | 0 |
 | Schema | 3 | 2 | 0 | 1 | 0 |
-| Basic types | 21 | 8 | 5 | 8 | 0 |
-| JSON | 15 | 7 | 1 | 7 | 0 |
-| Arrays | 5 | 0 | 1 | 4 | 0 |
-| Equality | 3 | 1 | 0 | 2 | 0 |
-| Associations | 16 | 6 | 2 | 8 | 0 |
+| Basic types | 21 | 8 | 13 | 0 | 0 |
+| JSON | 15 | 8 | 7 | 0 | 0 |
+| Arrays | 5 | 0 | 5 | 0 | 0 |
+| Equality | 3 | 1 | 2 | 0 | 0 |
+| Associations | 16 | 6 | 10 | 0 | 0 |
 | Naming | 2 | 0 | 0 | 2 | 0 |
 | Advanced mappings | 14 | 5 | 3 | 6 | 0 |
 | Identifiers | 23 | 7 | 1 | 15 | 0 |
@@ -60,7 +60,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | Audit | 4 | 3 | 0 | 1 | 0 |
 | Tenancy | 4 | 4 | 0 | 0 | 0 |
 | Testing | 8 | 5 | 0 | 3 | 0 |
-| Total | 354 | 153 | 14 | 186 | 1 |
+| Total | 354 | 154 | 42 | 157 | 1 |
 
 ## Article-level queue
 
@@ -110,62 +110,62 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-042 | Basic types | Attribute conversion | 22 | URL_MATCH_429 | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
 | HIB-043 | Basic types | Computed Formula | 22 | URL_MATCH_CONFIRMED | VM-SRC-073 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/) |
 | HIB-044 | Basic types | DB-generated attributes | 22 | URL_MATCH_CONFIRMED | VM-SRC-074 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/) |
-| HIB-045 | Basic types | Historical actor generator | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-138 | [catalog URL](https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/) |
-| HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | INDEXED_ONLY | — | — |
-| HIB-047 | Basic types | Direct JDBC Java time | 22 | INDEXED_ONLY | — | — |
-| HIB-048 | Basic types | JPA 2.2 temporal support | 22 | INDEXED_ONLY | — | — |
-| HIB-049 | Basic types | Offset storage | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
-| HIB-050 | Basic types | Optional accessor mapping | 22 | INDEXED_ONLY | — | — |
+| HIB-045 | Basic types | Historical actor generator | 27 | URL_MATCH_CONFIRMED | VM-SRC-138 | [catalog URL](https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/) |
+| HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) |
+| HIB-047 | Basic types | Direct JDBC Java time | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
+| HIB-048 | Basic types | JPA 2.2 temporal support | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
+| HIB-049 | Basic types | Offset storage | 22 | URL_MATCH_CONFIRMED | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
+| HIB-050 | Basic types | Optional accessor mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
 | HIB-051 | Basic types | Enum mapping | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
 | HIB-052 | Basic types | Stable custom enum values | 22 | URL_MATCH_429 | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
 | HIB-053 | Basic types | View/subquery entity | 22 | URL_MATCH_CONFIRMED | VM-SRC-075 | [catalog URL](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/) |
 | HIB-054 | Basic types | PG inet | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
 | HIB-055 | Basic types | PG range | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
 | HIB-056 | Basic types | Oracle timestamp zone | 22 | URL_MATCH_CONFIRMED | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
-| HIB-057 | Basic types | YearMonth conversion | 22 | INDEXED_ONLY | — | — |
-| HIB-058 | Basic types | Year and Month conversion | 22 | INDEXED_ONLY | — | — |
-| HIB-059 | Basic types | PG interval Duration | 22 | INDEXED_ONLY | — | — |
+| HIB-057 | Basic types | YearMonth conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
+| HIB-058 | Basic types | Year and Month conversion | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
+| HIB-059 | Basic types | PG interval Duration | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
 | HIB-060 | Basic types | Money and currency | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
-| HIB-061 | Basic types | Identifier quoting | 22 | INDEXED_ONLY | — | — |
+| HIB-061 | Basic types | Identifier quoting | 22 | URL_RESOLVED | — | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
 | HIB-062 | JSON | Generic JSON mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
-| HIB-063 | JSON | JSON string mapping | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
-| HIB-064 | JSON | JSON tree mapping | 22/14/17 | INDEXED_ONLY | — | — |
+| HIB-063 | JSON | JSON string mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
+| HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | URL_MATCH_CONFIRMED | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
 | HIB-065 | JSON | JSON collection mapping | 22 | URL_MATCH_429 | VM-SRC-181 | [catalog URL](https://vladmihalcea.com/how-to-map-json-collections-using-jpa-and-hibernate/) |
 | HIB-066 | JSON | JSON Map mapping | 22 | URL_MATCH_CONFIRMED | VM-SRC-182 | [catalog URL](https://vladmihalcea.com/java-map-json-jpa-hibernate/) |
-| HIB-067 | JSON | Record JSON mapping | 22/14 | CATALOG_MATCH_CANDIDATE | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
-| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | INDEXED_ONLY | — | — |
-| HIB-069 | JSON | Encrypted JSON | 22/14/17 | INDEXED_ONLY | — | — |
-| HIB-070 | JSON | JSON DynamicUpdate | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
-| HIB-071 | JSON | Oracle JSON | 22/23 | CATALOG_MATCH_CANDIDATE | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
-| HIB-072 | JSON | SQL Server JSON | 22/14/17 | INDEXED_ONLY | — | — |
-| HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | INDEXED_ONLY | — | — |
-| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | INDEXED_ONLY | — | — |
-| HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | INDEXED_ONLY | — | — |
+| HIB-067 | JSON | Record JSON mapping | 22/14 | URL_MATCH_CONFIRMED | VM-SRC-179 | [catalog URL](https://vladmihalcea.com/java-records-json-hibernate/) |
+| HIB-068 | JSON | Polymorphic JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/polymorphic-json-objects-hibernate/) |
+| HIB-069 | JSON | Encrypted JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
+| HIB-070 | JSON | JSON DynamicUpdate | 14 | URL_MATCH_CONFIRMED | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
+| HIB-071 | JSON | Oracle JSON | 22/23 | URL_MATCH_CONFIRMED | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
+| HIB-072 | JSON | SQL Server JSON | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/sql-server-json-hibernate/) |
+| HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
+| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
+| HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
 | HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
 | HIB-077 | Arrays | PG array as List | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
-| HIB-078 | Arrays | Java and SQL array mapping | 22/17 | INDEXED_ONLY | — | — |
-| HIB-079 | Arrays | PG enum array | 22/17 | INDEXED_ONLY | — | — |
-| HIB-080 | Arrays | Multidimensional arrays | 22/17 | INDEXED_ONLY | — | — |
-| HIB-081 | Arrays | HSQLDB arrays | 22/17 | INDEXED_ONLY | — | — |
-| HIB-082 | Equality | Entity equality and string representation | 10 | INDEXED_ONLY | — | — |
-| HIB-083 | Equality | Equality based on surrogate ID | 10 | CATALOG_MATCH_CANDIDATE | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
-| HIB-084 | Equality | Equality based on business ID | 10 | INDEXED_ONLY | — | — |
+| HIB-078 | Arrays | Java and SQL array mapping | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
+| HIB-079 | Arrays | PG enum array | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
+| HIB-080 | Arrays | Multidimensional arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
+| HIB-081 | Arrays | HSQLDB arrays | 22/17 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
+| HIB-082 | Equality | Entity equality and string representation | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
+| HIB-083 | Equality | Equality based on surrogate ID | 10 | URL_MATCH_CONFIRMED | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
+| HIB-084 | Equality | Equality based on business ID | 10 | URL_RESOLVED | — | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
 | HIB-085 | Associations | Relational cardinalities | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-106 | [catalog URL](https://vladmihalcea.com/database-table-relationships/) |
-| HIB-086 | Associations | Many-to-one mapping | 10/12 | CATALOG_MATCH_CANDIDATE | VM-SRC-015 | [catalog URL](https://vladmihalcea.com/manytoone-jpa-hibernate/) |
-| HIB-087 | Associations | One-to-one entity mapping | 10 | CATALOG_MATCH_CANDIDATE | VM-SRC-066 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/) |
-| HIB-088 | Associations | List versus Set for bidirectional collections | 10/12/14 | INDEXED_ONLY | — | — |
-| HIB-089 | Associations | Shared PK column naming | 10/12/14 | INDEXED_ONLY | — | — |
-| HIB-090 | Associations | Optional one-to-one | 10/12/14 | INDEXED_ONLY | — | — |
+| HIB-086 | Associations | Many-to-one mapping | 10/12 | URL_MATCH_CONFIRMED | VM-SRC-015 | [catalog URL](https://vladmihalcea.com/manytoone-jpa-hibernate/) |
+| HIB-087 | Associations | One-to-one entity mapping | 10 | URL_MATCH_CONFIRMED | VM-SRC-066 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-onetoone-relationship-with-jpa-and-hibernate/) |
+| HIB-088 | Associations | List versus Set for bidirectional collections | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/set-bidirectional-onetomany/) |
+| HIB-089 | Associations | Shared PK column naming | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/change-one-to-one-primary-key-column-jpa-hibernate/) |
+| HIB-090 | Associations | Optional one-to-one | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/best-way-onetoone-optional/) |
 | HIB-091 | Associations | Relational one-to-one | 02/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-201 | [catalog URL](https://vladmihalcea.com/one-to-one-table-relationships/) |
-| HIB-092 | Associations | One-to-many mapping | 10/12/14 | INDEXED_ONLY | — | — |
-| HIB-093 | Associations | Many-to-many mapping | 10/12/14 | INDEXED_ONLY | — | — |
-| HIB-094 | Associations | Join entity with attributes | 10 | CATALOG_MATCH_CANDIDATE | VM-SRC-067 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/) |
-| HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | INDEXED_ONLY | — | — |
-| HIB-096 | Associations | Association helper methods | 10 | CATALOG_MATCH_CANDIDATE | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
-| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | INDEXED_ONLY | — | — |
+| HIB-092 | Associations | One-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-map-a-onetomany-association-with-jpa-and-hibernate/) |
+| HIB-093 | Associations | Many-to-many mapping | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/the-best-way-to-use-the-manytomany-annotation-with-jpa-and-hibernate/) |
+| HIB-094 | Associations | Join entity with attributes | 10 | URL_MATCH_CONFIRMED | VM-SRC-067 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-many-to-many-association-with-extra-columns-when-using-jpa-and-hibernate/) |
+| HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
+| HIB-096 | Associations | Association helper methods | 10 | URL_MATCH_CONFIRMED | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
+| HIB-097 | Associations | FK to unique non-PK | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
 | HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
 | HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
-| HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | INDEXED_ONLY | — | — |
+| HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | URL_RESOLVED | — | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
 | HIB-101 | Naming | Physical naming strategy | 25/30 | INDEXED_ONLY | — | — |
 | HIB-102 | Naming | Camel-to-snake naming | 25/30 | INDEXED_ONLY | — | — |
 | HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | INDEXED_ONLY | — | — |
