@@ -16,6 +16,7 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.jpa.JpaTransactionManager;
@@ -97,8 +98,11 @@ abstract class RepositoryDesignContract {
         assertThat(documents.nextOpenPage(20,0,5))
                 .containsExactly(new DocumentRow(5L,"foreign-open"));
         assertThat(stats.getEntityLoadCount()).isEqualTo(before);
+        // The repository proxy translates the fragment validation exception.
         assertThatThrownBy(() -> documents.nextOpenPage(10,0,101))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidDataAccessApiUsageException.class)
+                .hasCauseInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Invalid tenant, cursor or page limit");
     }
 
     @Test void derivedOrLeaksOtherTenantButExplicitGroupingRestoresAuthorizedScope() {
