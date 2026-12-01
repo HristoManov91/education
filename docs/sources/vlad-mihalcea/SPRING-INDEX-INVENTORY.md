@@ -28,17 +28,17 @@ Original [Spring index](https://vladmihalcea.com/tutorials/spring/) opened on 20
 | SP-022 | Queries | Exists query | VM-16 | EXTENDED | VM-SRC-090 |
 | SP-023 | Queries | MultipleBagFetchException | VM-12 | EXTENDED | VM-SRC-124 |
 | SP-024 | Queries | JOIN FETCH and pagination | VM-13 | CATALOGUED | VM-SRC-018 |
-| SP-025 | Queries | Specification | VM-17 | EXTENDED_PENDING_CI | VM-SRC-243 |
-| SP-026 | Queries | JPA Stream methods | VM-18 | EXTENDED_PENDING_CI | VM-SRC-244 |
-| SP-027 | Queries | Query by Example | VM-16/17 | EXTENDED_PENDING_CI | VM-SRC-245 |
+| SP-025 | Queries | Specification | VM-17 | EXTENDED | VM-SRC-243 |
+| SP-026 | Queries | JPA Stream methods | VM-18 | EXTENDED | VM-SRC-244 |
+| SP-027 | Queries | Query by Example | VM-16/17 | EXTENDED | VM-SRC-245 |
 | SP-028 | Queries | Blaze MULTISET | VM-12/13 | REVIEWED_NOTE | VM-SRC-125 |
-| SP-029 | Projection/pagination | DTO projection | VM-13 | EXTENDED_PENDING_CI | VM-SRC-246 |
-| SP-030 | Projection/pagination | Java records | VM-13 | EXTENDED_PENDING_CI | VM-SRC-247 |
+| SP-029 | Projection/pagination | DTO projection | VM-13 | EXTENDED | VM-SRC-246 |
+| SP-030 | Projection/pagination | Java records | VM-13 | EXTENDED | VM-SRC-247 |
 | SP-031 | Projection/pagination | WindowIterator keyset | VM-13 | EXTENDED | VM-SRC-091 |
 | SP-032 | Projection/pagination | Spring keyset | VM-13 | EXTENDED | VM-SRC-172 |
 | SP-033 | Projection/pagination | Record-based LEFT JOIN FETCH emulation | VM-13 | EXTENDED | VM-SRC-128 |
-| SP-034 | Schema migrations | Flyway migrations | VM-25 | INDEXED_ONLY | — |
-| SP-035 | Schema migrations | DDL schema validation | VM-25/30 | INDEXED_ONLY | — |
+| SP-034 | Schema migrations | Flyway migrations | VM-25 | EXTENDED_PENDING_CI | VM-SRC-248 |
+| SP-035 | Schema migrations | DDL schema validation | VM-25/30 | EXTENDED_PENDING_CI | VM-SRC-249 |
 | SP-036 | Entity events | Entity listeners | VM-27 | REVIEWED_NOTE | VM-SRC-137 |
 | SP-037 | Entity events | CreatedBy/LastModifiedBy GeneratorType | VM-22/27 | EXTENDED | VM-SRC-138 |
 | SP-038 | Transactions | Transaction and connection management | VM-05/15 | CATALOGUED | VM-SRC-019 |
@@ -134,3 +134,6 @@ Reopened public Spring index and directly inspected all six Configuration articl
 
 ## Phase AB — Advanced Spring Data queries (2026-12-01)
 #152 merged after all three green workflows and all sixteen association lifecycle executions passed (SP-017–020 now EXTENDED). Directly reviewed five original Spring query/projection articles SP-025/026/027/029/030, new canonical records VM-SRC-243–247. [VM-13/16/17/18 chapter](../../../persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) adds nine actual Spring Data JPA shared contracts on H2 and PG17: mandatory scope and optional OR, projected fluent Slice, QBE primitive trap and matchingAny counterexample, closed interface/record/constructor projections, stream transaction requirement and connection cleanup on early exit/failure, explicit versioned write command. Existing JDBC/QueryDSL/nested projection evidence remains separate. Oracle manual-only; no new dependencies. Five entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":24,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":5,"INDEXED_ONLY":9}.
+
+## Phase AC — Flyway and ORM schema lifecycle (2026-12-01)
+#153 merged after all three green workflows and all eighteen query/projection/stream test executions passed (SP-025/026/027/029/030 now EXTENDED). Directly reviewed both schema migration entries SP-034/035, canonical records VM-SRC-248/249. [VM-25/30 chapter](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) extends existing migration/checksum/failure evidence with seven real PG17 Flyway + Hibernate/Spring validation contracts: old/new model compatibility, out-of-band column and type drift, unmapped business CHECK, nonempty unmanaged schema, real initialization order, and direct-JDBC concurrent index failure residue. Oracle manual-only; two BOM-managed Flyway artifacts already used elsewhere in repository added only at test scope to Hibernate lab. Two entries await CI. Counts (65 rows): {"REVIEWED_EXISTING":6,"EXTENDED":29,"REVIEWED_NOTE":13,"PARTIAL_SOURCE":2,"CATALOGUED":6,"EXTENDED_PENDING_CI":2,"INDEXED_ONLY":7}.
