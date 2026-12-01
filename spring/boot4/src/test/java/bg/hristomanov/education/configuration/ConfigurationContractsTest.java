@@ -117,19 +117,19 @@ class ConfigurationContractsTest {
 
     @Configuration(proxyBeanMethods = false)
     static class PipelineConfiguration {
-        @Bean @Primary @Order(30)
+        @Bean(name = {"reportStage", "legacyReportStage"}) @Order(30)
         Stage reportStage() { return () -> "report"; }
 
-        @Bean(name = {"auditStage", "legacyAuditStage"}) @Order(20) @Qualifier("write")
+        @Bean @Order(20) @Qualifier("write")
         Stage auditStage() { return () -> "audit"; }
 
-        @Bean @Order(10) @Qualifier("write")
+        @Bean @Primary @Order(10) @Qualifier("write")
         Stage validateStage() { return () -> "validate"; }
 
         @Bean
         Pipeline pipeline(List<Stage> all, Map<String, Stage> byName,
                           @Qualifier("write") List<Stage> writers, Stage preferred,
-                          @Qualifier("legacyAuditStage") Stage alias) {
+                          @Qualifier("legacyReportStage") Stage alias) {
             return new Pipeline(List.copyOf(all), Map.copyOf(byName), List.copyOf(writers), preferred, alias);
         }
     }
@@ -139,15 +139,15 @@ class ConfigurationContractsTest {
             var pipeline = context.getBean(Pipeline.class);
             assertThat(pipeline.all()).extracting(Stage::id).containsExactly("validate","audit","report");
             assertThat(pipeline.writers()).extracting(Stage::id).containsExactly("validate","audit");
-            assertThat(pipeline.preferred().id()).isEqualTo("report");
+            assertThat(pipeline.preferred().id()).isEqualTo("validate");
         });
     }
 
     @Test void aliasRefersToSameSingletonAndDoesNotDuplicateCollectionCandidates() {
         new ApplicationContextRunner().withUserConfiguration(PipelineConfiguration.class).run(context -> {
             var pipeline = context.getBean(Pipeline.class);
-            assertThat(context.getBean("legacyAuditStage")).isSameAs(context.getBean("auditStage"));
-            assertThat(pipeline.alias()).isSameAs(context.getBean("auditStage"));
+            assertThat(context.getBean("legacyReportStage")).isSameAs(context.getBean("reportStage"));
+            assertThat(pipeline.alias()).isSameAs(context.getBean("reportStage"));
             assertThat(pipeline.byName()).containsOnlyKeys("reportStage","auditStage","validateStage");
             assertThat(pipeline.all()).hasSize(3);
         });
@@ -189,7 +189,7 @@ class ConfigurationContractsTest {
         factory.registerBeanDefinition("legacy",new RootBeanDefinition(Resource.class));
         factory.registerBeanDefinition("current",new RootBeanDefinition(Resource.class));
         assertThatThrownBy(() -> factory.registerAlias("current","legacy"))
-                .isInstanceOf(RuntimeException.class);
+                .isInstanceOf(IllegalStateException.class);
         assertThat(factory.containsBeanDefinition("legacy")).isTrue();
         assertThat(factory.getBean("legacy")).isNotSameAs(factory.getBean("current"));
         factory.destroySingletons();
