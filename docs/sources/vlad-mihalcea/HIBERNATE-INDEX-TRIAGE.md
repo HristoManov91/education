@@ -2,6 +2,8 @@
 
 Reopened [Hibernate index](https://vladmihalcea.com/tutorials/hibernate/) together with [SQL](https://vladmihalcea.com/tutorials/sql/) and [Spring](https://vladmihalcea.com/tutorials/spring/). Category-level triage only; the lengthy Hibernate index is not yet a complete canonical URL inventory. Existing source IDs are in [catalog.yaml](catalog.yaml). Labels below are our topic summaries, not a copied article list. INDEXED candidate is not article review. Do not mark coverage just because a heading matches.
 
+**Phase AF update (2026-12-01):** use the new [article-level inventory](HIBERNATE-INDEX-INVENTORY.md) for the current queue. This older category triage and phase notes are retained as history; exact canonical reconciliation and individual reviews are still in progress.
+
 | Group | Current material | Remaining candidate scope / decision |
 | --- | --- | --- |
 | General performance and portability | VM-21/30, webinar, PG/Oracle guides | Oracle-specific performance recommendations, doWork, slow-query attribution; verify article details and generated SQL |
