@@ -28,7 +28,7 @@
 | [VM-12: N+1 и fetch plans](docs/VM-12-FETCH-NPLUS1.md) | LAZY getter → 6 SQL, JOIN FETCH/EntityGraph → 1 SQL | [Fast N+1 test](src/test/java/bg/hristomanov/education/hperf/HibernatePerformanceTest.java) + [PG IT](src/test/java/bg/hristomanov/education/hperf/PostgresHibernatePerformanceIT.java) |
 | [VM-13: DTO, keyset, collection pages](docs/VM-13-DTO-PAGINATION.md) | Bounded projection, stable cursor, Hibernate 7.4 nested collection pagination | [Reader](src/main/java/bg/hristomanov/education/hperf/read/PerfOrderReader.java) и tests |
 | [VM-14: JDBC batching / bulk DML](docs/VM-14-BATCH-BULK.md) | Реални batch events, flush/clear, bulk stale entity | [SessionEventListener proof](src/test/java/bg/hristomanov/education/hperf/HibernatePerformanceTest.java) |
-| [VM-19: Hibernate L2 и Query Cache](docs/VM-19-HIBERNATE-CACHE.md) | Кога L2 е полезен, как query cache invalidates, кога direct SQL оставя stale data? | [CachedCatalogItem](src/main/java/bg/hristomanov/education/hperf/domain/CachedCatalogItem.java) · [5 cache tests](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) |
+| [VM-19: Hibernate L2 и Query Cache](docs/VM-19-HIBERNATE-CACHE.md) | Кога L2 е полезен, как query cache invalidates, кога direct SQL оставя stale data? | [CachedCatalogItem](src/main/java/bg/hristomanov/education/hperf/domain/CachedCatalogItem.java) · [Cache tests](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) |
 | [VM-16: Spring Data pitfalls](docs/VM-16-SPRING-DATA-TRAPS.md) | findAll vs Page/Slice, findById vs getReferenceById | [Repositories](src/main/java/bg/hristomanov/education/hperf/repository/PerfOrderRepository.java) и tests |
 | [VM-17: QueryDSL + Specification](../specification-querydsl/VM-17-PAGE-SLICE-COUNT.md) | Dynamic filters, explicit count, count-free slice | Надградена [Specification + QueryDSL лаборатория](../specification-querydsl/README.md) |
 
@@ -39,7 +39,7 @@
 ## VM-19 — separate cache lab
 
 - [Подробен урок с decision contract, сравнение READ_ONLY/READ_WRITE/NONSTRICT_READ_WRITE/TRANSACTIONAL и сценарий за stale reads](docs/VM-19-HIBERNATE-CACHE.md).
-- [Четири теста с test-only Caffeine JCache provider](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java).
+- [Cache suite с test-only Caffeine JCache provider](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java).
 - [NotebookLM аудио урок](NOTEBOOKLM-VM19.md).
 
 ## VM-22 — JSON, enums и timezone round-trip
@@ -245,3 +245,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AI1c — Criteria and ORM bulk/upsert
 
 [VM-17 Criteria and SQL shape](docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-14 version-guarded Criteria bulk](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) · [VM-24 ORM upsert](../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) · [Exercises](EXERCISES-ADVANCED-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-QUERIES.md). Two shared and two PG17-only methods; CI guards mapping 21 H2/22 PG, performance 14/14, advanced query 15 H2/22 PG. AI1b passed all four workflows in #170. Oracle manual-only.
+
+## AI2a — cache consistency and query layout
+
+[VM-19 cache chapter](docs/VM-19-HIBERNATE-CACHE.md) · [natural ID](docs/VM-19-NATURAL-ID-CACHE.md) · [existing H2/JCache suite](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Four added methods, ten H2 tests targeted: SHALLOW query reconstruction, DTO external-write staleness and separate eviction, empty result caching, flushed update rollback. No new provider/dependency, production setting, collection/XA/distributed runtime or PG/Oracle cache execution. AI1c passed all three workflows in #171. Oracle manual-only.
