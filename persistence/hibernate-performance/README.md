@@ -233,3 +233,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AH2b — remaining fetching and enhancement
 
 [VM-12 nested graph and collection probes](docs/VM-12-FETCH-NPLUS1.md) · [VM-13 native keyed pagination and guard](docs/VM-13-DTO-PAGINATION.md) · [VM-09 migration](docs/VM-09-BYTECODE-ENHANCEMENT.md) · [VM-29](../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md) · [VM-18 JDBC fetch size](../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md). Three added shared tests (13 per engine targeted), no new module or dependency. AH2a tests passed CI in #167; AH2b runtime awaits CI. Oracle manual-only.
+
+## AI1a — query semantics and execution controls
+
+[VM-17 SQM/EXISTS/DISTINCT](docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-21 query controls](VM-21-SQL-OBSERVABILITY.md) · [Exercises](EXERCISES-ADVANCED-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-QUERIES.md). Four added shared query methods and one PG17-only timeout method; 13 H2/16 PG methods targeted, CI pending. AH2b passed all four workflows in #168; 13 performance methods per H2/PG engine. Oracle19c manual-only.
