@@ -48,3 +48,13 @@ Run mvn -pl persistence/hibernate-performance -Dtest=HibernateCacheLabTest test.
 5. For PG17/Oracle19c repeat manually in a disposable schema and discuss DB cache vs ORM cache, external writers, region retention and provider/XA/multi-node boundaries. No new runtime beyond H2, no benchmark.
 
 Ten H2 cache methods targeted; CI pending.
+
+## AI2c — connections and batches
+
+1. Compare delayed acquisition with HOLD and RELEASE_AFTER_TRANSACTION. Observe physical active leases before SQL, after rollback with session open and after close. Explain why a resource-local connection cannot be swapped arbitrarily within a transaction.
+2. Run session-local batch size 0 and 3, compare actual JDBC batch-start events for INSERT/UPDATE/DELETE and confirm committed values and versions, not just SQL logs.
+3. On PG17 exercise both reWriteBatchedInserts modes for the controlled duplicate. Inspect BatchUpdateException counts, SQLSTATE and chained errors; roll back the whole chunk and verify earlier successful work is absent.
+4. Exercise explicit stateless insert/update/delete groups, including rollback; compare with managed flush and with historical Session.update (removed in 7.0). Explain why JDBC batch size, flush/clear and commit chunk can differ.
+5. For Oracle19c manually repeat the selected rollback and connection tests with real driver and pre-created fixture. Discuss standard JDBC vs obsolete Oracle-specific batching and DB-specific error/lease semantics. No new Oracle execution.
+
+[VM-05](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-14](docs/VM-14-BATCH-BULK.md) · [VM-21](VM-21-SQL-OBSERVABILITY.md). Two shared methods plus two PG-only methods, six intended new executions. CI pending.
