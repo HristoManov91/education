@@ -2,6 +2,17 @@
 
 > Целта на всеки модул е да бъде едновременно **мини учебна глава** и **изпълнима лаборатория**. README не трябва да е само кратко резюме, а да води през цял учебен цикъл: **входен казус → разбиране на проблема → bad/good решение → доказателство → изходно обобщение**.
 
+## Documentation engineering — правило за нови и разширявани уроци
+
+Прилагаме [Documentation Style Guide](DOCUMENTATION-STYLE-GUIDE.md) и [Documentation Review Checklist](DOCUMENTATION-REVIEW-CHECKLIST.md). [DOC-01–06](documentation-engineering/README.md) показва практическите доказателства.
+
+- В началото уточни audience (кой чете), altitude (ниво на детайл) и purpose (learning/how-to/reference/explanation); предостави път през материала, не само списък от линкове.
+- Разграничавай очакваното поведение (specification), реализираното (source/config) и провереното (tests/evidence). При conflict не адаптирай автоматично contract или oracle към code bug.
+- Документирай невидимото: rationale, ограничения, отхвърлени алтернативи, known debt, owner/revisit при значими решения и стъпки за разширяване. Setup: mandatory/optional, защо, prerequisite, команда, expected result и cleanup.
+- Docs as Code: contract/code/test/diagrams/docs се поддържат заедно в PR. Markdown/GFM остава основният формат; AsciiDoc/Antora е отделен lab.
+- При exact source snippet предпочитай линк или opt-in marker по [DOC-05](documentation-engineering/05-QUALITY-GATES.md); pseudo-code е изрично обозначен. CI проверява нови broken relative links в tracked Markdown и marked snippets, но не correctness на твърденията или всички външни URL/anchors.
+- За AI task предостави canonical specification/ADR, relevant code/tests, versions и unknowns; не допускай измислени reasons, evidence или промяна на business rules без review.
+
 ## Задължителен учебен flow
 
 Всеки модул трябва да може да се прочете като една затворена история:
