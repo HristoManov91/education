@@ -3,6 +3,7 @@ package bg.hristomanov.education.hperf;
 import bg.hristomanov.education.queryaudit.QueryExamples;
 import bg.hristomanov.education.queryaudit.QueryExamples.*;
 import bg.hristomanov.education.queryaudit.QueryReadModels;
+import jakarta.persistence.Tuple;
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -16,9 +17,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -360,6 +363,82 @@ abstract class AdvancedQueryContract {
         });
         assertThat(selects()).hasSize(1);
         assertThat(captured).hasSize(2);
+    }
+
+    @Test void groupedTupleMapPreservesZeroCountAndRejectsDuplicateKeys() {
+        tx(s -> {
+            sql.clear();
+            var hql = s.createSelectionQuery("""
+                    select p.id as parent_id, count(c.id) as child_count
+                    from QueryAuditParent p left join p.comments c
+                    group by p.id order by p.id
+                    """,Tuple.class).getResultList();
+            var nativeRows = s.createNativeQuery("""
+                    select p.id as "parent_id", count(c.id) as "child_count"
+                    from qa_parent p left join qa_comment c on c.parent_id=p.id
+                    group by p.id order by p.id
+                    """,Tuple.class).getResultList();
+            Map<Long,Long> expected = Map.of(1L,2L,2L,1L,3L,0L);
+            assertThat(toUniqueCountMap(hql)).isEqualTo(expected);
+            var nativeMap = toUniqueCountMap(nativeRows);
+            assertThat(nativeMap).isEqualTo(expected);
+            assertThat(new ArrayList<>(nativeMap.keySet())).containsExactly(1L,2L,3L);
+            assertThat(selects()).hasSize(2).allSatisfy(q -> assertThat(q)
+                    .contains("count(", "group by").doesNotContain("large_payload"));
+
+            // A two-column result does not guarantee a unique first column.
+            var duplicateKeys = s.createSelectionQuery("""
+                    select p.id as parent_id, c.id as child_count
+                    from QueryAuditParent p join p.comments c order by p.id,c.id
+                    """,Tuple.class).getResultList();
+            assertThat(duplicateKeys).hasSize(3);
+            assertThatThrownBy(() -> toUniqueCountMap(duplicateKeys))
+                    .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("duplicate key");
+            return null;
+        });
+    }
+
+    private static Map<Long,Long> toUniqueCountMap(List<Tuple> rows) {
+        Map<Long,Long> result = new LinkedHashMap<>();
+        for (Tuple row : rows) {
+            long key = ((Number) row.get("parent_id")).longValue();
+            long count = ((Number) row.get("child_count")).longValue();
+            if (result.putIfAbsent(key,count) != null) {
+                throw new IllegalArgumentException("duplicate key: " + key);
+            }
+        }
+        return result;
+    }
+
+    @Test void nativeLatestStateRanksBeforeFilteringAndUsesDeterministicTieBreaker() {
+        tx(s -> {
+            String latest = """
+                    select id from (
+                        select id, account_id, amount,
+                            row_number() over(partition by account_id order by event_order desc,id desc) as rn
+                        from qa_ledger where event_order <= :cutoff
+                    ) ranked where rn=1 and amount > :floor order by account_id
+                    """;
+            assertThat(s.createNativeQuery(latest,Long.class)
+                    .setParameter("cutoff",1).setParameter("floor",0L).getResultList())
+                    .containsExactly(4L);
+            assertThat(s.createNativeQuery(latest,Long.class)
+                    .setParameter("cutoff",2).setParameter("floor",0L).getResultList())
+                    .containsExactly(3L,4L);
+
+            // Negative control: filtering before ranking resurrects an older positive state.
+            String wrong = """
+                    select id from (
+                        select id, account_id,
+                            row_number() over(partition by account_id order by event_order desc,id desc) as rn
+                        from qa_ledger where event_order <= :cutoff and amount > :floor
+                    ) ranked where rn=1 order by account_id
+                    """;
+            assertThat(s.createNativeQuery(wrong,Long.class)
+                    .setParameter("cutoff",1).setParameter("floor",0L).getResultList())
+                    .containsExactly(1L,4L);
+            return null;
+        });
     }
 
     protected List<String> selects() {
