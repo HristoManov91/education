@@ -12,7 +12,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | --- | --- | --- | --- | --- | --- |
 | SQL-001 | Basics | SQL operation order | 01 | REVIEWED_EXISTING | VM-SRC-105 |
 | SQL-002 | Basics | SQL and prepared statement execution | 18 | EXTENDED | VM-SRC-162 |
-| SQL-003 | Basics | Single-primary replication | 26 | PARTIAL_SOURCE | VM-SRC-064 |
+| SQL-003 | Basics | Single-primary replication | 26 | REVIEWED_NOTE | VM-SRC-064 |
 | SQL-004 | Basics | Modern SQL vs SQL-92 | 01 | EXTENDED | VM-SRC-192 |
 | SQL-005 | Modeling | Table relationships | 02 | REVIEWED_EXISTING | VM-SRC-106 |
 | SQL-006 | Modeling | Natural/surrogate keys | 02 | REVIEWED_EXISTING | VM-SRC-107 |
@@ -32,12 +32,12 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-020 | JOIN | Merge Join | 03 | EXTENDED | VM-SRC-049 |
 | SQL-021 | Subqueries/CTE | EXISTS / NOT EXISTS | 01 | REVIEWED_EXISTING | VM-SRC-025 |
 | SQL-022 | Subqueries/CTE | ANY operator | 03 | REVIEWED_EXISTING | VM-SRC-050 |
-| SQL-023 | Subqueries/CTE | All children match | 03 | CATALOGUED | VM-SRC-041 |
+| SQL-023 | Subqueries/CTE | All children match | 03 | REVIEWED_EXISTING | VM-SRC-041 |
 | SQL-024 | Subqueries/CTE | Derived table | 03 | EXTENDED | VM-SRC-197 |
 | SQL-025 | Subqueries/CTE | CTE | 03 | REVIEWED_EXISTING | VM-SRC-109 |
-| SQL-026 | Subqueries/CTE | Recursive CTE | 03/29 | CATALOGUED | VM-SRC-023 |
+| SQL-026 | Subqueries/CTE | Recursive CTE | 03/29 | REVIEWED_EXISTING | VM-SRC-023 |
 | SQL-027 | Ordering/analytics | Random sort | 03 | EXTENDED | VM-SRC-198 |
-| SQL-028 | Ordering/analytics | Window functions | 03 | CATALOGUED | VM-SRC-022 |
+| SQL-028 | Ordering/analytics | Window functions | 03 | REVIEWED_EXISTING | VM-SRC-022 |
 | SQL-029 | Ordering/analytics | PERCENTILE_CONT | 03 | EXTENDED | VM-SRC-051 |
 | SQL-030 | Ordering/analytics | UPSERT / MERGE | 24 | EXTENDED | VM-SRC-187 |
 | SQL-031 | Ordering/analytics | PIVOT / CASE | 03 | EXTENDED | VM-SRC-052 |
@@ -46,9 +46,9 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-034 | Plans/indexes | Oracle actual plan with Hibernate hints | 04/18/21 | EXTENDED | VM-SRC-140 |
 | SQL-035 | Plans/indexes | Auto Explain | 21 | REVIEWED_NOTE | VM-SRC-061 |
 | SQL-036 | Plans/indexes | Default PK/FK/unique indexing | 02/07 | REVIEWED_EXISTING | VM-SRC-053 |
-| SQL-037 | Plans/indexes | Selectivity | 04 | CATALOGUED | VM-SRC-021 |
-| SQL-038 | Plans/indexes | PG index types | 04 | CATALOGUED | VM-SRC-042 |
-| SQL-039 | Plans/indexes | HOT update | 04 | CATALOGUED | VM-SRC-043 |
+| SQL-037 | Plans/indexes | Selectivity | 04 | REVIEWED_EXISTING | VM-SRC-021 |
+| SQL-038 | Plans/indexes | PG index types | 04 | REVIEWED_EXISTING | VM-SRC-042 |
+| SQL-039 | Plans/indexes | HOT update | 04 | REVIEWED_EXISTING | VM-SRC-043 |
 | SQL-040 | Plans/indexes | Clustered index | 04/20 | EXTENDED | VM-SRC-222 |
 | SQL-041 | Plans/indexes | SQL Server Unicode bind | 20 | REVIEWED_NOTE | VM-SRC-223 |
 | SQL-042 | Batching/fetching | pgJDBC batch rewrite | 14 | EXTENDED | VM-SRC-059 |
@@ -71,21 +71,21 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-059 | Transactions | 2PL | 06 | REVIEWED_EXISTING | VM-SRC-144 |
 | SQL-060 | Transactions | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 |
 | SQL-061 | Transactions | Transaction ID | 21 | EXTENDED | VM-SRC-225 |
-| SQL-062 | Transactions | Advisory lock | 07 | CATALOGUED | VM-SRC-044 |
-| SQL-063 | Transactions | SKIP LOCKED | 07 | CATALOGUED | VM-SRC-012 |
+| SQL-062 | Transactions | Advisory lock | 07 | REVIEWED_EXISTING | VM-SRC-044 |
+| SQL-063 | Transactions | SKIP LOCKED | 07 | REVIEWED_EXISTING | VM-SRC-012 |
 | SQL-064 | Transactions | NOWAIT | 07 | REVIEWED_EXISTING | VM-SRC-146 |
 | SQL-065 | Transactions | FOR NO KEY UPDATE | 07 | EXTENDED | VM-SRC-054 |
 | SQL-066 | Transactions | Lost update | 07 | REVIEWED_EXISTING | VM-SRC-147 |
 | SQL-067 | Transactions | Long conversation lost update | 07 | REVIEWED_EXISTING | VM-SRC-148 |
-| SQL-068 | Transactions | Dirty read | 06 | PARTIAL_SOURCE | VM-SRC-149 |
+| SQL-068 | Transactions | Dirty read | 06 | REVIEWED_EXISTING | VM-SRC-149 |
 | SQL-069 | Transactions | Nonrepeatable read | 06 | REVIEWED_EXISTING | VM-SRC-150 |
-| SQL-070 | Transactions | Phantom read | 06 | PARTIAL_SOURCE | VM-SRC-151 |
+| SQL-070 | Transactions | Phantom read | 06 | REVIEWED_EXISTING | VM-SRC-151 |
 | SQL-071 | Transactions | Read/write skew | 06 | EXTENDED | VM-SRC-056 |
 | SQL-072 | Transactions | Serializability | 06 | REVIEWED_EXISTING | VM-SRC-152 |
 | SQL-073 | Transactions | Write skew / 2PL / MVCC | 06 | EXTENDED | VM-SRC-055 |
 | SQL-074 | Transactions | Pessimistic locks and DML | 07 | REVIEWED_EXISTING | VM-SRC-153 |
 | SQL-075 | Transactions | Logical vs physical clock | 07 | EXTENDED | VM-SRC-154 |
-| SQL-076 | Transactions | Trigger consistency | 06 | PARTIAL_SOURCE | VM-SRC-057 |
+| SQL-076 | Transactions | Trigger consistency | 06 | REVIEWED_EXISTING | VM-SRC-057 |
 | SQL-077 | Transactions | Triggers/isolation | 06 | EXTENDED | VM-SRC-058 |
 | SQL-078 | Transactions | SQL Server deadlock trace flags | 20 | PARTIAL_SOURCE | VM-SRC-226 |
 | SQL-079 | Transactions | SQL Server FK locking | 20 | REVIEWED_NOTE | VM-SRC-227 |
@@ -107,7 +107,7 @@ Original public [SQL index](https://vladmihalcea.com/tutorials/sql/) opened 2026
 | SQL-095 | Monitoring/caching/logging | MySQL Releem tuning | 26 | REVIEWED_NOTE | VM-SRC-207 |
 | SQL-096 | Monitoring/caching/logging | MySQL Releem query tuning | 21 | REVIEWED_NOTE | VM-SRC-208 |
 | SQL-097 | Monitoring/caching/logging | PG JDBC statement cache | 18 | EXTENDED | VM-SRC-163 |
-| SQL-098 | Monitoring/caching/logging | plan_cache_mode | 18 | CATALOGUED | VM-SRC-045 |
+| SQL-098 | Monitoring/caching/logging | plan_cache_mode | 18 | REVIEWED_EXISTING | VM-SRC-045 |
 | SQL-099 | Monitoring/caching/logging | MySQL statement cache | 18 | REVIEWED_NOTE | VM-SRC-166 |
 | SQL-100 | Monitoring/caching/logging | CLI SQL formatting | 21 | REVIEWED_NOTE | VM-SRC-209 |
 | SQL-101 | Monitoring/caching/logging | DB transaction ID MDC | 21 | REVIEWED_NOTE | VM-SRC-063 |
@@ -199,3 +199,16 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 
 ## Phase Y reconciliation (2026-12-01)
 #149 merged after all four green workflows, including six new PG17 tests (SQL-040/048/061 now EXTENDED). SQL inventory remains 116 rows, zero indexed-only and five partial direct-page follow-ups. Counts: {"REVIEWED_EXISTING":20,"EXTENDED":46,"PARTIAL_SOURCE":5,"REVIEWED_NOTE":36,"CATALOGUED":9}. No additional SQL source retrieval claimed.
+
+## AJ4 — final snapshot reconciliation (2026-12-02)
+
+#177 merged with all three workflows successful; VM-27 AJ3 and HIB-341 now implemented/EXTENDED (seven guarded H2 and seven PG17 audit methods). AJ4 directly rechecked 14 of 24 Hibernate partial sources; ten remain PARTIAL_SOURCE despite substantive indexed original sections. Reconciled all 14 SQL partial/catalogued-only rows: 13 direct original articles, one indexed-access exception remains PARTIAL_SOURCE. Prior evidence matched, no new runtime or dependency. Updated temporal/direct JDBC, Optional access, custom JSON/array types, generated composite ID, boot/quoted identifiers and PG plan cache notes. Source catalog: 456 distinct IDs and URLs; 32 VM IDs. All 535 snapshot positions across Hibernate/SQL/Spring have dispositions (not distinct articles); no unresolved catalog IDs, indexed-only/candidate/catalogued-only or pending-CI rows. See [final reconciliation and per-source decisions](FINAL-RECONCILIATION.md). Historical counts above retained. Oracle19c manual-only. #116 remains open pending PR verification and resolution/acceptance of the 11 direct-source exceptions; no paid or whole-site completeness claim.
+
+| Current disposition | Hibernate | SQL | Spring | Total |
+| --- | ---: | ---: | ---: | ---: |
+| REVIEWED_NOTE | 109 | 37 | 16 | 162 |
+| REVIEWED_EXISTING | 160 | 32 | 11 | 203 |
+| EXTENDED | 74 | 46 | 38 | 158 |
+| PARTIAL_SOURCE | 10 | 1 | 0 | 11 |
+| DUPLICATE_ALIAS | 1 | 0 | 0 | 1 |
+| Total | 354 | 116 | 65 | 535 |
