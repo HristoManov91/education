@@ -261,3 +261,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AJ1 — bootstrap and schema metadata
 
 [VM-30 bootstrap/driver/dialect](docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) · [VM-25/30 schema actions](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [existing PG17 schema lifecycle suite](src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) · [Exercises](EXERCISES-SCHEMA-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-SCHEMA-LIFECYCLE.md). Two new methods (nine total): JPA 3.2 application-managed programmatic bootstrap/commit/rollback, mapping metadata versus actual JDBC metadata and physical drift validation. AI2c passed all three workflows in #174. Oracle manual-only; no new dependency, XML/container runtime or production configuration change. New methods await CI.
+
+## AJ2 — performance regression practices
+
+[VM-21 performance workflow](VM-21-SQL-OBSERVABILITY.md) · [VM-12 declared fetch policy](docs/VM-12-FETCH-NPLUS1.md) · [VM-05/06/15 doWork boundary](docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) · [VM-14 ROWID/ctid notes](docs/VM-14-DYNAMIC-UPDATE.md) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Two shared methods added (four intended executions), guards 17 H2/18 PG performance methods. Existing query/transaction/plan/pool evidence reused; no commercial optimizer dependency or runtime, no Oracle runtime or benchmark.
