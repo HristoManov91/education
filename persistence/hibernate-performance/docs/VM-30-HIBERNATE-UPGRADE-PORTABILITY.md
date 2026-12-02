@@ -109,8 +109,7 @@ Illustrative 3.2 XML (no credentials in source control; supply trusted runtime d
 [2015 native bootstrap](https://vladmihalcea.com/how-to-bootstrap-hibernate-without-the-persistence-xml-file/) and [2017 programmatic JPA bootstrap](https://vladmihalcea.com/how-to-bootstrap-jpa-programmatically-without-the-persistence-xml-configuration-file/) explain historical builder/container SPI and isolated test mappings. Current Jakarta Persistence 3.2 provides PersistenceConfiguration without implementing PersistenceUnitInfo yourself. This does not replace the Spring/container lifecycle or require all settings to become provider independent.
 
 ```java
-var configuration = new PersistenceConfiguration()
-    .name("document-unit")
+var configuration = new PersistenceConfiguration("document-unit")
     .transactionType(PersistenceUnitTransactionType.RESOURCE_LOCAL)
     .managedClass(Document.class)
     .property("jakarta.persistence.jdbc.url", url)
