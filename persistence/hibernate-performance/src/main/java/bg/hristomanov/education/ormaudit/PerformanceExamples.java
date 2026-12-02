@@ -97,8 +97,21 @@ public final class PerformanceExamples {
         public Folder getSecondaryFolder() { return secondaryFolder; }
     }
 
+    @Entity(name = "AuditKeyRow")
+    @Table(name = "perf_audit_key_row")
+    public static class KeyRow {
+        @Id private Long id;
+        @Column(name = "scope_name", nullable = false) private String scope;
+        @Column(name = "priority_no", nullable = false) private int priority;
+        protected KeyRow() {}
+        public KeyRow(long id, String scope, int priority) {
+            this.id=id; this.scope=scope; this.priority=priority;
+        }
+        public Long getId() { return id; }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[]{ EnhancedDocument.class, PlainDocument.class, Folder.class,
-                FileRow.class, TaskRow.class, GraphRow.class };
+                FileRow.class, TaskRow.class, GraphRow.class, KeyRow.class };
     }
 }

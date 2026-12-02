@@ -105,3 +105,5 @@
 **Persistence context:** [VM-09 flush ordering and query-local override](../persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) and [VM-10 collection reconciliation](../persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md); existing H2/PG17 test suites, Oracle19c manual SQL only.
 
 AH2a: [VM-12 — fetchgraph/loadgraph, multi-ID and proxy lifecycle](../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) separates ORM behavior from PG17 array predicates and Oracle19c IN limits. H2/PG test contracts await CI; Oracle manual-only.
+
+AH2b: [VM-12 nested graphs and collection probes](../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md), [VM-13 native keyed pagination](../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md) and [VM-18 fetch size](transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md). Distinguish shared ORM behavior, PG17/Oracle19c generated SQL and driver-specific prefetch. Oracle manual-only.

@@ -132,4 +132,39 @@ Graph и persistence context са ORM семантика. SQL, bind handling и 
 - [Default fetch plan, 2021](https://vladmihalcea.com/jpa-default-fetch-plan/) и [JPA Entity Graph, 2021](https://vladmihalcea.com/jpa-entity-graph/) — историческото ограничение за EAGER е уточнено с [fetchgraph override, 2024](https://vladmihalcea.com/fetchtype-eager-fetchgraph/).
 - [Multi-ID loading, 2019, актуализиран за Hibernate 7](https://vladmihalcea.com/multiple-entities-id-jpa/) и [proxy/unproxy, 2017](https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/).
 - [Jakarta Persistence 3.2 §3.8](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2), [Session 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Session.html), [Hibernate utilities 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Hibernate.html), [PG17 row/array comparisons](https://www.postgresql.org/docs/17/functions-comparisons.html), [Oracle19c IN condition](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/IN-Condition.html).
-- [Existing shared H2/PG contract](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), [exercises](../EXERCISES-ORM-PERFORMANCE.md), [NotebookLM](../NOTEBOOKLM-ORM-PERFORMANCE.md). Three additional methods, six intended executions; await CI, no benchmark or Oracle runtime.
+- [Existing shared H2/PG contract](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), [exercises](../EXERCISES-ORM-PERFORMANCE.md), [NotebookLM](../NOTEBOOKLM-ORM-PERFORMANCE.md). Three additional methods, six H2/PG executions passed in #167; no benchmark or Oracle runtime.
+
+## AH2b — вложени графи, ограничени lazy operations и transaction boundary
+
+### Nested subgraph
+
+За GraphRow → secondaryFolder → files избираме точно нужния клон, вместо да заредим всички отношения:
+
+```java
+var graph = session.createEntityGraph(GraphRow.class);
+graph.addSubgraph("secondaryFolder", Folder.class).addAttributeNodes("files");
+var row = session.find(GraphRow.class, id,
+    Map.of("jakarta.persistence.fetchgraph", graph));
+```
+
+В fresh Session очакваме primaryFolder (mapping EAGER) да остане lazy, а secondaryFolder и files да бъдат инициализирани. След close вече заредените files са достъпни, но това не превръща цялата entity в безопасен DTO. При повторно find на същия managed обект с празен граф не очакваме unload. JPA 3.2 позволява provider да зареди допълнително състояние; проверяваме конкретната Hibernate 7.4 фикстура, не налагаме SQL count за произволни графи. [Дълбоко зареждане](https://vladmihalcea.com/hibernate-facts-multi-level-fetching/) разглежда историческо bottom-up сглобяване от leaf резултати; то не е същият алгоритъм като nested subgraph. Не заменяй persistent collections с ръчно сглобен partial graph и после merge: рискуваш DML/orphan removal. За read models използвай DTO grouping и запази empty parents с LEFT JOIN; виж [VM-13](VM-13-NESTED-PROJECTIONS.md). За динамична дълбочина и цикли виж [VM-29](../../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md).
+
+### Extra-lazy: исторически mapping срещу explicit probes
+
+Старото @LazyCollection(EXTRA) (виж [оригинала](https://vladmihalcea.com/hibernate-extra-lazy-collections/)) може да прикрие N+1, например get(i) в цикъл върху indexed list. @OrderColumn е физически индекс на позицията, @OrderBy е ред на сортиране, не са взаимозаменяеми. Hibernate 7.0 премахва @LazyCollection и @LazyToOne; не копирай стари annotations в 7.4.
+
+```java
+int size = Hibernate.size(folder.getFiles());     // since 6.1.1
+boolean member = Hibernate.contains(folder.getFiles(), fileRef); // since 6.1.1
+boolean empty = Hibernate.isEmpty(folder.getFiles()); // since 7.0
+```
+
+Това са Hibernate-specific операции върху persistent collection, свързана с отворена сесия; не обещават zero SQL. В чиста фикстура с два child rows size изпълнява count, без да материализира колекцията; contains проверява членство на child ID, не зарежда всички children. isEmpty може да използва вече кеширания размер. Traversal инициализира колекцията. Не извиквай тези методи за всеки parent от голям списък: grouped COUNT/EXISTS DTO или bounded child query често е по-добро решение. Hibernate.get(list,index) (6.1.1+) има смисъл само когато mapping-ът поддържа индексна позиция; нашият @OrderBy list не доказва indexed get.
+
+### LazyInitializationException и cache boundaries
+
+[find/getReference](https://vladmihalcea.com/entitymanager-find-getreference-jpa/) и [LazyInitializationException](https://vladmihalcea.com/the-best-way-to-handle-the-lazyinitializationexception/) вече имат работещи AH1/AH2a тестове. find може да използва L1/L2 вместо SELECT; getReference за FK не е проверка на права или съществуване. [Hibernate.initialize и L2](https://vladmihalcea.com/initialize-lazy-proxies-collections-jpa-hibernate/) описва различни cold/warm cache пътища; нашата performance фикстура е с L2 disabled. Дори при warm cache множество cache lookups не са доказателство за по-добра latency. [OSIV](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) и [enable_lazy_load_no_trans](https://vladmihalcea.com/the-hibernate-enable_lazy_load_no_trans-anti-pattern/) могат да изместят SQL извън бизнес транзакцията; временни сесии/транзакции могат да добавят checkout-и и да четат различни snapshots. Не ги включваме; transaction-scoped fetch plan или DTO mapping. Не твърдим, че OSIV винаги държи физическа връзка за целия request.
+
+### PostgreSQL 17 ↔ Oracle 19c (manual)
+
+Nested graph и explicit lazy probes са ORM семантика. COUNT/EXISTS predicates, FK indexing, bind handling и оптимизаторът определят реалния SQL cost. За двата двигателя провери child FK index, сравни per-parent count с една grouped projection, сравни generated joins при nested subgraph. PG EXPLAIN (ANALYZE, BUFFERS) и Oracle DBMS_XPLAN.DISPLAY_CURSOR с actual stats в disposable schema; не използвай PostgreSQL array/path syntax за Oracle. Oracle не е изпълнен. [Hibernate utilities](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Hibernate.html) · [7.0 migration](https://docs.hibernate.org/orm/7.0/migration-guide/) · [shared H2/PG tests](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java).

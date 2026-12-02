@@ -228,4 +228,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AH2a — targeted fetch plan and proxy contracts
 
-[VM-12 extended chapter](docs/VM-12-FETCH-NPLUS1.md) · [shared contract](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Default EAGER vs loadgraph/fetchgraph, Hibernate 7.0+ ordered multi-ID load (missing IDs and managed identity), explicit proxy initialization and detach boundary. Three additional test methods on H2 and PG17, ten methods per engine targeted by CI guards. Oracle19c comparison manual-only.
+[VM-12 extended chapter](docs/VM-12-FETCH-NPLUS1.md) · [shared contract](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Default EAGER vs loadgraph/fetchgraph, Hibernate 7.0+ ordered multi-ID load (missing IDs and managed identity), explicit proxy initialization and detach boundary. Three additional test methods on H2 and PG17, ten methods per engine passed CI guards in #167. Oracle19c comparison manual-only.
+
+## AH2b — remaining fetching and enhancement
+
+[VM-12 nested graph and collection probes](docs/VM-12-FETCH-NPLUS1.md) · [VM-13 native keyed pagination and guard](docs/VM-13-DTO-PAGINATION.md) · [VM-09 migration](docs/VM-09-BYTECODE-ENHANCEMENT.md) · [VM-29](../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md) · [VM-18 JDBC fetch size](../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md). Three added shared tests (13 per engine targeted), no new module or dependency. AH2a tests passed CI in #167; AH2b runtime awaits CI. Oracle manual-only.

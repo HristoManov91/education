@@ -2384,6 +2384,112 @@ references:
     evidence: selected-sections-unproxy-identifier-initialization-detach-and-collection-boundary
     modules: [VM-12]
 
+  - id: VM-SRC-345
+    title: "Keyset Pagination with JPA and Hibernate"
+    url: https://vladmihalcea.com/keyset-pagination-jpa-hibernate/
+    published: '2021-08-10'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-Blaze-approach-adapted-to-Hibernate-6.5-native-keyed-pagination
+    modules: [VM-13]
+  - id: VM-SRC-346
+    title: "How do find and getReference EntityManager methods work"
+    url: https://vladmihalcea.com/entitymanager-find-getreference-jpa/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-reference-and-identity-contracts-AH1-AH2a
+    modules: [VM-12]
+  - id: VM-SRC-347
+    title: "A beginner’s guide to Hibernate fetching strategies"
+    url: https://vladmihalcea.com/hibernate-facts-the-importance-of-fetch-strategy/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-429-indexed-substantive-content-reviewed-existing-explicit-fetch-plans
+    modules: [VM-12]
+  - id: VM-SRC-348
+    title: "The best way to use Java Records with JPA and Hibernate"
+    url: https://vladmihalcea.com/java-records-jpa-hibernate/
+    published: '2020-04-21'
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-429-indexed-sections-inspected-JPA-3.2-record-embeddable-versus-entity-note
+    modules: [VM-13]
+  - id: VM-SRC-349
+    title: "The best way to handle the LazyInitializationException"
+    url: https://vladmihalcea.com/the-best-way-to-handle-the-lazyinitializationexception/
+    published: '2016-09-13'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-detached-boundary-and-DTO-contracts-historical-EAGER-caveat
+    modules: [VM-12]
+  - id: VM-SRC-350
+    title: "Fetching recursive associations with JPA and Hibernate"
+    url: https://vladmihalcea.com/recursive-associations-jpa-hibernate/
+    published: '2024-01-24'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-fixed-depth-fetch-joins-versus-recursion-existing-depth-cycle-tests-not-identical-ancestor-fixture
+    modules: [VM-12, VM-29]
+  - id: VM-SRC-351
+    title: "Hibernate LazyToOne annotation"
+    url: https://vladmihalcea.com/hibernate-lazytoone-annotation/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-NO_PROXY-inverse-one-to-one-Hibernate-7-removal-no-new-runtime
+    modules: [VM-09, VM-12]
+  - id: VM-SRC-352
+    title: "The best way to initialize LAZY entity and collection proxies"
+    url: https://vladmihalcea.com/initialize-lazy-proxies-collections-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-cold-and-warm-L2-distinction-existing-initialization-tests-L2-specific-author-fixture-not-reproduced
+    modules: [VM-12]
+  - id: VM-SRC-353
+    title: "Why you should avoid EXTRA Lazy Collections with Hibernate"
+    url: https://vladmihalcea.com/hibernate-extra-lazy-collections/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-legacy-extra-lazy-annotation-replaced-with-explicit-size-contains-isEmpty-current-contract
+    modules: [VM-12]
+  - id: VM-SRC-354
+    title: "JDBC Statement fetchSize property"
+    url: https://vladmihalcea.com/resultset-statement-fetching-with-jdbc-and-hibernate/
+    published: '2015-04-01'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-driver-specific-fetch-size-existing-PG-tests-Oracle-manual
+    modules: [VM-18]
+  - id: VM-SRC-355
+    title: "How to fetch entities multiple levels deep with Hibernate"
+    url: https://vladmihalcea.com/hibernate-facts-multi-level-fetching/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-bottom-up-reconstruction-adapted-to-bounded-nested-subgraph-not-same-algorithm
+    modules: [VM-12, VM-13]
+  - id: VM-SRC-356
+    title: "The hibernate.enable_lazy_load_no_trans Anti-Pattern"
+    url: https://vladmihalcea.com/the-hibernate-enable_lazy_load_no_trans-anti-pattern/
+    published: '2016-09-05'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-temporary-session-transaction-and-consistency-boundaries-no-enable-runtime
+    modules: [VM-12]
+  - id: VM-SRC-357
+    title: "How does MySQL result set streaming perform vs fetching the whole JDBC ResultSet at once"
+    url: https://vladmihalcea.com/how-does-mysql-result-set-streaming-perform-vs-fetching-the-whole-jdbc-resultset-at-once/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-MySQL-driver-mode-and-benchmark-not-reproduced
+    modules: [VM-18]
+  - id: VM-SRC-358
+    title: "How to detect HHH000104 issues with hibernate.query.fail_on_pagination_over_collection_fetch"
+    url: https://vladmihalcea.com/hibernate-query-fail-on-pagination-over-collection-fetch/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-5.2.13-fail-fast-versus-7.4-supported-SQL-limit-existing-positive-tests-not-fallback-proof
+    modules: [VM-13]
+  - id: VM-SRC-359
+    title: "How does the bytecode enhancement dirty checking mechanism work in Hibernate 4.3"
+    url: https://vladmihalcea.com/hibernate-4-bytecode-enhancement/
+    published: '2014-09-08'
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-429-indexed-historical-Ant-Javassist-sections-inspected-no-legacy-runtime
+    modules: [VM-09]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2509,7 +2615,7 @@ implementations:
   - id: VM-09
     chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
     status: implemented
-    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078, VM-SRC-233, VM-SRC-333, VM-SRC-334, VM-SRC-335, VM-SRC-338, VM-SRC-339]
+    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078, VM-SRC-233, VM-SRC-333, VM-SRC-334, VM-SRC-335, VM-SRC-338, VM-SRC-339, VM-SRC-351, VM-SRC-359]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
     audit_phase_d_status: implemented
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
@@ -2518,6 +2624,9 @@ implementations:
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
     audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
+    audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
+    audit_phase_ah2b_status: reviewed-existing-and-notes
+    audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
@@ -2558,7 +2667,7 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285, VM-SRC-340, VM-SRC-341, VM-SRC-342, VM-SRC-343, VM-SRC-344]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285, VM-SRC-340, VM-SRC-341, VM-SRC-342, VM-SRC-343, VM-SRC-344, VM-SRC-346, VM-SRC-347, VM-SRC-349, VM-SRC-350, VM-SRC-351, VM-SRC-352, VM-SRC-353, VM-SRC-355, VM-SRC-356]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
@@ -2567,14 +2676,16 @@ implementations:
     audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
     audit_phase_ah2a_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
-    audit_phase_ah2a_status: implementation-in-review
+    audit_phase_ah2a_status: implemented
     audit_phase_ah2a_oracle_validation: manual-only
-
+    audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
+    audit_phase_ah2b_status: implementation-in-review
+    audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224, VM-SRC-228, VM-SRC-246, VM-SRC-247]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224, VM-SRC-228, VM-SRC-246, VM-SRC-247, VM-SRC-345, VM-SRC-348, VM-SRC-355, VM-SRC-358]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
@@ -2594,6 +2705,9 @@ implementations:
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
     audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
+    audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
+    audit_phase_ah2b_status: implementation-in-review
+    audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
@@ -2670,7 +2784,7 @@ implementations:
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
     status: implemented
-    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-163, VM-SRC-164, VM-SRC-166, VM-SRC-244]
+    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-163, VM-SRC-164, VM-SRC-166, VM-SRC-244, VM-SRC-354, VM-SRC-357]
     extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
@@ -2682,6 +2796,9 @@ implementations:
     audit_phase_ab_chapter: persistence/hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md
     audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
+    audit_phase_ah2b_chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
+    audit_phase_ah2b_status: reviewed-existing-and-notes
+    audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-21
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
@@ -2886,7 +3003,11 @@ implementations:
     chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
     status: implemented
     oracle_validation: manual-only
-    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-039, VM-SRC-132]
+    sources: [VM-SRC-022, VM-SRC-023, VM-SRC-039, VM-SRC-132, VM-SRC-350]
+    audit_phase_ah2b_chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
+    audit_phase_ah2b_status: reviewed-existing-and-notes
+    audit_phase_ah2b_oracle_validation: manual-only
+
   - id: VM-30
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented

@@ -101,3 +101,29 @@ Spring Data `Page<T>` обичайно има total count и може да из�
 ## Advanced Spring Data projections and fluent paging
 
 [VM-13/16/17/18](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) adds real Spring Data dynamic interface/record and constructor queries, projected Specification Slice with SQL/hydration checks and separate read/write contracts. It complements the existing keyset, WindowIterator and nested DTO tests; Oracle manual-only.
+
+## AH2b — Hibernate native keyed pagination (6.5+) и версия на fail-fast
+
+[Keyset Pagination with JPA and Hibernate (2021)](https://vladmihalcea.com/keyset-pagination-jpa-hibernate/) използва Blaze Persistence. Историческото твърдение, че Hibernate няма native keyset API, вече не важи: от 6.5 има incubating KeyedPage/KeyedResultList и SelectionQuery.getKeyedResultList; Page и Order са от 6.3. JPA 3.2 не стандартизира този API. Existing explicit JPQL/SQL seek, QueryDSL и Spring WindowIterator остават полезни portability alternatives; не добавяме Blaze dependency за това.
+
+```java
+var key = Page.first(2).<KeyRow>keyedBy(List.of(
+    Order.asc(KeyRow.class, "priority"), Order.asc(KeyRow.class, "id")));
+var query = session.createSelectionQuery(
+    "from AuditKeyRow k where k.scope = :scope", KeyRow.class)
+    .setParameter("scope", "team-a");
+var first = query.getKeyedResultList(key);
+var second = query.getKeyedResultList(first.getNextPage());
+```
+
+Изолираната фикстура има IDs 1–5 за team-a с повтарящ се priority и ID 6 за team-b. Договор: [1,2], [3,4], [5], после backwards [3,4], без COUNT и без foreign scope row. Ключът трябва да е уникален за резултата, полетата тук са non-null, scope predicate се прилага при всяко изпълнение. Не сериализирай Hibernate KeyedPage като доверен външен cursor: валидирай scope/filter/sort и ограничения на размера. Не обещава snapshot across requests, null-order semantics или performance benchmark. За PG17 и Oracle19c сравнявай actual plan за (scope_name, priority_no, id) index; bind и row-limiting SQL може да се различават. Oracle manual-only.
+
+[Hibernate 7.4 Page](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/Page.html) · [SelectionQuery](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/SelectionQuery.html) · [KeyedResultList 6.5](https://docs.hibernate.org/orm/6.5/javadocs/org/hibernate/query/KeyedResultList.html) · [shared tests](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java).
+
+### Collection pagination guard
+
+[Historical fail-fast article](https://vladmihalcea.com/hibernate-query-fail-on-pagination-over-collection-fetch/): property hibernate.query.fail_on_pagination_over_collection_fetch от 5.2.13 превръща in-memory fallback в грешка, не забранява всяка collection fetch pagination. В 7.4 SQL pagination при поддържан dialect е нормален път; org.hibernate.limitInMemory е hint за връщане на старото поведение, не optimization. [7.4 changes](https://docs.hibernate.org/orm/7.4/whats-new/) и [QuerySettings](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/QuerySettings.html). Existing collection page tests доказват H2/PG positive path, не всички fallback cases. За Oracle19c провери generated SQL, parent count, пълни children и guard при действителен unsupported path. Не правим глобална промяна на настройката.
+
+### Record boundary
+
+[Java records article (2020)](https://vladmihalcea.com/java-records-jpa-hibernate/) остава partial direct-source verification; индексираният текст описва DTO и ограничения на entity. Records (Java 16 final feature) не са JPA entities; Jakarta Persistence 3.2 §2.7 стандартизира record embeddables, различно от projection. Record, съдържащ entity, не е deep immutable detached DTO; използвай scalar/value records за web boundary. [JPA 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2), [nested projections](VM-13-NESTED-PROJECTIONS.md), [Spring record projections](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md). Existing DTO contracts reused; no new record-mapping runtime claim.
