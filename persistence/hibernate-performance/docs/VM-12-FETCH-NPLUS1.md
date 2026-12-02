@@ -75,3 +75,61 @@ select o from PerfOrder o join fetch o.customer order by o.id
 ## Multiple collections and split fetch
 
 [Практическо надграждане](VM-12-MULTIPLE-COLLECTION-FETCH.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## AH2a — Entity Graphs, multi-ID loading и lazy proxies
+
+### 1. Fetch plan срещу SQL стратегия (Hibernate 7.4 / Jakarta Persistence 3.2)
+
+Mapping EAGER задава изискване за налично състояние, а не задължителен SQL JOIN. Обикновеното find използва default fetch plan; JPQL може да изисква secondary SELECT за същата EAGER асоциация. Графовете управляват нужния за операцията object graph, но не обещават определен брой SQL заявки.
+
+В изолираната фикстура GraphRow има primaryFolder (EAGER) и secondaryFolder (LAZY), сочещи към различни редове.
+
+| Операция върху fresh session | primaryFolder | secondaryFolder |
+| --- | --- | --- |
+| find или JPQL без граф | loaded | lazy |
+| find + празен fetchgraph | lazy | lazy |
+| find + loadgraph с secondaryFolder | loaded | loaded |
+| JPQL + fetchgraph с secondaryFolder | lazy | loaded |
+
+Това са очаквания на конкретния Hibernate 7.4 тест, не универсална JPA гаранция: доставчикът има право да зареди допълнително състояние. Вече зареден обект в persistence context не става обратно lazy. За nested associations използвай subgraphs; DTO остава по-подходящ, ако са нужни само няколко колони.
+
+```java
+var graph = em.createEntityGraph(GraphRow.class);
+graph.addAttributeNodes("secondaryFolder");
+var result = em.find(GraphRow.class, id,
+    Map.of("jakarta.persistence.fetchgraph", graph));
+```
+
+JPA 2.1 въвежда entity graphs; историческите javax.persistence.* hints са jakarta.persistence.* от 3.0. Според актуализирания оригинален материал Hibernate поддържа потискането на mapping EAGER чрез fetchgraph от 5.5. По-старите примери, че EAGER никога не може да се override-не, са исторически. Изрично LAZY mapping и per-use-case fetch остават предпочитаният дизайн, когато контролираме mapping-а.
+
+### 2. Зареждане на известни IDs, а не търсене
+
+```java
+var rows = session.findMultiple(Folder.class, List.of(3L, 9999L, 1L, 2L, 3L));
+```
+
+Hibernate 7.0+ findMultiple връща позиционно съответствие (очакване: [3, null, 1, 2, 3]), включително липсващ ID. Същата managed identity трябва да се запази при повторение; не обещава автоматично eager зареждане на всички асоциации. Hibernate 5/6 използва byMultipleIds(...).multiLoad(...), чиито ordered return, session checking и batch options се настройват отделно. Сравняваме с цикъл find в отделна fresh session с изключен L2 cache; не твърдим, че всяко извикване е един SQL или че е измерена latency. JPQL IN е по-подходящ при допълнителни business/tenant predicates; няма автоматично запазване на входния ред, дубликатите и null slots. Валидирай/ограничавай IDs и scope предварително; primary key loader сам по себе си не е authorization.
+
+### 3. Proxy lifecycle и граница на транзакцията
+
+getReference не е проверка за съществуване; Hibernate може да върне незареден proxy. Идентификаторът се взема чрез PersistenceUnitUtil.getIdentifier или подходящ getter, не чрез директен достъп до backing field (реалният проблем в #166). find може също да върне вече инициализиран proxy, а не непременно plain instance.
+
+```java
+var ref = session.getReference(Folder.class, id);
+var key = session.getSessionFactory().getPersistenceUnitUtil().getIdentifier(ref);
+var folder = Hibernate.unproxy(ref, Folder.class);
+Hibernate.initialize(folder.getFiles());
+```
+
+Hibernate.unproxy (от 5.2.10 според оригиналната статия) материализира незареден proxy при достъпна сесия; не зарежда рекурсивно целия граф. initialize на колекция гарантира инициализация на колекцията, не на всички nested associations. getClass може да инициализира proxy, getClassLazy (6.3+) избягва това, когато е възможно. След close незареденият proxy не може да се материализира чрез unproxy при нормална конфигурация. Не решавай проблема с глобален EAGER, OSIV или enable_lazy_load_no_trans: съгласувай fetch plan и DTO mapping с transaction boundary. При enhanced entity поведението не е идентично с subclass proxy; този тест е за non-enhanced Folder.
+
+### PostgreSQL 17 ↔ Oracle 19c (manual)
+
+Graph и persistence context са ORM семантика. SQL, bind handling и оптимизаторът се различават: PG17 поддържа array ANY; Oracle19c обикновен IN има максимум 1000 expressions. Hibernate може да избере array binding или групиране на IDs според dialect. Не налагай еднакъв statement count за всички dialects. За Oracle в disposable schema сравни find loop и bounded multi-ID load с 3, 1000 и 1001 IDs, включително missing и duplicate ID; заснеми SQL, bind count, actual cursor plan и проверка на позиционния резултат. Не изпълнявай огромен ръчно сглобен IN със стойности; параметризирай, раздели на batches или използвай подходяща DB-specific техника. Oracle runtime не е изпълнен.
+
+### Източници и доказателства
+
+- [Default fetch plan, 2021](https://vladmihalcea.com/jpa-default-fetch-plan/) и [JPA Entity Graph, 2021](https://vladmihalcea.com/jpa-entity-graph/) — историческото ограничение за EAGER е уточнено с [fetchgraph override, 2024](https://vladmihalcea.com/fetchtype-eager-fetchgraph/).
+- [Multi-ID loading, 2019, актуализиран за Hibernate 7](https://vladmihalcea.com/multiple-entities-id-jpa/) и [proxy/unproxy, 2017](https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/).
+- [Jakarta Persistence 3.2 §3.8](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2), [Session 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Session.html), [Hibernate utilities 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Hibernate.html), [PG17 row/array comparisons](https://www.postgresql.org/docs/17/functions-comparisons.html), [Oracle19c IN condition](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/IN-Condition.html).
+- [Existing shared H2/PG contract](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), [exercises](../EXERCISES-ORM-PERFORMANCE.md), [NotebookLM](../NOTEBOOKLM-ORM-PERFORMANCE.md). Three additional methods, six intended executions; await CI, no benchmark or Oracle runtime.
