@@ -58,3 +58,12 @@ Ten H2 cache methods targeted; CI pending.
 5. For Oracle19c manually repeat the selected rollback and connection tests with real driver and pre-created fixture. Discuss standard JDBC vs obsolete Oracle-specific batching and DB-specific error/lease semantics. No new Oracle execution.
 
 [VM-05](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-14](docs/VM-14-BATCH-BULK.md) · [VM-21](VM-21-SQL-OBSERVABILITY.md). Two shared methods plus two PG-only methods, six intended new executions. CI pending.
+
+## AJ2 — regression gates and JDBC boundary
+
+1. Inspect the declared EAGER policy in the isolated model: explicit GraphRow.primaryFolder and implicit DefaultGraphRow.folder are deliberately allowed. Temporarily change a LAZY association to EAGER and verify the guard fails. Explain why this does not prove a SQL count and how to use the existing runtime fetch tests.
+2. Run the Session.doWork/doReturningWork test. Predict the pending title before/after flush, the stale status/version after direct JDBC UPDATE, the refreshed state, and the final values after rollback. Explain why the JDBC connection belongs to Hibernate and must not be closed by the callback.
+3. Given high endpoint latency, use [VM-21](VM-21-SQL-OBSERVABILITY.md) to choose between N+1, projection shape, batching, pool pressure, plan and lock diagnostics. Pick a correctness test first; design a representative benchmark separately.
+4. Choose a shared contract with separate PG17/Oracle19c SQL for a vendor-specific report. Compare statement caching/prefetch and current Criteria/fetch APIs. Explain why ROWID/ctid cannot serve as logical identifiers and why a historical optimizer warning is not an upgrade decision.
+
+[VM-12](docs/VM-12-FETCH-NPLUS1.md) · [VM-05/06/15](docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) · [VM-14](docs/VM-14-DYNAMIC-UPDATE.md). Two shared methods (four intended H2/PG executions), Oracle manual-only; no commercial scanner, profiler or benchmark runtime.
