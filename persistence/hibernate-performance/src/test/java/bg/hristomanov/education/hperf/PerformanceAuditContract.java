@@ -7,6 +7,8 @@ import jakarta.persistence.OptimisticLockException;
 import org.hibernate.Hibernate;
 import org.hibernate.LazyInitializationException;
 import org.hibernate.proxy.HibernateProxy;
+import org.hibernate.query.Order;
+import org.hibernate.query.Page;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -68,6 +70,8 @@ abstract class PerformanceAuditContract {
             for (long id=1; id<=8; id++) s.persist(new TaskRow(id,"task-"+id,"PENDING"));
             s.persist(new GraphRow(1L, s.getReference(Folder.class, 1L),
                     s.getReference(Folder.class, 2L)));
+            for (long id=1; id<=5; id++) s.persist(new KeyRow(id,"team-a", id<=3 ? 1 : 2));
+            s.persist(new KeyRow(6L,"team-b",1));
             return null;
         });
     }
@@ -215,6 +219,84 @@ abstract class PerformanceAuditContract {
         assertThat(Hibernate.isInitialized(detached)).isFalse();
         assertThatThrownBy(() -> Hibernate.unproxy(detached, Folder.class))
                 .isInstanceOf(LazyInitializationException.class);
+    }
+
+    @Test void nestedGraphLoadsSelectedCollectionAndWarmContextDoesNotUnloadIt() {
+        GraphRow detached = tx(s -> {
+            var graph = s.createEntityGraph(GraphRow.class);
+            graph.addSubgraph("secondaryFolder", Folder.class).addAttributeNodes("files");
+            sql.clear();
+            GraphRow row = s.find(GraphRow.class, 1L, Map.of("jakarta.persistence.fetchgraph", graph));
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isFalse();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isTrue();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder().getFiles())).isTrue();
+            assertThat(sql).anyMatch(q -> q.contains("perf_audit_file"));
+            sql.clear();
+            assertThat(row.getSecondaryFolder().getFiles()).extracting(FileRow::getId)
+                    .containsExactly(20L,21L);
+            assertThat(sql).isEmpty();
+
+            var emptyGraph = s.createEntityGraph(GraphRow.class);
+            assertThat(s.find(GraphRow.class, 1L, Map.of("jakarta.persistence.fetchgraph", emptyGraph)))
+                    .isSameAs(row);
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder().getFiles())).isTrue();
+            return row;
+        });
+        assertThat(detached.getSecondaryFolder().getFiles()).extracting(FileRow::getId)
+                .containsExactly(20L,21L);
+    }
+
+    @Test void explicitCollectionSizeAndMembershipDoNotMaterializeLazyCollection() {
+        tx(s -> {
+            Folder folder = s.find(Folder.class, 1L);
+            List<FileRow> files = folder.getFiles();
+            assertThat(Hibernate.isInitialized(files)).isFalse();
+
+            sql.clear();
+            assertThat(Hibernate.size(files)).isEqualTo(2);
+            assertThat(Hibernate.isInitialized(files)).isFalse();
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("count(", "perf_audit_file"));
+            assertThat(Hibernate.isEmpty(files)).isFalse();
+            assertThat(Hibernate.isInitialized(files)).isFalse();
+
+            FileRow member = s.getReference(FileRow.class, 10L);
+            FileRow nonMember = s.getReference(FileRow.class, 20L);
+            assertThat(Hibernate.contains(files, member)).isTrue();
+            assertThat(Hibernate.contains(files, nonMember)).isFalse();
+            assertThat(Hibernate.isInitialized(files)).isFalse();
+
+            sql.clear();
+            assertThat(files.size()).isEqualTo(2);
+            // Ordinary size may reuse the size cached by Hibernate.size; traversal must load.
+            assertThat(files).extracting(FileRow::getId).containsExactly(10L,11L);
+            assertThat(Hibernate.isInitialized(files)).isTrue();
+            assertThat(sql).anyMatch(q -> q.contains("perf_audit_file"));
+            return null;
+        });
+    }
+
+    @Test void nativeKeyedPaginationPreservesTieBreakerScopeAndBackwardNavigation() {
+        tx(s -> {
+            var key = Page.first(2).<KeyRow>keyedBy(List.of(
+                    Order.asc(KeyRow.class,"priority"), Order.asc(KeyRow.class,"id")));
+            var query = s.createSelectionQuery("from AuditKeyRow k where k.scope = :scope", KeyRow.class)
+                    .setParameter("scope","team-a");
+            sql.clear();
+            var first = query.getKeyedResultList(key);
+            assertThat(first.getResultList()).extracting(KeyRow::getId).containsExactly(1L,2L);
+            assertThat(first.isLastPage()).isFalse();
+            var second = query.getKeyedResultList(first.getNextPage());
+            assertThat(second.getResultList()).extracting(KeyRow::getId).containsExactly(3L,4L);
+            var third = query.getKeyedResultList(second.getNextPage());
+            assertThat(third.getResultList()).extracting(KeyRow::getId).containsExactly(5L);
+            assertThat(third.isLastPage()).isTrue();
+            var previous = query.getKeyedResultList(third.getPreviousPage());
+            assertThat(previous.getResultList()).extracting(KeyRow::getId).containsExactly(3L,4L);
+            assertThat(sql.stream().filter(q -> q.startsWith("select")).toList()).hasSize(4)
+                    .allMatch(q -> q.contains("perf_audit_key_row", "scope_name", "priority_no")
+                            && !q.contains("count("));
+            return null;
+        });
     }
 
     @Test void enhancementDefersBasicAttributesAndSeparatesLazyGroups() {
