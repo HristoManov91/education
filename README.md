@@ -289,6 +289,8 @@ education/
 
 ### Spring / Security
 
+- [**P1 Application Security & Software Supply Chain — SEC-01–08 (Soroosh Khodami)**](spring/security/SECURITY-CURRICULUM.md): OWASP Top 10:2025, evidence map и поетапна реализация; [SEC-01 fail-closed permission lab](spring/security/threat-modeling/FAIL-CLOSED-PERMISSIONS.md).
+
 - [P1 Bootiful Security — authentication, password hashes, passkeys, MFA, OAuth2, BFF и MCP](spring/security/bootiful-security/README.md)
   - [OAuth2/OIDC, Token Relay, BFF и secured MCP — architecture](spring/security/bootiful-security/OAUTH2-BFF-MCP.md)
   - [Hands-on exercises + Senior recall](spring/security/bootiful-security/EXERCISES.md)
