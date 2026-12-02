@@ -29,3 +29,13 @@ No Oracle runtime or Blaze MULTISET API proof. Test counts/SQL shape are correct
 3. Compare explicit DISTINCT vs Hibernate 6+ fetch-join entity deduplication, and scalar DISTINCT. Inspect DB rows, not just Java list size.
 4. Register a local StatementInspector, keep SQL unchanged, compare SQL shapes and actual returned IDs, verify session isolation. Explain why a global comment-stripping regex is unsafe.
 5. On PG17 exercise both JPA timeout and server statement_timeout; check cancellation SQLSTATE, rollback of prior DML and successful fresh unit of work. For Oracle19c use the manual lock-wait exercise in [VM-21](VM-21-SQL-OBSERVABILITY.md) only; no hard millisecond guarantee or benchmark.
+
+## AI1b
+
+1. Build a Map of parent ID to count from a bounded JPQL and native Tuple projection. Explain COUNT(child.id) versus COUNT(*), stable aliases, duplicate keys and exact numeric conversion. Contrast with a row map and scalar DTO.
+2. Run the latest-state native query for cutoff 1 and 2, then move the filter inside ranking to reproduce the incorrect older state. Explain tie-breaker and temporal scope.
+3. On PG17 verify typed integer NULL using pg_typeof and DATE conversion through CAST. Diagnose invalid-date SQLSTATE and clean transaction boundary; use validated LocalDate for normal input.
+4. Compare the same ID in a configured schema versus connection search_path. Explain namespace placeholders, privileges and why they are not user-provided identifiers.
+5. For Oracle19c manually inspect alias/NUMBER conversion, owner-qualified tables and typed DATE/TO_DATE in authorized disposable schemas. Review legacy transformer migration and JPA 2.2 streaming versus native SQL pagination; no new historical runtime, benchmark or Oracle CI.
+
+15 shared H2 and 20 PG advanced-query methods targeted, including four added methods (six intended executions). CI pending.
