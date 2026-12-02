@@ -245,7 +245,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-172 | Persistence context | Custom dirty checking | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-339 | [article](https://vladmihalcea.com/how-to-customize-hibernate-dirty-checking-mechanism/) |
 | HIB-173 | Fetching | Pagination practices | 13/17 | REVIEWED_EXISTING | VM-SRC-169 | [article](https://vladmihalcea.com/pagination-best-practices/) |
 | HIB-174 | Fetching | Keyset SQL | 04/13/17 | REVIEWED_EXISTING | VM-SRC-171 | [article](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
-| HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-345 | [article](https://vladmihalcea.com/keyset-pagination-jpa-hibernate/) |
+| HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | EXTENDED | VM-SRC-345 | [article](https://vladmihalcea.com/keyset-pagination-jpa-hibernate/) |
 | HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | EXTENDED | VM-SRC-340 | [article](https://vladmihalcea.com/jpa-default-fetch-plan/) |
 | HIB-177 | Fetching | Entity graphs | 12/13/18/29 | EXTENDED | VM-SRC-341 | [article](https://vladmihalcea.com/jpa-entity-graph/) |
 | HIB-178 | Fetching | Find versus reference | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-346 | [article](https://vladmihalcea.com/entitymanager-find-getreference-jpa/) |
@@ -265,11 +265,11 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-192 | Fetching | Lazy basic fields | 09 | REVIEWED_EXISTING | VM-SRC-076 | [article](https://vladmihalcea.com/the-best-way-to-lazy-load-entity-attributes-using-jpa-and-hibernate/) |
 | HIB-193 | Fetching | Historical LazyToOne | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-351 | [article](https://vladmihalcea.com/hibernate-lazytoone-annotation/) |
 | HIB-194 | Fetching | Proxy initialization | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-352 | [article](https://vladmihalcea.com/initialize-lazy-proxies-collections-jpa-hibernate/) |
-| HIB-195 | Fetching | Extra-lazy collection caveats | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-353 | [article](https://vladmihalcea.com/hibernate-extra-lazy-collections/) |
+| HIB-195 | Fetching | Extra-lazy collection caveats | 12/13/18/29 | EXTENDED | VM-SRC-353 | [article](https://vladmihalcea.com/hibernate-extra-lazy-collections/) |
 | HIB-196 | Fetching | JDBC fetch size | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-354 | [article](https://vladmihalcea.com/resultset-statement-fetching-with-jdbc-and-hibernate/) |
 | HIB-197 | Fetching | Multiple bag fetch | 12/13 | REVIEWED_EXISTING | VM-SRC-009 | [article](https://vladmihalcea.com/hibernate-multiplebagfetchexception/) |
 | HIB-198 | Fetching | Blaze MULTISET | 12/13 | REVIEWED_NOTE | VM-SRC-125 | [article](https://vladmihalcea.com/blaze-persistence-multiset/) |
-| HIB-199 | Fetching | Deep fetch graph | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-355 | [article](https://vladmihalcea.com/hibernate-facts-multi-level-fetching/) |
+| HIB-199 | Fetching | Deep fetch graph | 12/13/18/29 | EXTENDED | VM-SRC-355 | [article](https://vladmihalcea.com/hibernate-facts-multi-level-fetching/) |
 | HIB-200 | Fetching | OSIV | 12 | REVIEWED_EXISTING | VM-SRC-080 | [article](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) |
 | HIB-201 | Fetching | Lazy load outside transaction | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-356 | [article](https://vladmihalcea.com/the-hibernate-enable_lazy_load_no_trans-anti-pattern/) |
 | HIB-202 | Fetching | MySQL streaming | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-357 | [article](https://vladmihalcea.com/how-does-mysql-result-set-streaming-perform-vs-fetching-the-whole-jdbc-resultset-at-once/) |
@@ -339,23 +339,23 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-266 | Batching | PG batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-059 | [catalog URL](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/) |
 | HIB-267 | Batching | MySQL batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-188 | [catalog URL](https://vladmihalcea.com/mysql-rewritebatchedstatements/) |
 | HIB-268 | Batching | SQL Server bulk copy batch | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-189 | [catalog URL](https://vladmihalcea.com/sql-server-usebulkcopyforbatchinsert/) |
-| HIB-269 | Queries | Semantic query model | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-269 | Queries | Semantic query model | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-360 | [article](https://vladmihalcea.com/hibernate-sqm-semantic-query-model/) |
 | HIB-270 | Queries | Query parameter typing (also JSONB mismatch) | 03/13/17/18/23/24 | DUPLICATE_ALIAS | HIB-076 | [same URL](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
-| HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-361 | [article](https://vladmihalcea.com/jpa-hibernate-query-hints/) |
 | HIB-272 | Queries | HQL window functions | 03/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-131 | [catalog URL](https://vladmihalcea.com/hibernate-jpql-window-functions/) |
 | HIB-273 | Queries | Recursive HQL | 17/29 | CATALOG_MATCH_CANDIDATE | VM-SRC-132 | [catalog URL](https://vladmihalcea.com/hibernate-with-recursive-query/) |
 | HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
 | HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
 | HIB-276 | Queries | HQL set operations | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-133 | [catalog URL](https://vladmihalcea.com/hibernate-union-intersect-except/) |
-| HIB-277 | Queries | Query timeouts | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-277 | Queries | Query timeouts | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-362 | [article](https://vladmihalcea.com/query-timeout-jpa-hibernate/) |
 | HIB-278 | Queries | SQL result mapping | 13/23 | CATALOG_MATCH_CANDIDATE | VM-SRC-130 | [catalog URL](https://vladmihalcea.com/jpa-sqlresultsetmapping/) |
 | HIB-279 | Queries | Map-shaped results | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
-| HIB-280 | Queries | JPQL EXISTS | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-280 | Queries | JPQL EXISTS | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-363 | [article](https://vladmihalcea.com/exists-subqueries-jpa-hibernate/) |
 | HIB-281 | Queries | IN padding | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-083 | [catalog URL](https://vladmihalcea.com/improve-statement-caching-efficiency-in-clause-parameter-padding/) |
 | HIB-282 | Queries | Interpretation plan cache | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-082 | [catalog URL](https://vladmihalcea.com/hibernate-query-plan-cache/) |
 | HIB-283 | Queries | Plan cache statistics | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-084 | [catalog URL](https://vladmihalcea.com/optimize-jpql-criteria-api-query-plans-hibernate-statistics/) |
-| HIB-284 | Queries | StatementInspector | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
-| HIB-285 | Queries | JPQL distinct semantics | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
+| HIB-284 | Queries | StatementInspector | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-364 | [article](https://vladmihalcea.com/hibernate-statementinspector/) |
+| HIB-285 | Queries | JPQL distinct semantics | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-365 | [article](https://vladmihalcea.com/jpql-distinct-jpa-hibernate/) |
 | HIB-286 | Queries | Unrelated entity joins | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-134 | [catalog URL](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/) |
 | HIB-287 | Queries | Native schema/catalog tokens | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
 | HIB-288 | Queries | Pivot or CASE | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-052 | [catalog URL](https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/) |
@@ -667,3 +667,23 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 256 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AI1a — query semantics and execution controls (2026-12-02)
+
+#168 merged after all four workflows passed; fixed Java String.contains multi-argument compilation error without weakening assertions. AH2b's 13 H2/13 PG performance methods passed; HIB-175/195/199 and module statuses reconciled, three partial sources remain. AI1a reviews six original articles (VM-SRC-360–365; HIB-269/271/277/280/284/285) and current Hibernate 6.0 migration/7.4 Javadocs, PostgreSQL17 statement_timeout, JDBC25 Statement and Oracle19c JDBC cancellation documentation. [VM-17 advanced queries](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-21 observability](../../../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) · [shared contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java) · [PG-specific test](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java). Four added shared tests: scalar join multiplication vs DISTINCT/EXISTS with parameterized Criteria and equal SQL shapes; semantic rejection before SQL; Hibernate 6+ fetch-root dedup vs scalar DISTINCT and SQL passthrough; session-scoped StatementInspector returning null, no bind disclosure or global SQL rewrite. One PG-only method exercises JPA query timeout and server SET LOCAL statement_timeout in separate disposable transactions, expects SQLSTATE 57014, prior insert rollback and fresh work success. Nine additional intended executions, 13 H2/16 PG advanced-query methods guarded; CI pending. Version-specific Hibernate 6 SQM and passDistinctThrough removal, current 7.4 hints, Jakarta timeout milliseconds vs JDBC seconds; Oracle19c manual lock/cancel and LOB DISTINCT limitations. Reuse earlier plan cache, windows, CTE, native mapping, fetching and transaction evidence. No new lesson/suite/dependency/global setting, Oracle runtime, benchmark or hard deadline claim. 365 unique catalog records, 32 VM IDs, 354 inventory positions. Further AI1 native SQL, result mapping and Criteria/bulk/source reconciliation remain; keep #116 open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 91 |
+| CATALOG_MATCH_CANDIDATE | 97 |
+| EXTENDED | 38 |
+| REVIEWED_EXISTING | 53 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 15 |
+| REVIEWED_NOTE | 42 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| EXTENDED_PENDING_CI | 6 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+262 distinct catalog-linked records; exact-match/candidate states are not content coverage.
