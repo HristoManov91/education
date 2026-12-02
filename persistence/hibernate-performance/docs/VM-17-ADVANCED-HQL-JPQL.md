@@ -88,3 +88,43 @@ Sources (selected sections inspected):
 ## Native query type binding не е HQL attribute inference
 
 [VM-22/17](VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) — explicit native parameter cast to jsonb, typed String binding, SQLSTATE 42883/22P02 и rollback, Oracle JSON_EXISTS/PASSING manual alternative. Без автоматично наследяване на entity mapping при native SQL и без нов custom Type runtime.
+
+## AI1a — Semantic query model, EXISTS and DISTINCT
+
+### Semantic validation before SQL
+
+Hibernate 6.0 introduced SQM as the common semantic representation of HQL/JPQL and Criteria. HQL is parsed and resolved against entity metadata; Criteria builds the semantic tree directly. SQL AST translation and dialect rendering are separate steps. This is not a guarantee of identical emitted SQL, identical execution plans or faster Criteria queries. The [Hibernate 6.0 migration guide](https://docs.hibernate.org/orm/6.0/migration-guide/) documents stricter path/type checks, removal of the old Hibernate Criteria API and copy-tree behavior. Do not retain and mutate a Criteria tree after creating a query unless the provider's copy semantics are deliberately configured; create a fresh tree per independent dynamic query shape.
+
+```hql
+-- Wrong: compares an entity-valued association to a scalar identifier
+select c.id from QueryAuditComment c where c.parent = c.id
+-- Correct: compare scalar ID with a typed ID parameter
+select c.id from QueryAuditComment c where c.parent.id = :id
+```
+
+The existing shared contract checks that the first query fails semantic validation before the inspector sees SQL and the corrected query returns the two expected child IDs. For an entity-valued predicate use an entity reference or compare compatible entity-valued paths. A valid semantic query still may fail because of database capability, permission, constraint or timeout. The SQM is an implementation model, not an application-facing dependency on internal AST classes.
+
+### EXISTS vs join multiplication
+
+Use a semijoin when the only requirement is existence of a matching child; do not make a join and DISTINCT the default for a parent-only filter. In the fixture parent 1 has two children with equal text, parent 2 a different text, and parent 3 no comments. A scalar join yields [1,1], join with distinct yields [1], correlated EXISTS yields [1] with no duplicate-elimination request.
+
+```hql
+select p.id from QueryAuditParent p
+where exists (
+    select 1 from QueryAuditComment c
+    where c.parent = p and c.text = :text
+)
+order by p.id
+```
+
+The Criteria equivalent uses a subquery, a typed ParameterExpression<String>, parent correlation and cb.exists. Bind shared, only-comment and missing to the same query; verify matching IDs and stable SQL shape. If the required projection includes children or aggregate measures, EXISTS alone does not provide those columns. For multi-tenant data scope each relevant relation using the full business key; this isolated fixture is not a tenant authorization test. For ALL semantics use NOT EXISTS of a counterexample and define empty-child/NULL policy; see [relational cardinality](../../../database/sql-labs/docs/VM-01-03-RELATIONAL-CARDINALITY.md).
+
+PostgreSQL 17 and Oracle 19c both support EXISTS and semijoin transformations, but the optimizer may choose different nested-loop/hash/merge or equivalent strategies. Index and measure relevant predicates (e.g. child parent_id and text) in a representative fixture; no blanket claim that EXISTS always executes faster or stops after the first child physically.
+
+### DISTINCT: scalar rows versus managed root identity
+
+Hibernate 6.0+ automatically filters duplicate parent references caused by a collection fetch join; explicit HQL DISTINCT is propagated to SQL. The old passDistinctThrough hint used in Hibernate 5 examples was removed in 6.0. Scalar projections still have ordinary SQL multiplicity and need explicit DISTINCT when duplicates must be removed.
+
+The shared test contrasts collection fetch with and without explicit DISTINCT, then scalar label results with and without DISTINCT. The parent result must include the empty parent and both equal-label children. Object deduplication does not reduce joined DB rows or wire transfer. Oracle 19c additionally restricts DISTINCT over LOBs; do not add it blindly to an entity projection containing CLOB/BLOB columns. PostgreSQL type equality and collation also determine SQL duplicate semantics. Inspect the actual SELECT and projection; Oracle manual-only.
+
+Sources: [Vlad SQM (2022)](https://vladmihalcea.com/hibernate-sqm-semantic-query-model/), [EXISTS JPQL/Criteria (2022)](https://vladmihalcea.com/exists-subqueries-jpa-hibernate/), [JPQL DISTINCT](https://vladmihalcea.com/jpql-distinct-jpa-hibernate/), [Hibernate 6.0 migration](https://docs.hibernate.org/orm/6.0/migration-guide/), [7.4 HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Oracle19c SELECT restrictions](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html). [Shared tests](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java); new methods await CI. See [VM-21 query controls](../VM-21-SQL-OBSERVABILITY.md) for query hints, SQL inspector and cancellation.
