@@ -17,3 +17,10 @@
 Пусни [VladPersistenceLifecycleTest](src/test/java/bg/hristomanov/education/uow/VladPersistenceLifecycleTest.java) и [VladMappingTest](src/test/java/bg/hristomanov/education/uow/VladMappingTest.java). Добави трети `TrainingOrderLine` и докажи, че orphan removal на един от трите не премахва останалите. След това предизвикай `LazyInitializationException` с detached parent и реши use case-а чрез explicit fetch/projection, а не чрез OSIV.
 
 Материалът се счита за **усвоен** след real answers и проверка, не от CI alone.
+
+## AH1 — допълнителни проверки
+
+- Предвиди SQL order и UNIQUE failure при remove + persist в един flush; докажи rollback, update alternative и explicit delete flush.
+- Обясни защо synchronized native query с NO_FLUSH, AUTO, COMMIT и FLUSH може да прочете различно DB състояние. Каква е разликата между query override и session mode?
+- За complete collection replacement валидирай дублирани/чужди IDs, добави нов child, промени един, премахни един, запази непроменения. За PATCH пропуснатите entries не са orphan по подразбиране.
+- Изпълни [MappingAuditContract](../hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) и [AssociationLifecycleContract](../hibernate-performance/src/test/java/bg/hristomanov/education/associationlifecycle/AssociationLifecycleContract.java) чрез `mvn -pl persistence/hibernate-performance -Ppostgres-integration verify`. Oracle manual-only.
