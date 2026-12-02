@@ -2,6 +2,11 @@ package bg.hristomanov.education.ormaudit;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.IdGeneratorType;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
+import org.hibernate.generator.BeforeExecutionGenerator;
+import org.hibernate.generator.EventType;
+import org.hibernate.generator.GeneratorCreationContext;
 import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.DialectOverride;
 import org.hibernate.annotations.JoinFormula;
@@ -18,8 +23,14 @@ import org.hibernate.jdbc.Expectation;
 import org.hibernate.dialect.OracleDialect;
 
 import java.io.Serializable;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.math.BigDecimal;
 import java.util.Objects;
+import java.util.EnumSet;
+import java.util.UUID;
 
 /**
  * Small independent teaching mappings. Explicitly registered by the mapping audit
@@ -385,11 +396,127 @@ public final class MappingExamples {
         }
     }
 
+
+    /** Отделна factory избира pooled-lo, без да променя останалите mappings. */
+    @Entity(name = "AuditPooledEntry")
+    @Table(name = "audit_pooled_entry")
+    public static class PooledEntry {
+        @Id
+        @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "audit_pooled_generator")
+        @SequenceGenerator(name = "audit_pooled_generator", sequenceName = "audit_pooled_seq",
+                initialValue = 1, allocationSize = 5)
+        private Long id;
+        @Column(nullable = false) private String label;
+
+        protected PooledEntry() {}
+        public PooledEntry(String label) { this.label = Objects.requireNonNull(label); }
+        public Long getId() { return id; }
+    }
+
+    /** Типизирана конфигурация на генератор, без string-based @GenericGenerator. */
+    @IdGeneratorType(ReferenceGenerator.class)
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target({ElementType.FIELD, ElementType.METHOD})
+    public @interface GeneratedReference {
+        String prefix();
+    }
+
+    public static class ReferenceGenerator implements BeforeExecutionGenerator {
+        private final String prefix;
+
+        public ReferenceGenerator(GeneratedReference configuration, GeneratorCreationContext context) {
+            prefix = configuration.prefix();
+            if (!prefix.matches("[A-Z]{2,6}")) {
+                throw new IllegalArgumentException("Expected a bounded uppercase reference prefix");
+            }
+        }
+
+        @Override public EnumSet<EventType> getEventTypes() {
+            return EnumSet.of(EventType.INSERT);
+        }
+
+        @Override public Object generate(SharedSessionContractImplementor session, Object owner,
+                                         Object currentValue, EventType eventType) {
+            // UUID is a library-provided random identifier, not a homemade TSID algorithm.
+            return prefix + "-" + UUID.randomUUID();
+        }
+    }
+
+    @Entity(name = "AuditExternalReference")
+    @Table(name = "audit_external_reference")
+    public static class ExternalReference {
+        @Id @GeneratedReference(prefix = "REF")
+        @Column(length = 43, nullable = false)
+        private String id;
+        @Column(nullable = false) private String title;
+
+        protected ExternalReference() {}
+        public ExternalReference(String title) { this.title = Objects.requireNonNull(title); }
+        public String getId() { return id; }
+        public String getTitle() { return title; }
+        public void rename(String title) { this.title = Objects.requireNonNull(title); }
+    }
+
+    /** Hibernate 6.6+ discriminator-based value inheritance, not entity inheritance. */
+    @Embeddable
+    @DiscriminatorColumn(name = "delivery_kind", length = 12)
+    public static abstract class Destination {
+        @Column(name = "delivery_label") private String label;
+
+        protected Destination() {}
+        protected Destination(String label) { this.label = Objects.requireNonNull(label); }
+        public String getLabel() { return label; }
+    }
+
+    @Embeddable
+    @DiscriminatorValue("EMAIL")
+    public static class EmailDestination extends Destination {
+        @Column(name = "delivery_email") private String email;
+
+        protected EmailDestination() {}
+        public EmailDestination(String label, String email) {
+            super(label);
+            this.email = Objects.requireNonNull(email);
+        }
+        public String getEmail() { return email; }
+    }
+
+    @Embeddable
+    @DiscriminatorValue("SMS")
+    public static class SmsDestination extends Destination {
+        @Column(name = "delivery_phone") private String phone;
+
+        protected SmsDestination() {}
+        public SmsDestination(String label, String phone) {
+            super(label);
+            this.phone = Objects.requireNonNull(phone);
+        }
+        public String getPhone() { return phone; }
+    }
+
+    @Entity(name = "AuditDeliveryPlan")
+    @Table(name = "audit_delivery_plan")
+    public static class DeliveryPlan {
+        @Id private Long id;
+        @Embedded private Destination destination;
+
+        protected DeliveryPlan() {}
+        public DeliveryPlan(long id, Destination destination) {
+            this.id = id;
+            this.destination = Objects.requireNonNull(destination);
+        }
+        public Destination getDestination() { return destination; }
+        public void changeDestination(Destination destination) {
+            this.destination = Objects.requireNonNull(destination);
+        }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[] { Ticket.class, Account.class, AccountSettings.class,
                 Team.class, Member.class, Membership.class, StaticProfile.class,
                 DynamicProfile.class, RetiredAsset.class, PriceLine.class, LineView.class,
                 RegistryItem.class, RegistryReference.class, CaseHeader.class, CaseEvent.class,
-                PriceSummary.class, VersionedRetirement.class };
+                PriceSummary.class, VersionedRetirement.class, ExternalReference.class,
+                DeliveryPlan.class, Destination.class, EmailDestination.class, SmsDestination.class };
     }
 }

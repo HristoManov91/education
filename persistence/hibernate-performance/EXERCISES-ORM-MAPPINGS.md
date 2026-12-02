@@ -25,3 +25,9 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 | Oracle | Use [manual SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) in disposable Oracle 19c schema; compare PK/FK, numeric indicator, function-based uniqueness, explicit version update and view/default. No Oracle ORM evidence without executing same contracts with a real driver. |
 
 Answer each: what problem, when use/not, trade-off, alternative and evidence. H2 is framework-oriented; PostgreSQL 17 ITs verify actual PG behavior; Oracle manual is expected behavior until run. No fake benchmarks.
+
+## AG3a — identifiers and embedded values
+
+- Trace pooled-lo allocations across two SessionFactory instances and a direct sequence writer; why is 7..10 unused? Explain increment mismatch, old blocks during migration and why sequences are not business numbering.
+- Inspect typed @IdGeneratorType generator; prove ID before INSERT and stable ID on update. Compare ordinary UUID, separate external reference and TSID. Distinguish before/on execution and historical @GenericGenerator.
+- Persist EMAIL/SMS destinations, change subtype, flush/clear and inspect discriminator/inactive NULL columns; explain why value inheritance is not entity inheritance. Compare existing SQL subtype constraints and Oracle manual checks.

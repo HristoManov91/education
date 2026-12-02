@@ -6,6 +6,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.cfg.MappingSettings;
 import org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl;
 import org.hibernate.exception.ConstraintViolationException;
 import org.hibernate.resource.jdbc.spi.StatementInspector;
@@ -531,13 +532,153 @@ abstract class MappingAuditContract {
         }
     }
 
+
+    @Test
+    void pooledLoReservesDisjointBlocksAcrossFactoriesAndExternalSequenceWriter() {
+        // Each SessionFactory holds its own optimizer state. The DB owns the allocation boundary.
+        try (SessionFactory first = pooledFactory("create-drop");
+             SessionFactory second = pooledFactory("validate")) {
+            Long a = tx(first, s -> {
+                PooledEntry entry = new PooledEntry("first");
+                s.persist(entry);
+                return entry.getId();
+            });
+            assertThat(a).isEqualTo(1L);
+
+            // A direct JDBC writer consumes its own sequence value, not a value inside an ORM block.
+            Long external = tx(second, s -> s.doReturningWork(connection -> {
+                String next = jdbcUrl().startsWith("jdbc:postgresql:")
+                        ? "select nextval('audit_pooled_seq')"
+                        : "select next value for audit_pooled_seq";
+                long id;
+                try (PreparedStatement query = connection.prepareStatement(next);
+                     ResultSet rows = query.executeQuery()) {
+                    assertThat(rows.next()).isTrue();
+                    id = rows.getLong(1);
+                }
+                try (PreparedStatement insert = connection.prepareStatement(
+                        "insert into audit_pooled_entry(id,label) values (?,?)")) {
+                    insert.setLong(1, id);
+                    insert.setString(2, "external");
+                    assertThat(insert.executeUpdate()).isEqualTo(1);
+                }
+                return id;
+            }));
+            assertThat(external).isEqualTo(6L);
+
+            Long b = tx(second, s -> {
+                PooledEntry entry = new PooledEntry("second");
+                s.persist(entry);
+                return entry.getId();
+            });
+            assertThat(b).isEqualTo(11L);
+
+            List<Long> rest = tx(first, s -> {
+                List<Long> ids = new ArrayList<>();
+                for (int i = 0; i < 5; i++) {
+                    PooledEntry entry = new PooledEntry("first again");
+                    s.persist(entry);
+                    ids.add(entry.getId());
+                }
+                return ids;
+            });
+            assertThat(rest).containsExactly(2L, 3L, 4L, 5L, 16L);
+            List<Long> persisted = tx(second, s -> s.createSelectionQuery(
+                    "select e.id from AuditPooledEntry e order by e.id", Long.class).getResultList());
+            assertThat(persisted).containsExactly(1L, 2L, 3L, 4L, 5L, 6L, 11L, 16L);
+        }
+    }
+
+    private SessionFactory pooledFactory(String schemaAction) {
+        Configuration configuration = new Configuration().addAnnotatedClass(PooledEntry.class);
+        configuration.setProperty("hibernate.connection.url", jdbcUrl());
+        configuration.setProperty("hibernate.connection.username", username());
+        configuration.setProperty("hibernate.connection.password", password());
+        configuration.setProperty("hibernate.hbm2ddl.auto", schemaAction);
+        configuration.setProperty(MappingSettings.PREFERRED_POOLED_OPTIMIZER, "pooled-lo");
+        return configuration.buildSessionFactory();
+    }
+
+    @Test
+    void typedIdGeneratorAssignsReferenceBeforeInsertAndRetainsItOnUpdate() {
+        String id = tx(s -> {
+            ExternalReference first = new ExternalReference("original");
+            ExternalReference second = new ExternalReference("second");
+            assertThat(first.getId()).isNull();
+            s.persist(first);
+            s.persist(second);
+            String generated = first.getId();
+            assertThat(generated).startsWith("REF-");
+            assertThat(java.util.UUID.fromString(generated.substring(4)).version()).isEqualTo(4);
+            assertThat(second.getId()).isNotEqualTo(generated);
+            // JDBC count cannot trigger ORM auto-flush; identifier exists before row insertion.
+            assertThat(number(s, "select count(*) from audit_external_reference")).isZero();
+            s.flush();
+            assertThat(number(s, "select count(*) from audit_external_reference")).isEqualTo(2);
+            return generated;
+        });
+        tx(s -> {
+            ExternalReference loaded = s.find(ExternalReference.class, id);
+            loaded.rename("updated");
+            s.flush();
+            assertThat(loaded.getId()).isEqualTo(id);
+            return null;
+        });
+        String updatedTitle = tx(s -> s.find(ExternalReference.class, id).getTitle());
+        assertThat(updatedTitle).isEqualTo("updated");
+    }
+
+    @Test
+    void polymorphicEmbeddableHasDiscriminatorAndOwnerLifecycle() {
+        tx(s -> {
+            s.persist(new DeliveryPlan(1201L, new EmailDestination("main", "test@example.invalid")));
+            s.persist(new DeliveryPlan(1202L, new SmsDestination("backup", "00001")));
+            return null;
+        });
+        tx(s -> {
+            DeliveryPlan email = s.find(DeliveryPlan.class, 1201L);
+            DeliveryPlan sms = s.find(DeliveryPlan.class, 1202L);
+            assertThat(email.getDestination()).isInstanceOfSatisfying(EmailDestination.class, value -> {
+                assertThat(value.getLabel()).isEqualTo("main");
+                assertThat(value.getEmail()).isEqualTo("test@example.invalid");
+            });
+            assertThat(sms.getDestination()).isInstanceOfSatisfying(SmsDestination.class, value -> {
+                assertThat(value.getLabel()).isEqualTo("backup");
+                assertThat(value.getPhone()).isEqualTo("00001");
+            });
+            assertThat(number(s, "select count(*) from audit_delivery_plan where id=1201 "
+                    + "and delivery_kind='EMAIL' and delivery_email is not null and delivery_phone is null"))
+                    .isEqualTo(1);
+            email.changeDestination(new SmsDestination("new", "00002"));
+            s.flush();
+            s.clear();
+            assertThat(s.find(DeliveryPlan.class, 1201L).getDestination())
+                    .isInstanceOfSatisfying(SmsDestination.class, value ->
+                            assertThat(value.getPhone()).isEqualTo("00002"));
+            assertThat(number(s, "select count(*) from audit_delivery_plan where id=1201 "
+                    + "and delivery_kind='SMS' and delivery_email is null and delivery_phone='00002'"))
+                    .isEqualTo(1);
+            s.remove(s.find(DeliveryPlan.class, 1201L));
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(DeliveryPlan.class, 1201L)).isNull();
+            assertThat(s.find(DeliveryPlan.class, 1202L)).isNotNull();
+            return null;
+        });
+    }
+
     private String updateFor(String table) {
         return sql.stream().filter(s -> s.startsWith("update ") && s.contains(table))
                 .findFirst().orElseThrow(() -> new AssertionError("Missing update for " + table + ": " + sql));
     }
 
     private <T> T tx(Function<Session, T> action) {
-        try (Session s = factory.openSession()) {
+        return tx(factory, action);
+    }
+
+    private static <T> T tx(SessionFactory owner, Function<Session, T> action) {
+        try (Session s = owner.openSession()) {
             Transaction transaction = s.beginTransaction();
             try {
                 T result = action.apply(s);

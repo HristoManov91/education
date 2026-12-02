@@ -171,35 +171,35 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | PARTIAL_SOURCE | VM-SRC-292 | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
 | HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | REVIEWED_NOTE | VM-SRC-293 | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
 | HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | REVIEWED_NOTE | VM-SRC-294 | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
-| HIB-101 | Naming | Physical naming strategy | 25/30 | EXTENDED_PENDING_CI | VM-SRC-297 | [article](https://vladmihalcea.com/hibernate-physical-naming-strategy/) |
-| HIB-102 | Naming | Camel-to-snake naming | 25/30 | EXTENDED_PENDING_CI | VM-SRC-298 | [article](https://vladmihalcea.com/map-camel-case-properties-snake-case-column-names-hibernate/) |
+| HIB-101 | Naming | Physical naming strategy | 25/30 | EXTENDED | VM-SRC-297 | [article](https://vladmihalcea.com/hibernate-physical-naming-strategy/) |
+| HIB-102 | Naming | Camel-to-snake naming | 25/30 | EXTENDED | VM-SRC-298 | [article](https://vladmihalcea.com/map-camel-case-properties-snake-case-column-names-hibernate/) |
 | HIB-103 | Advanced mappings | Fluent entity construction | 10/22/27 | REVIEWED_NOTE | VM-SRC-299 | [article](https://vladmihalcea.com/fluent-api-entity-building-with-jpa-and-hibernate/) |
 | HIB-104 | Advanced mappings | Immutable entity | 10/22/27 | REVIEWED_NOTE | VM-SRC-295 | [article](https://vladmihalcea.com/immutable-entity-jpa-hibernate/) |
 | HIB-105 | Advanced mappings | Latest child via formula | 10/22/27 | EXTENDED | VM-SRC-296 | [article](https://vladmihalcea.com/how-to-map-the-latest-child-of-a-parent-entity-using-hibernate-joinformula/) |
-| HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | EXTENDED_PENDING_CI | VM-SRC-300 | [article](https://vladmihalcea.com/map-multiple-jpa-entities-one-table-hibernate/) |
+| HIB-106 | Advanced mappings | Multiple entity mappings on same table | 10/22/27 | EXTENDED | VM-SRC-300 | [article](https://vladmihalcea.com/map-multiple-jpa-entities-one-table-hibernate/) |
 | HIB-107 | Advanced mappings | Alternate same-table mappings | 10/22/27 | REVIEWED_NOTE | VM-SRC-301 | [article](https://vladmihalcea.com/multiple-entities-on-same-table/) |
 | HIB-108 | Advanced mappings | Dynamic update | 14 | REVIEWED_EXISTING | VM-SRC-068 | [catalog URL](https://vladmihalcea.com/how-to-update-only-a-subset-of-entity-attributes-using-jpa-and-hibernate/) |
 | HIB-109 | Advanced mappings | External XML mapping | 10/22/27 | REVIEWED_NOTE | VM-SRC-302 | [article](https://vladmihalcea.com/how-to-use-external-xml-mappings-files-outside-of-jar-with-jpa-and-hibernate/) |
 | HIB-110 | Advanced mappings | Transparent encryption | 10/22/27 | REVIEWED_NOTE | VM-SRC-303 | [article](https://vladmihalcea.com/how-to-encrypt-and-decrypt-data-with-hibernate/) |
 | HIB-111 | Advanced mappings | SoftDelete annotation | 27 | REVIEWED_EXISTING | VM-SRC-071 | [catalog URL](https://vladmihalcea.com/hibernate-softdelete-annotation/) |
 | HIB-112 | Advanced mappings | Legacy soft-delete mapping | 10/22/27 | REVIEWED_NOTE | VM-SRC-304 | [article](https://vladmihalcea.com/the-best-way-to-soft-delete-with-hibernate/) |
-| HIB-113 | Advanced mappings | Versioned soft delete | 27 | EXTENDED_PENDING_CI | VM-SRC-072 | [catalog URL](https://vladmihalcea.com/soft-delete-jpa-version/) |
+| HIB-113 | Advanced mappings | Versioned soft delete | 27 | EXTENDED | VM-SRC-072 | [catalog URL](https://vladmihalcea.com/soft-delete-jpa-version/) |
 | HIB-114 | Advanced mappings | Schema type mismatch | 10/22/27 | REVIEWED_NOTE | VM-SRC-305 | [article](https://vladmihalcea.com/how-to-fix-wrong-column-type-encountered-schema-validation-errors-with-jpa-and-hibernate/) |
 | HIB-115 | Advanced mappings | Embedded audit listener | 27 | REVIEWED_EXISTING | VM-SRC-135 | [catalog URL](https://vladmihalcea.com/how-to-audit-entity-modifications-using-the-jpa-entitylisteners-embedded-and-embeddable-annotations/) |
 | HIB-116 | Advanced mappings | Embeddable callbacks | 27 | REVIEWED_EXISTING | VM-SRC-136 | [catalog URL](https://vladmihalcea.com/prepersist-preupdate-embeddable-jpa-hibernate/) |
 | HIB-117 | Identifiers | Default sequence naming | 11/19 | INDEXED_ONLY | — | — |
 | HIB-118 | Identifiers | Natural vs surrogate keys | 02/11 | CATALOG_MATCH_CANDIDATE | VM-SRC-107 | [catalog URL](https://vladmihalcea.com/database-primary-key-flavors/) |
 | HIB-119 | Identifiers | Identity sequence table comparison | 11/19 | INDEXED_ONLY | — | — |
-| HIB-120 | Identifiers | Sequence mapping | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-014 | [catalog URL](https://vladmihalcea.com/jpa-entity-identifier-sequence/) |
+| HIB-120 | Identifiers | Sequence mapping | 11 | REVIEWED_EXISTING | VM-SRC-014 | [catalog URL](https://vladmihalcea.com/jpa-entity-identifier-sequence/) |
 | HIB-121 | Identifiers | TSID generation | 11/19 | INDEXED_ONLY | — | — |
-| HIB-122 | Identifiers | Replacement for GenericGenerator | 11/19 | URL_RESOLVED | — | [article](https://vladmihalcea.com/replace-deprecated-genericgenerator/) |
+| HIB-122 | Identifiers | Replacement for GenericGenerator | 11/19 | EXTENDED_PENDING_CI | VM-SRC-306 | [article](https://vladmihalcea.com/replace-deprecated-genericgenerator/) |
 | HIB-123 | Identifiers | Batch sequence allocation | 11/19 | INDEXED_ONLY | — | — |
-| HIB-124 | Identifiers | Composite PK | 11/19 | INDEXED_ONLY | — | — |
-| HIB-125 | Identifiers | Partially generated composite ID | 11/19 | INDEXED_ONLY | — | — |
+| HIB-124 | Identifiers | Composite PK | 11/19 | REVIEWED_NOTE | VM-SRC-309 | [article](https://vladmihalcea.com/the-best-way-to-map-a-composite-primary-key-with-jpa-and-hibernate/) |
+| HIB-125 | Identifiers | Partially generated composite ID | 11/19 | PARTIAL_SOURCE | VM-SRC-310 | [article](https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/) |
 | HIB-126 | Identifiers | Hi-lo | 11/19 | INDEXED_ONLY | — | — |
-| HIB-127 | Identifiers | Pooled and pooled-lo | 11 | CATALOG_MATCH_CANDIDATE | VM-SRC-013 | [catalog URL](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/) |
+| HIB-127 | Identifiers | Pooled and pooled-lo | 11 | EXTENDED_PENDING_CI | VM-SRC-013 | [catalog URL](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/) |
 | HIB-128 | Identifiers | Enhanced generator internals | 11/19 | INDEXED_ONLY | — | — |
-| HIB-129 | Identifiers | Hi-lo migration | 11/19 | INDEXED_ONLY | — | — |
+| HIB-129 | Identifiers | Hi-lo migration | 11/19 | REVIEWED_NOTE | VM-SRC-308 | [article](https://vladmihalcea.com/migrate-hilo-hibernate-pooled/) |
 | HIB-130 | Identifiers | TABLE generator costs | 11/19 | INDEXED_ONLY | — | — |
 | HIB-131 | Identifiers | MySQL AUTO generation | 11/19 | INDEXED_ONLY | — | — |
 | HIB-132 | Identifiers | Portable identity vs sequence | 11/19 | INDEXED_ONLY | — | — |
@@ -212,7 +212,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-139 | Identifiers | NaturalId | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-070 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-naturalid-business-key-with-jpa-and-hibernate/) |
 | HIB-140 | Inheritance | Inheritance strategy choice | 28 | INDEXED_ONLY | — | — |
 | HIB-141 | Inheritance | Single-table mapping | 28 | INDEXED_ONLY | — | — |
-| HIB-142 | Inheritance | Embeddable inheritance | 28 | URL_RESOLVED | — | [article](https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/) |
+| HIB-142 | Inheritance | Embeddable inheritance | 28 | EXTENDED_PENDING_CI | VM-SRC-307 | [article](https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/) |
 | HIB-143 | Inheritance | MySQL discriminator checks | 02/28 | CATALOG_MATCH_CANDIDATE | VM-SRC-199 | [catalog URL](https://vladmihalcea.com/mysql-custom-sql-check-constraints/) |
 | HIB-144 | Inheritance | Discriminator column | 28 | INDEXED_ONLY | — | — |
 | HIB-145 | Inheritance | MappedSuperclass | 28 | INDEXED_ONLY | — | — |
@@ -564,3 +564,24 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 202 distinct catalog-linked records; exact-match/candidate states are not content coverage. Remaining partial/indexed sources tracked for follow-up.
+
+
+## AG3a — identifier generation and embeddable inheritance (2026-12-01)
+
+#163 merged after Verify, SQL Labs PG and Hibernate PG/QueryDSL passed. AG2b evidence reconciled. Resumed saved branch with three existing Java/CI commits rather than duplicating work. Six original article sections reviewed directly: pooled/pooled-lo, sequence mapping, GenericGenerator replacement, embeddable inheritance, hilo migration and composite key; partially generated composite identifier direct access returned 429, indexed content and independent official Hibernate 7.4 documentation support a portability note only. Three article extensions share three additional H2/PG17 test methods (17 per database): explicit pooled-lo disjoint allocation with two SessionFactories and direct JDBC writer, typed IdGeneratorType/BeforeExecutionGenerator reference, singular polymorphic Embedded owner lifecycle and subtype switch. Existing sequence timing and composite identity/FK material reused; migration and partially generated keys are notes, not runtime proof. [VM-11](../../../persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md) · [VM-28](../../../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) · [existing MappingAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [Oracle manual SQL](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Version specifics: Hibernate 6.0 implicit sequence naming and IdGeneratorType, 6.5 deprecated GenericGenerator, 6.6 embeddable inheritance, current 7.4 APIs; PostgreSQL17 and Oracle19c sequence/DDL differences. No new lesson/suite/dependency, TSID runtime, Oracle runtime, benchmark or live migration. 310 unique source records, 32 VM IDs. CI pending. Remaining AG3 identifier/inheritance sources will be triaged against existing evidence before AH1. Keep #116 open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 146 |
+| CATALOG_MATCH_CANDIDATE | 123 |
+| EXTENDED | 19 |
+| REVIEWED_EXISTING | 17 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 12 |
+| REVIEWED_NOTE | 21 |
+| EXTENDED_PENDING_CI | 3 |
+| CATALOG_PARTIAL_CANDIDATE | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+207 distinct catalog-linked records; exact-match/candidate states are not content coverage.

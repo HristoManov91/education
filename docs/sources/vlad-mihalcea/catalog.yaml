@@ -67,10 +67,16 @@ references:
   - id: VM-SRC-013
     title: Hibernate pooled and pooled-lo identifier generators
     url: https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/
+    published: '2014-07-21'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-explicit-pooled-lo-multi-factory-and-JDBC-writer-contract
     modules: [VM-11]
   - id: VM-SRC-014
     title: JPA entity identifier values using a database sequence
     url: https://vladmihalcea.com/jpa-entity-identifier-sequence/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-rechecked-existing-sequence-insert-timing-6.0-naming-version-note
     modules: [VM-11]
   - id: VM-SRC-015
     title: ManyToOne JPA/Hibernate association best practices
@@ -2091,6 +2097,41 @@ references:
     reviewed_at: '2026-12-01'
     evidence: direct-sections-legacy-numeric-BIGINT-columnDefinition-existing-validation-tests-and-driver-domain-caveat
     modules: [VM-25, VM-30]
+  - id: VM-SRC-306
+    title: "The best way to replace the deprecated GenericGenerator"
+    url: https://vladmihalcea.com/replace-deprecated-genericgenerator/
+    published: '2025-12-02'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-typed-IdGeneratorType-current-7.4-generator-and-pooled-lo-without-TSID-dependency
+    modules: [VM-11]
+  - id: VM-SRC-307
+    title: "Embeddable Inheritance with JPA and Hibernate"
+    url: https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/
+    published: '2024-09-10'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-6.6-embeddable-inheritance-adapted-singular-owner-lifecycle-not-elementcollection-runtime
+    modules: [VM-28]
+  - id: VM-SRC-308
+    title: "How to migrate the hilo Hibernate identifier optimizer to the pooled strategy"
+    url: https://vladmihalcea.com/migrate-hilo-hibernate-pooled/
+    published: '2019-12-17'
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-quiescent-migration-boundary-and-version-specific-DDL-no-runtime-migration
+    modules: [VM-11]
+  - id: VM-SRC-309
+    title: "The best way to map a Composite Key with JPA and Hibernate"
+    url: https://vladmihalcea.com/the-best-way-to-map-a-composite-primary-key-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-01'
+    evidence: direct-article-reviewed-existing-composite-identity-and-FK-evidence-plus-IdClass-EmbeddedId-portability-note
+    modules: [VM-11]
+  - id: VM-SRC-310
+    title: "How to map a composite identifier using an automatically GeneratedValue"
+    url: https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/
+    published: '2017-09-04'
+    reviewed_at: '2026-12-01'
+    evidence: direct-http-429-indexed-content-and-independent-7.4-guide-partial-generation-portability-note-no-runtime
+    modules: [VM-11]
 
 implementations:
   - id: VM-01
@@ -2240,12 +2281,15 @@ implementations:
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107, VM-SRC-200]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107, VM-SRC-200, VM-SRC-306, VM-SRC-308, VM-SRC-309, VM-SRC-310]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md
     audit_phase_f_status: implemented
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
+    audit_phase_ag3a_chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
+    audit_phase_ag3a_status: implementation-in-review
+    audit_phase_ag3a_oracle_validation: manual-only
 
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
@@ -2480,7 +2524,7 @@ implementations:
     audit_phase_ag1b3_status: implemented
     audit_phase_ag1b3_oracle_validation: manual-only
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
-    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-23
@@ -2523,7 +2567,7 @@ implementations:
     audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
-    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-27
@@ -2553,16 +2597,19 @@ implementations:
     audit_phase_aa_status: implemented
     audit_phase_aa_oracle_validation: manual-only
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
-    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
     status: implemented
-    sources: [VM-SRC-037, VM-SRC-199]
+    sources: [VM-SRC-037, VM-SRC-199, VM-SRC-307]
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
+    audit_phase_ag3a_chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
+    audit_phase_ag3a_status: implementation-in-review
+    audit_phase_ag3a_oracle_validation: manual-only
 
   - id: VM-29
     chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
@@ -2584,7 +2631,7 @@ implementations:
     audit_phase_ac_status: implemented
     audit_phase_ac_oracle_validation: manual-only
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
-    audit_phase_ag2b_status: implementation-in-review
+    audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
 
   - id: VM-31

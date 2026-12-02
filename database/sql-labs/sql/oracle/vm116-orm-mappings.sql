@@ -278,3 +278,58 @@ SELECT column_name FROM user_tab_columns WHERE table_name='VM116_NAMING_PROBE'
 -- Expected DISPLAY_NAME, LEGACY_CODE and ExactCode (quoted), not PG lower-case folding.
 ROLLBACK;
 PROMPT AG2b manual-only SQL; no Oracle ORM or concurrency runtime.
+
+-- AG3a: expected pooled-lo source boundaries and discriminator-value constraints.
+-- Fresh disposable schema only. This is SQL evidence when run, not Oracle Hibernate execution.
+CREATE SEQUENCE vm116_pooled_seq START WITH 1 INCREMENT BY 5 NOCACHE NOCYCLE;
+CREATE TABLE vm116_pooled_entry(id NUMBER(19) PRIMARY KEY, label VARCHAR2(40 CHAR) NOT NULL);
+DECLARE a NUMBER; j NUMBER; b NUMBER; c NUMBER;
+BEGIN
+  SELECT vm116_pooled_seq.NEXTVAL INTO a FROM dual;
+  SELECT vm116_pooled_seq.NEXTVAL INTO j FROM dual;
+  SELECT vm116_pooled_seq.NEXTVAL INTO b FROM dual;
+  IF a<>1 OR j<>6 OR b<>11 THEN RAISE_APPLICATION_ERROR(-20427,'Unexpected allocation boundaries'); END IF;
+  -- Simulate allocation ownership explicitly; no Hibernate or concurrent session execution.
+  INSERT INTO vm116_pooled_entry VALUES(a,'factory A');
+  INSERT INTO vm116_pooled_entry VALUES(j,'JDBC writer');
+  INSERT INTO vm116_pooled_entry VALUES(b,'factory B');
+  FOR i IN 1..4 LOOP
+    INSERT INTO vm116_pooled_entry VALUES(a+i,'factory A remaining block');
+  END LOOP;
+  SELECT vm116_pooled_seq.NEXTVAL INTO c FROM dual;
+  IF c<>16 THEN RAISE_APPLICATION_ERROR(-20428,'Unexpected next block'); END IF;
+  INSERT INTO vm116_pooled_entry VALUES(c,'factory A next block');
+END;
+/
+SELECT id,label FROM vm116_pooled_entry ORDER BY id;
+-- Expected: 1,2,3,4,5,6,11,16. Sequence values are not transactional.
+ROLLBACK;
+CREATE TABLE vm116_delivery_plan(
+  id NUMBER(19) PRIMARY KEY,
+  delivery_kind VARCHAR2(12 CHAR) NOT NULL,
+  delivery_label VARCHAR2(40 CHAR) NOT NULL,
+  delivery_email VARCHAR2(100 CHAR),
+  delivery_phone VARCHAR2(40 CHAR),
+  CONSTRAINT vm116_delivery_shape_ck CHECK (
+    (delivery_kind='EMAIL' AND delivery_email IS NOT NULL AND delivery_phone IS NULL)
+    OR
+    (delivery_kind='SMS' AND delivery_phone IS NOT NULL AND delivery_email IS NULL)
+  )
+);
+INSERT INTO vm116_delivery_plan VALUES(1201,'EMAIL','main','test@example.invalid',NULL);
+UPDATE vm116_delivery_plan SET delivery_kind='SMS',delivery_label='new',
+    delivery_email=NULL,delivery_phone='00002' WHERE id=1201;
+DECLARE n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n FROM vm116_delivery_plan WHERE id=1201 AND delivery_kind='SMS'
+    AND delivery_email IS NULL AND delivery_phone='00002';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20429,'Subtype transition mismatch'); END IF;
+  BEGIN
+    UPDATE vm116_delivery_plan SET delivery_email='invalid@example.invalid' WHERE id=1201;
+    RAISE_APPLICATION_ERROR(-20430,'Expected subtype shape CHECK violation');
+  EXCEPTION WHEN OTHERS THEN IF SQLCODE<>-2290 THEN RAISE; END IF;
+  END;
+END;
+/
+ROLLBACK;
+PROMPT AG3a manual-only SQL. No Oracle provider runtime or sequence migration executed.
