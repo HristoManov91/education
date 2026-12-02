@@ -5,6 +5,8 @@ import bg.hristomanov.education.ormaudit.PerformanceExamples;
 import bg.hristomanov.education.ormaudit.PerformanceExamples.*;
 import jakarta.persistence.OptimisticLockException;
 import org.hibernate.Hibernate;
+import org.hibernate.LazyInitializationException;
+import org.hibernate.proxy.HibernateProxy;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -19,6 +21,7 @@ import org.junit.jupiter.api.TestInstance;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.LongStream;
 
@@ -63,6 +66,8 @@ abstract class PerformanceAuditContract {
                 s.persist(folder);
             }
             for (long id=1; id<=8; id++) s.persist(new TaskRow(id,"task-"+id,"PENDING"));
+            s.persist(new GraphRow(1L, s.getReference(Folder.class, 1L),
+                    s.getReference(Folder.class, 2L)));
             return null;
         });
     }
@@ -100,6 +105,116 @@ abstract class PerformanceAuditContract {
             int selects = (int) sql.stream().filter(q -> q.startsWith("select")).count();
             return new FetchResult(result,selects);
         });
+    }
+
+    @Test void fetchGraphCanSuppressLegacyEagerAssociationWhileLoadGraphPreservesIt() {
+        tx(s -> {
+            sql.clear();
+            var row = s.find(GraphRow.class, 1L);
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isTrue();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isFalse();
+            assertThat(sql).anyMatch(q -> q.contains("perf_audit_folder"));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            var row = s.createSelectionQuery("from AuditGraphRow r where r.id = :id", GraphRow.class)
+                    .setParameter("id", 1L).getSingleResult();
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isTrue();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isFalse();
+            assertThat(sql).anyMatch(q -> q.contains("perf_audit_folder"));
+            return null;
+        });
+        tx(s -> {
+            var graph = s.createEntityGraph(GraphRow.class);
+            sql.clear();
+            var row = s.find(GraphRow.class, 1L, Map.of("jakarta.persistence.fetchgraph", graph));
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isFalse();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isFalse();
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).doesNotContain("perf_audit_folder"));
+            return null;
+        });
+        tx(s -> {
+            var graph = s.createEntityGraph(GraphRow.class);
+            graph.addAttributeNodes("secondaryFolder");
+            sql.clear();
+            var row = s.find(GraphRow.class, 1L, Map.of("jakarta.persistence.loadgraph", graph));
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isTrue();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isTrue();
+            assertThat(row.getPrimaryFolder().getId()).isEqualTo(1L);
+            assertThat(row.getSecondaryFolder().getId()).isEqualTo(2L);
+            return null;
+        });
+        tx(s -> {
+            var graph = s.createEntityGraph(GraphRow.class);
+            graph.addAttributeNodes("secondaryFolder");
+            sql.clear();
+            var row = s.createSelectionQuery("from AuditGraphRow r where r.id = :id", GraphRow.class)
+                    .setParameter("id", 1L).setHint("jakarta.persistence.fetchgraph", graph).getSingleResult();
+            assertThat(Hibernate.isInitialized(row.getPrimaryFolder())).isFalse();
+            assertThat(Hibernate.isInitialized(row.getSecondaryFolder())).isTrue();
+            assertThat(row.getSecondaryFolder().getId()).isEqualTo(2L);
+            return null;
+        });
+    }
+
+    @Test void findMultiplePreservesInputPositionsMissingIdsAndManagedIdentity() {
+        List<Long> ids = List.of(3L, 9999L, 1L, 2L, 3L);
+        int individualSelects = tx(s -> {
+            sql.clear();
+            List<Folder> rows = ids.stream().map(id -> s.find(Folder.class, id)).toList();
+            assertThat(rows).extracting(row -> row == null ? null : row.getId())
+                    .containsExactly(3L, null, 1L, 2L, 3L);
+            return (int) sql.stream().filter(q -> q.startsWith("select")).count();
+        });
+        tx(s -> {
+            sql.clear();
+            List<Folder> rows = s.findMultiple(Folder.class, ids);
+            assertThat(rows).extracting(row -> row == null ? null : row.getId())
+                    .containsExactly(3L, null, 1L, 2L, 3L);
+            assertThat(rows.get(0)).isSameAs(rows.get(4));
+            assertThat(rows.get(0)).isSameAs(s.find(Folder.class, 3L));
+            assertThat(rows.stream().filter(java.util.Objects::nonNull))
+                    .allMatch(Hibernate::isInitialized);
+            assertThat(sql.stream().filter(q -> q.startsWith("select")).count())
+                    .isPositive().isLessThan(individualSelects);
+            return null;
+        });
+        tx(s -> {
+            Folder alreadyManaged = s.find(Folder.class, 1L);
+            assertThat(s.findMultiple(Folder.class, List.of(2L, 1L)).get(1))
+                    .isSameAs(alreadyManaged);
+            assertThat(s.findMultiple(Folder.class, List.of())).isEmpty();
+            return null;
+        });
+    }
+
+    @Test void referenceAndUnproxyHaveExplicitInitializationAndDetachBoundaries() {
+        tx(s -> {
+            sql.clear();
+            Folder reference = s.getReference(Folder.class, 4L);
+            assertThat(reference).isInstanceOf(HibernateProxy.class);
+            assertThat(Hibernate.isInitialized(reference)).isFalse();
+            assertThat(factory.getPersistenceUnitUtil().getIdentifier(reference)).isEqualTo(4L);
+            assertThat(sql).isEmpty();
+
+            Folder entity = Hibernate.unproxy(reference, Folder.class);
+            assertThat(entity).isNotInstanceOf(HibernateProxy.class);
+            assertThat(Hibernate.isInitialized(reference)).isTrue();
+            assertThat(entity.getId()).isEqualTo(4L);
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("perf_audit_folder"));
+            assertThat(Hibernate.isInitialized(entity.getFiles())).isFalse();
+
+            sql.clear();
+            Hibernate.initialize(entity.getFiles());
+            assertThat(entity.getFiles()).extracting(FileRow::getId).containsExactly(40L, 41L);
+            assertThat(sql).singleElement().satisfies(q -> assertThat(q).contains("perf_audit_file"));
+            return null;
+        });
+        Folder detached = tx(s -> s.getReference(Folder.class, 5L));
+        assertThat(Hibernate.isInitialized(detached)).isFalse();
+        assertThatThrownBy(() -> Hibernate.unproxy(detached, Folder.class))
+                .isInstanceOf(LazyInitializationException.class);
     }
 
     @Test void enhancementDefersBasicAttributesAndSeparatesLazyGroups() {
