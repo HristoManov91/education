@@ -73,7 +73,7 @@ flowchart TD
   S --> T
 ~~~
 
-[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) polymorphicEmbeddableHasDiscriminatorAndOwnerLifecycle проверява две subtype instances при fresh load, физическия EMAIL discriminator и NULL phone, подмяната на EMAIL със SMS, flush/clear/reload и SQL row със SMS discriminator, NULL email и нов phone. След remove на owner няма самостоятелен destination record за намиране; вторият owner остава. H2/PG17 intended tests, CI pending. Това е singular @Embedded вариант, не тест на оригиналната @ElementCollection mapping, query type()/treat() или всички mutable combinations.
+[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) polymorphicEmbeddableHasDiscriminatorAndOwnerLifecycle проверява две subtype instances при fresh load, физическия EMAIL discriminator и NULL phone, подмяната на EMAIL със SMS, flush/clear/reload и SQL row със SMS discriminator, NULL email и нов phone. След remove на owner няма самостоятелен destination record за намиране; вторият owner остава. H2/PG17 passed #164. Това е singular @Embedded вариант, не тест на оригиналната @ElementCollection mapping, query type()/treat() или всички mutable combinations.
 
 | Версия | Поведение и препоръка |
 | --- | --- |
@@ -89,3 +89,34 @@ flowchart TD
 Схемата е single-row value, не JOINED entity mapping. EMAIL/SMS column types, discriminator length, NULL handling и constraints трябва да се контролират в migration. PG empty string е стойност, Oracle VARCHAR2 empty string става NULL. CHECK може да приеме UNKNOWN; при задължителни values използвай explicit IS NOT NULL и NOT NULL discriminator, не разчитай само на Java constructor. [Existing subtype integrity lab](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) вече обяснява тази SQL семантика. [Oracle manual example](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) добавя discriminator CHECK и subtype transition; не е Oracle ORM runtime или автоматично генериран Hibernate DDL.
 
 **Кога:** ограничен набор от value subtypes, обвързан с един owner. **Кога не:** независими entity identities, споделени values, множество динамични subtypes или portable provider requirement. **Алтернативи:** composition + explicit type, separate entity association или versioned JSON с безопасен logical kind. Цената е nullable subtype columns, migration complexity и provider coupling. Не създаваме нова VM тема за вече изучаваното entity inheritance.
+
+
+## AG3b — SINGLE_TABLE: discriminator, polymorphic queries и business order
+
+При notification queue SMS трябва да се обработва преди EMAIL, независимо от Java class name, discriminator или ред на insert. [Notification hierarchy](../src/main/java/bg/hristomanov/education/ormaudit/MappingExamples.java) използва стандартен JPA SINGLE_TABLE mapping и explicit INTEGER discriminator: EMAIL=10, SMS=20. Числата са stable schema codes, не ordinal на Java class и не business priority.
+
+~~~java
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "notification_kind",
+        discriminatorType = DiscriminatorType.INTEGER)
+~~~
+
+~~~sql
+-- Hibernate HQL, not native SQL
+select n from AuditNotification n
+where n.id between 1301 and 1303
+order by case when type(n) = AuditSmsNotification then 0 else 1 end, n.id
+~~~
+
+[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) singleTablePolymorphismUsesStoredDiscriminatorButBusinessOrderIsExplicit проверява actual order 1302,1303,1301, правилните Java subtypes и fields, TYPE filter, generated SQL shape с discriminator/CASE/ORDER BY и native SQL physical discriminator/inactive NULL columns. Изричен ID tie-breaker дава детерминистичност. Не разчитай на implicit string/class name или internal virtual discriminator при JOINED/TABLE_PER_CLASS: не са стабилен приоритет. Няма execution plan или benchmark. H2/PG17 runtime pending CI. Това е Hibernate 7.4 fixture; не твърдим идентична SQL форма във всички стари версии или други providers.
+
+| Mapping | Кога / ограничения |
+| --- | --- |
+| SINGLE_TABLE + numeric discriminator | Чести polymorphic reads и ограничен набор от подтипове. Стабилни explicit codes и migration; не използвай MySQL TINYINT(1) DDL като portable type. |
+| JOINED | Отделни subtype constraints; polymorphic read може да join-ва много tables. Вече има JOINED тест и DB integrity lab. |
+| TABLE_PER_CLASS | Concrete table per subtype; polymorphic UNION и липса на един общ SQL FK target. Не препоръчвай механично; общ ID contract е нужен. Concept-only, няма нов ORM runtime за него. |
+| MappedSuperclass | Споделяне на Java mappings, не queryable entity, без polymorphic base table. Existing Profile mappings демонстрират id/version reuse, няма нова suite. |
+
+За PostgreSQL17 използвай integer/smallint според range и measured index requirements; за Oracle19c NUMBER(p,0) с explicit CHECK. Не обявявай numeric discriminator за универсално по-бърз без измерване на actual storage/index/selectivity. Подтипове изискват NOT NULL discriminator и conditional constraints; [VM-02](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md) вече проверява invalid shapes, CHECK UNKNOWN и JOINED FK limitations. В този ORM fixture няма claim, че Hibernate DDL автоматично създава всички такива CHECKs. Oracle manual SQL демонстрира CASE order и shape. Няма Oracle ORM test.
+
+Източници: [entity inheritance with behavioral patterns](https://vladmihalcea.com/the-best-way-to-use-entity-inheritance-with-jpa-and-hibernate/) — ако ни трябва само споделяне на attributes, composition или MappedSuperclass е по-просто; [SINGLE_TABLE](https://vladmihalcea.com/the-best-way-to-map-the-single_table-inheritance-with-jpa-and-hibernate/), [DiscriminatorColumn](https://vladmihalcea.com/the-best-way-to-map-the-discriminatorcolumn-with-jpa-and-hibernate/), [MappedSuperclass](https://vladmihalcea.com/how-to-inherit-properties-from-a-base-class-entity-using-mappedsuperclass-with-jpa-and-hibernate/), [order by subtype](https://vladmihalcea.com/how-to-order-entity-subclasses-by-their-class-type-using-jpa-and-hibernate/). Тези концепции са адаптирани към [Hibernate 7.4](https://docs.hibernate.org/orm/7.4/userguide/html_single/#entity-inheritance) и [JPA 3.2](https://jakarta.ee/specifications/persistence/3.2/). JPA entity TYPE expression не е Java getClass(); конкретните ORDER BY expressions се проверяват с нашия HQL/provider. MySQL CHECK enforcement since 8.0.16 вече е покрит в VM-02; не добавяме MySQL runtime.
