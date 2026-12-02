@@ -70,3 +70,25 @@ Sources:
 ## Spring Data read DTO and explicit write command
 
 [Advanced Spring Data queries](VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) reviews the original DTO/record articles and tests scalar projections through actual repository proxies. Do not merge a partial read record as a full entity graph: use explicit authorized versioned commands. Existing nested-collection and assembly evidence remains separate.
+
+## AI1b — Map as a result contract, not just a container
+
+A reporting endpoint needs a map from parent ID to number of children, including parents with no children. There are two different meanings of a map-shaped result: one map of column aliases per row, or one map of business keys to values for the whole result. Do not mix them.
+
+```hql
+select p.id as parent_id, count(c.id) as child_count
+from QueryAuditParent p left join p.comments c
+group by p.id order by p.id
+```
+
+The existing fixture has counts 2, 1, 0. COUNT(c.id) ignores the null-extended child row; COUNT(*) would give 1 for the empty parent. The new shared test executes equivalent HQL and native SQL with Tuple aliases, assembles a LinkedHashMap and rejects a duplicate key instead of silently overwriting. The native SQL uses explicitly quoted lowercase aliases to avoid reliance on a driver's identifier case folding. A two-column result does not guarantee unique keys; decide whether duplicates are invalid, need grouping or need a defined aggregate. A map with one key per parent is not an implicit nested managed graph. Do not use a huge map for an unbounded export.
+
+COUNT in JPQL is Long; native SQL type depends on mapping and JDBC metadata (e.g. Oracle NUMBER). The small test counts are safely converted using Number.longValue(); for arbitrary numeric data require exact range/scale and explicit conversion, not silent truncation. For fixed API contracts prefer records and named constructor mappings. Native Tuple result support is Hibernate-specific, not a portability guarantee for every JPA provider.
+
+The original [Map article (2020)](https://vladmihalcea.com/jpa-query-map-result/) uses stream collection or a legacy transformer. Our bounded list approach is deliberate; closing a stream and transaction lifetime are explained in [VM-18](../../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md).
+
+### Migration from historical transformers
+
+[2017 mixed entity/DTO mapping](https://vladmihalcea.com/why-you-should-use-the-hibernate-resulttransformer-to-customize-result-set-mappings/) describes a Hibernate 5.2 secondary-select limitation. Do not assert the same behavior on 7.4. A DTO containing an entity can still contain managed state; the existing EntityPair test proves that boundary. [2020 ResultTransformer](https://vladmihalcea.com/hibernate-resulttransformer/) proposes a historical functional adapter. Since Hibernate 6.0 use TupleTransformer for per-row conversion and ResultListTransformer for same-element list processing; legacy setResultTransformer was deprecated in 5.2. No Hypersistence Utils dependency or old runtime reproduction. Existing [SqlResultSetMapping](https://vladmihalcea.com/jpa-sqlresultsetmapping/) and [TupleTransformer](https://vladmihalcea.com/hibernate-tupletransformer/) sources and executable contracts are reused. [Current NativeQuery API](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/NativeQuery.html).
+
+Oracle19c manual: run equivalent LEFT JOIN / GROUP BY with quoted aliases in a disposable schema and inspect JDBC metadata, zero-child row and exact numeric conversion. No Oracle ORM runtime or performance claim. [Shared tests](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java), CI pending for the additional methods.
