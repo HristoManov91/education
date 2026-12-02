@@ -56,3 +56,9 @@ Sources: [Vlad basic lazy attributes, 2016](https://vladmihalcea.com/the-best-wa
 
 ## Runtime load-time weaving is a different proof boundary
 [Spring Configuration & DI](../../../spring/boot4/06-CONFIGURATION-AND-DI.md) reviews the original LTW article, agent/classloader/provider requirements and manual experiment plan. Current build-time enhancement tests remain evidence only for build-time enhancement, not runtime weaving or AspectJ advice. Oracle manual-only.
+
+## AH2b — исторически annotations и enhancement migration
+
+[Hibernate LazyToOne](https://vladmihalcea.com/hibernate-lazytoone-annotation/) разглежда старата NO_PROXY стратегия за inverse OneToOne. Hibernate 7.0 премахва @LazyToOne и @LazyCollection; не пренасяй старите annotations или enableLazyInitialization flags без проверка. LAZY на inverse optional one-to-one не е универсална SQL гаранция — ORM трябва да знае дали има child. Сравни shared PK/MapsId, unidirectional child-to-parent, enhancement и explicit query plan; виж [VM-10](VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md). Тук няма нов inverse one-to-one enhancement runtime test.
+
+[Hibernate 4.3 dirty tracking](https://vladmihalcea.com/hibernate-4-bytecode-enhancement/) описва исторически Ant/Javassist instrumentation и незавършена dirty-tracking интеграция; direct content retry HTTP429, indexed substantive text inspected, PARTIAL_SOURCE retained. Не добавяме Ant tasks, Javassist dependency или стар plugin. Актуалните два enhancement теста и Maven integration по-горе остават доказателството. [7.0 migration](https://docs.hibernate.org/orm/7.0/migration-guide/) · [current Hibernate utility semantics](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Hibernate.html). PG/Oracle runtime distinction unchanged.
