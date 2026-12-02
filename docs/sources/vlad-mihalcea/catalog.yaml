@@ -169,14 +169,23 @@ references:
   - id: VM-SRC-028
     title: JPA and Hibernate second-level cache
     url: https://vladmihalcea.com/jpa-hibernate-second-level-cache/
+    published: '2021-10-12'
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-sections-L1-L2-identity-loaded-state-existing-single-factory-evidence
     modules: [VM-19]
   - id: VM-SRC-029
     title: How does Hibernate Query Cache work
     url: https://vladmihalcea.com/how-does-hibernate-query-cache-work/
+    published: '2015-06-08'
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-sections-historical-query-cache-layout-corrected-Hibernate-6.0-and-6.5
     modules: [VM-19]
   - id: VM-SRC-030
     title: How does Hibernate store second-level cache entries
     url: https://vladmihalcea.com/how-does-hibernate-store-second-level-cache-entries/
+    published: '2015-04-09'
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-sections-entity-entry-layout-historical-provider-configuration-current-cache-API
     modules: [VM-19]
 
   - id: VM-SRC-031
@@ -2699,6 +2708,84 @@ references:
     evidence: selected-sections-5.2.12-historical-mode-6.0-value-handling-current-bound-parameter-evidence-not-inline-mode-test
     modules: [VM-17]
 
+  - id: VM-SRC-389
+    title: "A beginner’s guide to Cache synchronization strategies"
+    url: https://vladmihalcea.com/a-beginners-guide-to-cache-synchronization-strategies/
+    published: '2015-04-20'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-cache-aside-read-through-write-invalidate-write-through-write-behind-and-commit-boundaries
+    modules: [VM-19]
+  - id: VM-SRC-390
+    title: "Things to consider before jumping to application-level caching"
+    url: https://vladmihalcea.com/things-to-consider-before-jumping-to-enterprise-caching/
+    published: '2015-04-16'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-authoritative-store-external-writers-and-distributed-consistency-tradeoffs
+    modules: [VM-19]
+  - id: VM-SRC-391
+    title: "Caching best practices"
+    url: https://vladmihalcea.com/caching-best-practices/
+    published: '2014-03-03'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-query-tuning-first-bounded-cache-policy-and-invalidation-not-historical-provider-reproduction
+    modules: [VM-19]
+  - id: VM-SRC-392
+    title: "How does Hibernate READ_ONLY CacheConcurrencyStrategy work"
+    url: https://vladmihalcea.com/how-does-hibernate-read_only-cacheconcurrencystrategy-work/
+    published: '2015-04-27'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-immutable-data-and-separate-collection-region-historical-Ehcache-no-read-only-runtime
+    modules: [VM-19]
+  - id: VM-SRC-393
+    title: "How does Hibernate NONSTRICT_READ_WRITE CacheConcurrencyStrategy work"
+    url: https://vladmihalcea.com/how-does-hibernate-nonstrict_read_write-cacheconcurrencystrategy-work/
+    published: '2015-05-18'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-stale-window-and-write-invalidation-no-current-concurrent-strategy-runtime
+    modules: [VM-19]
+  - id: VM-SRC-394
+    title: "How does Hibernate READ_WRITE CacheConcurrencyStrategy work"
+    url: https://vladmihalcea.com/how-does-hibernate-read_write-cacheconcurrencystrategy-work/
+    published: '2015-05-25'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-historical-soft-lock-mechanism-adapted-current-H2-flush-rollback-committed-value-contract
+    modules: [VM-19]
+  - id: VM-SRC-395
+    title: "How does Hibernate TRANSACTIONAL CacheConcurrencyStrategy work"
+    url: https://vladmihalcea.com/how-does-hibernate-transactional-cacheconcurrencystrategy-work/
+    published: '2015-06-01'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-transaction-integrated-cache-provider-XA-boundary-no-Bitronix-or-transactional-cache-runtime
+    modules: [VM-19]
+  - id: VM-SRC-396
+    title: "How does Hibernate Collection Cache work"
+    url: https://vladmihalcea.com/how-does-hibernate-collection-cache-work/
+    published: '2015-05-11'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-membership-versus-entity-state-value-collections-and-invalidation-no-new-collection-runtime
+    modules: [VM-19]
+  - id: VM-SRC-397
+    title: "How to use the Hibernate Query Cache for DTO projections"
+    url: https://vladmihalcea.com/hibernate-query-cache-dto-projection/
+    published: '2018-02-07'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-adapted-current-typed-record-query-region-eviction-and-external-writer-staleness
+    modules: [VM-19]
+  - id: VM-SRC-398
+    title: "How to avoid the Hibernate Query Cache N+1 issue"
+    url: https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/
+    published: '2018-04-24'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-historical-identifier-layout-current-explicit-SHALLOW-entity-eviction-and-reconstruction-statistics
+    modules: [VM-19]
+  - id: VM-SRC-399
+    title: "How to cache non-existing entity fetch results with JPA and Hibernate"
+    url: https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-missing-entity-versus-empty-query-results-and-ORM-insert-invalidation
+    modules: [VM-19]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2943,7 +3030,7 @@ implementations:
     audit_phase_aa_status: implemented
     audit_phase_aa_oracle_validation: manual-only
     audit_phase_ai1c_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
-    audit_phase_ai1c_status: implementation-in-review
+    audit_phase_ai1c_status: implemented
     audit_phase_ai1c_oracle_validation: manual-only
 
 
@@ -2990,7 +3077,7 @@ implementations:
     audit_phase_ai1b_status: implemented
     audit_phase_ai1b_oracle_validation: manual-only
     audit_phase_ai1c_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
-    audit_phase_ai1c_status: implementation-in-review
+    audit_phase_ai1c_status: implemented
     audit_phase_ai1c_oracle_validation: manual-only
 
 
@@ -3112,12 +3199,16 @@ implementations:
   - id: VM-19
     chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
     status: implemented
-    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070, VM-SRC-092, VM-SRC-157]
+    sources: [VM-SRC-028, VM-SRC-029, VM-SRC-030, VM-SRC-070, VM-SRC-092, VM-SRC-157, VM-SRC-389, VM-SRC-390, VM-SRC-391, VM-SRC-392, VM-SRC-393, VM-SRC-394, VM-SRC-395, VM-SRC-396, VM-SRC-397, VM-SRC-398, VM-SRC-399]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-19-REQUEST-MEMOIZATION.md
     audit_phase_e_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
+    audit_phase_ai2a_chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
+    audit_phase_ai2a_status: implementation-in-review
+    audit_phase_ai2a_db_validation: H2-JCache-single-factory-PG17-Oracle19c-manual-only
+
 
   - id: VM-22
     chapter: persistence/hibernate-performance/docs/VM-22-ADVANCED-TYPES.md
@@ -3174,7 +3265,7 @@ implementations:
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
     audit_phase_ai1c_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
-    audit_phase_ai1c_status: implementation-in-review
+    audit_phase_ai1c_status: implemented
     audit_phase_ai1c_oracle_validation: manual-only
 
 
@@ -3242,7 +3333,7 @@ implementations:
     audit_phase_ag3b_status: implemented
     audit_phase_ag3b_oracle_validation: manual-only
     audit_phase_ai1c_chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
-    audit_phase_ai1c_status: implementation-in-review
+    audit_phase_ai1c_status: implemented
     audit_phase_ai1c_oracle_validation: manual-only
 
 

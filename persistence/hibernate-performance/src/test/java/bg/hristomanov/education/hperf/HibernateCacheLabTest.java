@@ -26,6 +26,8 @@ import static org.assertj.core.api.Assertions.assertThat;
         "spring.jpa.properties.hibernate.cache.region.factory_class=jcache",
         "spring.jpa.properties.hibernate.cache.use_second_level_cache=true",
         "spring.jpa.properties.hibernate.cache.use_query_cache=true",
+        // Explicit for the shallow reconstruction contract; this is test configuration only.
+        "spring.jpa.properties.hibernate.cache.query_cache_layout=SHALLOW",
         "spring.jpa.properties.hibernate.javax.cache.provider="
                 + "com.github.benmanes.caffeine.jcache.spi.CaffeineCachingProvider",
         "spring.jpa.properties.hibernate.javax.cache.missing_cache_strategy=create",
@@ -170,6 +172,144 @@ class HibernateCacheLabTest {
                 entityManager.unwrap(Session.class)
                         .find(CachedCatalogItem.class, "NOT-A-SKU", KeyType.NATURAL));
         assertThat(missing).isNull();
+    }
+
+    @Test
+    void shallowQueryCacheHitCanStillLoadEntitiesAfterEntityRegionEviction() {
+        createItem("VM19-SHALLOW-A", "10.00");
+        createItem("VM19-SHALLOW-B", "20.00");
+        createItem("VM19-SHALLOW-C", "30.00");
+        var factory = sessionFactory();
+        factory.getCache().evictAllRegions();
+        var stats = factory.getStatistics();
+        stats.clear();
+        var cold = cacheableItems();
+        assertThat(cold).extracting(CachedCatalogItem::getSku)
+                .containsExactly("VM19-SHALLOW-A","VM19-SHALLOW-B","VM19-SHALLOW-C");
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+        assertThat(stats.getQueryCachePutCount()).isPositive();
+
+        stats.clear();
+        assertThat(cacheableItems()).extracting(CachedCatalogItem::getId)
+                .containsExactlyElementsOf(cold.stream().map(CachedCatalogItem::getId).toList());
+        assertThat(stats.getQueryCacheHitCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isZero();
+
+        // Leave the query result intact; remove just entity state.
+        factory.getCache().evictEntityData(CachedCatalogItem.class);
+        stats.clear();
+        var reconstructed = cacheableItems();
+        assertThat(reconstructed).extracting(CachedCatalogItem::getId)
+                .containsExactlyElementsOf(cold.stream().map(CachedCatalogItem::getId).toList());
+        assertThat(reconstructed).extracting(CachedCatalogItem::getPrice)
+                .containsExactly(new BigDecimal("10.00"),new BigDecimal("20.00"),new BigDecimal("30.00"));
+        assertThat(stats.getQueryCacheHitCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isPositive();
+        // Batching may group loads; do not require one SELECT per ID.
+    }
+
+    @Test
+    void dtoQueryCacheIsIndependentOfEntityEvictionAndExternalWrites() {
+        Long id = createItem("VM19-DTO", "20.00");
+        var factory = sessionFactory();
+        factory.getCache().evictAllRegions();
+        var stats = factory.getStatistics();
+        stats.clear();
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-DTO",new BigDecimal("20.00")));
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+
+        factory.getCache().evictEntityData(CachedCatalogItem.class);
+        stats.clear();
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-DTO",new BigDecimal("20.00")));
+        assertThat(stats.getQueryCacheHitCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isZero();
+
+        // External writer maintains the numeric version, but cannot update query timestamps.
+        assertThat(jdbc.update("UPDATE vm19_catalog_items SET price=?, version=version+1 WHERE id=?",
+                new BigDecimal("99.00"), id)).isEqualTo(1);
+        factory.getCache().evictEntityData(CachedCatalogItem.class,id);
+        CachedCatalogItem fresh = transactions.execute(status -> entityManager.find(CachedCatalogItem.class,id));
+        assertThat(fresh.getPrice()).isEqualByComparingTo("99.00");
+        assertThat(fresh.getVersion()).isEqualTo(1L);
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-DTO",new BigDecimal("20.00")));
+
+        factory.getCache().evictQueryRegion("vm19-prices");
+        stats.clear();
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-DTO",new BigDecimal("99.00")));
+        assertThat(stats.getQueryCacheMissCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+    }
+
+    @Test
+    void missingFindIsNotNegativeCachedButEmptyQueryResultIsInvalidatedByOrmInsert() {
+        var factory = sessionFactory();
+        var stats = factory.getStatistics();
+        stats.clear();
+        for (int i=0;i<2;i++) {
+            CachedCatalogItem missing = transactions.execute(status ->
+                    entityManager.find(CachedCatalogItem.class,Long.MAX_VALUE));
+            assertThat(missing).isNull();
+        }
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(2);
+
+        String sku = "VM19-MISSING";
+        stats.clear();
+        assertThat(cacheableSkuLookup(sku)).isEmpty();
+        assertThat(cacheableSkuLookup(sku)).isEmpty();
+        assertThat(stats.getQueryCacheHitCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+
+        createItem(sku,"12.00");
+        stats.clear();
+        assertThat(cacheableSkuLookup(sku)).containsExactly(sku);
+        assertThat(stats.getQueryCacheMissCount()).isPositive();
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+    }
+
+    @Test
+    void readWriteCacheAndQueryCacheDoNotPublishRolledBackFlushedPrice() {
+        Long id = createItem("VM19-ROLLBACK","20.00");
+        sessionFactory().getCache().evictAllRegions();
+        CachedCatalogItem before = transactions.execute(status -> entityManager.find(CachedCatalogItem.class,id));
+        assertThat(before.getVersion()).isZero();
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-ROLLBACK",new BigDecimal("20.00")));
+
+        transactions.executeWithoutResult(status -> {
+            CachedCatalogItem item = entityManager.find(CachedCatalogItem.class,id);
+            item.changePrice(new BigDecimal("80.00"));
+            entityManager.flush();
+            assertThat(item.getVersion()).isEqualTo(1L);
+            assertThat(item.getPrice()).isEqualByComparingTo("80.00");
+            status.setRollbackOnly();
+        });
+
+        CachedCatalogItem after = transactions.execute(status -> entityManager.find(CachedCatalogItem.class,id));
+        assertThat(after.getVersion()).isZero();
+        assertThat(after.getPrice()).isEqualByComparingTo("20.00");
+        assertThat(cacheablePrices()).containsExactly(new PriceRow("VM19-ROLLBACK",new BigDecimal("20.00")));
+        // Check the database as well, not just the two caches.
+        assertThat(jdbc.queryForObject("SELECT price FROM vm19_catalog_items WHERE id=?",BigDecimal.class,id))
+                .isEqualByComparingTo("20.00");
+    }
+
+    public record PriceRow(String sku, BigDecimal price) {}
+
+    private List<CachedCatalogItem> cacheableItems() {
+        return transactions.execute(status -> entityManager.unwrap(Session.class)
+                .createSelectionQuery("from CachedCatalogItem i order by i.sku",CachedCatalogItem.class)
+                .setCacheable(true).setCacheRegion("vm19-items").getResultList());
+    }
+
+    private List<PriceRow> cacheablePrices() {
+        return transactions.execute(status -> entityManager.unwrap(Session.class)
+                .createSelectionQuery("select i.sku,i.price from CachedCatalogItem i order by i.sku",PriceRow.class)
+                .setCacheable(true).setCacheRegion("vm19-prices").getResultList());
+    }
+
+    private List<String> cacheableSkuLookup(String sku) {
+        return transactions.execute(status -> entityManager.unwrap(Session.class)
+                .createSelectionQuery("select i.sku from CachedCatalogItem i where i.sku=:sku",String.class)
+                .setParameter("sku",sku).setCacheable(true).setCacheRegion("vm19-lookup").getResultList());
     }
 
     private Long createItem(String sku, String price) {

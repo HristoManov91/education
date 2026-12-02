@@ -344,8 +344,8 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | EXTENDED | VM-SRC-361 | [article](https://vladmihalcea.com/jpa-hibernate-query-hints/) |
 | HIB-272 | Queries | HQL window functions | 03/17 | REVIEWED_EXISTING | VM-SRC-131 | [catalog article](https://vladmihalcea.com/hibernate-jpql-window-functions/) |
 | HIB-273 | Queries | Recursive HQL | 17/29 | REVIEWED_EXISTING | VM-SRC-132 | [catalog article](https://vladmihalcea.com/hibernate-with-recursive-query/) |
-| HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-376 | [article](https://vladmihalcea.com/hibernate-statelesssession-upsert/) |
-| HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-377 | [article](https://vladmihalcea.com/hibernate-on-conflict-do-clause/) |
+| HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | EXTENDED | VM-SRC-376 | [article](https://vladmihalcea.com/hibernate-statelesssession-upsert/) |
+| HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | EXTENDED | VM-SRC-377 | [article](https://vladmihalcea.com/hibernate-on-conflict-do-clause/) |
 | HIB-276 | Queries | HQL set operations | 17 | REVIEWED_EXISTING | VM-SRC-133 | [catalog article](https://vladmihalcea.com/hibernate-union-intersect-except/) |
 | HIB-277 | Queries | Query timeouts | 03/13/17/18/23/24 | EXTENDED | VM-SRC-362 | [article](https://vladmihalcea.com/query-timeout-jpa-hibernate/) |
 | HIB-278 | Queries | SQL result mapping | 13/23 | REVIEWED_EXISTING | VM-SRC-130 | [article](https://vladmihalcea.com/jpa-sqlresultsetmapping/) |
@@ -375,14 +375,14 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-302 | Statement caching | PG JDBC statement cache | 05/18 | REVIEWED_EXISTING | VM-SRC-163 | [catalog article](https://vladmihalcea.com/postgresql-jdbc-statement-caching/) |
 | HIB-303 | Statement caching | MySQL JDBC statement cache | 18 | REVIEWED_NOTE | VM-SRC-166 | [catalog article](https://vladmihalcea.com/mysql-jdbc-statement-caching/) |
 | HIB-304 | Bulk DML | Bulk update and delete | 14/17 | REVIEWED_EXISTING | VM-SRC-378 | [article](https://vladmihalcea.com/bulk-update-delete-jpa-hibernate/) |
-| HIB-305 | Bulk DML | Criteria bulk operations | 14/17 | EXTENDED_PENDING_CI | VM-SRC-379 | [article](https://vladmihalcea.com/jpa-criteria-api-bulk-update-delete/) |
+| HIB-305 | Bulk DML | Criteria bulk operations | 14/17 | EXTENDED | VM-SRC-379 | [article](https://vladmihalcea.com/jpa-criteria-api-bulk-update-delete/) |
 | HIB-306 | Bulk DML | Bulk version checks | 14 | REVIEWED_EXISTING | VM-SRC-085 | [catalog article](https://vladmihalcea.com/bulk-update-optimistic-locking/) |
 | HIB-307 | Criteria | Blaze criteria | 17 | REVIEWED_NOTE | VM-SRC-380 | [article](https://vladmihalcea.com/blaze-persistence-jpa-criteria-queries/) |
 | HIB-308 | Criteria | Blaze bulk DML | 17 | REVIEWED_NOTE | VM-SRC-381 | [article](https://vladmihalcea.com/bulk-update-delete-blaze-persistence/) |
 | HIB-309 | Criteria | Historical Codota criteria | 17 | REVIEWED_NOTE | VM-SRC-382 | [article](https://vladmihalcea.com/codota-jpa-criteria-api/) |
 | HIB-310 | Criteria | Static metamodel | 17 | REVIEWED_NOTE | VM-SRC-383 | [article](https://vladmihalcea.com/jpa-criteria-metamodel/) |
-| HIB-311 | Criteria | Subtype predicate | 17 | EXTENDED_PENDING_CI | VM-SRC-384 | [article](https://vladmihalcea.com/query-entity-type-jpa-criteria-api/) |
-| HIB-312 | Criteria | Generated SQL review | 17 | EXTENDED_PENDING_CI | VM-SRC-385 | [article](https://vladmihalcea.com/hibernate-facts-always-check-criteria-api-sql-queries/) |
+| HIB-311 | Criteria | Subtype predicate | 17 | EXTENDED | VM-SRC-384 | [article](https://vladmihalcea.com/query-entity-type-jpa-criteria-api/) |
+| HIB-312 | Criteria | Generated SQL review | 17 | EXTENDED | VM-SRC-385 | [article](https://vladmihalcea.com/hibernate-facts-always-check-criteria-api-sql-queries/) |
 | HIB-313 | Criteria | SQL functions in criteria | 17 | REVIEWED_NOTE | VM-SRC-386 | [article](https://vladmihalcea.com/hibernate-sql-function-jpql-criteria-api-query/) |
 | HIB-314 | Criteria | Class-loading overhead in old parsers | 17 | REVIEWED_NOTE | VM-SRC-387 | [article](https://vladmihalcea.com/the-performance-penalty-of-class-forname-when-parsing-jpql-and-criteria-queries/) |
 | HIB-315 | Criteria | Criteria literals | 17 | REVIEWED_EXISTING | VM-SRC-388 | [article](https://vladmihalcea.com/how-does-hibernate-handle-jpa-criteria-api-literals/) |
@@ -391,20 +391,20 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-318 | Routines | SQL Server routines | 23 | REVIEWED_NOTE | VM-SRC-159 | [catalog article](https://vladmihalcea.com/how-to-call-sql-server-stored-procedures-and-functions-from-hibernate/) |
 | HIB-319 | Routines | PG routines | 23 | REVIEWED_EXISTING | VM-SRC-160 | [catalog article](https://vladmihalcea.com/how-to-call-postgresql-functions-from-hibernate/) |
 | HIB-320 | Routines | MySQL routines | 23 | REVIEWED_NOTE | VM-SRC-161 | [catalog article](https://vladmihalcea.com/how-to-call-mysql-stored-procedures-and-functions-with-jpa-and-hibernate/) |
-| HIB-321 | Cache | Second-level cache | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-028 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-second-level-cache/) |
-| HIB-322 | Cache | Cache synchronization | 19 | INDEXED_ONLY | — | — |
-| HIB-323 | Cache | Enterprise caching trade-offs | 19 | INDEXED_ONLY | — | — |
-| HIB-324 | Cache | Cache design | 19 | INDEXED_ONLY | — | — |
-| HIB-325 | Cache | Cache entry layout | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-030 | [catalog URL](https://vladmihalcea.com/how-does-hibernate-store-second-level-cache-entries/) |
-| HIB-326 | Cache | Read-only strategy | 19 | INDEXED_ONLY | — | — |
-| HIB-327 | Cache | Nonstrict read-write strategy | 19 | INDEXED_ONLY | — | — |
-| HIB-328 | Cache | Read-write strategy | 19 | INDEXED_ONLY | — | — |
-| HIB-329 | Cache | Transactional strategy | 19 | INDEXED_ONLY | — | — |
-| HIB-330 | Cache | Collection region | 19 | INDEXED_ONLY | — | — |
-| HIB-331 | Cache | Query cache | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-029 | [catalog URL](https://vladmihalcea.com/how-does-hibernate-query-cache-work/) |
-| HIB-332 | Cache | DTO query cache | 19 | INDEXED_ONLY | — | — |
-| HIB-333 | Cache | Query cache N+1 | 19 | INDEXED_ONLY | — | — |
-| HIB-334 | Cache | Negative lookup caching | 19 | INDEXED_ONLY | — | — |
+| HIB-321 | Cache | Second-level cache | 19 | REVIEWED_EXISTING | VM-SRC-028 | [article](https://vladmihalcea.com/jpa-hibernate-second-level-cache/) |
+| HIB-322 | Cache | Cache synchronization | 19 | REVIEWED_NOTE | VM-SRC-389 | [article](https://vladmihalcea.com/a-beginners-guide-to-cache-synchronization-strategies/) |
+| HIB-323 | Cache | Enterprise caching trade-offs | 19 | REVIEWED_NOTE | VM-SRC-390 | [article](https://vladmihalcea.com/things-to-consider-before-jumping-to-enterprise-caching/) |
+| HIB-324 | Cache | Cache design | 19 | REVIEWED_NOTE | VM-SRC-391 | [article](https://vladmihalcea.com/caching-best-practices/) |
+| HIB-325 | Cache | Cache entry layout | 19 | REVIEWED_EXISTING | VM-SRC-030 | [article](https://vladmihalcea.com/how-does-hibernate-store-second-level-cache-entries/) |
+| HIB-326 | Cache | Read-only strategy | 19 | REVIEWED_NOTE | VM-SRC-392 | [article](https://vladmihalcea.com/how-does-hibernate-read_only-cacheconcurrencystrategy-work/) |
+| HIB-327 | Cache | Nonstrict read-write strategy | 19 | REVIEWED_NOTE | VM-SRC-393 | [article](https://vladmihalcea.com/how-does-hibernate-nonstrict_read_write-cacheconcurrencystrategy-work/) |
+| HIB-328 | Cache | Read-write strategy | 19 | EXTENDED_PENDING_CI | VM-SRC-394 | [article](https://vladmihalcea.com/how-does-hibernate-read_write-cacheconcurrencystrategy-work/) |
+| HIB-329 | Cache | Transactional strategy | 19 | REVIEWED_NOTE | VM-SRC-395 | [article](https://vladmihalcea.com/how-does-hibernate-transactional-cacheconcurrencystrategy-work/) |
+| HIB-330 | Cache | Collection region | 19 | REVIEWED_NOTE | VM-SRC-396 | [article](https://vladmihalcea.com/how-does-hibernate-collection-cache-work/) |
+| HIB-331 | Cache | Query cache | 19 | REVIEWED_EXISTING | VM-SRC-029 | [article](https://vladmihalcea.com/how-does-hibernate-query-cache-work/) |
+| HIB-332 | Cache | DTO query cache | 19 | EXTENDED_PENDING_CI | VM-SRC-397 | [article](https://vladmihalcea.com/hibernate-query-cache-dto-projection/) |
+| HIB-333 | Cache | Query cache N+1 | 19 | EXTENDED_PENDING_CI | VM-SRC-398 | [article](https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/) |
+| HIB-334 | Cache | Negative lookup caching | 19 | EXTENDED_PENDING_CI | VM-SRC-399 | [article](https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/) |
 | HIB-335 | Logging | JDBC statement logging | 21 | INDEXED_ONLY | — | — |
 | HIB-336 | Logging | SQL source tracing | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-168 | [catalog URL](https://vladmihalcea.com/source-sql-query-hibernate/) |
 | HIB-337 | Statistics | Hibernate statistics | 21 | INDEXED_ONLY | — | — |
@@ -727,3 +727,23 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 285 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AI2a — cache boundaries and query layout (2026-12-02)
+
+#171 merged after all three workflows passed; AI1c five source rows and VM-14/17/24/28 statuses reconciled. AI2a reviews 11 new original cache articles VM-SRC-389–399 through substantive retrieved article sections and reopens three existing sources VM-SRC-028–030. All 14 cache inventory positions HIB-321–334 classified, with four new extensions awaiting CI, three existing evidence matches, seven conceptual notes. [VM-19](../../../persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md) · [Natural ID](../../../persistence/hibernate-performance/docs/VM-19-NATURAL-ID-CACHE.md) · [existing H2/JCache suite](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java). Four added tests: explicitly SHALLOW query hit may reconstruct entities with SQL after entity-only eviction; cached scalar record and external version-incrementing JDBC change show independent entity and named query-region eviction; repeated missing find versus cached empty query and ORM insert invalidation; READ_WRITE flush and rollback, verify committed entity/version, DTO and DB value. Ten H2 cache methods guarded, runtime awaits CI. Hibernate 6.0 FULL and 6.5+ configurable layout/AUTO corrected against official migration guides and 7.4 CacheLayout/Cache API. Historical strategies and collection membership vs element cache explained; no new READ_ONLY/NONSTRICT/TRANSACTIONAL/collection, multi-node, XA, provider-specific timeout, PG17/Oracle19c cache runtime or benchmark. Existing Caffeine JCache test dependency and fixture only; explicit SHALLOW is test-local, not production change. PG17/Oracle19c manual repeat and DB buffers/plan/cursor vs ORM cache differences. 399 unique catalog records, 32 VM IDs and 354 inventory positions. Further AI2 locking, connections, batching and diagnostics, then AJ; #116 remains open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 57 |
+| CATALOG_MATCH_CANDIDATE | 72 |
+| EXTENDED | 54 |
+| REVIEWED_EXISTING | 79 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 15 |
+| REVIEWED_NOTE | 61 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| DUPLICATE_ALIAS | 1 |
+| EXTENDED_PENDING_CI | 4 |
+| Total | 354 |
+
+296 distinct catalog-linked records; exact-match/candidate states are not content coverage.

@@ -30,7 +30,7 @@ Database
    -> при stale/absent result: SQL срещу Database
 ```
 
-**L1** не е shared cross-request cache. **L2** не споделя една Java object reference между отделни `EntityManager`-и. **Query cache** не е автоматичен за всички JPQL queries и не гарантира, че entity graph е кеширан.
+**L1** не е shared cross-request cache. **L2** не споделя една Java object reference между отделни `EntityManager`-и. **Query cache** не е автоматичен за всички JPQL queries и не гарантира, че entity graph е кеширан. Entity/collection result layout depends on the Hibernate version and configuration (see AI2a below).
 
 ## 3. Bad → root cause → good
 
@@ -119,3 +119,62 @@ Cache keys трябва да включват tenant и приложимия aut
 ## Stored routine and external cache synchronization
 
 [VM-23](../../../database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md#7-cache-synchronization-via-database-function--useful-idea-not-guaranteed-cdc) distinguishes managed state, external cache writes and timestamp checkpoint late-commit gaps. PG17 negative control; Oracle19c logical comparison, not CDC runtime evidence.
+
+## AI2a — Cache boundaries: what a hit actually means (Hibernate 7.4)
+
+### Version-specific query cache layout
+
+| Hibernate version | Entity/collection state in query-result cache |
+| --- | --- |
+| 5.x and earlier | Shallow identifiers/owner keys; domain data may need another lookup |
+| 6.0–6.4 | Full fetched state, which can increase cache memory consumption |
+| 6.5+ | Configurable layout; AUTO chooses SHALLOW for cacheable entity/collection data, FULL otherwise |
+| 7.4 | CacheLayout and QueryCacheLayout remain provider-specific incubating APIs |
+
+FULL means state required to reconstruct the fetched result, not the entire entity graph. SHALLOW_WITH_DISCRIMINATOR retains the discriminator as well. In the existing H2/Caffeine JCache test configuration we explicitly set SHALLOW to make the experiment independent of defaults. No production property is changed. Historical Hibernate 5 query-cache N+1 examples are therefore not a universal behavior of current Hibernate. See [6.0 migration](https://docs.hibernate.org/orm/6.0/migration-guide/), [6.5 migration](https://docs.hibernate.org/orm/6.5/migration-guide/), [7.4 CacheLayout](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/CacheLayout.html) and [QueryCacheLayout](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/QueryCacheLayout.html).
+
+A cacheable entity query returns three items. The cold query populates query results and entity data; a warm query in another session can use both with zero prepared statements. Evict only the entity-data region, leaving cached query results intact. The query hit still occurs, but Hibernate must reconstruct entities using database reads. The test requires the same IDs and prices, positive query-cache hits and positive prepared-statement count; it deliberately does not require three individual SELECTs because batch fetching can group loads. These are isolated correctness/ORM statement statistics, not network or latency measurements.
+
+### DTO query cache versus entity cache
+
+A bounded scalar DTO projection may be cached independently from entities. The test uses a typed price record and named query region vm19-prices. It warms a projection, evicts entity data, then verifies a query-cache hit without SQL. A direct JDBC price update with numeric version increment bypasses Hibernate's query-space timestamps. Evicting only the entity entry and reading it again returns the new price while the cached DTO still shows the old price. Evict vm19-prices and the next DTO query reads the actual new price.
+
+```java
+sessionFactory.getCache().evictEntityData(CachedCatalogItem.class, id);
+sessionFactory.getCache().evictQueryRegion("vm19-prices");
+```
+
+This controlled test explains the boundaries, not a race-free production invalidation recipe. Other affected query regions, collections, natural IDs, application caches and replicas may also need coordinated invalidation; publication must be aligned with commit. Hibernate invalidates query results using affected query spaces rather than re-evaluating the cached predicate row by row. Do not expire or size-evict the update-timestamps region while dependent query results remain cached. See [Cache 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/Cache.html).
+
+### Missing rows and transaction rollback
+
+A find of a missing primary key in two fresh sessions normally has no entity data to cache. A cacheable query can store an empty result list. The test confirms two reads for repeated missing find, one read and a query-cache hit for repeated empty SKU projection, and a query-cache miss returning the newly inserted SKU after a committed ORM insert. An external insertion can leave a cached empty result stale; negative caching requires bounded lifetime/invalidation, especially for permissions, provisioning and high-cardinality arbitrary keys.
+
+For READ_WRITE, the additional rollback test warms the entity and DTO query cache, changes price and flushes so the managed numeric version increments, then rolls back. Fresh entity and DTO reads plus direct JDBC must all show the original committed value and version (entity). Do not rely on the same cache entry remaining present after failure; the provider may invalidate or miss. No concurrent race or distributed consistency proof follows from this sequential rollback test.
+
+### Synchronization strategies, collections and provider boundaries
+
+| Pattern | Meaning and trade-off |
+| --- | --- |
+| Cache-aside | Application decides load/invalidate; design ordering and races around commit |
+| Read-through | A configured loader obtains a missing value; still needs coherent writes |
+| Write-invalidate | Drop cached copies on changes; misses/reload and publication timing matter |
+| Write-through | Update underlying store with cache operation; atomicity needs explicit transaction coordination |
+| Write-behind | Buffered later writes; durability, failure and visibility are separate obligations |
+
+The first-level persistence context provides transactional write-behind within a unit of work, not an independent enterprise write-behind service. Historical Ehcache examples illustrate READ_ONLY (immutable data, not a DB privilege), NONSTRICT_READ_WRITE (stale window), READ_WRITE (soft locks and completion coordination) and TRANSACTIONAL (requires compatible transactional provider/integration). Do not copy Ehcache-specific internal APIs, exact lock timeout values, Bitronix or XA configuration into the current Caffeine test. Only READ_WRITE has runtime evidence here; other strategies are decision notes, not runtime equivalence.
+
+Collection cache is distinct from the owner/entity region: an entity-valued collection generally stores membership identifiers, a value collection stores its values. Both membership and element state can need cache hits. On collection mutation Hibernate invalidates affected collection data according to its mapping and provider; maintain both sides of associations. External writers and owner-side changes require a coherent invalidation policy. No collection cache runtime fixture is added in this phase.
+
+Before adding a cache: fix query shape/indexes and bound results, identify the authoritative writer, define acceptable stale window and key scope, memory/expiry/eviction and timestamp retention, measure hit/miss and SQL under realistic load, test failures and restart/invalidation. A plain unbounded Map is not a cache policy. Do not treat cached authorization as proof of current permission. See existing [Spring caching](../../../spring/caching/README.md) and [CDC](VM-27-AUDITING-CDC.md) for other layers; the latter is not proof of coherent distributed cache.
+
+### PostgreSQL 17 ↔ Oracle 19c (manual)
+
+Hibernate cache layout and regions are ORM/provider behavior rather than a database feature. PG shared buffers / prepared plans and Oracle buffer cache / shared cursor cache are distinct layers. Direct SQL writers, triggers and bulk jobs can bypass ORM invalidation on either database. In an authorized disposable PG17 or Oracle19c schema, reproduce the same-version ORM/cache experiment with a real driver and migrations: cache entity and DTO, commit a parameterized external UPDATE incrementing the numeric version, evict entity then query region separately, compare committed state and SQL statistics; finally flush a change and roll back. Oracle NUMBER scale/BigDecimal and empty string semantics require real-driver verification. Do not use database buffer/plan hit ratios as ORM cache-hit evidence. Current new executable evidence remains H2 only, no PG/Oracle runtime or XA/distributed/collection-cache proof.
+
+### Additional original sources and evidence
+
+- [Cache synchronization](https://vladmihalcea.com/a-beginners-guide-to-cache-synchronization-strategies/), [application-level caching trade-offs](https://vladmihalcea.com/things-to-consider-before-jumping-to-enterprise-caching/), [caching best practices](https://vladmihalcea.com/caching-best-practices/).
+- [READ_ONLY](https://vladmihalcea.com/how-does-hibernate-read_only-cacheconcurrencystrategy-work/), [NONSTRICT_READ_WRITE](https://vladmihalcea.com/how-does-hibernate-nonstrict_read_write-cacheconcurrencystrategy-work/), [READ_WRITE](https://vladmihalcea.com/how-does-hibernate-read_write-cacheconcurrencystrategy-work/), [TRANSACTIONAL](https://vladmihalcea.com/how-does-hibernate-transactional-cacheconcurrencystrategy-work/), [collection cache](https://vladmihalcea.com/how-does-hibernate-collection-cache-work/).
+- [DTO query cache](https://vladmihalcea.com/hibernate-query-cache-dto-projection/), [query cache N+1](https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/), [negative lookup](https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/).
+- [Existing cache suite](../src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java): four additional H2 methods; ten total expected, CI pending. No new dependencies.

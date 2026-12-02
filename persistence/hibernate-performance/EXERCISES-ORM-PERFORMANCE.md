@@ -36,3 +36,15 @@ The AH2a shared suite passed ten methods on each engine in #167, with CI report 
 4. Review the historical LazyToOne/EXTRA annotations, Hibernate 7.4 collection pagination guard, recursive depth/cycle and driver fetch size notes. In disposable Oracle19c repeat selected SQL/ORM cases manually, not as CI evidence.
 
 Thirteen shared performance methods per H2/PG engine targeted, six additional executions pending CI.
+
+## AI2a — cache boundaries
+
+Run mvn -pl persistence/hibernate-performance -Dtest=HibernateCacheLabTest test. Use [VM-19](docs/VM-19-HIBERNATE-CACHE.md) and the existing [cache suite](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java).
+
+1. Compare cold query, warm entity/query cache and query hit after entity region eviction under explicit SHALLOW. Explain 5.x vs 6.0 vs 6.5+ and why a cache hit can still produce SELECTs.
+2. Cache a DTO and execute an external version-incrementing JDBC change. Compare entity eviction alone with query-region eviction. Explain why this sequential experiment is not a race-free invalidation design.
+3. Compare two missing find operations with an empty cacheable query. Insert through ORM and verify the query result; propose a bounded negative-cache policy for external inserts.
+4. Flush and roll back a versioned price update. Verify fresh entity, DTO and DB values. Compare READ_WRITE with the other strategies, without claiming their runtime was tested.
+5. For PG17/Oracle19c repeat manually in a disposable schema and discuss DB cache vs ORM cache, external writers, region retention and provider/XA/multi-node boundaries. No new runtime beyond H2, no benchmark.
+
+Ten H2 cache methods targeted; CI pending.
