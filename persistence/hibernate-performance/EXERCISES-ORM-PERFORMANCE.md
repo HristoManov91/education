@@ -21,7 +21,7 @@ For every technique state production problem, when use/not, trade-off and simple
 
 ## AH2a — graphs, IDs and proxy diagnostics
 
-1. Reproduce the matrix in [VM-12](docs/VM-12-FETCH-NPLUS1.md#ah2a--entity-graphs-multi-id-loading-и-lazy-proxies) in separate sessions: inspect both association initialization flags before reading their non-ID state. Repeat in a warm session; explain why fetchgraph cannot unload state. Add a nested subgraph as an exercise.
+1. Reproduce the matrix in [VM-12](docs/VM-12-FETCH-NPLUS1.md) in separate sessions: inspect both association initialization flags before reading their non-ID state. Repeat in a warm session; explain why fetchgraph cannot unload state. Add a nested subgraph as an exercise.
 2. Compare repeated find and findMultiple with input [3, 9999, 1, 2, 3]; explain missing/null and duplicate/identity behavior and why a scoped IN query needs a different result contract. Keep authorization separate.
 3. Inspect getReference, identifier access, unproxy and collection initialize at each SQL boundary. Close a session with an uninitialized proxy and explain the exception; propose a transaction-scoped projection instead of global lazy-load workarounds.
 4. Oracle 19c manual: inspect generated binds for bounded multi-ID loads around 1000 expressions; compare Oracle cursor plans and PG17 EXPLAIN with synthetic data. Report no Oracle results until actually executed.
