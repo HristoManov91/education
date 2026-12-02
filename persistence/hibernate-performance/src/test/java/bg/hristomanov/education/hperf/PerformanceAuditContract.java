@@ -4,6 +4,12 @@ import bg.hristomanov.education.ormaudit.EnhancedDocument;
 import bg.hristomanov.education.ormaudit.PerformanceExamples;
 import bg.hristomanov.education.ormaudit.PerformanceExamples.*;
 import jakarta.persistence.OptimisticLockException;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
+import java.lang.reflect.AnnotatedElement;
 import org.hibernate.Hibernate;
 import org.hibernate.LazyInitializationException;
 import org.hibernate.proxy.HibernateProxy;
@@ -617,6 +623,95 @@ abstract class PerformanceAuditContract {
     private static void assertBatchEvents(int size, int count) {
         if (size==0) assertThat(count).isZero();
         else assertThat(count).isPositive();
+    }
+
+    @Test void declaredEagerAssociationPolicyIdentifiesImplicitAndExplicitDefaults() {
+        // Deliberately narrow declaration-level guard for these annotation-mapped fixtures.
+        // This is not a validator of actual SQL, XML overrides, graphs or enhancement.
+        var eager = new java.util.TreeSet<String>();
+        for (var entity : factory.getMetamodel().getEntities()) {
+            for (var attribute : entity.getAttributes()) {
+                if (!attribute.isAssociation()) continue;
+                if (!(attribute.getJavaMember() instanceof AnnotatedElement member)) {
+                    throw new AssertionError("Unexpected unmapped member: " + attribute.getName());
+                }
+                FetchType fetch;
+                if (member.isAnnotationPresent(ManyToOne.class)) {
+                    fetch=member.getAnnotation(ManyToOne.class).fetch();
+                } else if (member.isAnnotationPresent(OneToOne.class)) {
+                    fetch=member.getAnnotation(OneToOne.class).fetch();
+                } else if (member.isAnnotationPresent(OneToMany.class)) {
+                    fetch=member.getAnnotation(OneToMany.class).fetch();
+                } else if (member.isAnnotationPresent(ManyToMany.class)) {
+                    fetch=member.getAnnotation(ManyToMany.class).fetch();
+                } else {
+                    throw new AssertionError("Unsupported association declaration: "
+                            + entity.getName() + "." + attribute.getName());
+                }
+                if (fetch == FetchType.EAGER) eager.add(entity.getName() + "." + attribute.getName());
+            }
+        }
+        // Intentional legacy examples are the exact allowlist; a new eager association fails this guard.
+        assertThat(eager).containsExactly("AuditDefaultGraphRow.folder","AuditGraphRow.primaryFolder");
+        assertThat(eager).doesNotContain("AuditGraphRow.secondaryFolder","AuditFileRow.folder","AuditFolder.files");
+    }
+
+    @Test void doWorkUsesCurrentTransactionButDoesNotFlushOrRefreshManagedState() {
+        tx(s -> {
+            s.persist(new TaskRow(801L,"original","PENDING"));
+            return null;
+        });
+        try (Session session=factory.openSession()) {
+            Transaction transaction=session.beginTransaction();
+            try {
+                TaskRow managed=session.find(TaskRow.class,801L);
+                managed.rename("pending ORM edit");
+                assertThat(readTaskTitleWithJdbc(session,801L)).isEqualTo("original");
+                session.flush();
+                assertThat(readTaskTitleWithJdbc(session,801L)).isEqualTo("pending ORM edit");
+                assertThat(managed.getVersion()).isEqualTo(1L);
+
+                session.doWork(connection -> {
+                    assertThat(connection.getAutoCommit()).isFalse();
+                    try(var statement=connection.prepareStatement("""
+                            update perf_audit_task
+                            set task_status=?, version=version+1 where id=? and version=?
+                            """)) {
+                        statement.setString(1,"DONE");
+                        statement.setLong(2,801L);
+                        statement.setLong(3,1L);
+                        assertThat(statement.executeUpdate()).isEqualTo(1);
+                    }
+                });
+                assertThat(session.find(TaskRow.class,801L)).isSameAs(managed);
+                assertThat(managed.getStatus()).isEqualTo("PENDING");
+                assertThat(managed.getVersion()).isEqualTo(1L);
+                session.refresh(managed);
+                assertThat(managed.getStatus()).isEqualTo("DONE");
+                assertThat(managed.getVersion()).isEqualTo(2L);
+                transaction.rollback();
+            } finally { if(transaction.isActive()) transaction.rollback(); }
+        }
+        tx(s -> {
+            TaskRow committed=s.find(TaskRow.class,801L);
+            assertThat(committed.getTitle()).isEqualTo("original");
+            assertThat(committed.getStatus()).isEqualTo("PENDING");
+            assertThat(committed.getVersion()).isZero();
+            return null;
+        });
+    }
+
+    private static String readTaskTitleWithJdbc(Session session, long id) {
+        return session.doReturningWork(connection -> {
+            try(var statement=connection.prepareStatement(
+                    "select title from perf_audit_task where id=?")) {
+                statement.setLong(1,id);
+                try(var rows=statement.executeQuery()) {
+                    assertThat(rows.next()).isTrue();
+                    return rows.getString(1);
+                }
+            }
+        });
     }
 
     private <T> T tx(Function<Session,T> action) {

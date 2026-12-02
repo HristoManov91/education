@@ -71,45 +71,45 @@ The web view exposes a limited number of link targets on the long index. Direct 
 
 | Local ID | Group | Topic | Candidate VM | Status | Source ID or alias | Destination / catalog candidate |
 | --- | --- | --- | --- | --- | --- | --- |
-| HIB-001 | Practices | Hibernate history | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-002 | Practices | Data access survey | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-003 | Practices | JPA adoption decision | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-004 | Practices | Prevent ORM performance regressions | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-005 | Practices | Association fetch validator | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-006 | Practices | Example repository orientation | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-007 | Practices | SQL injection | 01/17/18 | CATALOG_MATCH_CANDIDATE | VM-SRC-164 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-sql-injection-and-how-you-should-prevent-it/) |
-| HIB-008 | Practices | Application time-zone policy | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-099 | [catalog URL](https://vladmihalcea.com/time-zones-java-web-application/) |
-| HIB-009 | Practices | Vendor features and portability | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-010 | Practices | UTC JDBC timestamps | 22 | CATALOG_MATCH_CANDIDATE | VM-SRC-095 | [catalog URL](https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/) |
-| HIB-011 | Practices | JDBC work via Session | 20/21/22/26/30 | INDEXED_ONLY | — | — |
-| HIB-012 | Practices | PG configuration | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-062 | [catalog URL](https://vladmihalcea.com/postgresql-performance-tuning-settings/) |
-| HIB-013 | Practices | MySQL configuration | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-207 | [catalog URL](https://vladmihalcea.com/mysql-performance-tuning-releem/) |
-| HIB-014 | Performance | Persistence performance checklist | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-015 | Performance | Commercial optimizer detection | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-016 | Performance | MySQL persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-017 | Performance | Petclinic optimizer example | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-212 | [catalog URL](https://vladmihalcea.com/spring-petclinic-hypersistence-optimizer/) |
-| HIB-018 | Performance | PG persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-019 | Performance | Application tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-020 | Performance | Oracle persistence tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-021 | Performance | Query tuning | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-022 | Performance | Slow SQL logger | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-023 | Performance | Boot performance tuning | 21/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-210 | [catalog URL](https://vladmihalcea.com/spring-boot-performance-tuning/) |
-| HIB-024 | Performance | Boot monitoring | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-211 | [catalog URL](https://vladmihalcea.com/spring-boot-performance-monitoring/) |
-| HIB-025 | Performance | ORM tuning checklist | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-026 | Performance | N+1 detection tests | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-007 | [catalog URL](https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/) |
-| HIB-027 | Performance | VisualVM JDBC profiling | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-028 | Performance | Oracle row update optimization | 14/18/21/26 | INDEXED_ONLY | — | — |
+| HIB-001 | Practices | Hibernate history | 20/21/22/26/30 | REVIEWED_NOTE | VM-SRC-435 | [article](https://vladmihalcea.com/20-years-of-hibernate/) |
+| HIB-002 | Practices | Data access survey | 20/21/22/26/30 | REVIEWED_NOTE | VM-SRC-436 | [article](https://vladmihalcea.com/java-data-access-technology/) |
+| HIB-003 | Practices | JPA adoption decision | 20/21/22/26/30 | REVIEWED_EXISTING | VM-SRC-437 | [article](https://vladmihalcea.com/why-and-when-use-jpa/) |
+| HIB-004 | Practices | Prevent ORM performance regressions | 20/21/22/26/30 | EXTENDED_PENDING_CI | VM-SRC-438 | [article](https://vladmihalcea.com/jpa-hibernate-performance-issues/) |
+| HIB-005 | Practices | Association fetch validator | 20/21/22/26/30 | EXTENDED_PENDING_CI | VM-SRC-439 | [article](https://vladmihalcea.com/jpa-association-fetching-validator/) |
+| HIB-006 | Practices | Example repository orientation | 20/21/22/26/30 | PARTIAL_SOURCE | VM-SRC-440 | [partial source](https://vladmihalcea.com/high-performance-java-persistence-github-repository/) |
+| HIB-007 | Practices | SQL injection | 01/17/18 | REVIEWED_EXISTING | VM-SRC-164 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-sql-injection-and-how-you-should-prevent-it/) |
+| HIB-008 | Practices | Application time-zone policy | 22 | REVIEWED_EXISTING | VM-SRC-099 | [catalog article](https://vladmihalcea.com/time-zones-java-web-application/) |
+| HIB-009 | Practices | Vendor features and portability | 20/21/22/26/30 | PARTIAL_SOURCE | VM-SRC-441 | [partial source](https://vladmihalcea.com/database-specific-hibernate-features-portability/) |
+| HIB-010 | Practices | UTC JDBC timestamps | 22 | REVIEWED_EXISTING | VM-SRC-095 | [catalog article](https://vladmihalcea.com/how-to-store-date-time-and-timestamps-in-utc-time-zone-with-jdbc-and-hibernate/) |
+| HIB-011 | Practices | JDBC work via Session | 20/21/22/26/30 | EXTENDED_PENDING_CI | VM-SRC-442 | [article](https://vladmihalcea.com/hibernate-session-dowork-doreturningwork/) |
+| HIB-012 | Practices | PG configuration | 26 | REVIEWED_EXISTING | VM-SRC-062 | [catalog article](https://vladmihalcea.com/postgresql-performance-tuning-settings/) |
+| HIB-013 | Practices | MySQL configuration | 26 | REVIEWED_NOTE | VM-SRC-207 | [catalog article](https://vladmihalcea.com/mysql-performance-tuning-releem/) |
+| HIB-014 | Performance | Persistence performance checklist | 14/18/21/26 | REVIEWED_EXISTING | VM-SRC-443 | [article](https://vladmihalcea.com/14-high-performance-java-persistence-tips/) |
+| HIB-015 | Performance | Commercial optimizer detection | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-444 | [article](https://vladmihalcea.com/hypersistence-optimizer-initial-release/) |
+| HIB-016 | Performance | MySQL persistence tuning | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-445 | [article](https://vladmihalcea.com/9-high-performance-tips-when-using-mysql-with-jpa-and-hibernate/) |
+| HIB-017 | Performance | Petclinic optimizer example | 21 | REVIEWED_NOTE | VM-SRC-212 | [catalog article](https://vladmihalcea.com/spring-petclinic-hypersistence-optimizer/) |
+| HIB-018 | Performance | PG persistence tuning | 14/18/21/26 | REVIEWED_EXISTING | VM-SRC-446 | [article](https://vladmihalcea.com/9-postgresql-high-performance-performance-tips/) |
+| HIB-019 | Performance | Application tuning | 14/18/21/26 | PARTIAL_SOURCE | VM-SRC-447 | [partial source](https://vladmihalcea.com/hibernate-application-performance-tuning/) |
+| HIB-020 | Performance | Oracle persistence tuning | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-448 | [article](https://vladmihalcea.com/tips-oracle-jpa-hibernate/) |
+| HIB-021 | Performance | Query tuning | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-449 | [article](https://vladmihalcea.com/hypersistence-optimizer-runtime-scanner/) |
+| HIB-022 | Performance | Slow SQL logger | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-450 | [article](https://vladmihalcea.com/hibernate-slow-query-log/) |
+| HIB-023 | Performance | Boot performance tuning | 21/26 | REVIEWED_NOTE | VM-SRC-210 | [catalog article](https://vladmihalcea.com/spring-boot-performance-tuning/) |
+| HIB-024 | Performance | Boot monitoring | 21 | REVIEWED_NOTE | VM-SRC-211 | [catalog article](https://vladmihalcea.com/spring-boot-performance-monitoring/) |
+| HIB-025 | Performance | ORM tuning checklist | 14/18/21/26 | REVIEWED_EXISTING | VM-SRC-451 | [article](https://vladmihalcea.com/hibernate-performance-tuning-tips/) |
+| HIB-026 | Performance | N+1 detection tests | 12/21 | REVIEWED_EXISTING | VM-SRC-007 | [article](https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/) |
+| HIB-027 | Performance | VisualVM JDBC profiling | 14/18/21/26 | REVIEWED_NOTE | VM-SRC-452 | [article](https://vladmihalcea.com/jdbc-profiling-visualvm/) |
+| HIB-028 | Performance | Oracle row update optimization | 14/18/21/26 | PARTIAL_SOURCE | VM-SRC-453 | [partial source](https://vladmihalcea.com/the-fastest-way-to-update-a-table-row-when-using-hibernate-and-oracle/) |
 | HIB-029 | Bootstrap | Persistence XML | 25/30 | REVIEWED_NOTE | VM-SRC-426 | [article](https://vladmihalcea.com/jpa-persistence-xml/) |
 | HIB-030 | Bootstrap | Hibernate bootstrap without XML | 25/30 | REVIEWED_EXISTING | VM-SRC-427 | [article](https://vladmihalcea.com/how-to-bootstrap-hibernate-without-the-persistence-xml-file/) |
-| HIB-031 | Bootstrap | Programmatic JPA bootstrap | 25/30 | EXTENDED_PENDING_CI | VM-SRC-428 | [article](https://vladmihalcea.com/how-to-bootstrap-jpa-programmatically-without-the-persistence-xml-configuration-file/) |
+| HIB-031 | Bootstrap | Programmatic JPA bootstrap | 25/30 | EXTENDED | VM-SRC-428 | [article](https://vladmihalcea.com/how-to-bootstrap-jpa-programmatically-without-the-persistence-xml-configuration-file/) |
 | HIB-032 | Bootstrap | JDBC URL formats | 25/30 | PARTIAL_SOURCE | VM-SRC-429 | [partial source](https://vladmihalcea.com/jdbc-driver-connection-url-strings/) |
 | HIB-033 | Bootstrap | JDBC dependency coordinates | 25/30 | REVIEWED_NOTE | VM-SRC-430 | [article](https://vladmihalcea.com/jdbc-driver-maven-dependency/) |
 | HIB-034 | Bootstrap | Dialect selection | 25/30 | REVIEWED_EXISTING | VM-SRC-431 | [article](https://vladmihalcea.com/hibernate-dialect/) |
 | HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | PARTIAL_SOURCE | VM-SRC-432 | [partial source](https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/) |
-| HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | EXTENDED_PENDING_CI | VM-SRC-433 | [article](https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/) |
+| HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | EXTENDED | VM-SRC-433 | [article](https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/) |
 | HIB-037 | Bootstrap | Jakarta Data integration | 16/30 | REVIEWED_NOTE | VM-SRC-237 | [catalog article](https://vladmihalcea.com/jakarta-data-spring-hibernate/) |
 | HIB-038 | Schema | Flyway migrations | 25 | REVIEWED_EXISTING | VM-SRC-248 | [catalog article](https://vladmihalcea.com/flyway-database-schema-migrations/) |
-| HIB-039 | Schema | Schema generation settings | 25/30 | EXTENDED_PENDING_CI | VM-SRC-434 | [article](https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/) |
+| HIB-039 | Schema | Schema generation settings | 25/30 | EXTENDED | VM-SRC-434 | [article](https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/) |
 | HIB-040 | Schema | DDL validation | 25/30 | REVIEWED_EXISTING | VM-SRC-249 | [catalog article](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/) |
 | HIB-041 | Basic types | Custom UserType | 22 | EXTENDED | VM-SRC-262 | [article](https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/) |
 | HIB-042 | Basic types | Attribute conversion | 22 | REVIEWED_EXISTING | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
@@ -804,3 +804,22 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 331 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AJ2 — general performance and best practices (2026-12-02)
+
+#175 merged after both workflows passed and all nine schema lifecycle integration tests succeeded. Corrected the PersistenceConfiguration constructor in code and docs, and explicitly allowlisted the existing Blaze Persistence synthetic ValuesEntity while keeping the application-entity isolation assertion. Reconciled the three pending AJ1 source dispositions and VM-25/30 statuses. AJ2 reconciles all 28 HIB-001–028 general practices/performance positions. 19 new records VM-SRC-435–453: 15 directly accessed original article sections (including successful retries of the initial/runtime Hypersistence Optimizer articles); four PARTIAL_SOURCE because direct retries for HIB-006/009/019/028 failed, although substantive original indexed sections were inspected. Nine existing records matched to prior documented evidence; VM-SRC-007 directly rechecked, no claim of fresh direct review of all nine. [VM-21 performance workflow](../../../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) · [VM-12 declaration policy](../../../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) · [VM-05/06/15 JDBC boundary](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) · [VM-14 row locators](../../../persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md) · [shared performance suite](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java). Two new shared methods: declaration-level metamodel inspection identifies implicit and explicit EAGER to-one mappings against an exact intentional allowlist (not the original runtime validator or a complete metadata scan); doWork/doReturningWork observes pending title before/after flush, version-guarded direct JDBC mutation and stale managed state, refresh and rollback of ORM/JDBC work. Four intended H2/PG17 executions; guards 17 H2/18 PG performance methods. Existing query-count, projection, batching, cache, locking, plan and pool contracts reused. Historical survey not representative market share, commercial optimizer not installed or licensed, 2020 passDistinctThrough and old Criteria settings corrected, slow query threshold since Hibernate 5.4.5 versus current 7.4 JdbcSettings, VisualVM concept-only. PG17/Oracle19c prepared plan/cursor/statement cache, prefetch, transaction/driver and physical ROWID/ctid differences; Oracle manual-only; no new dependencies, global configuration, profiler, vendor-locator or commercial scanner runtime or benchmark. 453 unique source records, 32 VM IDs and 354 inventory positions. New tests await CI. Remaining AJ3 mapping/auditing/tenancy/testing and AJ4 partial sources and final reconciliation; #116 remains open.
+
+| Current status | Entries |
+| --- | ---: |
+| REVIEWED_NOTE | 96 |
+| REVIEWED_EXISTING | 134 |
+| EXTENDED_PENDING_CI | 3 |
+| PARTIAL_SOURCE | 24 |
+| EXTENDED | 70 |
+| URL_MATCH_CONFIRMED | 9 |
+| CATALOG_MATCH_CANDIDATE | 14 |
+| DUPLICATE_ALIAS | 1 |
+| INDEXED_ONLY | 3 |
+| Total | 354 |
+
+350 distinct catalog-linked records; exact-match/candidate states are not content coverage.

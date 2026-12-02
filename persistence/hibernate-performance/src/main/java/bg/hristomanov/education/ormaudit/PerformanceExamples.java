@@ -97,6 +97,20 @@ public final class PerformanceExamples {
         public Folder getSecondaryFolder() { return secondaryFolder; }
     }
 
+    // Teaching negative control: implicit to-one fetch defaults to EAGER in JPA 3.2.
+    @Entity(name = "AuditDefaultGraphRow")
+    @Table(name = "perf_audit_default_graph_row")
+    public static class DefaultGraphRow {
+        @Id private Long id;
+        @ManyToOne(optional = false)
+        @JoinColumn(name = "folder_id", nullable = false)
+        private Folder folder;
+        protected DefaultGraphRow() {}
+        public DefaultGraphRow(long id, Folder folder) {
+            this.id=id; this.folder=folder;
+        }
+    }
+
     @Entity(name = "AuditKeyRow")
     @Table(name = "perf_audit_key_row")
     public static class KeyRow {
@@ -112,6 +126,6 @@ public final class PerformanceExamples {
 
     public static Class<?>[] entityClasses() {
         return new Class<?>[]{ EnhancedDocument.class, PlainDocument.class, Folder.class,
-                FileRow.class, TaskRow.class, GraphRow.class, KeyRow.class };
+                FileRow.class, TaskRow.class, GraphRow.class, DefaultGraphRow.class, KeyRow.class };
     }
 }
