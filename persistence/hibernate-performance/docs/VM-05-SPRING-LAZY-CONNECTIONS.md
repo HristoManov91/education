@@ -59,3 +59,20 @@ Sources: [Vlad lazy acquisition (2024-10-25)](https://vladmihalcea.com/lazyconne
 ## Local participation and suspended resource lifetime
 
 [VM-05/06/15](VM-05-06-15-TRANSACTION-BOUNDARIES.md) checks JPA/JdbcTemplate participation on the same DataSource, shared backend/XID and rollback after flush, and a suspended NOT_SUPPORTED outer transaction retaining its original lease. An independently obtained raw pool connection is not enlisted automatically.
+
+## AI2c — Physical lease release is separate from transaction completion
+
+The [aggressive release article](https://vladmihalcea.com/hibernate-aggressive-connection-release/) describes historical Hibernate connection release settings and container-managed transactions. For current Hibernate use hibernate.connection.handling_mode and PhysicalConnectionHandlingMode, not the old release_mode examples.
+
+| Mode | Physical connection lifecycle |
+| --- | --- |
+| IMMEDIATE_ACQUISITION_AND_HOLD | Borrow on session open; hold until close |
+| DELAYED_ACQUISITION_AND_HOLD | Borrow when needed; hold until session close |
+| DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION | Borrow when needed; release at transaction completion |
+| DELAYED_ACQUISITION_AND_RELEASE_AFTER_STATEMENT | Aggressive release when supported by provider and transaction/resource contract |
+
+Delayed acquisition still needs the real autocommit contract described above. An open ResultSet/stream or explicitly acquired resource can prevent aggressive release; ConnectionProvider.supportsAggressiveRelease and the coordinator determine applicability. JTA typically uses after-statement release with resource reassociation; it does not mean an arbitrary resource-local transaction can continue on a different physical backend. Never close or commit a Hibernate/Spring-owned Connection inside doWork. Closing a pool lease differs from disconnecting the database session. No change to global application configuration.
+
+New [shared test](../src/test/java/bg/hristomanov/education/hperf/SpringPersistenceAuditContract.java) uses an isolated Hikari pool with autoCommit=false, a truthful provider promise, and both delayed release-after-transaction and hold modes. An INSERT is executed within a resource-local transaction. After rollback, while Session remains open, the former returns its lease while the latter retains it; both release on Session close. An independent JDBC read confirms rollback. Bootstrap accesses are excluded; no timing assertions. H2/PG17 tests await CI.
+
+Oracle19c manual repeat: use a pre-created table and actual Oracle JDBC datasource with autoCommit=false, never DDL inside the business transaction; check active lease count before/after DML and rollback, then Session close and a separate committed read. JTA/XA/container-specific aggressive release remains conceptual. PostgreSQL17 backend pid and Oracle session identity are DB observations, not the count of Java wrappers. [PhysicalConnectionHandlingMode](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/resource/jdbc/spi/PhysicalConnectionHandlingMode.html) · [ConnectionProvider](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/engine/jdbc/connections/spi/ConnectionProvider.html) · [Hibernate user guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/). See [pool sizing](../../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md).
