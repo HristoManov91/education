@@ -1,5 +1,10 @@
 # Spring Security — learning path
 
+## P1: Application Security & Software Supply Chain (Devoxx 2026)
+
+- [SEC-01–08 curriculum and OWASP Top 10:2025 evidence map](SECURITY-CURRICULUM.md): existing coverage, gaps, original lecture and implementation roadmap.
+- [SEC-01 — Fail-closed permissions / OWASP A10](threat-modeling/FAIL-CLOSED-PERMISSIONS.md): Java 25 unit lab, explicit allow, null, timeout, cancellation and no-write proofs.
+
 ## P1: Bootiful Security (Devoxx 2026)
 
 - [Bootiful Security — practical Spring Security 7 lab](bootiful-security/README.md): AuthN/AuthZ, bcrypt/DelegatingPasswordEncoder, local-only OTT, step-up MFA, secure defaults and HTTP tests.
