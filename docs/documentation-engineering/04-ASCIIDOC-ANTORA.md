@@ -28,7 +28,7 @@ Bad: копирани примери, ръчно пренасяне в wiki, dia
 | [ExportPolicy.java](antora-lab/content/modules/ROOT/examples/ExportPolicy.java) | компилиран Java source и tag export-route |
 | [policy-reference.adoc](antora-lab/content/modules/ROOT/pages/policy-reference.adoc) | включва двата canonical артефакта |
 | [antora.yml](antora-lab/content/antora.yml), [nav.adoc](antora-lab/content/modules/ROOT/nav.adoc) | component version и navigation source |
-| [playbook](antora-lab/antora-playbook.yml), [package.json](antora-lab/package.json), [minimal UI](antora-lab/ui/layouts/default.hbs) | generator configuration; UI няма production search/version selector |
+| [playbook](antora-lab/antora-playbook.yml), [package.json](antora-lab/package.json), [minimal UI](antora-lab/ui/layouts/default.hbs) | generator configuration; UI има минимални links по page.navigation/page.versions, без production search и rich selector |
 | [build-site.sh](antora-lab/build-site.sh), [verify-site.py](antora-lab/verify-site.py) | реален versioned HTML build, проверка на code/links |
 
 Tagged Java region: start comment // tag::export-route[]; end comment // end::export-route[]. В Antora използваме resource family example$, не arbitrary filesystem include.
@@ -50,7 +50,7 @@ bash docs/documentation-engineering/antora-lab/build-site.sh
 bash docs/documentation-engineering/antora-lab/build-site.sh /tmp/education-antora-site
 ```
 
-Скриптът създава disposable Git content repo с v1 и v2, компонент education-export, versions 1.0/2.0. И двата intentionally използват същия договор: доказваме version routing, не policy migration. UI е локален минимален Handlebars layout без remote theme download. npm install на exact top-level antora 3.1.15 изисква registry; няма committed transitive lockfile поради ограничен local registry access. Не твърдим reproducible supply chain; за production commit reviewed lockfile и npm ci, проверени зависимости и publishing approvals. Няма промяна на Git history на основния repository.
+Скриптът създава disposable Git content repo с v1 и v2, компонент education-export, versions 1.0/2.0. И двата intentionally използват същия договор: доказваме version routing, не policy migration. UI е локален минимален Handlebars layout с navigation/version links, без remote theme download. npm install на exact top-level antora 3.1.15 изисква registry; няма committed transitive lockfile поради ограничен local registry access. Не твърдим reproducible supply chain; за production commit reviewed lockfile и npm ci, проверени зависимости и publishing approvals. Няма промяна на Git history на основния repository.
 
 Proof: две version directories, actual generated HTML, двупосочни links, точен included Java region. Antora failure_level: warn. [DOC-02](02-SPECIFICATION-FIRST.md) доказва behavior, [DOC-05](05-QUALITY-GATES.md) проверява Markdown copy. Renderer success сам не доказва вярна спецификация или коректно поведение. Mermaid остава за GitHub; PlantUML/Kroki/diagram extensions са описани в оригиналния източник, не са инсталирани или изпълнени тук.
 
