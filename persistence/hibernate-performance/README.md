@@ -216,4 +216,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AG3a — identifier generation and embeddable inheritance (existing VM-11/28)
 
-[Identifiers](docs/VM-11-IDENTIFIERS.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Three additional shared H2/PG methods (17 per engine), CI pending. No new lesson file, test suite or dependency. Composite-key and historical migration material linked as decision notes.
+[Identifiers](docs/VM-11-IDENTIFIERS.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [MappingAuditContract](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [Oracle SQL](../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql). Three additional shared H2/PG methods (17 per engine) passed #164. No new lesson file, test suite or dependency. Composite-key and historical migration material linked as decision notes.
+
+## AG3b — identity import and entity inheritance (existing VM-11/28)
+
+[Identifiers](docs/VM-11-IDENTIFIERS.md) · [UUID/TSID](docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [Shared test](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [PG-only identity SQL](src/test/java/bg/hristomanov/education/hperf/PostgresMappingAuditIT.java). One added shared method and one PG-only method (18 H2/19 PG; three extra executions), CI pending. No new lesson/suite/dependency. Oracle manual-only; TABLE/TSID/batch sequence/mixed generators are reviewed decision notes, not runtime.
