@@ -76,8 +76,29 @@ public final class PerformanceExamples {
         public void rename(String title) { this.title=title; }
     }
 
+    // Deliberately EAGER legacy association versus explicit LAZY association.
+    @Entity(name = "AuditGraphRow")
+    @Table(name = "perf_audit_graph_row")
+    public static class GraphRow {
+        @Id private Long id;
+        @ManyToOne(fetch = FetchType.EAGER, optional = false)
+        @JoinColumn(name = "primary_folder_id", nullable = false)
+        private Folder primaryFolder;
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "secondary_folder_id", nullable = false)
+        private Folder secondaryFolder;
+        protected GraphRow() {}
+        public GraphRow(long id, Folder primaryFolder, Folder secondaryFolder) {
+            this.id = id;
+            this.primaryFolder = primaryFolder;
+            this.secondaryFolder = secondaryFolder;
+        }
+        public Folder getPrimaryFolder() { return primaryFolder; }
+        public Folder getSecondaryFolder() { return secondaryFolder; }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[]{ EnhancedDocument.class, PlainDocument.class, Folder.class,
-                FileRow.class, TaskRow.class };
+                FileRow.class, TaskRow.class, GraphRow.class };
     }
 }
