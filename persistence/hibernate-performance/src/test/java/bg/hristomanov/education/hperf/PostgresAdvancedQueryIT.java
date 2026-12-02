@@ -2,12 +2,15 @@ package bg.hristomanov.education.hperf;
 
 import bg.hristomanov.education.queryaudit.QueryExamples.TreeRow;
 import org.junit.jupiter.api.Test;
+import org.hibernate.JDBCException;
+import java.sql.SQLException;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Testcontainers
 class PostgresAdvancedQueryIT extends AdvancedQueryContract {
@@ -36,6 +39,45 @@ class PostgresAdvancedQueryIT extends AdvancedQueryContract {
                     .containsExactly(new TreeRow(1L,0),new TreeRow(2L,1),new TreeRow(3L,2),new TreeRow(1L,3));
             return null;
         });
+    }
+
+    @Test void jdbcQueryTimeoutAndServerStatementTimeoutAbortPostgresTransactionAndRequireRollback() {
+        for (boolean serverTimeout : new boolean[]{false,true}) {
+            long id = serverTimeout ? 902L : 901L;
+            assertThatThrownBy(() -> tx(s -> {
+                s.createNativeMutationQuery("insert into qa_hit(id,slug) values (:id,:slug)")
+                        .setParameter("id",id).setParameter("slug","timeout-probe").executeUpdate();
+                if (serverTimeout) {
+                    s.doWork(c -> {
+                        try (var statement = c.createStatement()) {
+                            statement.execute("set local statement_timeout = '250ms'");
+                        }
+                    });
+                }
+                var query = s.createNativeQuery("select 1 from pg_sleep(3)",Integer.class);
+                if (!serverTimeout) {
+                    // JPA milliseconds; Hibernate applies the JDBC timeout in seconds.
+                    query.setHint("jakarta.persistence.query.timeout",1000);
+                }
+                query.getSingleResult();
+                throw new AssertionError("Expected the statement to be canceled");
+            })).satisfies(failure -> {
+                boolean canceled = false;
+                for (Throwable cause=failure; cause!=null; cause=cause.getCause()) {
+                    if (cause instanceof JDBCException jdbc && "57014".equals(jdbc.getSQLState())
+                            || cause instanceof SQLException sql && "57014".equals(sql.getSQLState())) {
+                        canceled=true; break;
+                    }
+                }
+                assertThat(canceled).as("PostgreSQL query_canceled SQLSTATE 57014: %s",failure).isTrue();
+            });
+            tx(s -> {
+                assertThat(s.createNativeQuery("select count(*) from qa_hit where id=:id",Long.class)
+                        .setParameter("id",id).getSingleResult()).isZero();
+                assertThat(s.createNativeQuery("select 1",Integer.class).getSingleResult()).isEqualTo(1);
+                return null;
+            });
+        }
     }
 
     @Test void independentJsonAggregatesPreserveTwoCollectionsWithoutCartesianRows() {
