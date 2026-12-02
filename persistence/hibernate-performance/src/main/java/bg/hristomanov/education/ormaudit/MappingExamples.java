@@ -511,12 +511,58 @@ public final class MappingExamples {
         }
     }
 
+
+    /** Един SQL ред за всяко известие; numeric discriminator е schema contract, не priority. */
+    @Entity(name = "AuditNotification")
+    @Table(name = "audit_notification")
+    @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+    @DiscriminatorColumn(name = "notification_kind", discriminatorType = DiscriminatorType.INTEGER)
+    public static abstract class Notification {
+        @Id private Long id;
+        @Column(nullable = false) private String subject;
+
+        protected Notification() {}
+        protected Notification(long id, String subject) {
+            this.id = id;
+            this.subject = Objects.requireNonNull(subject);
+        }
+        public Long getId() { return id; }
+        public String getSubject() { return subject; }
+    }
+
+    @Entity(name = "AuditEmailNotification")
+    @DiscriminatorValue("10")
+    public static class EmailNotification extends Notification {
+        @Column(name = "email_address") private String address;
+
+        protected EmailNotification() {}
+        public EmailNotification(long id, String subject, String address) {
+            super(id, subject);
+            this.address = Objects.requireNonNull(address);
+        }
+        public String getAddress() { return address; }
+    }
+
+    @Entity(name = "AuditSmsNotification")
+    @DiscriminatorValue("20")
+    public static class SmsNotification extends Notification {
+        @Column(name = "phone_number") private String number;
+
+        protected SmsNotification() {}
+        public SmsNotification(long id, String subject, String number) {
+            super(id, subject);
+            this.number = Objects.requireNonNull(number);
+        }
+        public String getNumber() { return number; }
+    }
+
     public static Class<?>[] entityClasses() {
         return new Class<?>[] { Ticket.class, Account.class, AccountSettings.class,
                 Team.class, Member.class, Membership.class, StaticProfile.class,
                 DynamicProfile.class, RetiredAsset.class, PriceLine.class, LineView.class,
                 RegistryItem.class, RegistryReference.class, CaseHeader.class, CaseEvent.class,
                 PriceSummary.class, VersionedRetirement.class, ExternalReference.class,
-                DeliveryPlan.class, Destination.class, EmailDestination.class, SmsDestination.class };
+                DeliveryPlan.class, Destination.class, EmailDestination.class, SmsDestination.class,
+                Notification.class, EmailNotification.class, SmsNotification.class };
     }
 }
