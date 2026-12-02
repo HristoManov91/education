@@ -26,4 +26,13 @@ For every technique state production problem, when use/not, trade-off and simple
 3. Inspect getReference, identifier access, unproxy and collection initialize at each SQL boundary. Close a session with an uninitialized proxy and explain the exception; propose a transaction-scoped projection instead of global lazy-load workarounds.
 4. Oracle 19c manual: inspect generated binds for bounded multi-ID loads around 1000 expressions; compare Oracle cursor plans and PG17 EXPLAIN with synthetic data. Report no Oracle results until actually executed.
 
-The expanded shared suite targets ten methods on each engine, with CI report guards.
+The AH2a shared suite passed ten methods on each engine in #167, with CI report guards.
+
+## AH2b
+
+1. Build a subgraph for secondaryFolder.files, compare a fresh and warm persistence context; explain why a fetchgraph cannot unload managed state.
+2. Compare Hibernate.size/contains/isEmpty with ordinary traversal. Explain SQL probes, the difference between @OrderBy and @OrderColumn, and how a grouped DTO avoids repeated counts. Use the existing two-folder membership fixture.
+3. Run native keyed pagination for the two-field priority/id key; check repeated priorities, scope filter, final short page, previous page and absence of count. Compare with explicit JPQL seek, then explain why concurrent updates need separate consistency policy.
+4. Review the historical LazyToOne/EXTRA annotations, Hibernate 7.4 collection pagination guard, recursive depth/cycle and driver fetch size notes. In disposable Oracle19c repeat selected SQL/ORM cases manually, not as CI evidence.
+
+Thirteen shared performance methods per H2/PG engine targeted, six additional executions pending CI.
