@@ -7,7 +7,7 @@ public final class ExportPolicyProof {
     private static int cases;
 
     public static void main(String[] args) {
-        // Очакванията идват от SPECIFICATION.md, не от константите на implementation.
+        // Очакванията идват от export-contract.adoc (вход SPECIFICATION.md), не от константите на implementation.
         expect("EXP-03", Long.MIN_VALUE, REJECT);
         expect("EXP-03", -1, REJECT);
         expect("EXP-03", 0, REJECT);
