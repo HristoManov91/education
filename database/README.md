@@ -101,3 +101,5 @@
 **Identifier allocation and embeddable inheritance:** [VM-11](../persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md) — multi-writer pooled-lo, typed generators, version-specific migration; [VM-28](../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) — polymorphic embedded value. Existing H2/PG contracts passed #164 for three added methods; Oracle manual examples linked locally.
 
 **Identity import and polymorphic queries:** [VM-11](../persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md) — PG SERIAL/IDENTITY and Oracle BY DEFAULT ON NULL, generator decision notes; [VM-28](../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) — explicit numeric discriminator, TYPE filter and deterministic CASE order. PG JDBC and shared H2/PG tests await CI; Oracle manual SQL only.
+
+**Persistence context:** [VM-09 flush ordering and query-local override](../persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) and [VM-10 collection reconciliation](../persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md); existing H2/PG17 test suites, Oracle19c manual SQL only.

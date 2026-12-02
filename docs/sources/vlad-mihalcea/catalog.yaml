@@ -20,18 +20,30 @@ references:
   - id: VM-SRC-002
     title: The JPA and Hibernate first-level cache
     url: https://vladmihalcea.com/jpa-hibernate-first-level-cache/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-rechecked-existing-first-level-identity-map-and-snapshot-concept-not-historical-map-SPI
     modules: [VM-08]
   - id: VM-SRC-003
     title: A beginner's guide to JPA/Hibernate entity state transitions
     url: https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-rechecked-existing-state-transitions-and-7.0-removals
     modules: [VM-08]
   - id: VM-SRC-004
     title: A beginner's guide to JPA/Hibernate flush strategies
     url: https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/
+    published: '2014-08-07'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-rechecked-existing-flush-write-behind-and-mode-contract
     modules: [VM-09]
   - id: VM-SRC-005
     title: How AUTO flush works
     url: https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/
+    published: '2014-08-13'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-rechecked-native-query-spaces-and-7.0-query-override-adaptation
     modules: [VM-09]
   - id: VM-SRC-006
     title: N+1 query problem with JPA and Hibernate
@@ -2251,6 +2263,90 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-sections-HQL-type-case-business-priority-and-id-tie-breaker-numeric-discriminator
     modules: [VM-28]
+  - id: VM-SRC-328
+    title: "JPA and Hibernate Cascade Types"
+    url: https://vladmihalcea.com/a-beginners-guide-to-jpa-and-hibernate-cascade-types/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-ownership-cascade-and-7.0-legacy-cascade-removals
+    modules: [VM-10]
+  - id: VM-SRC-329
+    title: "Orphan removal with JPA and Hibernate"
+    url: https://vladmihalcea.com/orphanremoval-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-child-helper-orphan-removal-and-DB-FK-evidence
+    modules: [VM-10]
+  - id: VM-SRC-330
+    title: "Persist and merge in JPA"
+    url: https://vladmihalcea.com/jpa-persist-and-merge/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-managed-copy-redundant-save-and-identifier-timing-contracts
+    modules: [VM-08]
+  - id: VM-SRC-331
+    title: "JPA persist merge and historical Hibernate save update saveOrUpdate"
+    url: https://vladmihalcea.com/jpa-persist-merge-hibernate-save-update-saveorupdate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-reattachment-and-NonUniqueObjectException-7.0-removed-APIs
+    modules: [VM-08]
+  - id: VM-SRC-332
+    title: "Merge entity collections with JPA and Hibernate"
+    url: https://vladmihalcea.com/merge-entity-collections-jpa-hibernate/
+    published: '2018-10-31'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-adapted-validated-managed-child-reconciliation-without-detached-graph-overwrite
+    modules: [VM-10]
+  - id: VM-SRC-333
+    title: "Override the default Hibernate Session FlushMode"
+    url: https://vladmihalcea.com/override-hibernate-default-session-flushmode/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-query-scope-vs-session-scope-adapted-to-7.0-QueryFlushMode
+    modules: [VM-09]
+  - id: VM-SRC-334
+    title: "JPA versus Hibernate AUTO flush"
+    url: https://vladmihalcea.com/how-do-jpa-and-hibernate-define-the-auto-flush-mode/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-native-versus-JPA-bootstrap-clarified-with-7.4-NativeQuery-contract
+    modules: [VM-09]
+  - id: VM-SRC-335
+    title: "Hibernate flush operation order"
+    url: https://vladmihalcea.com/hibernate-facts-knowing-flush-operations-order-matters/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-immediate-unique-conflict-rollback-update-or-explicit-intermediate-flush
+    modules: [VM-09]
+  - id: VM-SRC-336
+    title: "Clone or duplicate an entity with JPA and Hibernate"
+    url: https://vladmihalcea.com/clone-duplicate-entity-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-explicit-copy-factory-owned-versus-shared-state-no-clone-runtime
+    modules: [VM-08]
+  - id: VM-SRC-337
+    title: "Intercept entity changes with Hibernate event listeners"
+    url: https://vladmihalcea.com/hibernate-event-listeners/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-mirroring-listeners-existing-scoped-audit-rollback-and-outbox-boundaries
+    modules: [VM-10, VM-27]
+  - id: VM-SRC-338
+    title: "Anatomy of Hibernate dirty checking"
+    url: https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-snapshot-versus-instrumentation-existing-7.4-enhancement-tests
+    modules: [VM-09]
+  - id: VM-SRC-339
+    title: "Customize Hibernate dirty checking"
+    url: https://vladmihalcea.com/how-to-customize-hibernate-dirty-checking-mechanism/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-manual-dirtiness-SPI-revert-mutable-values-and-version-caveats
+    modules: [VM-09]
 
 implementations:
   - id: VM-01
@@ -2369,21 +2465,28 @@ implementations:
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     status: implemented
-    sources: [VM-SRC-002, VM-SRC-003]
+    sources: [VM-SRC-002, VM-SRC-003, VM-SRC-330, VM-SRC-331, VM-SRC-336]
+    audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
+    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_oracle_validation: manual-only
+
   - id: VM-09
     chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
     status: implemented
-    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078, VM-SRC-233]
+    sources: [VM-SRC-004, VM-SRC-005, VM-SRC-076, VM-SRC-077, VM-SRC-078, VM-SRC-233, VM-SRC-333, VM-SRC-334, VM-SRC-335, VM-SRC-338, VM-SRC-339]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md
     audit_phase_d_status: implemented
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
+    audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
+    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_oracle_validation: manual-only
 
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296, VM-SRC-299, VM-SRC-301]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296, VM-SRC-299, VM-SRC-301, VM-SRC-328, VM-SRC-329, VM-SRC-332, VM-SRC-337]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -2396,6 +2499,9 @@ implementations:
     audit_phase_ag2a_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_ag2a_status: implemented
     audit_phase_ag2a_oracle_validation: manual-only
+    audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
+    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_oracle_validation: manual-only
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
@@ -2410,7 +2516,7 @@ implementations:
     audit_phase_ag3a_status: implemented
     audit_phase_ag3a_oracle_validation: manual-only
     audit_phase_ag3b_chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
-    audit_phase_ag3b_status: implementation-in-review
+    audit_phase_ag3b_status: implemented
     audit_phase_ag3b_oracle_validation: manual-only
 
   - id: VM-12
@@ -2696,7 +2802,7 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-and-trigger-tests-plus-PG-logical-decoding-and-local-sink-tests
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242, VM-SRC-304]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242, VM-SRC-304, VM-SRC-337]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
     audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
@@ -2733,7 +2839,7 @@ implementations:
     audit_phase_ag3a_status: implemented
     audit_phase_ag3a_oracle_validation: manual-only
     audit_phase_ag3b_chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
-    audit_phase_ag3b_status: implementation-in-review
+    audit_phase_ag3b_status: implemented
     audit_phase_ag3b_oracle_validation: manual-only
 
   - id: VM-29

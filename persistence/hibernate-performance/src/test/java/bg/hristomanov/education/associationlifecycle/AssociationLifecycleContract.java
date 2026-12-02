@@ -21,6 +21,11 @@ import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.Objects;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -259,6 +264,94 @@ abstract class AssociationLifecycleContract {
         });
     }
 
+
+    /** Complete replacement command: IDs for new entries are assigned by the trusted service. */
+    private record ChildEdit(long id, String label, boolean newChild) {}
+
+    private static void reconcile(SyncParent parent, List<ChildEdit> requested) {
+        Map<Long, SyncChild> current = new LinkedHashMap<>();
+        for (SyncChild child : parent.children) current.put(child.id, child);
+        Set<Long> seen = new HashSet<>();
+        // Validate the entire command before mutating managed state.
+        for (ChildEdit edit : requested) {
+            Objects.requireNonNull(edit.label());
+            if (!seen.add(edit.id())) throw new IllegalArgumentException("Duplicate child ID");
+            if (edit.newChild() == current.containsKey(edit.id())) {
+                throw new IllegalArgumentException("Existing ID must belong to this parent; new ID must not");
+            }
+        }
+        for (SyncChild child : new ArrayList<>(parent.children)) {
+            if (!seen.contains(child.id)) parent.remove(child);
+        }
+        for (ChildEdit edit : requested) {
+            if (edit.newChild()) {
+                SyncChild child = new SyncChild(edit.id());
+                child.label = edit.label();
+                parent.add(child);
+            } else {
+                current.get(edit.id()).label = edit.label();
+            }
+        }
+    }
+
+    @Test void reconcileManagedCollectionPreservesUnchangedChildAndRejectsForeignId() {
+        tx(s -> {
+            SyncParent parent = new SyncParent(1600L);
+            parent.add(new SyncChild(1601L));
+            parent.add(new SyncChild(1602L));
+            parent.add(new SyncChild(1603L));
+            s.persist(parent);
+            SyncParent foreign = new SyncParent(1610L);
+            foreign.add(new SyncChild(1611L));
+            s.persist(foreign);
+        });
+        tx(s -> {
+            SyncParent parent = s.createSelectionQuery("""
+                    select p from LifecycleSyncParent p join fetch p.children where p.id=:id
+                    """, SyncParent.class).setParameter("id",1600L).getSingleResult();
+            SyncChild kept = parent.children.stream().filter(c -> c.id.equals(1603L))
+                    .findFirst().orElseThrow();
+            List<ChildEdit> requested = List.of(
+                    new ChildEdit(1601L, "edited", false),
+                    new ChildEdit(1603L, "initial", false),
+                    new ChildEdit(1604L, "new", true));
+            sql.clear();
+            assertThatThrownBy(() -> reconcile(parent, List.of(
+                    new ChildEdit(1601L, "must not mutate", false),
+                    new ChildEdit(1611L, "foreign", false))))
+                    .isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> reconcile(parent, List.of(
+                    new ChildEdit(1601L, "first", false), new ChildEdit(1601L, "duplicate", false))))
+                    .isInstanceOf(IllegalArgumentException.class);
+            assertThat(parent.children).hasSize(3).allMatch(c -> c.label.equals("initial"));
+            reconcile(parent, requested);
+            assertThat(parent.children).contains(kept);
+            assertThat(parent.children).allMatch(c -> c.parent == parent);
+            s.flush();
+            List<String> dml = sql.stream().filter(statement ->
+                    statement.contains("edu_aa_sync_child")
+                            && (statement.startsWith("insert ") || statement.startsWith("update ")
+                            || statement.startsWith("delete "))).toList();
+            assertThat(dml).hasSize(3);
+            assertThat(dml).anyMatch(statement -> statement.startsWith("insert "));
+            assertThat(dml).anyMatch(statement -> statement.startsWith("update "));
+            assertThat(dml).anyMatch(statement -> statement.startsWith("delete "));
+        });
+        tx(s -> {
+            SyncParent parent = s.find(SyncParent.class, 1600L);
+            assertThat(parent.children).extracting(c -> c.id).containsExactlyInAnyOrder(1601L,1603L,1604L);
+            assertThat(s.find(SyncChild.class,1601L).label).isEqualTo("edited");
+            assertThat(s.find(SyncChild.class,1602L)).isNull();
+            assertThat(s.find(SyncChild.class,1603L).label).isEqualTo("initial");
+            assertThat(s.find(SyncChild.class,1604L).label).isEqualTo("new");
+            SyncChild other = s.find(SyncChild.class,1611L);
+            // A lazy association can be a proxy whose backing fields are not populated.
+            assertThat(other).isNotNull();
+            assertThat(factory.getPersistenceUnitUtil().getIdentifier(other.parent)).isEqualTo(1610L);
+            assertThat(other.label).isEqualTo("initial");
+        });
+    }
+
     private void seed(long id) {
         tx(s -> {
             var root=new Root(id);
@@ -334,6 +427,7 @@ abstract class AssociationLifecycleContract {
         @Id Long id;
         @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="parent_id",nullable=false)
         SyncParent parent;
+        @Column(nullable=false) String label="initial";
         protected SyncChild() {}
         SyncChild(long id) { this.id=id; }
         SyncChild(long id,SyncParent parent) { this.id=id;this.parent=parent; }

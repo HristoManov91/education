@@ -57,3 +57,21 @@ Transient/managed/detached/removed и Identity Map са JPA/provider semantics, 
 - Vlad — [First-level Cache](https://vladmihalcea.com/jpa-hibernate-first-level-cache/).
 - [Jakarta Persistence 3.2 — EntityManager](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/entitymanager).
 - [Hibernate 7.1 User Guide](https://docs.hibernate.org/orm/7.1/userguide/html_single/).
+
+
+## AH1 — version boundaries and safe lifecycle decisions
+
+Първоначалните статии за first-level cache и lifecycle остават полезни за mental model, но не копирай историческите internal map полета. Persistence Context гарантира уникална managed entity identity за даден entity type/identifier; Hibernate вътрешно различава primary-key lookup и unique-key lookup. Това не е глобален cache по SQL table и PK (виж [same-table identity](../hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md)). Snapshot и entry metadata са част от lifecycle/dirty checking, не договор за thread safety. Не споделяй Session/EntityManager между concurrent workers.
+
+| Версия / API | Практически избор |
+| --- | --- |
+| Hibernate 5 historical articles | save/update/saveOrUpdate могат да прикачат instance и да срещнат NonUniqueObjectException. Не са синоними на merge. |
+| Hibernate 6.x | Legacy methods са deprecated. Използвай persist за нова entity и merge за detached state. |
+| Hibernate 7.0+ | save, update и saveOrUpdate са премахнати. Session.load е премахнат в полза на getReference, Session.get е deprecated в полза на find. Използвай remove на managed entity, не исторически detached delete. |
+| JPA 3.2 / текущ Hibernate 7.4 | merge връща managed instance; оригиналът не става managed. Не merge-вай механично непълен request DTO. |
+
+[Hibernate 7.0 migration guide](https://docs.hibernate.org/orm/7.0/migration-guide/) описва removals. [Persist and merge](https://vladmihalcea.com/jpa-persist-and-merge/) и [historical native APIs](https://vladmihalcea.com/jpa-persist-merge-hibernate-save-update-saveorupdate/) се свързват със съществуващите lifecycle и repository design tests. При вече managed entity setter + dirty checking са достатъчни; Spring Data save може да извика merge без нужда. Assigned ID и nullable @Version влияят на isNew; виж [repository design](../hibernate-performance/docs/VM-16-REPOSITORY-DESIGN.md). Не приемай, че merge винаги издава SELECT или винаги обновява целия graph — зависи от състояние, fetch/cascade, mapping и version.
+
+[Clone/duplicate article](https://vladmihalcea.com/clone-duplicate-entity-jpa-hibernate/) — ако бизнес операцията създава нов aggregate от стар, използвай explicit factory/copy constructor. Не копирай generated ID, version и audit metadata; реши кои owned children са нови, кои reference entities се споделят и кои history records се пропускат. Синхронизирай двете страни и приложи uniqueness/authorization policy. Не използвай detach + reset id или generic deep clone като универсален алгоритъм. Архитектурна бележка, не нов clone runtime proof.
+
+За collections с explicit replacement command виж [VM-10 reconciliation](VM-10-MAPPINGS-CASCADE-ORPHAN.md#ah1--reconcile-на-managed-колекция-без-сляп-merge).
