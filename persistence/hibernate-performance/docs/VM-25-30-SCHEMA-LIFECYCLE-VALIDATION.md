@@ -146,3 +146,20 @@ configuration.setProperty("hibernate.physical_naming_strategy",
 - [Wrong column type encountered (2017)](https://vladmihalcea.com/how-to-fix-wrong-column-type-encountered-schema-validation-errors-with-jpa-and-hibernate/) — legacy NUMERIC(19,0) vs Long/BIGINT. columnDefinition влияе на schema/DDL expectations; не е универсално решение на driver bind/extract или overflow. Избери реален съвместим DB type, explicit mapping, constraints и runtime round-trip; използвай вече наличните mismatch и Flyway validation tests по-горе. Oracle NUMBER(19,0) допуска стойности извън Java Long range, затова провери и domain constraint.
 - [External XML mapping (2016)](https://vladmihalcea.com/how-to-use-external-xml-mappings-files-outside-of-jar-with-jpa-and-hibernate/) — JPA 2.1 historical classpath resources vs provider-specific file URL. JPA 3.2 използва Jakarta XML namespaces; не приемай, че произволни външни URLs или hot reload са portable. Използвай version-controlled trusted mapping, startup bootstrap и schema gate. Няма runtime external XML test или network fetch; не допускай user-controlled mapping sources.
 
+## AJ1 — Schema-generation setting semantics and JPA 3.2 validation
+
+[Historical hbm2ddl article](https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/) compares Hibernate-native schema actions with older JPA settings. In JPA 3.2, validate is also a standard database.action value. Do not confuse the two meanings of create.
+
+| Intent | Hibernate hbm2ddl.auto | Jakarta Persistence 3.2 database.action |
+| --- | --- | --- |
+| No automatic action | none | none |
+| Create only | create-only | create |
+| Drop then create at startup | create | drop-and-create |
+| Drop mapped objects | drop | drop |
+| Drop/create then drop at factory close | create-drop | No equivalent standard setting |
+| Validate mappings | validate | validate (new standard in 3.2) |
+| Attempt schema update | update | No equivalent standard setting |
+
+The scripts.action property is separate (none/create/drop/drop-and-create); writing a DDL file is not applying it. Review exported DDL with actual vendor naming, sequences, indexes, constraints and lifecycle before versioning migrations. Configure one deliberate schema owner; avoid competing Hibernate and standard action settings. Use isolated synthetic schemas for destructive create/drop tests. For production use reviewed Flyway migrations (or another single migration owner), then mapping validation and independent invariant checks. A successful validate is not evidence of full schema equivalence or successful deployment of every writer.
+
+The two new [PG17 integration tests](../src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) add standalone JPA 3.2 PersistenceConfiguration with standard database.action=validate and commit/rollback without schema deletion at factory close, and independent Hibernate boot metadata versus JDBC metadata after intentional physical column drift. Existing seven schema lifecycle methods are retained; nine methods are now required by CI. The XML example, alternate bootstrap modes, DDL generation variants, JDBC driver configuration and Oracle19c remain decision/manual notes. [VM-30 bootstrap and metadata](VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) · [JPA 3.2 schema generation §8.2/9.4](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html) · [Hibernate SchemaToolingSettings](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/SchemaToolingSettings.html). Oracle manual-only.
