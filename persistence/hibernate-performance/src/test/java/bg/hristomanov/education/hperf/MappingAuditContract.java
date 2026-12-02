@@ -712,6 +712,52 @@ abstract class MappingAuditContract {
 
 
     @Test
+    void criteriaTypeAndExplicitTreatFilterSubtypeWithTypedMetamodelAndFunction() {
+        tx(s -> {
+            s.persist(new EmailNotification(1701L, "email A", "ALPHA@example.invalid"));
+            s.persist(new SmsNotification(1702L, "sms", "00001"));
+            s.persist(new EmailNotification(1703L, "email B", "beta@example.invalid"));
+            return null;
+        });
+        tx(s -> {
+            var cb = s.getCriteriaBuilder();
+            var idAttribute = factory.getMetamodel().entity(Notification.class)
+                    .getSingularAttribute("id", Long.class);
+            var query = cb.createQuery(Long.class);
+            var root = query.from(Notification.class);
+            var id = root.get(idAttribute);
+            query.select(id).where(cb.between(id, 1701L, 1703L),
+                    cb.equal(root.type(), EmailNotification.class)).orderBy(cb.asc(id));
+            assertThat(s.createQuery(query).getResultList()).containsExactly(1701L, 1703L);
+
+            // Hibernate 7.0 requires explicit treat for subtype-only Criteria paths.
+            var filtered = cb.createQuery(Long.class);
+            var n = filtered.from(Notification.class);
+            var email = cb.treat(n, EmailNotification.class);
+            var address = factory.getMetamodel().entity(EmailNotification.class)
+                    .getSingularAttribute("address", String.class);
+            var value = cb.parameter(String.class, "address");
+            filtered.select(n.get(idAttribute)).where(
+                    cb.between(n.get(idAttribute), 1701L, 1703L),
+                    cb.equal(n.type(), EmailNotification.class),
+                    cb.equal(cb.function("lower", String.class, email.get(address)), value));
+            var selection = s.createQuery(filtered);
+            sql.clear();
+            assertThat(selection.setParameter(value, "alpha@example.invalid").getResultList())
+                    .containsExactly(1701L);
+            assertThat(selection.setParameter(value, "beta@example.invalid").getResultList())
+                    .containsExactly(1703L);
+            assertThat(selection.setParameter(value, "missing@example.invalid").getResultList()).isEmpty();
+            var queries = sql.stream().filter(q -> q.startsWith("select")).toList();
+            assertThat(queries).hasSize(3).allSatisfy(q -> assertThat(q)
+                    .contains("audit_notification", "notification_kind", "lower(", "?")
+                    .doesNotContain("alpha@example.invalid", "beta@example.invalid", "missing@example.invalid"));
+            assertThat(queries.stream().distinct().count()).isEqualTo(1);
+            return null;
+        });
+    }
+
+    @Test
     void actionQueueCanInsertBeforeDeleteAndExplicitFlushChangesBoundary() {
         tx(s -> {
             s.persist(new RegistryItem(1401L, "REPLACE-1401", "original"));
