@@ -162,6 +162,62 @@ class PostgresAdvancedQueryIT extends AdvancedQueryContract {
         }
     }
 
+    @Test void statelessUpsertWithAssignedIdentityInsertsUpdatesAndRollsBack() {
+        try (var s = factory.openStatelessSession()) {
+            var t = s.beginTransaction();
+            try {
+                s.upsert(new Hit(930L, "stateless-insert"));
+                s.upsert(new Hit(930L, "stateless-update"));
+                t.commit();
+            } finally { if (t.isActive()) t.rollback(); }
+        }
+        tx(s -> {
+            assertThat(s.createSelectionQuery("select h.slug from QueryAuditHit h where h.id=:id",String.class)
+                    .setParameter("id",930L).getSingleResult()).isEqualTo("stateless-update");
+            return null;
+        });
+        try (var s = factory.openStatelessSession()) {
+            var t = s.beginTransaction();
+            try {
+                s.upsert(new Hit(930L, "rolled-back-update"));
+                s.upsert(new Hit(931L, "rolled-back-insert"));
+                t.rollback();
+            } finally { if (t.isActive()) t.rollback(); }
+        }
+        tx(s -> {
+            assertThat(s.createSelectionQuery("select h.slug from QueryAuditHit h where h.id=:id",String.class)
+                    .setParameter("id",930L).getSingleResult()).isEqualTo("stateless-update");
+            assertThat(s.find(Hit.class,931L)).isNull();
+            return null;
+        });
+    }
+
+    @Test void hqlConflictClauseReturnsAffectedCountAndKeepsExistingValueOnDoNothing() {
+        tx(s -> {
+            String insert = """
+                    insert into QueryAuditHit (id, slug) values (:id, :slug)
+                    on conflict (id) do update set slug = excluded.slug
+                    """;
+            assertThat(s.createMutationQuery(insert).setParameter("id",940L)
+                    .setParameter("slug","hql-insert").executeUpdate()).isEqualTo(1);
+            assertThat(s.createMutationQuery(insert).setParameter("id",940L)
+                    .setParameter("slug","hql-update").executeUpdate()).isEqualTo(1);
+            assertThat(s.createMutationQuery("""
+                    insert into QueryAuditHit (id, slug) values (:id, :slug)
+                    on conflict (id) do nothing
+                    """).setParameter("id",940L).setParameter("slug","ignored")
+                    .executeUpdate()).isZero();
+            assertThat(s.createSelectionQuery("select h.slug from QueryAuditHit h where h.id=:id",String.class)
+                    .setParameter("id",940L).getSingleResult()).isEqualTo("hql-update");
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.createSelectionQuery("select h.slug from QueryAuditHit h where h.id=:id",String.class)
+                    .setParameter("id",940L).getSingleResult()).isEqualTo("hql-update");
+            return null;
+        });
+    }
+
     @Test void independentJsonAggregatesPreserveTwoCollectionsWithoutCartesianRows() {
         tx(s -> {
             // Native SQL equivalent to the nested collection idea, NOT a Blaze MULTISET API test.
