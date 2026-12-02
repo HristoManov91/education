@@ -203,7 +203,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-130 | Identifiers | TABLE generator costs | 11/19 | REVIEWED_NOTE | VM-SRC-317 | [article](https://vladmihalcea.com/why-you-should-never-use-the-table-identifier-generator-with-jpa-and-hibernate/) |
 | HIB-131 | Identifiers | MySQL AUTO generation | 11/19 | REVIEWED_NOTE | VM-SRC-318 | [article](https://vladmihalcea.com/why-should-not-use-the-auto-jpa-generationtype-with-mysql-and-hibernate/) |
 | HIB-132 | Identifiers | Portable identity vs sequence | 11/19 | REVIEWED_NOTE | VM-SRC-319 | [article](https://vladmihalcea.com/how-to-replace-the-table-identifier-generator-with-either-sequence-or-identity-in-a-portable-way/) |
-| HIB-133 | Identifiers | PG serial vs identity | 11/19 | EXTENDED_PENDING_CI | VM-SRC-320 | [article](https://vladmihalcea.com/postgresql-serial-column-hibernate-identity/) |
+| HIB-133 | Identifiers | PG serial vs identity | 11/19 | EXTENDED | VM-SRC-320 | [article](https://vladmihalcea.com/postgresql-serial-column-hibernate-identity/) |
 | HIB-134 | Identifiers | Assigned or generated ID | 11/19 | REVIEWED_NOTE | VM-SRC-321 | [article](https://vladmihalcea.com/how-to-combine-the-hibernate-assigned-generator-with-a-sequence-or-an-identity-column/) |
 | HIB-135 | Identifiers | String sequence identifier | 11/19 | REVIEWED_NOTE | VM-SRC-322 | [article](https://vladmihalcea.com/how-to-implement-a-custom-string-based-sequence-identifier-generator-with-hibernate/) |
 | HIB-136 | Identifiers | MariaDB sequences | 11 | REVIEWED_EXISTING | VM-SRC-200 | [catalog URL](https://vladmihalcea.com/mariadb-10-3-database-sequences/) |
@@ -211,12 +211,12 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-138 | Identifiers | JVM or DB UUID | 11 | REVIEWED_NOTE | VM-SRC-104 | [catalog URL](https://vladmihalcea.com/uuid-identifier-jpa-hibernate/) |
 | HIB-139 | Identifiers | NaturalId | 19 | REVIEWED_EXISTING | VM-SRC-070 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-naturalid-business-key-with-jpa-and-hibernate/) |
 | HIB-140 | Inheritance | Inheritance strategy choice | 28 | REVIEWED_EXISTING | VM-SRC-323 | [article](https://vladmihalcea.com/the-best-way-to-use-entity-inheritance-with-jpa-and-hibernate/) |
-| HIB-141 | Inheritance | Single-table mapping | 28 | EXTENDED_PENDING_CI | VM-SRC-324 | [article](https://vladmihalcea.com/the-best-way-to-map-the-single_table-inheritance-with-jpa-and-hibernate/) |
+| HIB-141 | Inheritance | Single-table mapping | 28 | EXTENDED | VM-SRC-324 | [article](https://vladmihalcea.com/the-best-way-to-map-the-single_table-inheritance-with-jpa-and-hibernate/) |
 | HIB-142 | Inheritance | Embeddable inheritance | 28 | EXTENDED | VM-SRC-307 | [article](https://vladmihalcea.com/embeddable-inheritance-jpa-hibernate/) |
 | HIB-143 | Inheritance | MySQL discriminator checks | 02/28 | REVIEWED_EXISTING | VM-SRC-199 | [catalog URL](https://vladmihalcea.com/mysql-custom-sql-check-constraints/) |
-| HIB-144 | Inheritance | Discriminator column | 28 | EXTENDED_PENDING_CI | VM-SRC-325 | [article](https://vladmihalcea.com/the-best-way-to-map-the-discriminatorcolumn-with-jpa-and-hibernate/) |
+| HIB-144 | Inheritance | Discriminator column | 28 | EXTENDED | VM-SRC-325 | [article](https://vladmihalcea.com/the-best-way-to-map-the-discriminatorcolumn-with-jpa-and-hibernate/) |
 | HIB-145 | Inheritance | MappedSuperclass | 28 | REVIEWED_EXISTING | VM-SRC-326 | [article](https://vladmihalcea.com/how-to-inherit-properties-from-a-base-class-entity-using-mappedsuperclass-with-jpa-and-hibernate/) |
-| HIB-146 | Inheritance | Ordering by subtype | 28 | EXTENDED_PENDING_CI | VM-SRC-327 | [article](https://vladmihalcea.com/how-to-order-entity-subclasses-by-their-class-type-using-jpa-and-hibernate/) |
+| HIB-146 | Inheritance | Ordering by subtype | 28 | EXTENDED | VM-SRC-327 | [article](https://vladmihalcea.com/how-to-order-entity-subclasses-by-their-class-type-using-jpa-and-hibernate/) |
 | HIB-147 | Connections | Scalability model | 05/15/26 | INDEXED_ONLY | — | — |
 | HIB-148 | Connections | Maximum DB sessions | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-165 | [catalog URL](https://vladmihalcea.com/maximum-database-connections/) |
 | HIB-149 | Connections | Pool sizing | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-001 | [catalog URL](https://vladmihalcea.com/optimal-connection-pool-size/) |
@@ -226,23 +226,23 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-153 | Connections | Java EE DataSource monitoring | 05/15/26 | INDEXED_ONLY | — | — |
 | HIB-154 | Connections | Delayed acquisition via autocommit contract | 05 | CATALOG_MATCH_CANDIDATE | VM-SRC-088 | [catalog URL](https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/) |
 | HIB-155 | Connections | Aggressive connection release | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-156 | Persistence context | First-level cache | 08 | CATALOG_MATCH_CANDIDATE | VM-SRC-002 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-first-level-cache/) |
-| HIB-157 | Persistence context | Entity state transitions | 08 | CATALOG_MATCH_CANDIDATE | VM-SRC-003 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/) |
-| HIB-158 | Persistence context | Cascade semantics | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-159 | Persistence context | Event-based unidirectional delete | 10/27 | CATALOG_MATCH_CANDIDATE | VM-SRC-242 | [catalog URL](https://vladmihalcea.com/cascade-delete-hibernate-events/) |
-| HIB-160 | Persistence context | Orphan removal | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-161 | Persistence context | Flush strategies | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-004 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/) |
-| HIB-162 | Persistence context | Persist versus merge | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-163 | Persistence context | Historical native save and update APIs | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-164 | Persistence context | Collection reconciliation | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-165 | Persistence context | AUTO flush behavior | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-005 | [catalog URL](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/) |
-| HIB-166 | Persistence context | Session flush mode override | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-167 | Persistence context | JPA vs Hibernate AUTO modes | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-168 | Persistence context | Flush action ordering | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-169 | Persistence context | Entity cloning | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-170 | Persistence context | ORM event interception | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-171 | Persistence context | Dirty-checking mechanism | 08/09/10/27 | INDEXED_ONLY | — | — |
-| HIB-172 | Persistence context | Custom dirty checking | 08/09/10/27 | INDEXED_ONLY | — | — |
+| HIB-156 | Persistence context | First-level cache | 08 | REVIEWED_EXISTING | VM-SRC-002 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-first-level-cache/) |
+| HIB-157 | Persistence context | Entity state transitions | 08 | REVIEWED_EXISTING | VM-SRC-003 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/) |
+| HIB-158 | Persistence context | Cascade semantics | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-328 | [article](https://vladmihalcea.com/a-beginners-guide-to-jpa-and-hibernate-cascade-types/) |
+| HIB-159 | Persistence context | Event-based unidirectional delete | 10/27 | REVIEWED_EXISTING | VM-SRC-242 | [catalog URL](https://vladmihalcea.com/cascade-delete-hibernate-events/) |
+| HIB-160 | Persistence context | Orphan removal | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-329 | [article](https://vladmihalcea.com/orphanremoval-jpa-hibernate/) |
+| HIB-161 | Persistence context | Flush strategies | 09 | REVIEWED_EXISTING | VM-SRC-004 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/) |
+| HIB-162 | Persistence context | Persist versus merge | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-330 | [article](https://vladmihalcea.com/jpa-persist-and-merge/) |
+| HIB-163 | Persistence context | Historical native save and update APIs | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-331 | [article](https://vladmihalcea.com/jpa-persist-merge-hibernate-save-update-saveorupdate/) |
+| HIB-164 | Persistence context | Collection reconciliation | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-332 | [article](https://vladmihalcea.com/merge-entity-collections-jpa-hibernate/) |
+| HIB-165 | Persistence context | AUTO flush behavior | 09 | EXTENDED_PENDING_CI | VM-SRC-005 | [catalog URL](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/) |
+| HIB-166 | Persistence context | Session flush mode override | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-333 | [article](https://vladmihalcea.com/override-hibernate-default-session-flushmode/) |
+| HIB-167 | Persistence context | JPA vs Hibernate AUTO modes | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-334 | [article](https://vladmihalcea.com/how-do-jpa-and-hibernate-define-the-auto-flush-mode/) |
+| HIB-168 | Persistence context | Flush action ordering | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-335 | [article](https://vladmihalcea.com/hibernate-facts-knowing-flush-operations-order-matters/) |
+| HIB-169 | Persistence context | Entity cloning | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-336 | [article](https://vladmihalcea.com/clone-duplicate-entity-jpa-hibernate/) |
+| HIB-170 | Persistence context | ORM event interception | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-337 | [article](https://vladmihalcea.com/hibernate-event-listeners/) |
+| HIB-171 | Persistence context | Dirty-checking mechanism | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-338 | [article](https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/) |
+| HIB-172 | Persistence context | Custom dirty checking | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-339 | [article](https://vladmihalcea.com/how-to-customize-hibernate-dirty-checking-mechanism/) |
 | HIB-173 | Fetching | Pagination practices | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-169 | [catalog URL](https://vladmihalcea.com/pagination-best-practices/) |
 | HIB-174 | Fetching | Keyset SQL | 04/13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-171 | [catalog URL](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
 | HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
@@ -606,3 +606,24 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 224 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+
+## AH1 — persistence context internals (2026-12-02)
+
+#165 merged after Verify, SQL Labs PG and Hibernate PG/QueryDSL passed (18 H2/19 PG mapping report guard); AG3b evidence reconciled. Reopened the original Hibernate index and resolved all HIB-156–172 URLs. Sixteen articles' relevant sections inspected this pass (12 new catalog records VM-SRC-328–339 and four rechecks 002/003/004/005); HIB-159 retains earlier scoped-listener review VM-SRC-242, not counted as new content review. Four source extensions share only three new shared test methods: ordinary INSERT-before-DELETE immediate UNIQUE failure and rollback, in-place update or explicit intermediate flush; synchronized native query with NO_FLUSH/AUTO/COMMIT/FLUSH and query-local override; validated managed collection replacement, one insert/update/delete, unchanged child and foreign/duplicate-ID rejection before mutation. [VM-08](../../../persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md) · [VM-09](../../../persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) · [VM-10](../../../persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md) · [mapping contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [association contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/associationlifecycle/AssociationLifecycleContract.java). Version boundaries: Hibernate 6 legacy lifecycle methods deprecated, 7.0 save/update/saveOrUpdate and native SAVE_UPDATE/DELETE cascade removed; 7.0 QueryFlushMode with later 7.4 Javadoc deprecation note for Jakarta Persistence 4.0 equivalent, current stack 7.4 and JPA 3.2. Existing identity, merge, cascade, event and enhancement evidence reused; clone and custom dirtiness SPI are decision notes, no new runtime. Oracle19c manual SQL only, no global config, new lesson/suite/dependency or benchmark. Mapping guards 20 H2/21 PG; association 9 per engine; six additional executions await CI. 339 unique source records, 32 VM IDs. Next AH2 fetching; #116 remains open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 117 |
+| CATALOG_MATCH_CANDIDATE | 113 |
+| EXTENDED | 26 |
+| REVIEWED_EXISTING | 33 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 12 |
+| REVIEWED_NOTE | 37 |
+| EXTENDED_PENDING_CI | 4 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+236 distinct catalog-linked records; exact-match/candidate states are not content coverage.
