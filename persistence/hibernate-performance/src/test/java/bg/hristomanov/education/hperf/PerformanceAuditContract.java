@@ -12,7 +12,6 @@ import org.hibernate.query.Page;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.SessionEventListener;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.engine.spi.SelfDirtinessTracker;
@@ -26,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.LongStream;
 
@@ -583,7 +583,8 @@ abstract class PerformanceAuditContract {
                 assertBatchEvents(size,events.get());
                 return null;
             });
-            assertThat(tx(Session::getJdbcBatchSize)).isEqualTo(factoryDefault);
+            Integer nextSessionDefault = tx(Session::getJdbcBatchSize);
+            assertThat(nextSessionDefault).isEqualTo(factoryDefault);
             tx(s -> {
                 var rows = s.createSelectionQuery(
                         "from AuditTaskRow t where t.id>=:first and t.id<:end order by t.id",TaskRow.class)
@@ -609,7 +610,8 @@ abstract class PerformanceAuditContract {
                 return null;
             });
         }
-        assertThat(tx(Session::getJdbcBatchSize)).isEqualTo(factoryDefault);
+        Integer finalDefault = tx(Session::getJdbcBatchSize);
+        assertThat(finalDefault).isEqualTo(factoryDefault);
     }
 
     private static void assertBatchEvents(int size, int count) {
