@@ -1,7 +1,7 @@
 # Curated original sources. Public references, not copied course content.
 # The public official indexes contain hundreds of articles; this is a verified starter map.
 version: 1
-reviewed_at: '2026-12-01'
+reviewed_at: '2026-12-02'
 coverage: curated-start-not-exhaustive
 official_indexes:
   hibernate: https://vladmihalcea.com/tutorials/hibernate/
@@ -78,7 +78,11 @@ references:
   - id: VM-SRC-012
     title: Database job queue using SKIP LOCKED
     url: https://vladmihalcea.com/database-job-queue-skip-locked/
+    published: '2019-04-16'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-07]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct SKIP LOCKED work distribution; disjoint claims, not FIFO/fairness/exactly-once."
   - id: VM-SRC-013
     title: Hibernate pooled and pooled-lo identifier generators
     url: https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/
@@ -136,18 +140,27 @@ references:
   - id: VM-SRC-021
     title: Index Selectivity
     url: https://vladmihalcea.com/index-selectivity/
+    published: '2023-11-22'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-04]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct skewed-value selectivity and plan choice; measure actual estimates, no universal threshold."
   - id: VM-SRC-022
     title: Why you should learn SQL Window Functions
     url: https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/
     published: '2017-09-05'
     reviewed_at: '2026-12-02'
-    evidence: direct-selected-window-max-partition-update-sections-existing-window-and-bulk-concepts-not-identical-fixture
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-03]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct window analytics; existing contract, not identical dataset or benchmark."
   - id: VM-SRC-023
     title: SQL Recursive WITH CTE queries
     url: https://vladmihalcea.com/sql-recursive-with-cte/
+    published: '2021-09-21'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-03, VM-29]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct recursive CTE anchor/recursive term; existing depth/cycle/ordering contracts."
   - id: VM-SRC-024
     title: How to map JSON objects using generic Hibernate Types
     url: https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/
@@ -243,39 +256,43 @@ references:
     title: Query parent rows with all required children
     url: https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/
     published: '2018-07-24'
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-03]
-    latest_recheck: '2026-12-02 directly accessible; required-tag semijoin and count inspected; prior 429 resolved'
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct all-required-child filtering; existing relational division exact-set and empty-set distinctions."
 
   - id: VM-SRC-042
     title: PostgreSQL Index Types
     url: https://vladmihalcea.com/postgresql-index-types/
     published: '2024-03-11'
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-04]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct B-tree/Hash/GIN original; existing index contracts and official additional types."
   - id: VM-SRC-043
     title: PostgreSQL HOT Update Optimization
     url: https://vladmihalcea.com/postgresql-heap-only-tuple-hot-update-optimization/
     published: '2024-03-26'
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-04]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct HOT discussion; PG17 summarizing-index exception and page-space contract retained."
   - id: VM-SRC-044
     title: PostgreSQL Advisory Locks
     url: https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/
     published: '2017-04-12'
-    reviewed_at: '2026-11-30'
-    evidence: article-reviewed
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-07]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct shared/exclusive advisory locks; transaction versus session scope and connection lifecycle."
   - id: VM-SRC-045
     title: PostgreSQL plan_cache_mode
     url: https://vladmihalcea.com/postgresql-plan-cache-mode/
-    published: null
-    reviewed_at: '2026-11-30'
-    evidence: index-linked-follow-up-429-pg17-docs-primary
+    published: '2024-05-15'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-18]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct plan_cache_mode article; PG17 first five server custom plans then cost-based choice, not fixed fifth-execution switch; distinguish pgJDBC prepareThreshold."
   - id: VM-SRC-046
     title: Table partitioning with Spring and Hibernate
     url: https://vladmihalcea.com/table-partitioning-spring-hibernate/
@@ -359,9 +376,10 @@ references:
     title: PostgreSQL trigger consistency
     url: https://vladmihalcea.com/postgresql-trigger-consistency-check/
     published: '2019-11-19'
-    reviewed_at: '2026-12-01'
-    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-trigger-write-skew-counterexample
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-06]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct trigger consistency example; prior concurrent cross-row write-skew negative control and shared owner alternative."
   - id: VM-SRC-058
     title: PostgreSQL triggers and isolation
     url: https://vladmihalcea.com/postgresql-triggers-isolation-levels/
@@ -408,9 +426,10 @@ references:
     title: Single-primary database replication
     url: https://vladmihalcea.com/single-primary-database-replication/
     published: '2020-05-26'
-    reviewed_at: '2026-12-01'
-    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-ack-vs-apply-corrected
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-26]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct replication article; acknowledged transport/flush is not necessarily replay or linearizable reads; no replica cluster."
 
   - id: VM-SRC-065
     title: Entity equality with generated ID
@@ -684,10 +703,11 @@ references:
   - id: VM-SRC-103
     title: Enum custom storage values
     url: https://vladmihalcea.com/java-enum-custom-values/
-    published: null
-    reviewed_at: '2026-12-01'
+    published: '2024-06-24'
+    reviewed_at: '2026-12-02'
     evidence: prior-http-429-retry-unavailable-existing-official-enum-contract-no-article-read-claim
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed custom code converter; existing explicit converter and JPA 3.2 EnumeratedValue contracts; no Hypersistence Utils dependency."
   - id: VM-SRC-104
     title: JVM or database generated UUID
     url: https://vladmihalcea.com/uuid-identifier-jpa-hibernate/
@@ -1013,10 +1033,10 @@ references:
     title: "A beginner's guide to Dirty Read anomaly"
     url: https://vladmihalcea.com/dirty-read/
     published: '2018-05-23'
-    reviewed_at: '2026-12-01'
-    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-read-uncommitted-tests
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-06]
-    latest_recheck: '2026-12-02 direct article still inaccessible; previous partial evidence and actual PG tests retained'
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct dirty read definition; PG17 maps READ UNCOMMITTED to RC; prior PG isolation evidence."
 
   - id: VM-SRC-150
     title: "A beginner's guide to Non-Repeatable Read anomaly"
@@ -1029,10 +1049,10 @@ references:
     title: "A beginner's guide to Phantom Read anomaly"
     url: https://vladmihalcea.com/phantom-read/
     published: '2018-06-27'
-    reviewed_at: '2026-12-01'
-    evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-phantom-tests
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-06]
-    latest_recheck: '2026-12-02 direct article still inaccessible; previous partial evidence and actual PG tests retained'
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct phantom read definition and snapshot caveat; PG17 RC vs RR and serializability distinction."
 
   - id: VM-SRC-152
     title: "A beginner's guide to Serializability"
@@ -1568,9 +1588,10 @@ references:
     title: "SQL Server deadlock trace flags"
     url: https://vladmihalcea.com/sql-server-deadlock-trace-flags/
     published: '2021-03-31'
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
     evidence: partial-source-substantive-indexed-article-reviewed-direct-followup-http429-modern-extended-events-docs
     modules: [VM-20, VM-21]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed trace flags 1204/1222 and logs; conceptual SQL Server note, prefer authorized modern Extended Events, no SQL Server run."
   - id: VM-SRC-227
     title: "SQL Server Foreign Key Locking"
     url: https://vladmihalcea.com/sql-server-foreign-key-locking/
@@ -1819,10 +1840,11 @@ references:
   - id: VM-SRC-261
     title: "Native query parameter typing with JPA and Hibernate"
     url: https://vladmihalcea.com/jpa-query-setparameter-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-native-query-API-and-PG17-operator-contract-independently-verified
+    published: '2020-06-09'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-17, VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct native parameter typing and jsonb/bytea failure; existing typed bind contract, no copied historical API."
   - id: VM-SRC-262
     title: "How to implement a custom basic type using Hibernate UserType"
     url: https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/
@@ -1840,10 +1862,11 @@ references:
   - id: VM-SRC-264
     title: "How to map a PostgreSQL Range column type with JPA and Hibernate"
     url: https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-independent-official-PG17-range-contract-and-typed-PGobject-UserType
+    published: '2019-01-23'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct range article: Hypersistence Utils UserType is an alternative; bounded int4range fixture and typed JDBC, not generic range proof."
   - id: VM-SRC-265
     title: "Mapping PostgreSQL Interval to Java Duration with Hibernate"
     url: https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/
@@ -1889,24 +1912,27 @@ references:
   - id: VM-SRC-271
     title: "Direct JDBC Java time mapping"
     url: https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    published: '2024-06-18'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct Java-time JDBC setting, 6.5 introduction and 7.4 false default; Instant separate, actual driver support required; no new direct-binding execution."
   - id: VM-SRC-272
     title: "Optional entity attribute mapping"
     url: https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
+    published: '2016-10-03'
+    reviewed_at: '2026-12-02'
     evidence: partial-http-429-content-unavailable-no-new-review-claim
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed Optional field-access accessor vs property-access transient helper; no Optional entity-column or proxy/serialization test."
   - id: VM-SRC-273
     title: "Escaping reserved SQL identifiers with JPA and Hibernate"
     url: https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    published: '2019-01-29'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct reserved-identifier article; existing quoted naming test; quote/case and migration policy, no global quoting runtime."
   - id: VM-SRC-274
     title: "Polymorphic JSON objects with JPA and Hibernate"
     url: https://vladmihalcea.com/polymorphic-json-objects-hibernate/
@@ -1924,10 +1950,11 @@ references:
   - id: VM-SRC-276
     title: "SQL Server JSON columns with Hibernate"
     url: https://vladmihalcea.com/sql-server-json-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
+    published: '2019-10-15'
+    reviewed_at: '2026-12-02'
     evidence: partial-http-429-content-unavailable-no-review-claim
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed SQL Server NVARCHAR JSON example; historical vendor storage, no newer native JSON claim or runtime."
   - id: VM-SRC-277
     title: "Customize the Jackson ObjectMapper used by Hibernate Types"
     url: https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/
@@ -1938,10 +1965,11 @@ references:
   - id: VM-SRC-278
     title: "Customize the JSON serializer used by Hibernate Types"
     url: https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-content-unavailable-no-review-claim
+    published: '2018-03-27'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct Hypersistence Utils serializer and cloning hooks; native format mapper/mutability boundary, no third-party execution."
   - id: VM-SRC-279
     title: "Fix the Hibernate No Dialect mapping for JDBC type issue"
     url: https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/
@@ -1952,10 +1980,11 @@ references:
   - id: VM-SRC-280
     title: "Map PostgreSQL enum array entity property"
     url: https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: partial-http-429-independent-official-PG17-Hibernate-6.3-7.4-named-enum-and-typed-JDBC-array-contract-no-ORM-array-claim
+    published: '2018-12-27'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct EnumArrayType article; existing scalar named enum and JDBC enum-array evidence, not ORM enum-array mapping."
   - id: VM-SRC-281
     title: "Multidimensional array mapping with JPA and Hibernate"
     url: https://vladmihalcea.com/multidimensional-array-jpa-hibernate/
@@ -1966,10 +1995,11 @@ references:
   - id: VM-SRC-282
     title: "HSQLDB array mapping with Hibernate"
     url: https://vladmihalcea.com/hibernate-hsqldb-array-type/
-    published: null
-    reviewed_at: '2026-12-01'
+    published: '2018-01-16'
+    reviewed_at: '2026-12-02'
     evidence: partial-http-429-content-unavailable-no-review-claim
     modules: [VM-22]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed HSQLDB array DDL/custom type; historical Hibernate advice differs from current arrays, no HSQLDB runtime."
   - id: VM-SRC-283
     title: "Entity equals, hashCode and toString"
     url: https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/
@@ -2036,10 +2066,11 @@ references:
   - id: VM-SRC-292
     title: "Custom association JOIN ON with JoinFormula"
     url: https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/
-    published: null
-    reviewed_at: '2026-12-01'
-    evidence: direct-http-429-no-new-read-claim
+    published: '2016-12-06'
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-10]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct legacy locale-derived regexp join example; existing derived association snapshot and latest-child contract; no exact regexp SQL or function index proof."
   - id: VM-SRC-293
     title: "ManyToOne mapped to SQL query with JoinFormula"
     url: https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/
@@ -2163,9 +2194,10 @@ references:
     title: "How to map a composite identifier using an automatically GeneratedValue"
     url: https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/
     published: '2017-09-04'
-    reviewed_at: '2026-12-01'
-    evidence: direct-http-429-indexed-content-and-independent-7.4-guide-partial-generation-portability-note-no-runtime
+    reviewed_at: '2026-12-02'
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-11]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct partial generated IdClass and historical SQLInsert workaround; not portable JPA generated composite identity."
   - id: VM-SRC-311
     title: "Hibernate default entity sequence"
     url: https://vladmihalcea.com/hibernate-default-entity-sequence/
@@ -2423,17 +2455,19 @@ references:
   - id: VM-SRC-347
     title: "A beginner’s guide to Hibernate fetching strategies"
     url: https://vladmihalcea.com/hibernate-facts-the-importance-of-fetch-strategy/
-    published: null
+    published: '2013-10-17'
     reviewed_at: '2026-12-02'
-    evidence: direct-429-indexed-substantive-content-reviewed-existing-explicit-fetch-plans
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-12]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct default vs query fetch plan and secondary selects; modern fetchgraph and per-use-case tests."
   - id: VM-SRC-348
     title: "The best way to use Java Records with JPA and Hibernate"
     url: https://vladmihalcea.com/java-records-jpa-hibernate/
     published: '2020-04-21'
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-429-indexed-sections-inspected-JPA-3.2-record-embeddable-versus-entity-note
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-13]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct record DTO example; current constructor/TupleTransformer contracts, JPA 3.2 record embeddables separate from entities."
   - id: VM-SRC-349
     title: "The best way to handle the LazyInitializationException"
     url: https://vladmihalcea.com/the-best-way-to-handle-the-lazyinitializationexception/
@@ -2511,6 +2545,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-content-retry-429-indexed-historical-Ant-Javassist-sections-inspected-no-legacy-runtime
     modules: [VM-09]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed Ant/Javassist instrumentation and 4.3 fallback; current enhancement tests only."
 
   - id: VM-SRC-360
     title: "Hibernate SQM – Semantic Query Model"
@@ -2874,6 +2909,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-retrieval-unavailable-substantive-indexed-article-sections-acquire-lease-overflow-strategy-no-FlexyPool-runtime
     modules: [VM-05, VM-26]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed acquire/lease metrics and overflow/retry strategies; existing pool budget and admission tests, no FlexyPool resizing."
   - id: VM-SRC-411
     title: "Professional connection pool sizing with FlexyPool"
     url: https://vladmihalcea.com/connection-pool-sizing-with-flexy-pool/
@@ -3008,6 +3044,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-retrieval-retry-unavailable-substantive-original-indexed-sections-PG-Oracle-service-syntax-verified-official
     modules: [VM-30]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed driver URL examples; service vs SID and actual JDBC/JDK compatibility, no historical credentials."
   - id: VM-SRC-430
     title: "JDBC Driver Maven dependency list"
     url: https://vladmihalcea.com/jdbc-driver-maven-dependency/
@@ -3027,8 +3064,9 @@ references:
     url: https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/
     published: '2017-05-02'
     reviewed_at: '2026-12-02'
-    evidence: direct-retrieval-retry-unavailable-substantive-original-indexed-Integrator-sections-current-boot-metadata-vs-JDBC-not-historical-SPI-runtime
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-30]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Direct Hibernate 5 Integrator metadata; current native MetadataSources and independent JDBC metadata/validation contract."
   - id: VM-SRC-433
     title: "How to get the entity mapping to database table binding metadata from Hibernate"
     url: https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/
@@ -3084,8 +3122,9 @@ references:
     url: https://vladmihalcea.com/high-performance-java-persistence-github-repository/
     published: '2018-01-31'
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-unavailable-indexed-original-repository-orientation-inspected-no-claim-to-review-every-example
+    evidence: direct-AJ4-selected-original-sections-reconciled-existing-contract-or-version-note-no-new-runtime
     modules: [VM-21]
+    latest_recheck: "2026-12-02 AJ4: direct original sections accessible and inspected; prior access gap resolved. Repository orientation: isolated test helpers and generated test DDL vs migrations; not every upstream example."
   - id: VM-SRC-441
     title: "How to use database-specific or Hibernate-specific features without sacrificing portability"
     url: https://vladmihalcea.com/database-specific-hibernate-features-portability/
@@ -3093,6 +3132,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-content-retry-unavailable-substantive-original-indexed-specialization-sections-current-HQL-JPA-and-vendor-contracts
     modules: [VM-21]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed generalization versus specialization; shared semantics, no new vendor adapter proof."
   - id: VM-SRC-442
     title: "Hibernate Session doWork and doReturningWork methods"
     url: https://vladmihalcea.com/hibernate-session-dowork-doreturningwork/
@@ -3135,6 +3175,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-content-retry-unavailable-substantive-indexed-original-Caveat-Emptor-mapping-configuration-events-commercial-context
     modules: [VM-21]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed historical Caveat Emptor/Hibernate 3.3 and commercial Optimizer; no commercial scanner or historical runtime."
   - id: VM-SRC-448
     title: "9 High-Performance Tips when using Oracle with JPA and Hibernate"
     url: https://vladmihalcea.com/tips-oracle-jpa-hibernate/
@@ -3177,6 +3218,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: direct-content-retry-unavailable-substantive-indexed-original-ROWID-plan-current-7.4-RowId-and-Oracle-PG-ctid-docs-no-locator-runtime
     modules: [VM-14, VM-21]
+    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed ROWID access path and historical UPDATE-only behavior; Oracle manual, no timing claim."
 
   - id: VM-SRC-454
     title: "The best way to implement an audit log using Hibernate Envers"
@@ -3786,7 +3828,7 @@ implementations:
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
     audit_phase_aj3_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
-    audit_phase_aj3_status: implementation-in-review
+    audit_phase_aj3_status: implemented
     audit_phase_aj3_oracle_validation: manual-only
 
 

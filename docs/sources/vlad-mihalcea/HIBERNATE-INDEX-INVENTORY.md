@@ -76,7 +76,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-003 | Practices | JPA adoption decision | 20/21/22/26/30 | REVIEWED_EXISTING | VM-SRC-437 | [article](https://vladmihalcea.com/why-and-when-use-jpa/) |
 | HIB-004 | Practices | Prevent ORM performance regressions | 20/21/22/26/30 | EXTENDED | VM-SRC-438 | [article](https://vladmihalcea.com/jpa-hibernate-performance-issues/) |
 | HIB-005 | Practices | Association fetch validator | 20/21/22/26/30 | EXTENDED | VM-SRC-439 | [article](https://vladmihalcea.com/jpa-association-fetching-validator/) |
-| HIB-006 | Practices | Example repository orientation | 20/21/22/26/30 | PARTIAL_SOURCE | VM-SRC-440 | [partial source](https://vladmihalcea.com/high-performance-java-persistence-github-repository/) |
+| HIB-006 | Practices | Example repository orientation | 20/21/22/26/30 | REVIEWED_NOTE | VM-SRC-440 | [article](https://vladmihalcea.com/high-performance-java-persistence-github-repository/) |
 | HIB-007 | Practices | SQL injection | 01/17/18 | REVIEWED_EXISTING | VM-SRC-164 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-sql-injection-and-how-you-should-prevent-it/) |
 | HIB-008 | Practices | Application time-zone policy | 22 | REVIEWED_EXISTING | VM-SRC-099 | [catalog article](https://vladmihalcea.com/time-zones-java-web-application/) |
 | HIB-009 | Practices | Vendor features and portability | 20/21/22/26/30 | PARTIAL_SOURCE | VM-SRC-441 | [partial source](https://vladmihalcea.com/database-specific-hibernate-features-portability/) |
@@ -105,7 +105,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-032 | Bootstrap | JDBC URL formats | 25/30 | PARTIAL_SOURCE | VM-SRC-429 | [partial source](https://vladmihalcea.com/jdbc-driver-connection-url-strings/) |
 | HIB-033 | Bootstrap | JDBC dependency coordinates | 25/30 | REVIEWED_NOTE | VM-SRC-430 | [article](https://vladmihalcea.com/jdbc-driver-maven-dependency/) |
 | HIB-034 | Bootstrap | Dialect selection | 25/30 | REVIEWED_EXISTING | VM-SRC-431 | [article](https://vladmihalcea.com/hibernate-dialect/) |
-| HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | PARTIAL_SOURCE | VM-SRC-432 | [partial source](https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/) |
+| HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | REVIEWED_NOTE | VM-SRC-432 | [article](https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/) |
 | HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | EXTENDED | VM-SRC-433 | [article](https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/) |
 | HIB-037 | Bootstrap | Jakarta Data integration | 16/30 | REVIEWED_NOTE | VM-SRC-237 | [catalog article](https://vladmihalcea.com/jakarta-data-spring-hibernate/) |
 | HIB-038 | Schema | Flyway migrations | 25 | REVIEWED_EXISTING | VM-SRC-248 | [catalog article](https://vladmihalcea.com/flyway-database-schema-migrations/) |
@@ -117,21 +117,21 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-044 | Basic types | DB-generated attributes | 22 | REVIEWED_EXISTING | VM-SRC-074 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-hibernate-generated-annotation/) |
 | HIB-045 | Basic types | Historical actor generator | 27 | REVIEWED_EXISTING | VM-SRC-138 | [catalog URL](https://vladmihalcea.com/how-to-emulate-createdby-and-lastmodifiedby-from-spring-data-using-the-generatortype-hibernate-annotation/) |
 | HIB-046 | Basic types | Legacy date/timestamp mapping | 22 | REVIEWED_EXISTING | VM-SRC-266 | [article](https://vladmihalcea.com/date-timestamp-jpa-hibernate/) |
-| HIB-047 | Basic types | Direct JDBC Java time | 22 | PARTIAL_SOURCE | VM-SRC-271 | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
+| HIB-047 | Basic types | Direct JDBC Java time | 22 | REVIEWED_NOTE | VM-SRC-271 | [article](https://vladmihalcea.com/hibernate-type-java_time_use_direct_jdbc/) |
 | HIB-048 | Basic types | JPA 2.2 temporal support | 22 | REVIEWED_EXISTING | VM-SRC-267 | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-java-8-date-and-time-types/) |
 | HIB-049 | Basic types | Offset storage | 22 | REVIEWED_EXISTING | VM-SRC-097 | [catalog URL](https://vladmihalcea.com/offsetdatetime-zoneoffset-hibernate-timezonecolumn/) |
-| HIB-050 | Basic types | Optional accessor mapping | 22 | PARTIAL_SOURCE | VM-SRC-272 | [article](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
+| HIB-050 | Basic types | Optional accessor mapping | 22 | PARTIAL_SOURCE | VM-SRC-272 | [partial source](https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/) |
 | HIB-051 | Basic types | Enum mapping | 22 | EXTENDED | VM-SRC-258 | [article](https://vladmihalcea.com/the-best-way-to-map-an-enum-type-with-jpa-and-hibernate/) |
 | HIB-052 | Basic types | Stable custom enum values | 22 | PARTIAL_SOURCE | VM-SRC-103 | [catalog URL](https://vladmihalcea.com/java-enum-custom-values/) |
 | HIB-053 | Basic types | View/subquery entity | 22 | REVIEWED_EXISTING | VM-SRC-075 | [catalog URL](https://vladmihalcea.com/map-jpa-entity-to-view-or-sql-query-with-hibernate/) |
 | HIB-054 | Basic types | PG inet | 22 | EXTENDED | VM-SRC-263 | [article](https://vladmihalcea.com/postgresql-inet-type-hibernate/) |
-| HIB-055 | Basic types | PG range | 22 | PARTIAL_SOURCE | VM-SRC-264 | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
+| HIB-055 | Basic types | PG range | 22 | REVIEWED_EXISTING | VM-SRC-264 | [article](https://vladmihalcea.com/map-postgresql-range-column-type-jpa-hibernate/) |
 | HIB-056 | Basic types | Oracle timestamp zone | 22 | REVIEWED_NOTE | VM-SRC-098 | [catalog URL](https://vladmihalcea.com/oracle-timestamp-with-time-zone-jpa/) |
 | HIB-057 | Basic types | YearMonth conversion | 22 | EXTENDED | VM-SRC-268 | [article](https://vladmihalcea.com/java-yearmonth-jpa-hibernate/) |
 | HIB-058 | Basic types | Year and Month conversion | 22 | REVIEWED_NOTE | VM-SRC-269 | [article](https://vladmihalcea.com/java-time-year-month-jpa-hibernate/) |
 | HIB-059 | Basic types | PG interval Duration | 22 | EXTENDED | VM-SRC-265 | [article](https://vladmihalcea.com/map-postgresql-interval-java-duration-hibernate/) |
 | HIB-060 | Basic types | Money and currency | 22 | EXTENDED | VM-SRC-270 | [article](https://vladmihalcea.com/monetaryamount-jpa-hibernate/) |
-| HIB-061 | Basic types | Identifier quoting | 22 | PARTIAL_SOURCE | VM-SRC-273 | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
+| HIB-061 | Basic types | Identifier quoting | 22 | REVIEWED_NOTE | VM-SRC-273 | [article](https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/) |
 | HIB-062 | JSON | Generic JSON mapping | 22 | REVIEWED_EXISTING | VM-SRC-024 | [catalog URL](https://vladmihalcea.com/how-to-map-json-objects-using-generic-hibernate-types/) |
 | HIB-063 | JSON | JSON string mapping | 22 | REVIEWED_NOTE | VM-SRC-177 | [catalog URL](https://vladmihalcea.com/map-string-jpa-property-json-column-hibernate/) |
 | HIB-064 | JSON | JSON tree label resolves to schema-less EAV | 22 | REVIEWED_EXISTING | VM-SRC-178 | [catalog URL](https://vladmihalcea.com/how-to-store-schema-less-eav-entity-attribute-value-data-using-json-and-hibernate/) |
@@ -142,16 +142,16 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-069 | JSON | Encrypted JSON | 22/14/17 | REVIEWED_NOTE | VM-SRC-275 | [article](https://vladmihalcea.com/encrypt-decrypt-json-jpa/) |
 | HIB-070 | JSON | JSON DynamicUpdate | 14 | REVIEWED_EXISTING | VM-SRC-069 | [catalog URL](https://vladmihalcea.com/hibernate-dynamic-update-json-properties/) |
 | HIB-071 | JSON | Oracle JSON | 22/23 | REVIEWED_NOTE | VM-SRC-180 | [catalog URL](https://vladmihalcea.com/oracle-json-jpa-hibernate/) |
-| HIB-072 | JSON | SQL Server JSON | 22/14/17 | PARTIAL_SOURCE | VM-SRC-276 | [article](https://vladmihalcea.com/sql-server-json-hibernate/) |
+| HIB-072 | JSON | SQL Server JSON | 22/14/17 | PARTIAL_SOURCE | VM-SRC-276 | [partial source](https://vladmihalcea.com/sql-server-json-hibernate/) |
 | HIB-073 | JSON | Custom Jackson mapper | 22/14/17 | REVIEWED_NOTE | VM-SRC-277 | [article](https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/) |
-| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | PARTIAL_SOURCE | VM-SRC-278 | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
+| HIB-074 | JSON | Custom JSON serializer | 22/14/17 | REVIEWED_NOTE | VM-SRC-278 | [article](https://vladmihalcea.com/how-to-customize-the-json-serializer-used-by-hibernate-types/) |
 | HIB-075 | JSON | Legacy JDBC type resolution error | 22/14/17 | REVIEWED_NOTE | VM-SRC-279 | [article](https://vladmihalcea.com/hibernate-no-dialect-mapping-for-jdbc-type/) |
-| HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | PARTIAL_SOURCE | VM-SRC-261 | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
+| HIB-076 | JSON | JSONB parameter type mismatch | 22/14/17 | REVIEWED_EXISTING | VM-SRC-261 | [article](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
 | HIB-077 | Arrays | PG array as List | 22/17 | EXTENDED | VM-SRC-259 | [article](https://vladmihalcea.com/postgresql-array-java-list/) |
 | HIB-078 | Arrays | Java and SQL array mapping | 22/17 | EXTENDED | VM-SRC-260 | [article](https://vladmihalcea.com/how-to-map-java-and-sql-arrays-with-jpa-and-hibernate/) |
-| HIB-079 | Arrays | PG enum array | 22/17 | PARTIAL_SOURCE | VM-SRC-280 | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
+| HIB-079 | Arrays | PG enum array | 22/17 | REVIEWED_NOTE | VM-SRC-280 | [article](https://vladmihalcea.com/map-postgresql-enum-array-jpa-entity-property-hibernate/) |
 | HIB-080 | Arrays | Multidimensional arrays | 22/17 | EXTENDED | VM-SRC-281 | [article](https://vladmihalcea.com/multidimensional-array-jpa-hibernate/) |
-| HIB-081 | Arrays | HSQLDB arrays | 22/17 | PARTIAL_SOURCE | VM-SRC-282 | [article](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
+| HIB-081 | Arrays | HSQLDB arrays | 22/17 | PARTIAL_SOURCE | VM-SRC-282 | [partial source](https://vladmihalcea.com/hibernate-hsqldb-array-type/) |
 | HIB-082 | Equality | Entity equality and string representation | 10 | REVIEWED_EXISTING | VM-SRC-283 | [article](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/) |
 | HIB-083 | Equality | Equality based on surrogate ID | 10 | REVIEWED_EXISTING | VM-SRC-065 | [catalog URL](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/) |
 | HIB-084 | Equality | Equality based on business ID | 10 | EXTENDED | VM-SRC-284 | [article](https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/) |
@@ -168,7 +168,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-095 | Associations | Bidirectional synchronization | 10/12/14 | REVIEWED_EXISTING | VM-SRC-290 | [article](https://vladmihalcea.com/jpa-hibernate-synchronize-bidirectional-entity-associations/) |
 | HIB-096 | Associations | Association helper methods | 10 | REVIEWED_EXISTING | VM-SRC-239 | [catalog URL](https://vladmihalcea.com/jpa-bidirectional-sync-methods/) |
 | HIB-097 | Associations | FK to unique non-PK | 10/12/14 | EXTENDED | VM-SRC-291 | [article](https://vladmihalcea.com/how-to-map-a-manytoone-association-using-a-non-primary-key-column/) |
-| HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | PARTIAL_SOURCE | VM-SRC-292 | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
+| HIB-098 | Associations | JoinFormula custom predicate | 10/12/14 | REVIEWED_NOTE | VM-SRC-292 | [article](https://vladmihalcea.com/how-to-customize-an-entity-association-join-on-clause-with-hibernate-joinformula/) |
 | HIB-099 | Associations | JoinFormula computed reference | 10/12/14 | REVIEWED_NOTE | VM-SRC-293 | [article](https://vladmihalcea.com/how-to-map-a-jpa-manytoone-relationship-to-a-sql-query-using-the-hibernate-joinformula-annotation/) |
 | HIB-100 | Associations | Unidirectional collection optimization | 10/12/14 | REVIEWED_NOTE | VM-SRC-294 | [article](https://vladmihalcea.com/how-to-optimize-unidirectional-collections-with-jpa-and-hibernate/) |
 | HIB-101 | Naming | Physical naming strategy | 25/30 | EXTENDED | VM-SRC-297 | [article](https://vladmihalcea.com/hibernate-physical-naming-strategy/) |
@@ -195,7 +195,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-122 | Identifiers | Replacement for GenericGenerator | 11/19 | EXTENDED | VM-SRC-306 | [article](https://vladmihalcea.com/replace-deprecated-genericgenerator/) |
 | HIB-123 | Identifiers | Batch sequence allocation | 11/19 | REVIEWED_NOTE | VM-SRC-314 | [article](https://vladmihalcea.com/hibernate-batch-sequence-generator/) |
 | HIB-124 | Identifiers | Composite PK | 11/19 | REVIEWED_NOTE | VM-SRC-309 | [article](https://vladmihalcea.com/the-best-way-to-map-a-composite-primary-key-with-jpa-and-hibernate/) |
-| HIB-125 | Identifiers | Partially generated composite ID | 11/19 | PARTIAL_SOURCE | VM-SRC-310 | [article](https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/) |
+| HIB-125 | Identifiers | Partially generated composite ID | 11/19 | REVIEWED_NOTE | VM-SRC-310 | [article](https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/) |
 | HIB-126 | Identifiers | Hi-lo | 11/19 | REVIEWED_NOTE | VM-SRC-315 | [article](https://vladmihalcea.com/the-hilo-algorithm/) |
 | HIB-127 | Identifiers | Pooled and pooled-lo | 11 | EXTENDED | VM-SRC-013 | [catalog URL](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/) |
 | HIB-128 | Identifiers | Enhanced generator internals | 11/19 | REVIEWED_NOTE | VM-SRC-316 | [article](https://vladmihalcea.com/from-jpa-to-hibernates-legacy-and-enhanced-identifier-generators/) |
@@ -251,10 +251,10 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-178 | Fetching | Find versus reference | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-346 | [article](https://vladmihalcea.com/entitymanager-find-getreference-jpa/) |
 | HIB-179 | Fetching | N+1 | 12/21 | REVIEWED_EXISTING | VM-SRC-006 | [article](https://vladmihalcea.com/n-plus-1-query-problem/) |
 | HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | EXTENDED | VM-SRC-342 | [article](https://vladmihalcea.com/multiple-entities-id-jpa/) |
-| HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | PARTIAL_SOURCE | VM-SRC-347 | [article](https://vladmihalcea.com/hibernate-facts-the-importance-of-fetch-strategy/) |
+| HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-347 | [article](https://vladmihalcea.com/hibernate-facts-the-importance-of-fetch-strategy/) |
 | HIB-182 | Fetching | Eager mapping pitfalls | 12 | REVIEWED_EXISTING | VM-SRC-079 | [article](https://vladmihalcea.com/eager-fetching-is-a-code-smell/) |
 | HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | EXTENDED | VM-SRC-343 | [article](https://vladmihalcea.com/fetchtype-eager-fetchgraph/) |
-| HIB-184 | Fetching | Records in persistence | 12/13/18/29 | PARTIAL_SOURCE | VM-SRC-348 | [article](https://vladmihalcea.com/java-records-jpa-hibernate/) |
+| HIB-184 | Fetching | Records in persistence | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-348 | [article](https://vladmihalcea.com/java-records-jpa-hibernate/) |
 | HIB-185 | Fetching | DTO projection | 13 | REVIEWED_EXISTING | VM-SRC-008 | [article](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) |
 | HIB-186 | Fetching | Compact DTO query | 13 | REVIEWED_EXISTING | VM-SRC-127 | [article](https://vladmihalcea.com/dto-projection-jpa-query/) |
 | HIB-187 | Fetching | Nested DTO projection | 13 | REVIEWED_EXISTING | VM-SRC-126 | [article](https://vladmihalcea.com/one-to-many-dto-projection-hibernate/) |
@@ -278,7 +278,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-205 | Fetching | Fail-fast collection pagination | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-358 | [article](https://vladmihalcea.com/hibernate-query-fail-on-pagination-over-collection-fetch/) |
 | HIB-206 | Enhancement | Build-time enhancement plugin | 09 | REVIEWED_EXISTING | VM-SRC-077 | [article](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
 | HIB-207 | Enhancement | Enhanced dirty tracking | 09 | REVIEWED_EXISTING | VM-SRC-078 | [article](https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/) |
-| HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | PARTIAL_SOURCE | VM-SRC-359 | [article](https://vladmihalcea.com/hibernate-4-bytecode-enhancement/) |
+| HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | PARTIAL_SOURCE | VM-SRC-359 | [partial source](https://vladmihalcea.com/hibernate-4-bytecode-enhancement/) |
 | HIB-209 | Concurrency | Flexcoin race | 06/07 | REVIEWED_EXISTING | VM-SRC-141 | [catalog article](https://vladmihalcea.com/race-condition/) |
 | HIB-210 | Concurrency | Data knowledge layers | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-400 | [article](https://vladmihalcea.com/the-data-knowledge-stack/) |
 | HIB-211 | Concurrency | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/) |
@@ -297,9 +297,9 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-224 | Concurrency | PG weaker update lock | 07 | REVIEWED_EXISTING | VM-SRC-054 | [catalog article](https://vladmihalcea.com/postgresql-for-no-key-update/) |
 | HIB-225 | Concurrency | Lost update | 07 | REVIEWED_EXISTING | VM-SRC-147 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/) |
 | HIB-226 | Concurrency | Long conversation concurrency | 07 | REVIEWED_EXISTING | VM-SRC-148 | [catalog article](https://vladmihalcea.com/preventing-lost-updates-in-long-conversations/) |
-| HIB-227 | Concurrency | Dirty read | 06 | PARTIAL_SOURCE | VM-SRC-149 | [partial source](https://vladmihalcea.com/dirty-read/) |
+| HIB-227 | Concurrency | Dirty read | 06 | REVIEWED_EXISTING | VM-SRC-149 | [article](https://vladmihalcea.com/dirty-read/) |
 | HIB-228 | Concurrency | Non-repeatable read | 06 | REVIEWED_EXISTING | VM-SRC-150 | [catalog article](https://vladmihalcea.com/non-repeatable-read/) |
-| HIB-229 | Concurrency | Phantom read | 06 | PARTIAL_SOURCE | VM-SRC-151 | [partial source](https://vladmihalcea.com/phantom-read/) |
+| HIB-229 | Concurrency | Phantom read | 06 | REVIEWED_EXISTING | VM-SRC-151 | [article](https://vladmihalcea.com/phantom-read/) |
 | HIB-230 | Concurrency | Read/write skew | 06 | REVIEWED_EXISTING | VM-SRC-056 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/) |
 | HIB-231 | Concurrency | Serializability | 06 | REVIEWED_EXISTING | VM-SRC-152 | [catalog article](https://vladmihalcea.com/serializability/) |
 | HIB-232 | Concurrency | Linearizability | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-403 | [article](https://vladmihalcea.com/linearizability/) |
@@ -411,7 +411,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-338 | Statistics | JMX statistics | 21 | REVIEWED_NOTE | VM-SRC-424 | [article](https://vladmihalcea.com/hibernate-statistics-jmx/) |
 | HIB-339 | Audit | CDC overview | 27 | REVIEWED_EXISTING | VM-SRC-183 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-cdc-change-data-capture/) |
 | HIB-340 | Audit | MySQL trigger audit | 27 | REVIEWED_NOTE | VM-SRC-184 | [catalog URL](https://vladmihalcea.com/mysql-audit-logging-triggers/) |
-| HIB-341 | Audit | Envers auditing | 27 | EXTENDED_PENDING_CI | VM-SRC-454 | [article](https://vladmihalcea.com/the-best-way-to-implement-an-audit-log-using-hibernate-envers/) |
+| HIB-341 | Audit | Envers auditing | 27 | EXTENDED | VM-SRC-454 | [article](https://vladmihalcea.com/the-best-way-to-implement-an-audit-log-using-hibernate-envers/) |
 | HIB-342 | Audit | MySQL Debezium to Kafka | 27 | REVIEWED_NOTE | VM-SRC-186 | [catalog URL](https://vladmihalcea.com/how-to-extract-change-data-events-from-mysql-to-kafka-using-debezium/) |
 | HIB-343 | Tenancy | Database tenancy | 32 | REVIEWED_EXISTING | VM-SRC-121 | [catalog URL](https://vladmihalcea.com/database-multitenancy/) |
 | HIB-344 | Tenancy | Catalog tenancy | 32 | REVIEWED_NOTE | VM-SRC-123 | [catalog URL](https://vladmihalcea.com/hibernate-database-catalog-multitenancy/) |
@@ -839,3 +839,16 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 353 distinct catalog-linked records; partial access and pending CI are not equivalent to confirmed content or runtime coverage.
+
+## AJ4 — final snapshot reconciliation (2026-12-02)
+
+#177 merged with all three workflows successful; VM-27 AJ3 and HIB-341 now implemented/EXTENDED (seven guarded H2 and seven PG17 audit methods). AJ4 directly rechecked 14 of 24 Hibernate partial sources; ten remain PARTIAL_SOURCE despite substantive indexed original sections. Reconciled all 14 SQL partial/catalogued-only rows: 13 direct original articles, one indexed-access exception remains PARTIAL_SOURCE. Prior evidence matched, no new runtime or dependency. Updated temporal/direct JDBC, Optional access, custom JSON/array types, generated composite ID, boot/quoted identifiers and PG plan cache notes. Source catalog: 456 distinct IDs and URLs; 32 VM IDs. All 535 snapshot positions across Hibernate/SQL/Spring have dispositions (not distinct articles); no unresolved catalog IDs, indexed-only/candidate/catalogued-only or pending-CI rows. See [final reconciliation and per-source decisions](FINAL-RECONCILIATION.md). Historical counts above retained. Oracle19c manual-only. #116 remains open pending PR verification and resolution/acceptance of the 11 direct-source exceptions; no paid or whole-site completeness claim.
+
+| Current disposition | Hibernate | SQL | Spring | Total |
+| --- | ---: | ---: | ---: | ---: |
+| REVIEWED_NOTE | 109 | 37 | 16 | 162 |
+| REVIEWED_EXISTING | 160 | 32 | 11 | 203 |
+| EXTENDED | 74 | 46 | 38 | 158 |
+| PARTIAL_SOURCE | 10 | 1 | 0 | 11 |
+| DUPLICATE_ALIAS | 1 | 0 | 0 | 1 |
+| Total | 354 | 116 | 65 | 535 |

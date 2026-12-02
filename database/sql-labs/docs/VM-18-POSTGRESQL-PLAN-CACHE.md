@@ -36,7 +36,7 @@ SELECT custom_plans,generic_plans FROM pg_prepared_statements WHERE name='vm_pla
 
 Exit: обясни защо connection pool може да има различен warm-up state за всяка физическа връзка. Измервай planning/execution distribution, bind skew, actual rows; не сравнявай само един elapsed time. [VM-18 JDBC](../../transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md).
 
-Източници: [Vlad plan_cache_mode](https://vladmihalcea.com/postgresql-plan-cache-mode/) — индексиран, повторно отваряне върна HTTP 429; точната версия на правилата е потвърдена от [PostgreSQL 17 PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html), [pg_prepared_statements](https://www.postgresql.org/docs/17/view-pg-prepared-statements.html).
+Източници: [Vlad plan_cache_mode](https://vladmihalcea.com/postgresql-plan-cache-mode/) — предишният опит върна HTTP 429; директно прегледан в AJ4 (2026-12-02). Примерът със skew и force_custom_plan е полезен, но не приемай описанието за фиксиран преход към generic на пето изпълнение. Точният PG17 алгоритъм е потвърден от [PostgreSQL 17 PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html), [pg_prepared_statements](https://www.postgresql.org/docs/17/view-pg-prepared-statements.html).
 
 ## Oracle 19c — сравнение на диалектите
 
@@ -51,3 +51,5 @@ Oracle 19c: shared cursor/library cache, hard/soft parse, bind peeking и adapti
 ## Distinguish driver threshold from server plan choice
 
 [VM-18 JDBC statement caching](../../transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md) adds real pgJDBC protocol-created prepared statements (from_sql=false), threshold/cache/physical reuse and Oracle implicit/explicit cursor comparison. Named preparation is not a generic-plan guarantee.
+
+AJ4: PostgreSQL server auto mode performs five initial custom plans for parameterized prepared statements, then compares estimated costs and may continue using custom. The pgJDBC default prepareThreshold is a different driver mechanism. Use actual same-connection pg_prepared_statements and EXPLAIN EXECUTE counters/shape, not an assumed execution number or author's historical timings. Existing PG17 contracts retained; Oracle adaptive cursor sharing is not a direct translation.

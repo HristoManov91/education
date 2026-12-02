@@ -46,3 +46,5 @@ Oracle 19c: READ COMMITTED е statement snapshot; SERIALIZABLE използва 
 ## Related single-row and read-snapshot scenarios
 
 [VM-06/07 transaction anomalies](../../transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) adds conditional debit/credit and read skew/phantom tests. An atomic row predicate is not a substitute for the cross-row invariant protocol above. PG17 / Oracle19c differences in the same chapter.
+
+AJ4: [original trigger consistency check (2019-11-19)](https://vladmihalcea.com/postgresql-trigger-consistency-check/) is now directly accessible. The trigger checks a cross-row budget in its observed snapshot; the existing concurrent negative-control test is still necessary. Adding a trigger alone does not serialize different-row writers. PG17 explicit shared invariant owner/SSI policy and Oracle19c explicit coordination differ. Oracle manual-only; earlier access warning historical.
