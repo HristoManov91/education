@@ -257,3 +257,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AI2c — connection and batch boundaries
 
 [VM-05 lease release](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-14 session batch and failure diagnostics](docs/VM-14-BATCH-BULK.md) · [VM-21 observability](VM-21-SQL-OBSERVABILITY.md) · [VM-26](../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Two new shared and two PG17-only methods; guards PerformanceAudit 15 H2/16 PG, SpringPersistenceAudit 9 H2/10 PG, AdvancedQuery 15 H2/23 PG. AI2b passed all three workflows in #173. No new dependency; Oracle manual-only, new tests await CI.
+
+## AJ1 — bootstrap and schema metadata
+
+[VM-30 bootstrap/driver/dialect](docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) · [VM-25/30 schema actions](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [existing PG17 schema lifecycle suite](src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) · [Exercises](EXERCISES-SCHEMA-LIFECYCLE.md) · [NotebookLM](NOTEBOOKLM-SCHEMA-LIFECYCLE.md). Two new methods (nine total): JPA 3.2 application-managed programmatic bootstrap/commit/rollback, mapping metadata versus actual JDBC metadata and physical drift validation. AI2c passed all three workflows in #174. Oracle manual-only; no new dependency, XML/container runtime or production configuration change. New methods await CI.
