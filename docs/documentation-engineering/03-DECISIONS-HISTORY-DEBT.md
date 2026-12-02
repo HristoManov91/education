@@ -42,7 +42,7 @@ Bad: коментар „ако rows <= 1000 върни sync“, giant diagram �
 
 ## Decision contract
 
-Кога: non-obvious constraints, дорог/рисков architecture choice, setup с operational consequences. Кога НЕ: obvious getter/setter, всяка механична промяна на име. Gain: запазен reasoning и по-малко повторени решения; cost: писане, stale decisions, review. Simpler: decision note в module README; отделен ADR при значимо cross-module/необратимо решение. Proof: traceable links и reviewer може да възпроизведе setup/обясни alternative. Изход: следващият инженер разбира защо, не само как; няма измислени исторически събития.
+Кога: non-obvious constraints, скъп/рисков architecture choice, setup с operational consequences. Кога НЕ: obvious getter/setter, всяка механична промяна на име. Gain: запазен reasoning и по-малко повторени решения; cost: писане, stale decisions, review. Simpler: decision note в module README; отделен ADR при значимо cross-module/необратимо решение. Proof: traceable links и reviewer може да възпроизведе setup/обясни alternative. Изход: следващият инженер разбира защо, не само как; няма измислени исторически събития.
 
 ## Оригинални източници
 - [Christian Heitzmann — Devoxx 2026](https://www.youtube.com/watch?v=A8TBUalnfdc), SRT.
