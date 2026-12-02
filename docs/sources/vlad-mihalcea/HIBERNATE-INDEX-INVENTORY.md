@@ -234,11 +234,11 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-161 | Persistence context | Flush strategies | 09 | REVIEWED_EXISTING | VM-SRC-004 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpahibernate-flush-strategies/) |
 | HIB-162 | Persistence context | Persist versus merge | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-330 | [article](https://vladmihalcea.com/jpa-persist-and-merge/) |
 | HIB-163 | Persistence context | Historical native save and update APIs | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-331 | [article](https://vladmihalcea.com/jpa-persist-merge-hibernate-save-update-saveorupdate/) |
-| HIB-164 | Persistence context | Collection reconciliation | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-332 | [article](https://vladmihalcea.com/merge-entity-collections-jpa-hibernate/) |
-| HIB-165 | Persistence context | AUTO flush behavior | 09 | EXTENDED_PENDING_CI | VM-SRC-005 | [catalog URL](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/) |
-| HIB-166 | Persistence context | Session flush mode override | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-333 | [article](https://vladmihalcea.com/override-hibernate-default-session-flushmode/) |
+| HIB-164 | Persistence context | Collection reconciliation | 08/09/10/27 | EXTENDED | VM-SRC-332 | [article](https://vladmihalcea.com/merge-entity-collections-jpa-hibernate/) |
+| HIB-165 | Persistence context | AUTO flush behavior | 09 | EXTENDED | VM-SRC-005 | [catalog URL](https://vladmihalcea.com/how-does-the-auto-flush-work-in-jpa-and-hibernate/) |
+| HIB-166 | Persistence context | Session flush mode override | 08/09/10/27 | EXTENDED | VM-SRC-333 | [article](https://vladmihalcea.com/override-hibernate-default-session-flushmode/) |
 | HIB-167 | Persistence context | JPA vs Hibernate AUTO modes | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-334 | [article](https://vladmihalcea.com/how-do-jpa-and-hibernate-define-the-auto-flush-mode/) |
-| HIB-168 | Persistence context | Flush action ordering | 08/09/10/27 | EXTENDED_PENDING_CI | VM-SRC-335 | [article](https://vladmihalcea.com/hibernate-facts-knowing-flush-operations-order-matters/) |
+| HIB-168 | Persistence context | Flush action ordering | 08/09/10/27 | EXTENDED | VM-SRC-335 | [article](https://vladmihalcea.com/hibernate-facts-knowing-flush-operations-order-matters/) |
 | HIB-169 | Persistence context | Entity cloning | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-336 | [article](https://vladmihalcea.com/clone-duplicate-entity-jpa-hibernate/) |
 | HIB-170 | Persistence context | ORM event interception | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-337 | [article](https://vladmihalcea.com/hibernate-event-listeners/) |
 | HIB-171 | Persistence context | Dirty-checking mechanism | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-338 | [article](https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/) |
@@ -246,14 +246,14 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-173 | Fetching | Pagination practices | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-169 | [catalog URL](https://vladmihalcea.com/pagination-best-practices/) |
 | HIB-174 | Fetching | Keyset SQL | 04/13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-171 | [catalog URL](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
 | HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-177 | Fetching | Entity graphs | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-340 | [article](https://vladmihalcea.com/jpa-default-fetch-plan/) |
+| HIB-177 | Fetching | Entity graphs | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-341 | [article](https://vladmihalcea.com/jpa-entity-graph/) |
 | HIB-178 | Fetching | Find versus reference | 12/13/18/29 | INDEXED_ONLY | — | — |
 | HIB-179 | Fetching | N+1 | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-006 | [catalog URL](https://vladmihalcea.com/n-plus-1-query-problem/) |
-| HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-342 | [article](https://vladmihalcea.com/multiple-entities-id-jpa/) |
 | HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | INDEXED_ONLY | — | — |
 | HIB-182 | Fetching | Eager mapping pitfalls | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-079 | [catalog URL](https://vladmihalcea.com/eager-fetching-is-a-code-smell/) |
-| HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-343 | [article](https://vladmihalcea.com/fetchtype-eager-fetchgraph/) |
 | HIB-184 | Fetching | Records in persistence | 12/13/18/29 | INDEXED_ONLY | — | — |
 | HIB-185 | Fetching | DTO projection | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-008 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) |
 | HIB-186 | Fetching | Compact DTO query | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-127 | [catalog URL](https://vladmihalcea.com/dto-projection-jpa-query/) |
@@ -273,7 +273,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-200 | Fetching | OSIV | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-080 | [catalog URL](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) |
 | HIB-201 | Fetching | Lazy load outside transaction | 12/13/18/29 | INDEXED_ONLY | — | — |
 | HIB-202 | Fetching | MySQL streaming | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-203 | Fetching | Proxy and unproxy | 12/13/18/29 | INDEXED_ONLY | — | — |
+| HIB-203 | Fetching | Proxy and unproxy | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-344 | [article](https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/) |
 | HIB-204 | Fetching | Collection paging warning | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-010 | [catalog URL](https://vladmihalcea.com/fix-hibernate-hhh000104-entity-fetch-pagination-warning-message/) |
 | HIB-205 | Fetching | Fail-fast collection pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
 | HIB-206 | Enhancement | Build-time enhancement plugin | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-077 | [catalog URL](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
@@ -627,3 +627,23 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 236 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AH2a — fetch graphs, multi-ID and proxy lifecycle (2026-12-02)
+
+#166 merged after all three workflows passed, including the 20 H2/21 PG mapping and nine-per-engine association guards. Fixed the lazy proxy field identity assertion using PersistenceUnitUtil.getIdentifier; no weakened ownership check. AH1 evidence reconciled. AH2a deliberately addresses only five of the 36 fetching/enhancement positions (HIB-176/177/180/183/203). Five original articles directly opened and relevant sections inspected, VM-SRC-340–344. [Existing VM-12 chapter](../../../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) · [shared contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) · [exercises](../../../persistence/hibernate-performance/EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](../../../persistence/hibernate-performance/NOTEBOOKLM-ORM-PERFORMANCE.md). Three added shared methods: default and explicit query plan, empty fetchgraph and selected association loadgraph/fetchgraph; ordered findMultiple with missing and duplicate keys, identity and fewer SQL than find loop; uninitialized reference, identifier without SELECT, unproxy, collection initialization and detached failure. JPA 2.1/3.0/3.2 and Hibernate 5.2.10/5.5/6.3/7.0/7.4 differences stated. PG17 array vs Oracle19c IN limit and manual diagnostic exercise; no Oracle runtime, benchmark, global setting, new lesson, suite or dependency. Existing N+1, projection, pagination, enhancement and batch/subselect lessons reused. Ten performance tests per engine guarded; CI pending. 344 unique catalog records, 32 VM IDs, 354 inventory positions. Remaining fetching/enhancement positions (31, including existing catalog candidates) require further source reconciliation; AH2b before AI1. Keep #116 open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 112 |
+| CATALOG_MATCH_CANDIDATE | 113 |
+| EXTENDED | 30 |
+| REVIEWED_EXISTING | 33 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 12 |
+| REVIEWED_NOTE | 37 |
+| EXTENDED_PENDING_CI | 5 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+241 distinct catalog-linked records; exact-match/candidate states are not content coverage.
