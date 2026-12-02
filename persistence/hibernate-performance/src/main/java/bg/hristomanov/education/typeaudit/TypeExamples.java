@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.*;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Isolated mapping fixture, deliberately outside the existing Spring entity scan. */
@@ -101,6 +102,54 @@ public final class TypeExamples {
         public OffsetDateTime getObservedAt() { return observedAt; }
         public String getZoneName() { return zoneName; }
         public void complete() { state = State.COMPLETED; }
+    }
+
+    // Persist nullable values, not Optional containers. These fixtures isolate access strategy.
+    @Entity(name = "AuditOptionalFieldNote")
+    @Table(name = "type_audit_optional_field")
+    @Access(AccessType.FIELD)
+    public static class OptionalFieldNote {
+        @Id private Long id;
+        @Column(name = "note_text", length = 120)
+        private String note;
+
+        protected OptionalFieldNote() {}
+
+        public OptionalFieldNote(long id, String note) {
+            this.id = id;
+            this.note = note;
+        }
+
+        public Long getId() { return id; }
+        public Optional<String> getNote() { return Optional.ofNullable(note); }
+        public void changeNote(String note) { this.note = note; }
+    }
+
+    @Entity(name = "AuditOptionalPropertyNote")
+    @Table(name = "type_audit_optional_property")
+    @Access(AccessType.PROPERTY)
+    public static class OptionalPropertyNote {
+        private Long id;
+        private String note;
+
+        protected OptionalPropertyNote() {}
+
+        public OptionalPropertyNote(long id, String note) {
+            this.id = id;
+            this.note = note;
+        }
+
+        @Id
+        public Long getId() { return id; }
+        protected void setId(Long id) { this.id = id; }
+
+        @Column(name = "note_text", length = 120)
+        public String getNote() { return note; }
+        public void setNote(String note) { this.note = note; }
+
+        // Property access would otherwise consider this getter a persistent property.
+        @Transient
+        public Optional<String> getOptionalNote() { return Optional.ofNullable(note); }
     }
 
     /** Calendar month, represented by the first civil day; intentionally bounded billing domain. */
