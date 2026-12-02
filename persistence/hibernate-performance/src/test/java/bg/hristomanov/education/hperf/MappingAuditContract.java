@@ -668,6 +668,46 @@ abstract class MappingAuditContract {
         });
     }
 
+
+    @Test
+    void singleTablePolymorphismUsesStoredDiscriminatorButBusinessOrderIsExplicit() {
+        tx(s -> {
+            s.persist(new EmailNotification(1301L, "email", "test@example.invalid"));
+            s.persist(new SmsNotification(1303L, "sms B", "00002"));
+            s.persist(new SmsNotification(1302L, "sms A", "00001"));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            // Priority is not the numeric discriminator order; ID is a deterministic tie-breaker.
+            List<Notification> ordered = s.createSelectionQuery("""
+                    select n from AuditNotification n
+                    where n.id between 1301 and 1303
+                    order by case when type(n) = AuditSmsNotification then 0 else 1 end, n.id
+                    """, Notification.class).getResultList();
+            assertThat(ordered).extracting(Notification::getId)
+                    .containsExactly(1302L, 1303L, 1301L);
+            assertThat(ordered.get(0)).isInstanceOfSatisfying(SmsNotification.class,
+                    n -> assertThat(n.getNumber()).isEqualTo("00001"));
+            assertThat(ordered.get(2)).isInstanceOfSatisfying(EmailNotification.class,
+                    n -> assertThat(n.getAddress()).isEqualTo("test@example.invalid"));
+            assertThat(sql).anySatisfy(statement -> assertThat(statement)
+                    .contains("audit_notification", "notification_kind", "order by", "case"));
+            List<Long> emailIds = s.createSelectionQuery("""
+                    select n.id from AuditNotification n
+                    where n.id between 1301 and 1303 and type(n) = AuditEmailNotification
+                    """, Long.class).getResultList();
+            assertThat(emailIds).containsExactly(1301L);
+            assertThat(number(s, "select count(*) from audit_notification where id=1301 "
+                    + "and notification_kind=10 and email_address is not null and phone_number is null"))
+                    .isEqualTo(1);
+            assertThat(number(s, "select count(*) from audit_notification where id in (1302,1303) "
+                    + "and notification_kind=20 and email_address is null and phone_number is not null"))
+                    .isEqualTo(2);
+            return null;
+        });
+    }
+
     private String updateFor(String table) {
         return sql.stream().filter(s -> s.startsWith("update ") && s.contains(table))
                 .findFirst().orElseThrow(() -> new AssertionError("Missing update for " + table + ": " + sql));
