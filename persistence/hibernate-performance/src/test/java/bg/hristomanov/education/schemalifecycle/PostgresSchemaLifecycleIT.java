@@ -231,9 +231,12 @@ class PostgresSchemaLifecycleIT {
                 .property("hibernate.connection.pool_size","2")
                 .property("jakarta.persistence.schema-generation.database.action","validate");
         try (var emf=configuration.createEntityManagerFactory()) {
+            // The existing Blaze integration contributes its own synthetic entity.
+            // Permit only that known infrastructure type; unexpected application types still fail.
             assertThat(emf.getMetamodel().getEntities().stream()
-                    .map(type -> type.getJavaType().getName()).toList())
-                    .containsExactly(NewDocument.class.getName());
+                    .map(type -> type.getJavaType().getName())
+                    .filter(name -> !name.equals("com.blazebit.persistence.impl.function.entity.ValuesEntity"))
+                    .toList()).containsExactly(NewDocument.class.getName());
             var nativeFactory=emf.unwrap(org.hibernate.engine.spi.SessionFactoryImplementor.class);
             assertThat(nativeFactory.getJdbcServices().getDialect())
                     .isInstanceOf(org.hibernate.dialect.PostgreSQLDialect.class);
