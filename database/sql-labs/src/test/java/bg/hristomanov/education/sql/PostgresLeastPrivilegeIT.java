@@ -11,7 +11,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowableOfType;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** Реален PG17, disposable DB. Runtime login не е собственик на schema/table. */
 @Testcontainers
@@ -91,8 +91,8 @@ class PostgresLeastPrivilegeIT {
         try (var c = runtime(); var s = c.createStatement()) {
             c.setAutoCommit(false);
             try {
-                SQLException error = catchThrowableOfType(() -> s.execute(sql), SQLException.class);
-                assertThat(error).as("database must deny: " + sql).isNotNull();
+                SQLException error = assertThrows(SQLException.class, () -> s.execute(sql),
+                        "database must deny: " + sql);
                 assertThat(error.getSQLState()).isEqualTo("42501");
             } finally {
                 c.rollback();
