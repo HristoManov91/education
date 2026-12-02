@@ -253,3 +253,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AI2b — locking, identity and version boundaries
 
 [VM-07 lock scope and ownership](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [versioned detached merge](docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [VM-06 isolation](../../database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md) · [Exercises](EXERCISES-ADVANCED-LOCKING.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-LOCKING.md). Three new shared H2/PG tests (six intended executions), 12 H2/13 PG locking methods guarded. AI2a passed both workflows in #172. Oracle manual-only; no new dependencies.
+
+## AI2c — connection and batch boundaries
+
+[VM-05 lease release](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-14 session batch and failure diagnostics](docs/VM-14-BATCH-BULK.md) · [VM-21 observability](VM-21-SQL-OBSERVABILITY.md) · [VM-26](../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Two new shared and two PG17-only methods; guards PerformanceAudit 15 H2/16 PG, SpringPersistenceAudit 9 H2/10 PG, AdvancedQuery 15 H2/23 PG. AI2b passed all three workflows in #173. No new dependency; Oracle manual-only, new tests await CI.

@@ -218,6 +218,46 @@ class PostgresAdvancedQueryIT extends AdvancedQueryContract {
         });
     }
 
+    @Test void statelessExplicitMultipleUpdateAndDeleteRespectTransactionBoundaries() {
+        var ids = java.util.List.of(950L,951L,952L);
+        try (var session=factory.openStatelessSession()) {
+            var t=session.beginTransaction();
+            try {
+                session.insertMultiple(ids.stream().map(id -> new Hit(id,"initial-"+id)).toList());
+                t.commit();
+            } finally { if(t.isActive()) t.rollback(); }
+        }
+        try (var session=factory.openStatelessSession()) {
+            var t=session.beginTransaction();
+            try {
+                session.updateMultiple(ids.stream().map(id -> new Hit(id,"updated-"+id)).toList());
+                t.commit();
+            } finally { if(t.isActive()) t.rollback(); }
+        }
+        tx(s -> {
+            assertThat(s.createSelectionQuery(
+                    "select h.slug from QueryAuditHit h where h.id in :ids order by h.id",String.class)
+                    .setParameterList("ids",ids).getResultList())
+                    .containsExactly("updated-950","updated-951","updated-952");
+            return null;
+        });
+        for (boolean commit : new boolean[]{false,true}) {
+            try (var session=factory.openStatelessSession()) {
+                var t=session.beginTransaction();
+                try {
+                    session.deleteMultiple(ids.stream().map(id -> new Hit(id,"unused")).toList());
+                    if(commit) t.commit(); else t.rollback();
+                } finally { if(t.isActive()) t.rollback(); }
+            }
+            tx(s -> {
+                assertThat(s.createSelectionQuery(
+                        "select count(h) from QueryAuditHit h where h.id in :ids",Long.class)
+                        .setParameterList("ids",ids).getSingleResult()).isEqualTo(commit ? 0L : 3L);
+                return null;
+            });
+        }
+    }
+
     @Test void independentJsonAggregatesPreserveTwoCollectionsWithoutCartesianRows() {
         tx(s -> {
             // Native SQL equivalent to the nested collection idea, NOT a Blaze MULTISET API test.
