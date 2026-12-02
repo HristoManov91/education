@@ -1924,7 +1924,7 @@ references:
     reviewed_at: '2026-12-02'
     evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-22]
-    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2016 nullable association/accessor example distinguishes field from property access. New scalar Optional-accessor H2/PG contract (pending CI), not lazy association, JSON serialization or portable Optional-valued mapping."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2016 nullable association/accessor example distinguishes field from property access. New scalar Optional-accessor H2/PG contract (passed CI in #179), not lazy association, JSON serialization or portable Optional-valued mapping."
   - id: VM-SRC-273
     title: "Escaping reserved SQL identifiers with JPA and Hibernate"
     url: https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/
@@ -3740,7 +3740,7 @@ implementations:
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
     audit_phase_final_access_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
-    audit_phase_final_access_status: implementation-in-review
+    audit_phase_final_access_status: implemented
     audit_phase_final_access_oracle_validation: manual-only
 
 

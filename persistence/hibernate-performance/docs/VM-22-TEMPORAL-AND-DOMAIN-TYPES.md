@@ -148,7 +148,7 @@ GROUP BY price_currency;
 
 **Good:** при FIELD access mapped String field остава nullable, а getNote() може да връща Optional.ofNullable(note). При PROPERTY access mapped getter/setter запазват String, а отделен Optional accessor е @Transient. Виж [OptionalFieldNote и OptionalPropertyNote](../src/main/java/bg/hristomanov/education/typeaudit/TypeExamples.java). Това моделира липсата в Java, но не променя SQL NULL, DB constraints или fetch plan.
 
-[Shared test](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) optionalAccessorDoesNotChangePersistentTypeOrNullSemantics проверява null/nonnull round-trip, persistent metamodel (String и липса на optionalNote mapping), JPQL IS NULL и параметър, update в двете посоки и независимо JDBC четене след commit. Двете нови изпълнения са H2/PG17; CI pending. Oracle 19c manual-only: empty string във VARCHAR2 се третира като NULL, затова не обещавай различими Optional.of("") и Optional.empty() между двигателите. Примерът умишлено използва null и непразни стойности.
+[Shared test](../src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java) optionalAccessorDoesNotChangePersistentTypeOrNullSemantics проверява null/nonnull round-trip, persistent metamodel (String и липса на optionalNote mapping), JPQL IS NULL и параметър, update в двете посоки и независимо JDBC четене след commit. Двете нови изпълнения са H2/PG17; [CI в #179](https://github.com/HristoManov91/education/actions/runs/46865471475) е успешен. Oracle 19c manual-only: empty string във VARCHAR2 се третира като NULL, затова не обещавай различими Optional.of("") и Optional.empty() между двигателите. Примерът умишлено използва null и непразни стойности.
 
 | Решение | Кога | Кога не / trade-off |
 | --- | --- | --- |
