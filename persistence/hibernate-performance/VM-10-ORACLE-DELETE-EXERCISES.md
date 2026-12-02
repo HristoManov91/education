@@ -69,3 +69,35 @@ DROP TABLE edu_aa_m_root;
 ~~~
 
 The script verifies database-side semantics only. For ORM callback/version tests use a separate approved 19c test configuration with the correct driver and run the shared test contract after reviewing DDL and SQL. Standard JDBC batching uses addBatch/executeBatch; test actual update counts and rollback, especially for optimistic locking. Do not use proprietary Oracle update batching or pgJDBC rewrite flags in ojdbc. Do not infer Oracle runtime from H2 Oracle mode or PostgreSQL.
+
+
+## AH1 — immediate UNIQUE and explicit replacement (manual-only)
+
+Run in a disposable Oracle 19c schema. The negative INSERT shows the database consequence of an insert-before-delete schedule, not an Oracle Hibernate runtime test. Use a SQL client configured to continue after the expected ORA-00001, then roll back.
+
+~~~sql
+CREATE TABLE edu_ah_registry (
+  id NUMBER(19) PRIMARY KEY,
+  business_code VARCHAR2(24 CHAR) NOT NULL UNIQUE,
+  description VARCHAR2(100 CHAR) NOT NULL
+);
+INSERT INTO edu_ah_registry VALUES(1401,'REPLACE-1401','original');
+COMMIT;
+-- Expected ORA-00001; the failed DML is not a successful replacement.
+INSERT INTO edu_ah_registry VALUES(1402,'REPLACE-1401','replacement');
+ROLLBACK;
+SELECT id,description FROM edu_ah_registry;
+-- Expected 1401, original.
+UPDATE edu_ah_registry SET description='same identity' WHERE id=1401;
+ROLLBACK;
+DELETE FROM edu_ah_registry WHERE id=1401;
+INSERT INTO edu_ah_registry VALUES(1402,'REPLACE-1401','new identity');
+SELECT id FROM edu_ah_registry;
+-- Expected 1402 in this transaction.
+ROLLBACK;
+SELECT id FROM edu_ah_registry;
+-- Expected 1401, replacement was rolled back.
+DROP TABLE edu_ah_registry;
+~~~
+
+For collection replacement, reuse the existing parent/child FK fixture above: validate all requested child IDs against the parent before mutating, then DELETE the omitted owned child, UPDATE the retained child and INSERT the new child with the correct FK in one transaction. Reject foreign IDs in the application, not by assuming a PK lookup is authorization. SQL alone does not demonstrate Hibernate orphanRemoval; run the shared H2/PG contract for provider behavior. Oracle manual-only.
