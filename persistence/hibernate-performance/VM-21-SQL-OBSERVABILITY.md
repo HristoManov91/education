@@ -189,3 +189,52 @@ Sources: [Vlad query hints (2019)](https://vladmihalcea.com/jpa-hibernate-query-
 [Historical JMX article](https://vladmihalcea.com/hibernate-statistics-jmx/) describes Hibernate 5.4.2 support and hibernate.jmx.enabled. Built-in Hibernate JMX integration was removed in 6.0 ([migration guide](https://docs.hibernate.org/orm/6.0/migration-guide/)); do not copy those old properties into 7.4. Use the public Statistics API, a supported metrics adapter/Micrometer or explicit application-managed export with secure bounded exposure. Hikari's own MXBeans are a different mechanism. No new JMX/export runtime.
 
 [Connection leak detection](https://vladmihalcea.com/the-best-way-to-detect-database-connection-leaks/) checks idle DB connection counts around historical integration tests. A pooled idle connection can be healthy; a long active lease is suspicious but is not proof of a never-returned connection. Prefer isolated pool baselines, explicit return after success/error, statement/stream closure, test timeouts and a scoped leak threshold. Use PG pg_stat_activity state/backend identifiers and Oracle V$SESSION with appropriate privileges to diagnose, not to indiscriminately kill idle sessions. Our new [resource-local release test](docs/VM-05-SPRING-LAZY-CONNECTIONS.md) verifies active leases and rollback under two modes; not a global leak detector or cluster proof. Oracle19c manual-only.
+
+## AJ2 — Performance regression workflow, not a universal tuning recipe
+
+### Technology decision
+
+The [2021 Hibernate anniversary](https://vladmihalcea.com/20-years-of-hibernate/) is historical context (initial release 2001), not a current release guide. The [2022 Java data-access survey](https://vladmihalcea.com/java-data-access-technology/) reports a self-selected social-media poll, not representative market share or a current ranking. [Why/when JPA](https://vladmihalcea.com/why-and-when-use-jpa/) compares the manual JDBC work with managed state, associations, transaction/flush and projections. Choose the simplest abstraction that expresses the operation and its invariants, not one framework for every query.
+
+| Use case | First candidate | Check |
+| --- | --- | --- |
+| Transactional domain change and versioned entity | JPA managed entity | Ownership, flush, version, SQL count |
+| Composable optional search filters | Criteria / existing QueryDSL | Tenant scope, join cardinality, bind and count shape |
+| Read report | Scalar/record DTO, HQL or native SQL | Exact row grain, stable ordering, bounded size |
+| Vendor-specific analytical SQL | Native SQL / JDBC (or a deliberate SQL DSL) | Explicit result type, scope and real engine tests |
+| Large import/export | Bounded JDBC batches / explicit stateless operations / vendor bulk tools | Transaction, chunk receipt, error and memory policy |
+
+[Portability by specialization](https://vladmihalcea.com/database-specific-hibernate-features-portability/) suggests separate implementations behind one domain contract instead of restricting all SQL to a lowest common denominator. For PostgreSQL17/Oracle19c keep separate SQL for genuine vendor differences, shared contract tests for result semantics, and real per-dialect verification. Avoid conditional vendor SQL spread throughout services or treating a common HQL string as proof of equivalent plans. See [VM-30](docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) and [VM-23](../../database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md). The article's original examples predate Hibernate 6 window/CTE support and modern Jakarta Persistence 3.2. Direct content retry for this source remained unavailable; indexed original sections reviewed.
+
+### Regression gates
+
+The [performance prevention article](https://vladmihalcea.com/jpa-hibernate-performance-issues/) and [association fetching validator](https://vladmihalcea.com/jpa-association-fetching-validator/) motivate finding regressions before production. An isolated fixture can assert SQL shape/count plus actual results, not just latency. The new [VM-12 declaration policy](docs/VM-12-FETCH-NPLUS1.md) catches unexpected annotation-level EAGER associations, with explicit negative controls. It does not replace runtime query budgets. The historical [example repository guide](https://vladmihalcea.com/high-performance-java-persistence-github-repository/) is an orientation to the author's public executable examples (direct retry unavailable; indexed text inspected); use original examples and verify versions before adapting, not blindly copy old configuration.
+
+Commercial Hypersistence Optimizer articles ([initial release](https://vladmihalcea.com/hypersistence-optimizer-initial-release/), [application tuning](https://vladmihalcea.com/hibernate-application-performance-tuning/), [runtime scanner](https://vladmihalcea.com/hypersistence-optimizer-runtime-scanner/)) describe mapping/config/runtime scanning and historical examples. The author sells this product; findings and old event severities are contextual, not independent performance evidence. Application-tuning direct retrieval remained unavailable, but indexed sections covering identity, EAGER, synchronization and configuration events were inspected. The 2020 runtime scanner illustrates unstable pagination, native flush behavior and an old passDistinctThrough hint; in Hibernate 6+ fetch-root deduplication changed and that hint was removed. Use current query guards and actual result assertions. No trial, paid license, scanner runtime, external telemetry or new dependency is introduced. Our narrow policy checks are not a replacement for all product capabilities.
+
+### Practical optimization order
+
+Adapt the [14 persistence tips](https://vladmihalcea.com/14-high-performance-java-persistence-tips/) and [Hibernate tuning tips](https://vladmihalcea.com/hibernate-performance-tuning-tips/) to the current project rather than introduce duplicate lessons:
+
+| Symptom | First measurement / existing evidence |
+| --- | --- |
+| Many small SQL calls | [VM-12 fetch plans](docs/VM-12-FETCH-NPLUS1.md), cold-context result and statement count |
+| Too many rows/columns | [VM-13 nested projections](docs/VM-13-NESTED-PROJECTIONS.md), exact row grain and bounded parent page |
+| Slow bulk writes | [VM-11 identifiers](docs/VM-11-IDENTIFIERS.md), [VM-14 batching](docs/VM-14-BATCH-BULK.md), JDBC events and commit/rollback |
+| Pool exhaustion | [VM-05 release](docs/VM-05-SPRING-LAZY-CONNECTIONS.md), [VM-26 admission](../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md), actual acquire and lease durations |
+| Unstable plans | [VM-17 cache/binds](docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) and actual DB plans |
+| Repeated expensive reads | [VM-19](docs/VM-19-HIBERNATE-CACHE.md), distinguish result, entity and DB cache |
+| Conflicting or stale writes | [VM-07](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md), version and aggregate invariants before throughput |
+| Deployment/schema change | [VM-25/30](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md), compatibility and actual vendor schema |
+
+Do not infer universal superiority of sequence identifiers, one inheritance model, one collection type, or a cache setting from an old benchmark. Choose actual database support, row identity, constraints and access pattern. A tuning change is accepted only after equivalent business results, constraints/rollback and representative workload checks. Do not equate ORM statistics, cache hits, SQL logs, database executions and network packets.
+
+### PostgreSQL17 vs Oracle19c vs MySQL historical tuning
+
+[Vlad PostgreSQL tips](https://vladmihalcea.com/9-postgresql-high-performance-performance-tips/) include shared buffers/OS cache, native windows/JSON, routine execution, real integration testing. PostgreSQL functions and procedures are distinct (procedures since 11); pgJDBC prepareThreshold and cursor/fetch behavior are configurable. [Oracle tips](https://vladmihalcea.com/tips-oracle-jpa-hibernate/) include sequence allocation, cursor reuse, JDBC implicit statement cache and prefetch. Oracle 19c has a shared SQL/library cache and child cursors; PostgreSQL prepared statements can use custom/generic plans, so do not claim only Oracle caches plans. The old Criteria literal_handling_mode is replaced by current value handling; use typed parameters. Oracle19c scalar IN limit 1000 and default row prefetch 10 matter, but never recommend one fixed batch/fetch size without driver/workload evidence. See [VM-18](../../database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md), [fetch size](../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md), [Oracle diagnostics](../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md).
+
+[Historical MySQL tips](https://vladmihalcea.com/9-high-performance-tips-when-using-mysql-with-jpa-and-hibernate/) discuss Hibernate 5 AUTO fallback, identity inserts, server prepared statements, streaming and older JSON support. Do not copy MySQL Connector/J flags to PG/Oracle or old @GenericGenerator into 7.4; modern Hibernate supports JSON mappings and explicit stateless groups. Historical vendor recommendations are concept-only; no new MySQL or Oracle runtime.
+
+### Slow SQL logging and profiling
+
+[Slow query log](https://vladmihalcea.com/hibernate-slow-query-log/) illustrates a millisecond execution threshold (Hibernate 5.4.5+), logger org.hibernate.SQL_SLOW and hibernate.log_slow_query. Current [JdbcSettings.LOG_SLOW_QUERY](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/JdbcSettings.html#LOG_SLOW_QUERY) defaults to zero/disabled. A slow SQL log is not a request latency trace and may miss N+1 consisting of many individually fast statements, pool wait, full result consumption or serialization. Use a scoped diagnostic threshold, redaction/retention, query IDs and actual execution plans. [VisualVM JDBC profiling](https://vladmihalcea.com/jdbc-profiling-visualvm/) demonstrates JDBC call attribution and stack traces; profiling is opt-in in a controlled environment and can add overhead or capture sensitive SQL. JDK/tool version and attach permissions matter. No profiler installation, slow-log threshold timing test, product runtime or performance benchmark. The existing actual PG monitoring/Oracle manual runbook remains authoritative for database-specific diagnostics.
