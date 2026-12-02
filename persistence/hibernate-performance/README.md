@@ -225,3 +225,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AH1 — persistence context internals (existing VM-08/09/10)
 
 [Lifecycle](../repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md) · [Flush](../repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) · [Collection reconciliation](../repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md). Two added mapping methods (20 H2/21 PG) and one association method (9 per engine), six additional executions, CI pending. No new lesson/suite/dependency. Oracle manual-only.
+
+## AH2a — targeted fetch plan and proxy contracts
+
+[VM-12 extended chapter](docs/VM-12-FETCH-NPLUS1.md) · [shared contract](src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Default EAGER vs loadgraph/fetchgraph, Hibernate 7.0+ ordered multi-ID load (missing IDs and managed identity), explicit proxy initialization and detach boundary. Three additional test methods on H2 and PG17, ten methods per engine targeted by CI guards. Oracle19c comparison manual-only.
