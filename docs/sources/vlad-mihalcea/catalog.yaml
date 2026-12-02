@@ -421,8 +421,8 @@ references:
     title: NaturalId business key and cache
     url: https://vladmihalcea.com/the-best-way-to-map-a-naturalid-business-key-with-jpa-and-hibernate/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: selected-sections-reviewed-hibernate-7-4-official-docs-for-current-api
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-rechecked-NaturalId-and-historical-5.5-query-change-existing-natural-ID-cache-evidence
     modules: [VM-19]
   - id: VM-SRC-071
     title: Hibernate SoftDelete annotation
@@ -634,8 +634,8 @@ references:
     title: Hibernate UUID identifiers
     url: https://vladmihalcea.com/hibernate-and-uuid-identifiers/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-historical-generator-adapted
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-rechecked-legacy-UUID-mapping-current-JPA-3.1-plus-existing-JVM-and-PG-storage-evidence
     modules: [VM-11]
   - id: VM-SRC-101
     title: UUID primary key and TSID considerations
@@ -662,8 +662,8 @@ references:
     title: JVM or database generated UUID
     url: https://vladmihalcea.com/uuid-identifier-jpa-hibernate/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: partial-http-429-official-api-primary
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-recovered-after-429-JVM-versus-DB-allocation-owner-PG17-gen-random-uuid-note-no-DB-generator-runtime
     modules: [VM-11]
   - id: VM-SRC-105
     title: Logical SQL operation order
@@ -683,8 +683,8 @@ references:
     title: Natural and surrogate keys
     url: https://vladmihalcea.com/database-primary-key-flavors/
     published: null
-    reviewed_at: '2026-11-30'
-    evidence: reviewed-existing-concept
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-rechecked-existing-natural-surrogate-key-invariants-and-width-tradeoffs
     modules: [VM-02, VM-11]
   - id: VM-SRC-108
     title: LEFT JOIN semantics
@@ -1341,15 +1341,15 @@ references:
     title: "MySQL 8 support for custom SQL CHECK constraints"
     url: https://vladmihalcea.com/mysql-custom-sql-check-constraints/
     published: '2019-07-03'
-    reviewed_at: '2026-12-01'
-    evidence: accessible-source-sections-reviewed-pg17-oracle19c-discriminator-invariants-not-mysql-runtime
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-rechecked-MySQL-8.0.16-CHECK-existing-PG17-and-Oracle-manual-shape-contract
     modules: [VM-02, VM-28]
   - id: VM-SRC-200
     title: "MariaDB 10.3 supports database sequences"
     url: https://vladmihalcea.com/mariadb-10-3-database-sequences/
     published: '2018-06-06'
-    reviewed_at: '2026-12-01'
-    evidence: accessible-source-sections-reviewed-historical-sequence-allocation-concept-existing-pg-hibernate-tests-not-mariadb-runtime
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-rechecked-MariaDB-10.3-version-boundary-existing-sequence-contract-no-MariaDB-runtime
     modules: [VM-11]
   - id: VM-SRC-201
     title: "The best way to use one-to-one table relationships"
@@ -2132,6 +2132,125 @@ references:
     reviewed_at: '2026-12-01'
     evidence: direct-http-429-indexed-content-and-independent-7.4-guide-partial-generation-portability-note-no-runtime
     modules: [VM-11]
+  - id: VM-SRC-311
+    title: "Hibernate default entity sequence"
+    url: https://vladmihalcea.com/hibernate-default-entity-sequence/
+    published: '2023-05-09'
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-Hibernate-5-to-6-sequence-naming-existing-AG3a-decision
+    modules: [VM-11]
+  - id: VM-SRC-312
+    title: "Hibernate identity sequence and table generators"
+    url: https://vladmihalcea.com/hibernate-identity-sequence-and-table-sequence-generator/
+    published: '2014-07-08'
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-existing-identity-sequence-timing-table-counter-allocation-transaction-note
+    modules: [VM-11]
+  - id: VM-SRC-313
+    title: "TSID entity identifier with JPA and Hibernate"
+    url: https://vladmihalcea.com/tsid-identifier-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-Hypersistence-Utils-Tsid-Hibernate-5-versus-6-library-contract-no-runtime
+    modules: [VM-11]
+  - id: VM-SRC-314
+    title: "Hibernate Batch Sequence Generator"
+    url: https://vladmihalcea.com/hibernate-batch-sequence-generator/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-fetch-N-real-nextval-values-with-increment-1-distinct-from-pooled-allocation-no-library-runtime
+    modules: [VM-11]
+  - id: VM-SRC-315
+    title: "The hi/lo algorithm"
+    url: https://vladmihalcea.com/the-hilo-algorithm/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-block-number-versus-pooled-lo-boundary-existing-multi-writer-evidence
+    modules: [VM-11]
+  - id: VM-SRC-316
+    title: "Hibernate enhanced identifier generators"
+    url: https://vladmihalcea.com/from-jpa-to-hibernates-legacy-and-enhanced-identifier-generators/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-historical-generator-and-optimizer-defaults-current-explicit-mapping-note
+    modules: [VM-11]
+  - id: VM-SRC-317
+    title: "TABLE identifier generator costs"
+    url: https://vladmihalcea.com/why-you-should-never-use-the-table-identifier-generator-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-counter-row-lock-and-isolated-allocation-transaction-pool-pressure-no-benchmark
+    modules: [VM-11]
+  - id: VM-SRC-318
+    title: "AUTO generation with MySQL and Hibernate"
+    url: https://vladmihalcea.com/why-should-not-use-the-auto-jpa-generationtype-with-mysql-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-historical-Hibernate-4-to-5-MySQL-auto-fallback-no-current-MySQL-runtime
+    modules: [VM-11]
+  - id: VM-SRC-319
+    title: "Portable sequence or identity generator override"
+    url: https://vladmihalcea.com/how-to-replace-the-table-identifier-generator-with-either-sequence-or-identity-in-a-portable-way/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-historical-XML-override-provider-and-dialect-specific-explicit-strategy
+    modules: [VM-11]
+  - id: VM-SRC-320
+    title: "PostgreSQL SERIAL or IDENTITY and Hibernate"
+    url: https://vladmihalcea.com/postgresql-serial-column-hibernate-identity/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-adapted-PG17-SERIAL-BY-DEFAULT-ALWAYS-import-rules-Oracle19c-manual
+    modules: [VM-11]
+  - id: VM-SRC-321
+    title: "Combine assigned and generated identifiers"
+    url: https://vladmihalcea.com/how-to-combine-the-hibernate-assigned-generator-with-a-sequence-or-an-identity-column/
+    published: '2016-03-01'
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-historical-mixed-generator-6.5-allowAssignedIdentifiers-7.0-conditional-generation-note
+    modules: [VM-11]
+  - id: VM-SRC-322
+    title: "Custom String-based sequence identifier"
+    url: https://vladmihalcea.com/how-to-implement-a-custom-string-based-sequence-identifier-generator-with-hibernate/
+    published: '2016-06-13'
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-prefix-sequence-historical-SPI-existing-typed-reference-generator-not-sequence-string-runtime
+    modules: [VM-11]
+  - id: VM-SRC-323
+    title: "Entity inheritance with JPA and Hibernate"
+    url: https://vladmihalcea.com/the-best-way-to-use-entity-inheritance-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-existing-JOINED-polymorphism-composition-and-behavioral-pattern-decision
+    modules: [VM-28]
+  - id: VM-SRC-324
+    title: "SINGLE_TABLE inheritance with JPA and Hibernate"
+    url: https://vladmihalcea.com/the-best-way-to-map-the-single_table-inheritance-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-current-single-table-polymorphic-query-and-physical-column-contract
+    modules: [VM-28]
+  - id: VM-SRC-325
+    title: "DiscriminatorColumn mapping"
+    url: https://vladmihalcea.com/the-best-way-to-map-the-discriminatorcolumn-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-explicit-integer-discriminator-without-MySQL-specific-column-definition
+    modules: [VM-28]
+  - id: VM-SRC-326
+    title: "MappedSuperclass property inheritance"
+    url: https://vladmihalcea.com/how-to-inherit-properties-from-a-base-class-entity-using-mappedsuperclass-with-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-existing-mapped-superclass-id-version-reuse-not-polymorphic-root
+    modules: [VM-28]
+  - id: VM-SRC-327
+    title: "Order entity subclasses by type"
+    url: https://vladmihalcea.com/how-to-order-entity-subclasses-by-their-class-type-using-jpa-and-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-sections-HQL-type-case-business-priority-and-id-tie-breaker-numeric-discriminator
+    modules: [VM-28]
 
 implementations:
   - id: VM-01
@@ -2281,15 +2400,18 @@ implementations:
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107, VM-SRC-200, VM-SRC-306, VM-SRC-308, VM-SRC-309, VM-SRC-310]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-100, VM-SRC-101, VM-SRC-102, VM-SRC-104, VM-SRC-107, VM-SRC-200, VM-SRC-306, VM-SRC-308, VM-SRC-309, VM-SRC-310, VM-SRC-311, VM-SRC-312, VM-SRC-313, VM-SRC-314, VM-SRC-315, VM-SRC-316, VM-SRC-317, VM-SRC-318, VM-SRC-319, VM-SRC-320, VM-SRC-321, VM-SRC-322]
     audit_phase_f_chapter: persistence/hibernate-performance/docs/VM-11-UUID-AND-KEY-STORAGE.md
     audit_phase_f_status: implemented
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
     audit_phase_ag3a_chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
-    audit_phase_ag3a_status: implementation-in-review
+    audit_phase_ag3a_status: implemented
     audit_phase_ag3a_oracle_validation: manual-only
+    audit_phase_ag3b_chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
+    audit_phase_ag3b_status: implementation-in-review
+    audit_phase_ag3b_oracle_validation: manual-only
 
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
@@ -2603,13 +2725,16 @@ implementations:
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
     status: implemented
-    sources: [VM-SRC-037, VM-SRC-199, VM-SRC-307]
+    sources: [VM-SRC-037, VM-SRC-199, VM-SRC-307, VM-SRC-323, VM-SRC-324, VM-SRC-325, VM-SRC-326, VM-SRC-327]
     audit_phase_t_chapter: database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md
     audit_phase_t_status: implemented
     audit_phase_t_oracle_validation: manual-only
     audit_phase_ag3a_chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
-    audit_phase_ag3a_status: implementation-in-review
+    audit_phase_ag3a_status: implemented
     audit_phase_ag3a_oracle_validation: manual-only
+    audit_phase_ag3b_chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md
+    audit_phase_ag3b_status: implementation-in-review
+    audit_phase_ag3b_oracle_validation: manual-only
 
   - id: VM-29
     chapter: database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md
