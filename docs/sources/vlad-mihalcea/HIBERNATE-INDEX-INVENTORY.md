@@ -243,42 +243,42 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-170 | Persistence context | ORM event interception | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-337 | [article](https://vladmihalcea.com/hibernate-event-listeners/) |
 | HIB-171 | Persistence context | Dirty-checking mechanism | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-338 | [article](https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/) |
 | HIB-172 | Persistence context | Custom dirty checking | 08/09/10/27 | REVIEWED_NOTE | VM-SRC-339 | [article](https://vladmihalcea.com/how-to-customize-hibernate-dirty-checking-mechanism/) |
-| HIB-173 | Fetching | Pagination practices | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-169 | [catalog URL](https://vladmihalcea.com/pagination-best-practices/) |
-| HIB-174 | Fetching | Keyset SQL | 04/13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-171 | [catalog URL](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
-| HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-340 | [article](https://vladmihalcea.com/jpa-default-fetch-plan/) |
-| HIB-177 | Fetching | Entity graphs | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-341 | [article](https://vladmihalcea.com/jpa-entity-graph/) |
-| HIB-178 | Fetching | Find versus reference | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-179 | Fetching | N+1 | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-006 | [catalog URL](https://vladmihalcea.com/n-plus-1-query-problem/) |
-| HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-342 | [article](https://vladmihalcea.com/multiple-entities-id-jpa/) |
-| HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-182 | Fetching | Eager mapping pitfalls | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-079 | [catalog URL](https://vladmihalcea.com/eager-fetching-is-a-code-smell/) |
-| HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-343 | [article](https://vladmihalcea.com/fetchtype-eager-fetchgraph/) |
-| HIB-184 | Fetching | Records in persistence | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-185 | Fetching | DTO projection | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-008 | [catalog URL](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) |
-| HIB-186 | Fetching | Compact DTO query | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-127 | [catalog URL](https://vladmihalcea.com/dto-projection-jpa-query/) |
-| HIB-187 | Fetching | Nested DTO projection | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-126 | [catalog URL](https://vladmihalcea.com/one-to-many-dto-projection-hibernate/) |
-| HIB-188 | Fetching | Spring record projections | 13/16 | CATALOG_MATCH_CANDIDATE | VM-SRC-247 | [catalog URL](https://vladmihalcea.com/records-spring-data-jpa/) |
-| HIB-189 | Fetching | Record projection join emulation | 13/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-128 | [catalog URL](https://vladmihalcea.com/emulate-left-join-fetch-using-projections/) |
-| HIB-190 | Fetching | LazyInitializationException | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-191 | Fetching | Recursive association retrieval | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-192 | Fetching | Lazy basic fields | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-076 | [catalog URL](https://vladmihalcea.com/the-best-way-to-lazy-load-entity-attributes-using-jpa-and-hibernate/) |
-| HIB-193 | Fetching | Historical LazyToOne | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-194 | Fetching | Proxy initialization | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-195 | Fetching | Extra-lazy collection caveats | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-196 | Fetching | JDBC fetch size | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-197 | Fetching | Multiple bag fetch | 12/13 | CATALOG_MATCH_CANDIDATE | VM-SRC-009 | [catalog URL](https://vladmihalcea.com/hibernate-multiplebagfetchexception/) |
-| HIB-198 | Fetching | Blaze MULTISET | 12/13 | CATALOG_MATCH_CANDIDATE | VM-SRC-125 | [catalog URL](https://vladmihalcea.com/blaze-persistence-multiset/) |
-| HIB-199 | Fetching | Deep fetch graph | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-200 | Fetching | OSIV | 12 | CATALOG_MATCH_CANDIDATE | VM-SRC-080 | [catalog URL](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) |
-| HIB-201 | Fetching | Lazy load outside transaction | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-202 | Fetching | MySQL streaming | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-203 | Fetching | Proxy and unproxy | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-344 | [article](https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/) |
-| HIB-204 | Fetching | Collection paging warning | 13 | CATALOG_MATCH_CANDIDATE | VM-SRC-010 | [catalog URL](https://vladmihalcea.com/fix-hibernate-hhh000104-entity-fetch-pagination-warning-message/) |
-| HIB-205 | Fetching | Fail-fast collection pagination | 12/13/18/29 | INDEXED_ONLY | — | — |
-| HIB-206 | Enhancement | Build-time enhancement plugin | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-077 | [catalog URL](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
-| HIB-207 | Enhancement | Enhanced dirty tracking | 09 | CATALOG_MATCH_CANDIDATE | VM-SRC-078 | [catalog URL](https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/) |
-| HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | INDEXED_ONLY | — | — |
+| HIB-173 | Fetching | Pagination practices | 13/17 | REVIEWED_EXISTING | VM-SRC-169 | [article](https://vladmihalcea.com/pagination-best-practices/) |
+| HIB-174 | Fetching | Keyset SQL | 04/13/17 | REVIEWED_EXISTING | VM-SRC-171 | [article](https://vladmihalcea.com/sql-seek-keyset-pagination/) |
+| HIB-175 | Fetching | JPA keyset pagination | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-345 | [article](https://vladmihalcea.com/keyset-pagination-jpa-hibernate/) |
+| HIB-176 | Fetching | Default fetch plan | 12/13/18/29 | EXTENDED | VM-SRC-340 | [article](https://vladmihalcea.com/jpa-default-fetch-plan/) |
+| HIB-177 | Fetching | Entity graphs | 12/13/18/29 | EXTENDED | VM-SRC-341 | [article](https://vladmihalcea.com/jpa-entity-graph/) |
+| HIB-178 | Fetching | Find versus reference | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-346 | [article](https://vladmihalcea.com/entitymanager-find-getreference-jpa/) |
+| HIB-179 | Fetching | N+1 | 12/21 | REVIEWED_EXISTING | VM-SRC-006 | [article](https://vladmihalcea.com/n-plus-1-query-problem/) |
+| HIB-180 | Fetching | Multi-ID retrieval | 12/13/18/29 | EXTENDED | VM-SRC-342 | [article](https://vladmihalcea.com/multiple-entities-id-jpa/) |
+| HIB-181 | Fetching | Fetch strategies | 12/13/18/29 | PARTIAL_SOURCE | VM-SRC-347 | [article](https://vladmihalcea.com/hibernate-facts-the-importance-of-fetch-strategy/) |
+| HIB-182 | Fetching | Eager mapping pitfalls | 12 | REVIEWED_EXISTING | VM-SRC-079 | [article](https://vladmihalcea.com/eager-fetching-is-a-code-smell/) |
+| HIB-183 | Fetching | Override eager with fetch graph | 12/13/18/29 | EXTENDED | VM-SRC-343 | [article](https://vladmihalcea.com/fetchtype-eager-fetchgraph/) |
+| HIB-184 | Fetching | Records in persistence | 12/13/18/29 | PARTIAL_SOURCE | VM-SRC-348 | [article](https://vladmihalcea.com/java-records-jpa-hibernate/) |
+| HIB-185 | Fetching | DTO projection | 13 | REVIEWED_EXISTING | VM-SRC-008 | [article](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) |
+| HIB-186 | Fetching | Compact DTO query | 13 | REVIEWED_EXISTING | VM-SRC-127 | [article](https://vladmihalcea.com/dto-projection-jpa-query/) |
+| HIB-187 | Fetching | Nested DTO projection | 13 | REVIEWED_EXISTING | VM-SRC-126 | [article](https://vladmihalcea.com/one-to-many-dto-projection-hibernate/) |
+| HIB-188 | Fetching | Spring record projections | 13/16 | REVIEWED_EXISTING | VM-SRC-247 | [article](https://vladmihalcea.com/records-spring-data-jpa/) |
+| HIB-189 | Fetching | Record projection join emulation | 13/17 | REVIEWED_EXISTING | VM-SRC-128 | [article](https://vladmihalcea.com/emulate-left-join-fetch-using-projections/) |
+| HIB-190 | Fetching | LazyInitializationException | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-349 | [article](https://vladmihalcea.com/the-best-way-to-handle-the-lazyinitializationexception/) |
+| HIB-191 | Fetching | Recursive association retrieval | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-350 | [article](https://vladmihalcea.com/recursive-associations-jpa-hibernate/) |
+| HIB-192 | Fetching | Lazy basic fields | 09 | REVIEWED_EXISTING | VM-SRC-076 | [article](https://vladmihalcea.com/the-best-way-to-lazy-load-entity-attributes-using-jpa-and-hibernate/) |
+| HIB-193 | Fetching | Historical LazyToOne | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-351 | [article](https://vladmihalcea.com/hibernate-lazytoone-annotation/) |
+| HIB-194 | Fetching | Proxy initialization | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-352 | [article](https://vladmihalcea.com/initialize-lazy-proxies-collections-jpa-hibernate/) |
+| HIB-195 | Fetching | Extra-lazy collection caveats | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-353 | [article](https://vladmihalcea.com/hibernate-extra-lazy-collections/) |
+| HIB-196 | Fetching | JDBC fetch size | 12/13/18/29 | REVIEWED_EXISTING | VM-SRC-354 | [article](https://vladmihalcea.com/resultset-statement-fetching-with-jdbc-and-hibernate/) |
+| HIB-197 | Fetching | Multiple bag fetch | 12/13 | REVIEWED_EXISTING | VM-SRC-009 | [article](https://vladmihalcea.com/hibernate-multiplebagfetchexception/) |
+| HIB-198 | Fetching | Blaze MULTISET | 12/13 | REVIEWED_NOTE | VM-SRC-125 | [article](https://vladmihalcea.com/blaze-persistence-multiset/) |
+| HIB-199 | Fetching | Deep fetch graph | 12/13/18/29 | EXTENDED_PENDING_CI | VM-SRC-355 | [article](https://vladmihalcea.com/hibernate-facts-multi-level-fetching/) |
+| HIB-200 | Fetching | OSIV | 12 | REVIEWED_EXISTING | VM-SRC-080 | [article](https://vladmihalcea.com/the-open-session-in-view-anti-pattern/) |
+| HIB-201 | Fetching | Lazy load outside transaction | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-356 | [article](https://vladmihalcea.com/the-hibernate-enable_lazy_load_no_trans-anti-pattern/) |
+| HIB-202 | Fetching | MySQL streaming | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-357 | [article](https://vladmihalcea.com/how-does-mysql-result-set-streaming-perform-vs-fetching-the-whole-jdbc-resultset-at-once/) |
+| HIB-203 | Fetching | Proxy and unproxy | 12/13/18/29 | EXTENDED | VM-SRC-344 | [article](https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/) |
+| HIB-204 | Fetching | Collection paging warning | 13 | REVIEWED_EXISTING | VM-SRC-010 | [article](https://vladmihalcea.com/fix-hibernate-hhh000104-entity-fetch-pagination-warning-message/) |
+| HIB-205 | Fetching | Fail-fast collection pagination | 12/13/18/29 | REVIEWED_NOTE | VM-SRC-358 | [article](https://vladmihalcea.com/hibernate-query-fail-on-pagination-over-collection-fetch/) |
+| HIB-206 | Enhancement | Build-time enhancement plugin | 09 | REVIEWED_EXISTING | VM-SRC-077 | [article](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
+| HIB-207 | Enhancement | Enhanced dirty tracking | 09 | REVIEWED_EXISTING | VM-SRC-078 | [article](https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/) |
+| HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | PARTIAL_SOURCE | VM-SRC-359 | [article](https://vladmihalcea.com/hibernate-4-bytecode-enhancement/) |
 | HIB-209 | Concurrency | Flexcoin race | 06/07 | CATALOG_MATCH_CANDIDATE | VM-SRC-141 | [catalog URL](https://vladmihalcea.com/race-condition/) |
 | HIB-210 | Concurrency | Data knowledge layers | 06/07/15/21/26 | INDEXED_ONLY | — | — |
 | HIB-211 | Concurrency | ACID | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-142 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/) |
@@ -647,3 +647,23 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 241 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AH2b — remaining fetching and enhancement (2026-12-02)
+
+#167 merged after Verify and Hibernate Performance/PostgreSQL and QueryDSL passed, including ten performance methods per H2/PG engine. AH2a five source dispositions and catalog status reconciled. AH2b resolves all 31 remaining HIB-173–208 positions: 16 existing catalog candidates matched to the original index URLs and existing evidence (selected sections rechecked where retrieved, prior reviews retained otherwise); 15 new records VM-SRC-345–359, 12 content-level dispositions, three explicit PARTIAL_SOURCE (HIB-181/184/208: direct HTTP429 or content retrieval retry 429, substantive indexed text inspected). Reuse previous N+1, projection, pagination, recursive SQL, split collection, L2, JDBC and enhancement contracts. Three new shared methods in [PerformanceAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java): selected nested subgraph plus warm identity and detached initialized children, explicit lazy collection size/membership/empty probes vs traversal, native Hibernate keyed page with ties, scoped exclusion, forward/backward and short final page without count. [VM-12](../../../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) · [VM-13](../../../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md) · [VM-09](../../../persistence/hibernate-performance/docs/VM-09-BYTECODE-ENHANCEMENT.md) · [VM-18](../../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md) · [VM-29](../../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md). Version-specific: 6.1.1 size/contains/get, 6.3 Page/Order, 6.5 incubating keyed API, 7.0 isEmpty and removed LazyCollection/LazyToOne, JPA 3.2 record embeddables, 5.2.13 fail-fast and 7.4 SQL pagination vs fallback. PG17/Oracle19c generated SQL, cursor/prefetch/LOB and recursive syntax differences; Oracle manual-only, MySQL and historical enhancement concept-only. No new dependency/module/suite, benchmark, global setting, fallback runtime or legacy annotation reproduction. 13 H2/13 PG performance methods targeted, six new executions await CI. All 36 fetching/enhancement rows now classified, three partial direct-source follow-ups retained. 359 unique catalog records, 32 VM IDs, 354 inventory positions. Next AI1 advanced query performance after CI; #116 remains open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 97 |
+| CATALOG_MATCH_CANDIDATE | 97 |
+| EXTENDED | 35 |
+| REVIEWED_EXISTING | 53 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 15 |
+| REVIEWED_NOTE | 42 |
+| EXTENDED_PENDING_CI | 3 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+256 distinct catalog-linked records; exact-match/candidate states are not content coverage.
