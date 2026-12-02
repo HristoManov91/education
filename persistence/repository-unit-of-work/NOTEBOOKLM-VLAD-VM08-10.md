@@ -15,3 +15,5 @@
 > Разграничи какво доказват тестовете (business-visible DB state) и какво не (точен SQL order на вътрешния ActionQueue, Oracle behavior без Oracle instance). Завърши с упражнения и code review checklist.
 
 Урокът няма автоматично статус `learned` без реална диагностика.
+
+AH1 extension: explain actual ordinary INSERT-before-DELETE UNIQUE failure, explicit flush vs in-place update and rollback; query-local Hibernate 7.0+ QueryFlushMode and synchronized native query spaces; managed collection reconciliation with validate-before-mutate, ownership, complete vs PATCH, unchanged child and one insert/update/delete. Historical save/update/saveOrUpdate removed 7.0. Dirty-checking custom SPI and clone are notes, not runtime labs. Oracle manual-only; do not generalize to all ActionQueue phases or provider versions.
