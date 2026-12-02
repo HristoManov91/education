@@ -293,7 +293,8 @@ abstract class PerformanceAuditContract {
             var previous = query.getKeyedResultList(third.getPreviousPage());
             assertThat(previous.getResultList()).extracting(KeyRow::getId).containsExactly(3L,4L);
             assertThat(sql.stream().filter(q -> q.startsWith("select")).toList()).hasSize(4)
-                    .allMatch(q -> q.contains("perf_audit_key_row", "scope_name", "priority_no")
+                    .allMatch(q -> q.contains("perf_audit_key_row") && q.contains("scope_name")
+                            && q.contains("priority_no")
                             && !q.contains("count("));
             return null;
         });
