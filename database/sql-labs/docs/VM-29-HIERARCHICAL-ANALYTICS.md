@@ -59,3 +59,7 @@ Oracle 19c предлага recursive subquery factoring без keyword `RECURSI
 ## Recursive HQL and depth limits
 
 [Практическо надграждане](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## AH2b — ограничен ORM graph срещу recursive read model
+
+[Fetching recursive associations (2024)](https://vladmihalcea.com/recursive-associations-jpa-hibernate/) compares fixed-depth fetch joins and dynamic ancestor retrieval using native SQL. A fixed depth can use explicit joins or nested subgraphs; an unbounded hierarchy is not an entity graph specification. A self-referencing FK does not prevent cycles. For unknown depth use recursive query with root and scope parameters, explicit cycle/depth limits, deterministic path/order and an immutable DTO; avoid partially populated managed collections and merge. Existing PG recursive JDBC and HQL depth/cycle exercises linked above are reused; the original article's lateral ancestor DTO fixture is not reproduced. Oracle19c uses recursive subquery factoring or CONNECT BY NOCYCLE; verify upward versus downward direction and scope at every step. No new Oracle execution. See [VM-12 nested graphs](../../../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md).
