@@ -249,3 +249,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AI2a — cache consistency and query layout
 
 [VM-19 cache chapter](docs/VM-19-HIBERNATE-CACHE.md) · [natural ID](docs/VM-19-NATURAL-ID-CACHE.md) · [existing H2/JCache suite](src/test/java/bg/hristomanov/education/hperf/HibernateCacheLabTest.java) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Four added methods, ten H2 tests targeted: SHALLOW query reconstruction, DTO external-write staleness and separate eviction, empty result caching, flushed update rollback. No new provider/dependency, production setting, collection/XA/distributed runtime or PG/Oracle cache execution. AI1c passed all three workflows in #171. Oracle manual-only.
+
+## AI2b — locking, identity and version boundaries
+
+[VM-07 lock scope and ownership](docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [versioned detached merge](docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [VM-06 isolation](../../database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md) · [Exercises](EXERCISES-ADVANCED-LOCKING.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-LOCKING.md). Three new shared H2/PG tests (six intended executions), 12 H2/13 PG locking methods guarded. AI2a passed both workflows in #172. Oracle manual-only; no new dependencies.
