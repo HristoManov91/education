@@ -345,7 +345,9 @@ abstract class AssociationLifecycleContract {
             assertThat(s.find(SyncChild.class,1603L).label).isEqualTo("initial");
             assertThat(s.find(SyncChild.class,1604L).label).isEqualTo("new");
             SyncChild other = s.find(SyncChild.class,1611L);
-            assertThat(other.parent.id).isEqualTo(1610L);
+            // A lazy association can be a proxy whose backing fields are not populated.
+            assertThat(other).isNotNull();
+            assertThat(factory.getPersistenceUnitUtil().getIdentifier(other.parent)).isEqualTo(1610L);
             assertThat(other.label).isEqualTo("initial");
         });
     }
