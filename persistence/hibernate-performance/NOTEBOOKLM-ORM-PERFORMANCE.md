@@ -5,3 +5,7 @@ Use five extension chapters from [README](README.md), [exercise](EXERCISES-ORM-P
 ## AH2a additions
 
 Use [VM-12 fetch plans](docs/VM-12-FETCH-NPLUS1.md) and its three new shared test methods: ask the learner to predict the EAGER/LAZY matrix of default find, JPQL, loadgraph and fetchgraph, then explain the JPA permission to load extra state. Discuss Hibernate 5.5 versus 7.4 behavior, 7.0 findMultiple versus old multiLoad, missing/duplicate IDs, tenant scope, and reference/identifier/unproxy/collection initialization with SQL boundaries. Include the #166 proxy-field failure as a debugging case. Distinguish provider-specific observations from standard API guarantees and Oracle19c manual exercises. No timing claims.
+
+## AH2b source pass
+
+Use [VM-12](docs/VM-12-FETCH-NPLUS1.md), [VM-13](docs/VM-13-DTO-PAGINATION.md), [VM-09](docs/VM-09-BYTECODE-ENHANCEMENT.md) and the existing [VM-29](../../database/sql-labs/docs/VM-29-HIERARCHICAL-ANALYTICS.md). Ask the learner to diagnose an uninitialized nested collection, compare explicit size/contains probes with N+1 counts, reason about keyset forward/backward ties and scope, and explain why a graph does not traverse unknown depth or unload a managed entity. Contrast Hibernate 6.1.1, 6.5, 7.0 and 7.4 with historical source notes; link partial sources as partial, no historical runtime recreation. Separate Oracle19c manual and real PG tests, and query pagination from fetch size. Do not claim CI success before actual execution.
