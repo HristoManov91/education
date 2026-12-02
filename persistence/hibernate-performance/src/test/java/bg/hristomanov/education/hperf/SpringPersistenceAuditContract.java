@@ -236,6 +236,47 @@ abstract class SpringPersistenceAuditContract {
         }
     }
 
+    @Test void resourceLocalReleaseAfterTransactionReturnsLeaseBeforeSessionClose() {
+        for (boolean hold : List.of(false,true)) {
+            try (var pool=pool(primaryUrl(),false,false)) {
+                var counted=new CountingDataSource(pool);
+                var config=new Configuration();
+                config.getProperties().put("jakarta.persistence.nonJtaDataSource",counted);
+                config.setProperty("hibernate.connection.handling_mode",hold
+                        ? "DELAYED_ACQUISITION_AND_HOLD"
+                        : "DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION");
+                config.setProperty("hibernate.connection.provider_disables_autocommit","true");
+                config.setProperty("hibernate.hbm2ddl.auto","none");
+                try (var local=config.buildSessionFactory()) {
+                    counted.reset();
+                    try (var session=local.openSession()) {
+                        var t=session.beginTransaction();
+                        try {
+                            assertThat(counted.calls.get()).isZero();
+                            session.doWork(connection -> {
+                                assertThat(connection.getAutoCommit()).isFalse();
+                                try (var statement=connection.prepareStatement(
+                                        "insert into spring_commit_probe(id) values(?)")) {
+                                    statement.setLong(1,210L);
+                                    assertThat(statement.executeUpdate()).isEqualTo(1);
+                                }
+                            });
+                            assertThat(counted.calls.get()).isEqualTo(1);
+                            assertThat(pool.getHikariPoolMXBean().getActiveConnections()).isEqualTo(1);
+                            t.rollback();
+                            assertThat(session.isOpen()).isTrue();
+                            assertThat(pool.getHikariPoolMXBean().getActiveConnections())
+                                    .isEqualTo(hold ? 1 : 0);
+                        } finally { if(t.isActive()) t.rollback(); }
+                    }
+                    assertThat(pool.getHikariPoolMXBean().getActiveConnections()).isZero();
+                    assertThat(directPrimary.queryForObject(
+                            "select count(*) from spring_commit_probe where id=210",Long.class)).isZero();
+                }
+            }
+        }
+    }
+
     @Test void restrictedRepositoryUsesExplicitPersistAndMergeSemantics() {
         assertThat(Arrays.stream(AuditCatalogRepository.class.getMethods()).map(m -> m.getName()))
                 .doesNotContain("save", "findAll", "deleteAll");
