@@ -279,54 +279,54 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-206 | Enhancement | Build-time enhancement plugin | 09 | REVIEWED_EXISTING | VM-SRC-077 | [article](https://vladmihalcea.com/maven-gradle-hibernate-enhance-plugin/) |
 | HIB-207 | Enhancement | Enhanced dirty tracking | 09 | REVIEWED_EXISTING | VM-SRC-078 | [article](https://vladmihalcea.com/how-to-enable-bytecode-enhancement-dirty-checking-in-hibernate/) |
 | HIB-208 | Enhancement | Historical Hibernate 4.3 enhancement | 09/12 | PARTIAL_SOURCE | VM-SRC-359 | [article](https://vladmihalcea.com/hibernate-4-bytecode-enhancement/) |
-| HIB-209 | Concurrency | Flexcoin race | 06/07 | CATALOG_MATCH_CANDIDATE | VM-SRC-141 | [catalog URL](https://vladmihalcea.com/race-condition/) |
-| HIB-210 | Concurrency | Data knowledge layers | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-211 | Concurrency | ACID | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-142 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/) |
-| HIB-212 | Concurrency | Optimistic vs pessimistic | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-120 | [catalog URL](https://vladmihalcea.com/optimistic-vs-pessimistic-locking/) |
-| HIB-213 | Concurrency | Deadlocks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-143 | [catalog URL](https://vladmihalcea.com/database-deadlock/) |
-| HIB-214 | Concurrency | Two-phase locking | 06/07 | CATALOG_MATCH_CANDIDATE | VM-SRC-144 | [catalog URL](https://vladmihalcea.com/2pl-two-phase-locking/) |
-| HIB-215 | Concurrency | MVCC | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-145 | [catalog URL](https://vladmihalcea.com/how-does-mvcc-multi-version-concurrency-control-work/) |
-| HIB-216 | Concurrency | DB transaction identity | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-225 | [catalog URL](https://vladmihalcea.com/current-database-transaction-id/) |
-| HIB-217 | Concurrency | Transaction MDC | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-063 | [catalog URL](https://vladmihalcea.com/log-database-transaction-id-mdc-logging/) |
-| HIB-218 | Concurrency | Detached merge and version | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-219 | Concurrency | Optimistic version | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-011 | [catalog URL](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/) |
-| HIB-220 | Concurrency | Version attribute mapping | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-221 | Concurrency | PG advisory locks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-044 | [catalog URL](https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/) |
-| HIB-222 | Concurrency | Queue locking | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-012 | [catalog URL](https://vladmihalcea.com/database-job-queue-skip-locked/) |
-| HIB-223 | Concurrency | NOWAIT | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-146 | [catalog URL](https://vladmihalcea.com/sql-no-wait/) |
-| HIB-224 | Concurrency | PG weaker update lock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-054 | [catalog URL](https://vladmihalcea.com/postgresql-for-no-key-update/) |
-| HIB-225 | Concurrency | Lost update | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-147 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/) |
-| HIB-226 | Concurrency | Long conversation concurrency | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-148 | [catalog URL](https://vladmihalcea.com/preventing-lost-updates-in-long-conversations/) |
-| HIB-227 | Concurrency | Dirty read | 06 | CATALOG_PARTIAL_CANDIDATE | VM-SRC-149 | [catalog URL](https://vladmihalcea.com/dirty-read/) |
-| HIB-228 | Concurrency | Non-repeatable read | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-150 | [catalog URL](https://vladmihalcea.com/non-repeatable-read/) |
-| HIB-229 | Concurrency | Phantom read | 06 | CATALOG_PARTIAL_CANDIDATE | VM-SRC-151 | [catalog URL](https://vladmihalcea.com/phantom-read/) |
-| HIB-230 | Concurrency | Read/write skew | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-056 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/) |
-| HIB-231 | Concurrency | Serializability | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-152 | [catalog URL](https://vladmihalcea.com/serializability/) |
-| HIB-232 | Concurrency | Linearizability | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-233 | Concurrency | Write skew across engines | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-055 | [catalog URL](https://vladmihalcea.com/write-skew-2pl-mvcc/) |
-| HIB-234 | Concurrency | DML under pessimistic locks | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-153 | [catalog URL](https://vladmihalcea.com/how-does-database-pessimistic-locking-interact-with-insert-update-and-delete-sql-statements/) |
-| HIB-235 | Concurrency | UPSERT vs MERGE | 24/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-187 | [catalog URL](https://vladmihalcea.com/how-do-upsert-and-merge-work-in-oracle-sql-server-postgresql-and-mysql/) |
-| HIB-236 | Concurrency | Logical and physical clock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-154 | [catalog URL](https://vladmihalcea.com/logical-vs-physical-clock-optimistic-locking/) |
-| HIB-237 | Concurrency | Retry optimistic conflict | 07/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-119 | [catalog URL](https://vladmihalcea.com/optimistic-locking-retry-with-jpa/) |
-| HIB-238 | Concurrency | Resource-local transaction | 05/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-252 | [catalog URL](https://vladmihalcea.com/resource_local-jpa-transaction-type/) |
-| HIB-239 | Concurrency | JTA transaction | 05/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-253 | [catalog URL](https://vladmihalcea.com/jta-transaction-type/) |
-| HIB-240 | Concurrency | Identity map repeatable reads | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-241 | Concurrency | Collection version behavior | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-242 | Concurrency | OptimisticLockException handling | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-243 | Concurrency | Versionless optimistic lock | 07/14 | CATALOG_MATCH_CANDIDATE | VM-SRC-118 | [catalog URL](https://vladmihalcea.com/how-to-prevent-optimisticlockexception-using-hibernate-versionless-optimistic-locking/) |
-| HIB-244 | Concurrency | Enterprise transaction isolation | 06/15 | CATALOG_MATCH_CANDIDATE | VM-SRC-254 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-transaction-isolation-levels-in-enterprise-java/) |
-| HIB-245 | Concurrency | JPA locking overview | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-110 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-java-persistence-locking/) |
-| HIB-246 | Concurrency | Optimistic lock mode | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-111 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic-lock-mode-work/) |
-| HIB-247 | Concurrency | Optimistic race with pessimistic lock | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-112 | [catalog URL](https://vladmihalcea.com/how-to-fix-optimistic-locking-race-conditions-with-pessimistic-locking/) |
-| HIB-248 | Concurrency | Optimistic force increment | 07/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-113 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic_force_increment-lock-mode-work/) |
-| HIB-249 | Concurrency | Pessimistic force increment | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-114 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-does-pessimistic_force_increment-lock-mode-work/) |
-| HIB-250 | Concurrency | Shared/exclusive pessimistic modes | 07 | CATALOG_MATCH_CANDIDATE | VM-SRC-115 | [catalog URL](https://vladmihalcea.com/hibernate-locking-patterns-how-do-pessimistic_read-and-pessimistic_write-work/) |
-| HIB-251 | Concurrency | Lock cascade | 06/07/15/21/26 | INDEXED_ONLY | — | — |
-| HIB-252 | Concurrency | Parent version propagation | 07/10 | CATALOG_MATCH_CANDIDATE | VM-SRC-116 | [catalog URL](https://vladmihalcea.com/how-to-increment-the-parent-entity-version-whenever-a-child-entity-gets-modified-with-jpa-and-hibernate/) |
-| HIB-253 | Concurrency | Spring read-only optimization | 15 | CATALOG_MATCH_CANDIDATE | VM-SRC-081 | [catalog URL](https://vladmihalcea.com/spring-read-only-transaction-hibernate-optimization/) |
-| HIB-254 | Concurrency | Read/write routing | 26 | CATALOG_MATCH_CANDIDATE | VM-SRC-087 | [catalog URL](https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/) |
-| HIB-255 | Concurrency | SQL Server FK locking | 07/20 | CATALOG_MATCH_CANDIDATE | VM-SRC-227 | [catalog URL](https://vladmihalcea.com/sql-server-foreign-key-locking/) |
-| HIB-256 | Concurrency | Yugabyte consistency | 06 | CATALOG_MATCH_CANDIDATE | VM-SRC-215 | [catalog URL](https://vladmihalcea.com/strong-consistency-yugabytedb/) |
+| HIB-209 | Concurrency | Flexcoin race | 06/07 | REVIEWED_EXISTING | VM-SRC-141 | [catalog article](https://vladmihalcea.com/race-condition/) |
+| HIB-210 | Concurrency | Data knowledge layers | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-400 | [article](https://vladmihalcea.com/the-data-knowledge-stack/) |
+| HIB-211 | Concurrency | ACID | 06 | REVIEWED_EXISTING | VM-SRC-142 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/) |
+| HIB-212 | Concurrency | Optimistic vs pessimistic | 07 | REVIEWED_EXISTING | VM-SRC-120 | [catalog article](https://vladmihalcea.com/optimistic-vs-pessimistic-locking/) |
+| HIB-213 | Concurrency | Deadlocks | 07 | REVIEWED_EXISTING | VM-SRC-143 | [catalog article](https://vladmihalcea.com/database-deadlock/) |
+| HIB-214 | Concurrency | Two-phase locking | 06/07 | REVIEWED_NOTE | VM-SRC-144 | [catalog article](https://vladmihalcea.com/2pl-two-phase-locking/) |
+| HIB-215 | Concurrency | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 | [catalog article](https://vladmihalcea.com/how-does-mvcc-multi-version-concurrency-control-work/) |
+| HIB-216 | Concurrency | DB transaction identity | 21 | REVIEWED_EXISTING | VM-SRC-225 | [catalog article](https://vladmihalcea.com/current-database-transaction-id/) |
+| HIB-217 | Concurrency | Transaction MDC | 21 | REVIEWED_EXISTING | VM-SRC-063 | [catalog article](https://vladmihalcea.com/log-database-transaction-id-mdc-logging/) |
+| HIB-218 | Concurrency | Detached merge and version | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-401 | [article](https://vladmihalcea.com/jpa-entity-version-property-hibernate/) |
+| HIB-219 | Concurrency | Optimistic version | 07 | REVIEWED_EXISTING | VM-SRC-011 | [catalog article](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/) |
+| HIB-220 | Concurrency | Version attribute mapping | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-402 | [article](https://vladmihalcea.com/best-way-map-entity-version-jpa-hibernate/) |
+| HIB-221 | Concurrency | PG advisory locks | 07 | REVIEWED_EXISTING | VM-SRC-044 | [catalog article](https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/) |
+| HIB-222 | Concurrency | Queue locking | 07 | REVIEWED_EXISTING | VM-SRC-012 | [catalog article](https://vladmihalcea.com/database-job-queue-skip-locked/) |
+| HIB-223 | Concurrency | NOWAIT | 07 | REVIEWED_EXISTING | VM-SRC-146 | [catalog article](https://vladmihalcea.com/sql-no-wait/) |
+| HIB-224 | Concurrency | PG weaker update lock | 07 | REVIEWED_EXISTING | VM-SRC-054 | [catalog article](https://vladmihalcea.com/postgresql-for-no-key-update/) |
+| HIB-225 | Concurrency | Lost update | 07 | REVIEWED_EXISTING | VM-SRC-147 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/) |
+| HIB-226 | Concurrency | Long conversation concurrency | 07 | REVIEWED_EXISTING | VM-SRC-148 | [catalog article](https://vladmihalcea.com/preventing-lost-updates-in-long-conversations/) |
+| HIB-227 | Concurrency | Dirty read | 06 | PARTIAL_SOURCE | VM-SRC-149 | [partial source](https://vladmihalcea.com/dirty-read/) |
+| HIB-228 | Concurrency | Non-repeatable read | 06 | REVIEWED_EXISTING | VM-SRC-150 | [catalog article](https://vladmihalcea.com/non-repeatable-read/) |
+| HIB-229 | Concurrency | Phantom read | 06 | PARTIAL_SOURCE | VM-SRC-151 | [partial source](https://vladmihalcea.com/phantom-read/) |
+| HIB-230 | Concurrency | Read/write skew | 06 | REVIEWED_EXISTING | VM-SRC-056 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena/) |
+| HIB-231 | Concurrency | Serializability | 06 | REVIEWED_EXISTING | VM-SRC-152 | [catalog article](https://vladmihalcea.com/serializability/) |
+| HIB-232 | Concurrency | Linearizability | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-403 | [article](https://vladmihalcea.com/linearizability/) |
+| HIB-233 | Concurrency | Write skew across engines | 06 | REVIEWED_EXISTING | VM-SRC-055 | [catalog article](https://vladmihalcea.com/write-skew-2pl-mvcc/) |
+| HIB-234 | Concurrency | DML under pessimistic locks | 07 | REVIEWED_EXISTING | VM-SRC-153 | [catalog article](https://vladmihalcea.com/how-does-database-pessimistic-locking-interact-with-insert-update-and-delete-sql-statements/) |
+| HIB-235 | Concurrency | UPSERT vs MERGE | 24/17 | REVIEWED_EXISTING | VM-SRC-187 | [catalog article](https://vladmihalcea.com/how-do-upsert-and-merge-work-in-oracle-sql-server-postgresql-and-mysql/) |
+| HIB-236 | Concurrency | Logical and physical clock | 07 | REVIEWED_NOTE | VM-SRC-154 | [catalog article](https://vladmihalcea.com/logical-vs-physical-clock-optimistic-locking/) |
+| HIB-237 | Concurrency | Retry optimistic conflict | 07/15 | REVIEWED_EXISTING | VM-SRC-119 | [catalog article](https://vladmihalcea.com/optimistic-locking-retry-with-jpa/) |
+| HIB-238 | Concurrency | Resource-local transaction | 05/15 | REVIEWED_EXISTING | VM-SRC-252 | [catalog article](https://vladmihalcea.com/resource_local-jpa-transaction-type/) |
+| HIB-239 | Concurrency | JTA transaction | 05/15 | REVIEWED_EXISTING | VM-SRC-253 | [catalog article](https://vladmihalcea.com/jta-transaction-type/) |
+| HIB-240 | Concurrency | Identity map repeatable reads | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-404 | [article](https://vladmihalcea.com/hibernate-application-level-repeatable-reads/) |
+| HIB-241 | Concurrency | Collection version behavior | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-405 | [article](https://vladmihalcea.com/hibernate-collections-optimistic-locking/) |
+| HIB-242 | Concurrency | OptimisticLockException handling | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-406 | [article](https://vladmihalcea.com/an-entity-modeling-strategy-for-scaling-optimistic-locking/) |
+| HIB-243 | Concurrency | Versionless optimistic lock | 07/14 | REVIEWED_EXISTING | VM-SRC-118 | [catalog article](https://vladmihalcea.com/how-to-prevent-optimisticlockexception-using-hibernate-versionless-optimistic-locking/) |
+| HIB-244 | Concurrency | Enterprise transaction isolation | 06/15 | REVIEWED_EXISTING | VM-SRC-254 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-transaction-isolation-levels-in-enterprise-java/) |
+| HIB-245 | Concurrency | JPA locking overview | 07 | REVIEWED_EXISTING | VM-SRC-110 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-java-persistence-locking/) |
+| HIB-246 | Concurrency | Optimistic lock mode | 07 | REVIEWED_EXISTING | VM-SRC-111 | [catalog article](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic-lock-mode-work/) |
+| HIB-247 | Concurrency | Optimistic race with pessimistic lock | 07 | REVIEWED_NOTE | VM-SRC-112 | [catalog article](https://vladmihalcea.com/how-to-fix-optimistic-locking-race-conditions-with-pessimistic-locking/) |
+| HIB-248 | Concurrency | Optimistic force increment | 07/10 | REVIEWED_EXISTING | VM-SRC-113 | [catalog article](https://vladmihalcea.com/hibernate-locking-patterns-how-does-optimistic_force_increment-lock-mode-work/) |
+| HIB-249 | Concurrency | Pessimistic force increment | 07 | REVIEWED_EXISTING | VM-SRC-114 | [catalog article](https://vladmihalcea.com/hibernate-locking-patterns-how-does-pessimistic_force_increment-lock-mode-work/) |
+| HIB-250 | Concurrency | Shared/exclusive pessimistic modes | 07 | REVIEWED_EXISTING | VM-SRC-115 | [catalog article](https://vladmihalcea.com/hibernate-locking-patterns-how-do-pessimistic_read-and-pessimistic_write-work/) |
+| HIB-251 | Concurrency | Lock cascade | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-407 | [article](https://vladmihalcea.com/hibernate-cascadetype-lock-gotchas/) |
+| HIB-252 | Concurrency | Parent version propagation | 07/10 | REVIEWED_EXISTING | VM-SRC-116 | [catalog article](https://vladmihalcea.com/how-to-increment-the-parent-entity-version-whenever-a-child-entity-gets-modified-with-jpa-and-hibernate/) |
+| HIB-253 | Concurrency | Spring read-only optimization | 15 | REVIEWED_EXISTING | VM-SRC-081 | [catalog article](https://vladmihalcea.com/spring-read-only-transaction-hibernate-optimization/) |
+| HIB-254 | Concurrency | Read/write routing | 26 | REVIEWED_EXISTING | VM-SRC-087 | [catalog article](https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/) |
+| HIB-255 | Concurrency | SQL Server FK locking | 07/20 | REVIEWED_NOTE | VM-SRC-227 | [catalog article](https://vladmihalcea.com/sql-server-foreign-key-locking/) |
+| HIB-256 | Concurrency | Yugabyte consistency | 06 | REVIEWED_NOTE | VM-SRC-215 | [catalog article](https://vladmihalcea.com/strong-consistency-yugabytedb/) |
 | HIB-257 | Batching | Batch processing design | 14/24 | INDEXED_ONLY | — | — |
 | HIB-258 | Batching | ORM batch processing | 14/24 | INDEXED_ONLY | — | — |
 | HIB-259 | Batching | Insert/update batching | 14/24 | INDEXED_ONLY | — | — |
@@ -398,13 +398,13 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-325 | Cache | Cache entry layout | 19 | REVIEWED_EXISTING | VM-SRC-030 | [article](https://vladmihalcea.com/how-does-hibernate-store-second-level-cache-entries/) |
 | HIB-326 | Cache | Read-only strategy | 19 | REVIEWED_NOTE | VM-SRC-392 | [article](https://vladmihalcea.com/how-does-hibernate-read_only-cacheconcurrencystrategy-work/) |
 | HIB-327 | Cache | Nonstrict read-write strategy | 19 | REVIEWED_NOTE | VM-SRC-393 | [article](https://vladmihalcea.com/how-does-hibernate-nonstrict_read_write-cacheconcurrencystrategy-work/) |
-| HIB-328 | Cache | Read-write strategy | 19 | EXTENDED_PENDING_CI | VM-SRC-394 | [article](https://vladmihalcea.com/how-does-hibernate-read_write-cacheconcurrencystrategy-work/) |
+| HIB-328 | Cache | Read-write strategy | 19 | EXTENDED | VM-SRC-394 | [article](https://vladmihalcea.com/how-does-hibernate-read_write-cacheconcurrencystrategy-work/) |
 | HIB-329 | Cache | Transactional strategy | 19 | REVIEWED_NOTE | VM-SRC-395 | [article](https://vladmihalcea.com/how-does-hibernate-transactional-cacheconcurrencystrategy-work/) |
 | HIB-330 | Cache | Collection region | 19 | REVIEWED_NOTE | VM-SRC-396 | [article](https://vladmihalcea.com/how-does-hibernate-collection-cache-work/) |
 | HIB-331 | Cache | Query cache | 19 | REVIEWED_EXISTING | VM-SRC-029 | [article](https://vladmihalcea.com/how-does-hibernate-query-cache-work/) |
-| HIB-332 | Cache | DTO query cache | 19 | EXTENDED_PENDING_CI | VM-SRC-397 | [article](https://vladmihalcea.com/hibernate-query-cache-dto-projection/) |
-| HIB-333 | Cache | Query cache N+1 | 19 | EXTENDED_PENDING_CI | VM-SRC-398 | [article](https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/) |
-| HIB-334 | Cache | Negative lookup caching | 19 | EXTENDED_PENDING_CI | VM-SRC-399 | [article](https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/) |
+| HIB-332 | Cache | DTO query cache | 19 | EXTENDED | VM-SRC-397 | [article](https://vladmihalcea.com/hibernate-query-cache-dto-projection/) |
+| HIB-333 | Cache | Query cache N+1 | 19 | EXTENDED | VM-SRC-398 | [article](https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/) |
+| HIB-334 | Cache | Negative lookup caching | 19 | EXTENDED | VM-SRC-399 | [article](https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/) |
 | HIB-335 | Logging | JDBC statement logging | 21 | INDEXED_ONLY | — | — |
 | HIB-336 | Logging | SQL source tracing | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-168 | [catalog URL](https://vladmihalcea.com/source-sql-query-hibernate/) |
 | HIB-337 | Statistics | Hibernate statistics | 21 | INDEXED_ONLY | — | — |
@@ -747,3 +747,22 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 296 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AI2b — locking, identity and version boundaries (2026-12-02)
+
+#172 merged after Verify and Hibernate Performance/PostgreSQL and QueryDSL succeeded (10 H2 cache methods); four pending cache dispositions and VM-19 status reconciled. AI2b directly opened and inspected relevant sections of eight new original concurrency articles VM-SRC-400–407, resolving the eight previously indexed-only entries from the public index. Matched 40 other concurrency positions to existing catalog records and prior evidence (38 reviewed/notes, two partial). The dirty/phantom direct-source retries remained inaccessible; VM-SRC-149/151 retain PARTIAL_SOURCE, not fresh full reads. Existing SQL/transaction/locking, versionless, retry, routing, XA and distributed evidence reused; no new direct read of all 40 articles. [VM-06 isolation](../../../database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md) · [VM-07 lock/ownership](../../../persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md) · [VM-07 versioned merge](../../../persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) · [VM-08](../../../persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md) · [existing shared locking contract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/AdvancedLockingContract.java). Three new shared methods: stale versioned detached merge rejects and rolls back earlier flushed unrelated update, then fresh reviewed merge; actual READ COMMITTED entity identity/predicate vs scalar current value, refresh/clear; separate versioned owner fixture with owned ElementCollection addition/removal and inverse child insert/scalar update. Six intended H2/PG17 executions; report guards 12 H2/13 PG locking methods. JPA 3.1 vs 3.2 version types and Hibernate-native CascadeType deprecation since 7, JPA lock scope vs aggregate protocol, version-width and linearizability caveats explained. No new module/suite/dependency, historical cascade reattachment, EXTENDED scope runtime, version rollover, timestamp-generator or distributed proof. Oracle19c statement snapshots, NUMBER, locking and manual two-session comparisons; no Oracle runtime or benchmark. All 48 HIB-209–256 positions classified, two partial retained. 407 unique catalog records, 32 VM IDs and 354 inventory positions; CI pending. Next AI2c connections, batching and diagnostics, then final audit; keep #116 open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 49 |
+| CATALOG_MATCH_CANDIDATE | 34 |
+| EXTENDED | 58 |
+| REVIEWED_EXISTING | 112 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 17 |
+| REVIEWED_NOTE | 71 |
+| EXTENDED_PENDING_CI | 3 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+304 distinct catalog-linked records; exact-match/candidate states are not content coverage.

@@ -75,3 +75,9 @@ Transient/managed/detached/removed и Identity Map са JPA/provider semantics, 
 [Clone/duplicate article](https://vladmihalcea.com/clone-duplicate-entity-jpa-hibernate/) — ако бизнес операцията създава нов aggregate от стар, използвай explicit factory/copy constructor. Не копирай generated ID, version и audit metadata; реши кои owned children са нови, кои reference entities се споделят и кои history records се пропускат. Синхронизирай двете страни и приложи uniqueness/authorization policy. Не използвай detach + reset id или generic deep clone като универсален алгоритъм. Архитектурна бележка, не нов clone runtime proof.
 
 За collections с explicit replacement command виж [VM-10 reconciliation](VM-10-MAPPINGS-CASCADE-ORPHAN.md#ah1--reconcile-на-managed-колекция-без-сляп-merge).
+
+## AI2b — Entity identity is not database isolation
+
+[VM-06 identity-map boundary](../../database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md) adds an actual READ COMMITTED H2/PG contract: the same managed entity can retain a previous value even when an HQL predicate and scalar selection observe the new committed row. refresh explicitly reloads state; clear detaches everything and the next find returns a different instance. This is not a guarantee of transaction-wide repeatable reads, and refresh can discard local unflushed edits.
+
+[VM-07 versioned detached merge](../hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md) distinguishes rejection of a stale detached revision from historical versionless merge anomalies. The new shared test verifies whole-unit rollback of previously flushed unrelated DML and successful merge of a freshly reviewed revision. No automatic replay of stale user edits. Oracle manual-only.

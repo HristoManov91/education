@@ -88,3 +88,25 @@ Oracle **не** предлага напълно идентична на PostgreS
 ## Spring isolation requests versus actual database isolation
 
 [VM-05/06/15](../../../persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) adds real PG17 checks that inner REQUIRED inherits outer READ COMMITTED despite declaring SERIALIZABLE; strict manager validation rejects the mismatch. Independent transaction isolation and pool reset are checked. Oracle19c isolation differences and JTA custom-isolation caveats are documented separately.
+
+## AI2b — READ COMMITTED database snapshots versus the identity map
+
+[Application-level repeatable reads (2014)](https://vladmihalcea.com/hibernate-application-level-repeatable-reads/) motivates the distinction between an entity instance and the current database result. The new shared test uses two overlapping sessions, explicit JDBC READ COMMITTED and disabled L2 cache. Session A loads Budget at label initial/v0. Session B commits winner/v1. In A:
+
+| Operation | Observed/required value in this fixture |
+| --- | --- |
+| find again | Same instance, initial/v0 |
+| HQL entity query filtering label = winner | Row matches the new DB snapshot; returned instance is still initial/v0 |
+| HQL scalar label projection | winner |
+| refresh(managed) | Same instance, now winner/v1 |
+| clear, then find | New instance |
+
+A persistence context enforces object identity, not a shared snapshot of arbitrary predicates, aggregate/scalar results or collections. A refresh reloads data according to current database isolation and may overwrite pending local changes; clear detaches all entities, so use only at a deliberate boundary. Do not try to solve transaction isolation anomalies merely by keeping a long-lived session.
+
+PostgreSQL 17 READ COMMITTED obtains a fresh snapshot for ordinary statements; its REPEATABLE READ uses a stable transaction snapshot and can fail on concurrent writes. Oracle19c READ COMMITTED provides statement-level consistency using undo; its transaction-level SERIALIZABLE/READ ONLY behavior is not a PostgreSQL REPEATABLE READ mapping. In a disposable Oracle schema reproduce the two-session schedule under actual READ COMMITTED and compare managed/scalar/refresh results; verify other isolation modes separately. PG17/H2 ORM test only; no Oracle execution. [PG17 isolation](https://www.postgresql.org/docs/17/transaction-iso.html) · [Oracle19c concurrency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html) · [shared test](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/AdvancedLockingContract.java).
+
+### Consistency layers and learning decisions
+
+[Data knowledge stack (2014)](https://vladmihalcea.com/the-data-knowledge-stack/) is a learning roadmap: relational constraints and SQL, vendor concurrency and execution behavior, transaction/ORM contracts, then framework/query APIs. We retain the existing module structure rather than adding a redundant roadmap course.
+
+[Linearizability (2018)](https://vladmihalcea.com/linearizability/) illustrates a stale replica read after a completed write. Linearizability requires operations to behave as if they occurred atomically at a point within their invocation/response interval, respecting real-time order of nonoverlapping operations. Serializability concerns equivalent serial transaction histories; it does not by itself require real-time ordering (strict serializability adds this). Read-your-writes is narrower. Synchronous replication alone is insufficient to infer linearizable reads: acknowledgement level, replay, read routing, leadership/failover and quorum/read protocol matter. Existing [distributed SQL chapter](../../../system-design/08-DISTRIBUTED-SQL.md) and [routing lesson](../../../persistence/hibernate-performance/docs/VM-26-SPRING-READ-WRITE-ROUTING.md) cover these design boundaries; no new cluster runtime. Neither a Hibernate version nor an identity map is a distributed consistency protocol.

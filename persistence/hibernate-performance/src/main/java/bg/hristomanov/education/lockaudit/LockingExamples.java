@@ -5,6 +5,11 @@ import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 /** Explicitly registered in the isolated locking lab, outside the application entity scan. */
 public final class LockingExamples {
     private LockingExamples() {}
@@ -47,6 +52,56 @@ public final class LockingExamples {
         }
         public int getUnits() { return units; }
         public void allocate(int units) { this.units = units; }
+    }
+
+    // Separate fixture: do not change the original aggregate's child-only mapping.
+    @Entity(name = "LockAuditCollectionOwner")
+    @Table(name = "lock_audit_collection_owner")
+    public static class CollectionOwner {
+        @Id private Long id;
+        @Version private long version;
+
+        @ElementCollection
+        @CollectionTable(name = "lock_audit_owner_tags", joinColumns = @JoinColumn(name = "owner_id"))
+        @Column(name = "tag_value", nullable = false)
+        private Set<String> tags = new LinkedHashSet<>();
+
+        @OneToMany(mappedBy = "owner", cascade = CascadeType.PERSIST)
+        private List<CollectionChild> children = new ArrayList<>();
+
+        protected CollectionOwner() {}
+        public CollectionOwner(long id) { this.id = id; }
+        public long getVersion() { return version; }
+        public Set<String> getTags() { return tags; }
+        public List<CollectionChild> getChildren() { return children; }
+
+        public CollectionChild addChild(long id, String label) {
+            var child = new CollectionChild(id, this, label);
+            children.add(child);
+            return child;
+        }
+    }
+
+    @Entity(name = "LockAuditCollectionChild")
+    @Table(name = "lock_audit_collection_child")
+    public static class CollectionChild {
+        @Id private Long id;
+        @Version private long version;
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "owner_id", nullable = false)
+        private CollectionOwner owner;
+        @Column(nullable = false) private String label;
+
+        protected CollectionChild() {}
+        CollectionChild(long id, CollectionOwner owner, String label) {
+            this.id = id;
+            this.owner = owner;
+            this.label = label;
+        }
+        public Long getId() { return id; }
+        public long getVersion() { return version; }
+        public String getLabel() { return label; }
+        public void rename(String label) { this.label = label; }
     }
 
     @MappedSuperclass
