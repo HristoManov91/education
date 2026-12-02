@@ -39,3 +39,12 @@ No Oracle runtime or Blaze MULTISET API proof. Test counts/SQL shape are correct
 5. For Oracle19c manually inspect alias/NUMBER conversion, owner-qualified tables and typed DATE/TO_DATE in authorized disposable schemas. Review legacy transformer migration and JPA 2.2 streaming versus native SQL pagination; no new historical runtime, benchmark or Oracle CI.
 
 15 shared H2 and 20 PG advanced-query methods targeted, including four added methods (six intended executions). CI pending.
+
+## AI1c
+
+1. Query the existing SINGLE_TABLE hierarchy with Criteria Path.type and explicit treat. Contrast runtime metamodel with generated static metamodel, bound values with literal expressions, and verify SQL and result IDs.
+2. Execute version-guarded CriteriaUpdate and CriteriaDelete, compare affected counts, stale managed state, clear/reload and unrelated row preservation. Explain why a missing scope is dangerous and how to add mandatory tenant filtering.
+3. On PG17 exercise StatelessSession.upsert with assigned identity, commit/rollback, then HQL ON CONFLICT DO UPDATE and DO NOTHING. Explain the difference from EntityManager.merge and native PG concurrency guarantees; read the existing native race tests.
+4. Oracle19c manual: inspect discriminator/function SQL, versioned DML and MERGE with same-ID rows and rollback. Do not assume the same count/locking or benchmark.
+
+[VM-14](docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) · [VM-17](docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-24](../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md). Two shared methods and two PG-only methods, six intended new executions. CI pending.
