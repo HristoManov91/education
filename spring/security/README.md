@@ -2,8 +2,14 @@
 
 ## P1: Application Security & Software Supply Chain (Devoxx 2026)
 
-- [SEC-01–08 curriculum and OWASP Top 10:2025 evidence map](SECURITY-CURRICULUM.md): existing coverage, gaps, original lecture and implementation roadmap.
+- [SEC-01–08 curriculum and OWASP Top 10:2025 evidence map](SECURITY-CURRICULUM.md): всички осем глави, източници, граници на доказателствата и учебен ред.
 - [SEC-01 — Fail-closed permissions / OWASP A10](threat-modeling/FAIL-CLOSED-PERMISSIONS.md): Java 25 unit lab, explicit allow, null, timeout, cancellation and no-write proofs.
+
+- [SEC-02 — Defense in Depth](SEC-02-DEFENSE-IN-DEPTH.md): PostgreSQL/Oracle grants, Redis ACL, network policy.
+- [SEC-03 — Secure CI/CD](SEC-03-DEVSECOPS.md): evidence gate, trust boundaries.
+- [SEC-04 — Maven supply chain](../../java/build/reproducible-maven/SEC-04-MAVEN-SUPPLY-CHAIN.md) · [SEC-05 — JAR signing](../../java/build/reproducible-maven/SEC-05-JAR-SIGNING.md).
+- [SEC-06 — Security monitoring](SEC-06-DETECTION-ALERTING.md) · [SEC-07 — CVE prioritization](SEC-07-VULNERABILITY-MANAGEMENT.md) · [SEC-08 — AI/cloud posture](SEC-08-AI-CLOUD-POSTURE.md).
+- [NotebookLM / упражнения](SECURITY-NOTEBOOKLM.md).
 
 ## P1: Bootiful Security (Devoxx 2026)
 
