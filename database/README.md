@@ -103,3 +103,5 @@
 **Identity import and polymorphic queries:** [VM-11](../persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md) — PG SERIAL/IDENTITY and Oracle BY DEFAULT ON NULL, generator decision notes; [VM-28](../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) — explicit numeric discriminator, TYPE filter and deterministic CASE order. PG JDBC and shared H2/PG tests await CI; Oracle manual SQL only.
 
 **Persistence context:** [VM-09 flush ordering and query-local override](../persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) and [VM-10 collection reconciliation](../persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md); existing H2/PG17 test suites, Oracle19c manual SQL only.
+
+AH2a: [VM-12 — fetchgraph/loadgraph, multi-ID and proxy lifecycle](../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) separates ORM behavior from PG17 array predicates and Oracle19c IN limits. H2/PG test contracts await CI; Oracle manual-only.
