@@ -217,15 +217,15 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-144 | Inheritance | Discriminator column | 28 | EXTENDED | VM-SRC-325 | [article](https://vladmihalcea.com/the-best-way-to-map-the-discriminatorcolumn-with-jpa-and-hibernate/) |
 | HIB-145 | Inheritance | MappedSuperclass | 28 | REVIEWED_EXISTING | VM-SRC-326 | [article](https://vladmihalcea.com/how-to-inherit-properties-from-a-base-class-entity-using-mappedsuperclass-with-jpa-and-hibernate/) |
 | HIB-146 | Inheritance | Ordering by subtype | 28 | EXTENDED | VM-SRC-327 | [article](https://vladmihalcea.com/how-to-order-entity-subclasses-by-their-class-type-using-jpa-and-hibernate/) |
-| HIB-147 | Connections | Scalability model | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-148 | Connections | Maximum DB sessions | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-165 | [catalog URL](https://vladmihalcea.com/maximum-database-connections/) |
-| HIB-149 | Connections | Pool sizing | 05/26 | CATALOG_MATCH_CANDIDATE | VM-SRC-001 | [catalog URL](https://vladmihalcea.com/optimal-connection-pool-size/) |
-| HIB-150 | Connections | Pool internals | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-151 | Connections | FlexyPool admission | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-152 | Connections | FlexyPool monitoring | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-153 | Connections | Java EE DataSource monitoring | 05/15/26 | INDEXED_ONLY | — | — |
-| HIB-154 | Connections | Delayed acquisition via autocommit contract | 05 | CATALOG_MATCH_CANDIDATE | VM-SRC-088 | [catalog URL](https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/) |
-| HIB-155 | Connections | Aggressive connection release | 05/15/26 | INDEXED_ONLY | — | — |
+| HIB-147 | Connections | Scalability model | 05/15/26 | REVIEWED_NOTE | VM-SRC-408 | [article](https://vladmihalcea.com/the-simple-scalability-equation/) |
+| HIB-148 | Connections | Maximum DB sessions | 05/26 | REVIEWED_EXISTING | VM-SRC-165 | [catalog article](https://vladmihalcea.com/maximum-database-connections/) |
+| HIB-149 | Connections | Pool sizing | 05/26 | REVIEWED_EXISTING | VM-SRC-001 | [catalog article](https://vladmihalcea.com/optimal-connection-pool-size/) |
+| HIB-150 | Connections | Pool internals | 05/15/26 | REVIEWED_EXISTING | VM-SRC-409 | [article](https://vladmihalcea.com/the-anatomy-of-connection-pooling/) |
+| HIB-151 | Connections | FlexyPool admission | 05/15/26 | PARTIAL_SOURCE | VM-SRC-410 | [partial source](https://vladmihalcea.com/flexy-pool-reactive-connection-pooling/) |
+| HIB-152 | Connections | FlexyPool monitoring | 05/15/26 | REVIEWED_NOTE | VM-SRC-411 | [article](https://vladmihalcea.com/connection-pool-sizing-with-flexy-pool/) |
+| HIB-153 | Connections | Java EE DataSource monitoring | 05/15/26 | REVIEWED_NOTE | VM-SRC-412 | [article](https://vladmihalcea.com/how-to-monitor-a-java-ee-datasource/) |
+| HIB-154 | Connections | Delayed acquisition via autocommit contract | 05 | REVIEWED_EXISTING | VM-SRC-088 | [catalog article](https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/) |
+| HIB-155 | Connections | Aggressive connection release | 05/15/26 | EXTENDED_PENDING_CI | VM-SRC-413 | [article](https://vladmihalcea.com/hibernate-aggressive-connection-release/) |
 | HIB-156 | Persistence context | First-level cache | 08 | REVIEWED_EXISTING | VM-SRC-002 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-first-level-cache/) |
 | HIB-157 | Persistence context | Entity state transitions | 08 | REVIEWED_EXISTING | VM-SRC-003 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/) |
 | HIB-158 | Persistence context | Cascade semantics | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-328 | [article](https://vladmihalcea.com/a-beginners-guide-to-jpa-and-hibernate-cascade-types/) |
@@ -288,7 +288,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-215 | Concurrency | MVCC | 06 | REVIEWED_EXISTING | VM-SRC-145 | [catalog article](https://vladmihalcea.com/how-does-mvcc-multi-version-concurrency-control-work/) |
 | HIB-216 | Concurrency | DB transaction identity | 21 | REVIEWED_EXISTING | VM-SRC-225 | [catalog article](https://vladmihalcea.com/current-database-transaction-id/) |
 | HIB-217 | Concurrency | Transaction MDC | 21 | REVIEWED_EXISTING | VM-SRC-063 | [catalog article](https://vladmihalcea.com/log-database-transaction-id-mdc-logging/) |
-| HIB-218 | Concurrency | Detached merge and version | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-401 | [article](https://vladmihalcea.com/jpa-entity-version-property-hibernate/) |
+| HIB-218 | Concurrency | Detached merge and version | 06/07/15/21/26 | EXTENDED | VM-SRC-401 | [article](https://vladmihalcea.com/jpa-entity-version-property-hibernate/) |
 | HIB-219 | Concurrency | Optimistic version | 07 | REVIEWED_EXISTING | VM-SRC-011 | [catalog article](https://vladmihalcea.com/optimistic-locking-version-property-jpa-hibernate/) |
 | HIB-220 | Concurrency | Version attribute mapping | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-402 | [article](https://vladmihalcea.com/best-way-map-entity-version-jpa-hibernate/) |
 | HIB-221 | Concurrency | PG advisory locks | 07 | REVIEWED_EXISTING | VM-SRC-044 | [catalog article](https://vladmihalcea.com/how-do-postgresql-advisory-locks-work/) |
@@ -310,8 +310,8 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-237 | Concurrency | Retry optimistic conflict | 07/15 | REVIEWED_EXISTING | VM-SRC-119 | [catalog article](https://vladmihalcea.com/optimistic-locking-retry-with-jpa/) |
 | HIB-238 | Concurrency | Resource-local transaction | 05/15 | REVIEWED_EXISTING | VM-SRC-252 | [catalog article](https://vladmihalcea.com/resource_local-jpa-transaction-type/) |
 | HIB-239 | Concurrency | JTA transaction | 05/15 | REVIEWED_EXISTING | VM-SRC-253 | [catalog article](https://vladmihalcea.com/jta-transaction-type/) |
-| HIB-240 | Concurrency | Identity map repeatable reads | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-404 | [article](https://vladmihalcea.com/hibernate-application-level-repeatable-reads/) |
-| HIB-241 | Concurrency | Collection version behavior | 06/07/15/21/26 | EXTENDED_PENDING_CI | VM-SRC-405 | [article](https://vladmihalcea.com/hibernate-collections-optimistic-locking/) |
+| HIB-240 | Concurrency | Identity map repeatable reads | 06/07/15/21/26 | EXTENDED | VM-SRC-404 | [article](https://vladmihalcea.com/hibernate-application-level-repeatable-reads/) |
+| HIB-241 | Concurrency | Collection version behavior | 06/07/15/21/26 | EXTENDED | VM-SRC-405 | [article](https://vladmihalcea.com/hibernate-collections-optimistic-locking/) |
 | HIB-242 | Concurrency | OptimisticLockException handling | 06/07/15/21/26 | REVIEWED_NOTE | VM-SRC-406 | [article](https://vladmihalcea.com/an-entity-modeling-strategy-for-scaling-optimistic-locking/) |
 | HIB-243 | Concurrency | Versionless optimistic lock | 07/14 | REVIEWED_EXISTING | VM-SRC-118 | [catalog article](https://vladmihalcea.com/how-to-prevent-optimisticlockexception-using-hibernate-versionless-optimistic-locking/) |
 | HIB-244 | Concurrency | Enterprise transaction isolation | 06/15 | REVIEWED_EXISTING | VM-SRC-254 | [catalog article](https://vladmihalcea.com/a-beginners-guide-to-transaction-isolation-levels-in-enterprise-java/) |
@@ -327,18 +327,18 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-254 | Concurrency | Read/write routing | 26 | REVIEWED_EXISTING | VM-SRC-087 | [catalog article](https://vladmihalcea.com/read-write-read-only-transaction-routing-spring/) |
 | HIB-255 | Concurrency | SQL Server FK locking | 07/20 | REVIEWED_NOTE | VM-SRC-227 | [catalog article](https://vladmihalcea.com/sql-server-foreign-key-locking/) |
 | HIB-256 | Concurrency | Yugabyte consistency | 06 | REVIEWED_NOTE | VM-SRC-215 | [catalog article](https://vladmihalcea.com/strong-consistency-yugabytedb/) |
-| HIB-257 | Batching | Batch processing design | 14/24 | INDEXED_ONLY | — | — |
-| HIB-258 | Batching | ORM batch processing | 14/24 | INDEXED_ONLY | — | — |
-| HIB-259 | Batching | Insert/update batching | 14/24 | INDEXED_ONLY | — | — |
-| HIB-260 | Batching | MySQL insert batching | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-240 | [catalog URL](https://vladmihalcea.com/batch-insert-mysql-hibernate/) |
-| HIB-261 | Batching | Delete batching | 14/24 | INDEXED_ONLY | — | — |
-| HIB-262 | Batching | Per-context batch size | 14/24 | INDEXED_ONLY | — | — |
-| HIB-263 | Batching | StatelessSession batches | 14/24 | INDEXED_ONLY | — | — |
-| HIB-264 | Batching | Locate failed JDBC batch element | 14/24 | INDEXED_ONLY | — | — |
-| HIB-265 | Batching | Historical merge/update batching | 14/24 | INDEXED_ONLY | — | — |
-| HIB-266 | Batching | PG batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-059 | [catalog URL](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/) |
-| HIB-267 | Batching | MySQL batch rewrite | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-188 | [catalog URL](https://vladmihalcea.com/mysql-rewritebatchedstatements/) |
-| HIB-268 | Batching | SQL Server bulk copy batch | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-189 | [catalog URL](https://vladmihalcea.com/sql-server-usebulkcopyforbatchinsert/) |
+| HIB-257 | Batching | Batch processing design | 14/24 | REVIEWED_EXISTING | VM-SRC-414 | [article](https://vladmihalcea.com/scheduled-jobs-best-practices/) |
+| HIB-258 | Batching | ORM batch processing | 14/24 | REVIEWED_EXISTING | VM-SRC-415 | [article](https://vladmihalcea.com/the-best-way-to-do-batch-processing-with-jpa-and-hibernate/) |
+| HIB-259 | Batching | Insert/update batching | 14/24 | EXTENDED_PENDING_CI | VM-SRC-416 | [article](https://vladmihalcea.com/how-to-batch-insert-and-update-statements-with-hibernate/) |
+| HIB-260 | Batching | MySQL insert batching | 14 | REVIEWED_NOTE | VM-SRC-240 | [catalog article](https://vladmihalcea.com/batch-insert-mysql-hibernate/) |
+| HIB-261 | Batching | Delete batching | 14/24 | EXTENDED_PENDING_CI | VM-SRC-417 | [article](https://vladmihalcea.com/how-to-batch-delete-statements-with-hibernate/) |
+| HIB-262 | Batching | Per-context batch size | 14/24 | EXTENDED_PENDING_CI | VM-SRC-418 | [article](https://vladmihalcea.com/how-to-customize-the-jdbc-batch-size-for-each-persistence-context-with-hibernate/) |
+| HIB-263 | Batching | StatelessSession batches | 14/24 | EXTENDED_PENDING_CI | VM-SRC-419 | [article](https://vladmihalcea.com/hibernate-statelesssession-jdbc-batching/) |
+| HIB-264 | Batching | Locate failed JDBC batch element | 14/24 | EXTENDED_PENDING_CI | VM-SRC-420 | [article](https://vladmihalcea.com/how-to-find-which-statement-failed-in-a-jdbc-batch-update/) |
+| HIB-265 | Batching | Historical merge/update batching | 14/24 | REVIEWED_NOTE | VM-SRC-421 | [article](https://vladmihalcea.com/how-to-optimize-the-merge-operation-using-update-while-batching-with-jpa-and-hibernate/) |
+| HIB-266 | Batching | PG batch rewrite | 14 | REVIEWED_EXISTING | VM-SRC-059 | [catalog article](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/) |
+| HIB-267 | Batching | MySQL batch rewrite | 14 | REVIEWED_NOTE | VM-SRC-188 | [catalog article](https://vladmihalcea.com/mysql-rewritebatchedstatements/) |
+| HIB-268 | Batching | SQL Server bulk copy batch | 14 | REVIEWED_NOTE | VM-SRC-189 | [catalog article](https://vladmihalcea.com/sql-server-usebulkcopyforbatchinsert/) |
 | HIB-269 | Queries | Semantic query model | 03/13/17/18/23/24 | EXTENDED | VM-SRC-360 | [article](https://vladmihalcea.com/hibernate-sqm-semantic-query-model/) |
 | HIB-270 | Queries | Query parameter typing (also JSONB mismatch) | 03/13/17/18/23/24 | DUPLICATE_ALIAS | HIB-076 | [same URL](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
 | HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | EXTENDED | VM-SRC-361 | [article](https://vladmihalcea.com/jpa-hibernate-query-hints/) |
@@ -405,10 +405,10 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-332 | Cache | DTO query cache | 19 | EXTENDED | VM-SRC-397 | [article](https://vladmihalcea.com/hibernate-query-cache-dto-projection/) |
 | HIB-333 | Cache | Query cache N+1 | 19 | EXTENDED | VM-SRC-398 | [article](https://vladmihalcea.com/hibernate-query-cache-n-plus-1-issue/) |
 | HIB-334 | Cache | Negative lookup caching | 19 | EXTENDED | VM-SRC-399 | [article](https://vladmihalcea.com/jpa-hibernate-cache-non-existing-entity-fetch-results/) |
-| HIB-335 | Logging | JDBC statement logging | 21 | INDEXED_ONLY | — | — |
-| HIB-336 | Logging | SQL source tracing | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-168 | [catalog URL](https://vladmihalcea.com/source-sql-query-hibernate/) |
-| HIB-337 | Statistics | Hibernate statistics | 21 | INDEXED_ONLY | — | — |
-| HIB-338 | Statistics | JMX statistics | 21 | INDEXED_ONLY | — | — |
+| HIB-335 | Logging | JDBC statement logging | 21 | REVIEWED_EXISTING | VM-SRC-422 | [article](https://vladmihalcea.com/the-best-way-to-log-jdbc-statements/) |
+| HIB-336 | Logging | SQL source tracing | 21 | REVIEWED_NOTE | VM-SRC-168 | [catalog article](https://vladmihalcea.com/source-sql-query-hibernate/) |
+| HIB-337 | Statistics | Hibernate statistics | 21 | REVIEWED_EXISTING | VM-SRC-423 | [article](https://vladmihalcea.com/hibernate-statistics/) |
+| HIB-338 | Statistics | JMX statistics | 21 | REVIEWED_NOTE | VM-SRC-424 | [article](https://vladmihalcea.com/hibernate-statistics-jmx/) |
 | HIB-339 | Audit | CDC overview | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-183 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-cdc-change-data-capture/) |
 | HIB-340 | Audit | MySQL trigger audit | 27 | CATALOG_MATCH_CANDIDATE | VM-SRC-184 | [catalog URL](https://vladmihalcea.com/mysql-audit-logging-triggers/) |
 | HIB-341 | Audit | Envers auditing | 27 | INDEXED_ONLY | — | — |
@@ -423,7 +423,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-350 | Testing | ORM integration strategies | 21/25 | INDEXED_ONLY | — | — |
 | HIB-351 | Testing | Faster integration tests | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-203 | [catalog URL](https://vladmihalcea.com/how-to-run-database-integration-tests-20-times-faster/) |
 | HIB-352 | Testing | Docker tmpfs | 21 | CATALOG_MATCH_CANDIDATE | VM-SRC-204 | [catalog URL](https://vladmihalcea.com/how-to-run-integration-tests-at-warp-speed-with-docker-and-tmpfs/) |
-| HIB-353 | Testing | Connection leak detection | 21/25 | INDEXED_ONLY | — | — |
+| HIB-353 | Testing | Connection leak detection | 21/25 | REVIEWED_NOTE | VM-SRC-425 | [article](https://vladmihalcea.com/the-best-way-to-detect-database-connection-leaks/) |
 | HIB-354 | Testing | DB2 Express-C container | 21/25 | INDEXED_ONLY | — | — |
 
 ## Priority batches (after inventory)
@@ -766,3 +766,22 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 304 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AI2c — connections, JDBC batching and diagnostics (2026-12-02)
+
+#173 merged after Verify, Transactions/PostgreSQL and Hibernate Performance/PostgreSQL and QueryDSL succeeded (12 H2/13 PG locking methods); three pending dispositions and VM-06/07/08/10 statuses reconciled. AI2c revisits the public Hibernate index, resolves 18 previously indexed-only entries VM-SRC-408–425, reads relevant retrieved original sections/search excerpts (one partial: VM-SRC-410 FlexyPool direct retrieval unavailable, substantive indexed article retained), and matches eight previously cataloged rows to earlier review/evidence without a fresh direct-read claim for all eight. Covers all HIB-147–155 (connections), HIB-257–268 (batching), HIB-335–338 (logging/statistics) and HIB-353 (leak detection). [VM-05](../../../persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md) · [VM-14](../../../persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md) · [VM-21](../../../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) · [VM-26](../../../database/transaction-labs/VM-26-POOL-BACKPRESSURE.md). Two shared methods in existing [SpringPersistenceAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/SpringPersistenceAuditContract.java) and [PerformanceAuditContract](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java): truthful provider promise with Hikari HOLD vs release-after-transaction rollback while session remains open; assigned-ID versioned INSERT/UPDATE/DELETE with session-local size 0 vs 3, JDBC batch execution events and unaffected factory defaults. Two PG17-only methods in [PostgresPerformanceAuditIT](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresPerformanceAuditIT.java) and [PostgresAdvancedQueryIT](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java): duplicate-key JDBC batch with rewrite off/on, SQLSTATE 23505/25P02, count-vector caveat and whole-transaction rollback; explicit stateless insert/update/delete with committed values and rollback/commit. Six intended additional executions, guards 15 H2/16 PG performance, 9 H2/10 PG Spring persistence, 15 H2/23 PG advanced query. Hibernate 5.2 local batch size, 6.0 JMX integration removal, 7.0 stateless changes and removed Session.update, current 7.4 API and physical release modes. PG17 vs Oracle19c standard JDBC batching (proprietary Oracle update batching no-op from 12.2 driver), session budgets, statement failure vs transaction abort, manual-only Oracle comparisons. No new dependencies, global production settings, FlexyPool resizing, JTA aggressive release, JMX exporter, global leak detector, Oracle/MySQL/SQL Server runtime or benchmark. 425 unique catalog records, 32 VM IDs and 354 inventory positions. CI pending. Remaining general practices, bootstrap, mapping URL-only, audit/tenancy/testing and partial sources require explicit AJ reconciliation before closing #116.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 31 |
+| CATALOG_MATCH_CANDIDATE | 26 |
+| EXTENDED | 61 |
+| REVIEWED_EXISTING | 121 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 18 |
+| REVIEWED_NOTE | 81 |
+| EXTENDED_PENDING_CI | 6 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+322 distinct catalog-linked records; exact-match/candidate states are not content coverage.
