@@ -106,3 +106,7 @@ Oracle 19c manual: само disposable schema и DBA-approved monitoring account
 ## Scoped application correlation and management access
 
 [Safe diagnostics](../../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) complements database metrics with actual PG17 MDC transaction-scope tests and secured Actuator summary contracts. Oracle LOCAL_TRANSACTION_ID(FALSE) is a manual PL/SQL/JDBC diagnostic; do not generate XIDs just for logging, conflate them with trace IDs or expose raw advisor messages. CI pending for the new tests.
+
+## SQL Server deadlock diagnostics — version-aware source note
+
+[Original 2021 article](https://vladmihalcea.com/sql-server-deadlock-trace-flags/) describes error-log output from trace flags 1204/1222 (different layouts of participating sessions/resources). The current [Microsoft SQL Server deadlocks guide](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide?view=sql-server-ver17) recommends Extended Events xml_deadlock_report; SQL Server system_health captures it by default. Avoid global trace flags on high-load servers; use authorized read-only diagnostics and limit/redact collected SQL. Do not equate lock waits and a deadlock or retry one statement inside a failed transaction. PG17 deadlock SQLSTATE 40P01 and Oracle19c ORA-00060 need engine-aware recovery. Existing PG deadlock/monitoring evidence, Oracle manual-only, SQL Server concept-only. The original article was retrieved as indexed substantive content; direct URL open remains unavailable.

@@ -17,3 +17,5 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 - Define YearMonth vs MonthDay vs Year; run half-open month query across December/January, prove first-day DATE and reject noncanonical direct SQL.
 - Explain JPA 3.2 Year support and Month ordinal (0–11) vs calendar number (1–12). Do not reproduce an obsolete custom Year mapping.
 - Demonstrate exact 0.1 + 0.2, signed amounts, invalid currency/precision; group SQL totals by currency, no implicit FX. Compare NUMERIC/NUMBER rounding and Oracle DATE midnight constraint. Extend existing exercises only.
+
+Final pass: изпълни optionalAccessorDoesNotChangePersistentTypeOrNullSemantics в [shared test](src/test/java/bg/hristomanov/education/hperf/TypeAuditContract.java). Предвиди кое име е persistent attribute за FIELD и PROPERTY, кои getters попадат в metamodel, как се променя IS NULL след update и защо Optional.of("") не е преносим VARCHAR2 контракт. Дай по-проста DTO алтернатива. Не изводи LAZY/serialization поведение от scalar fixture. Oracle manual-only.

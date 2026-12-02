@@ -34,7 +34,9 @@ abstract class TypeAuditContract {
 
     @BeforeAll void initialize() {
         var config = new Configuration().addAnnotatedClass(TimedRecord.class)
-                .addAnnotatedClass(BillingRecord.class);
+                .addAnnotatedClass(BillingRecord.class)
+                .addAnnotatedClass(OptionalFieldNote.class)
+                .addAnnotatedClass(OptionalPropertyNote.class);
         config.addAttributeConverter(StateConverter.class);
         config.addAttributeConverter(MonthDayConverter.class);
         config.addAttributeConverter(BillingMonthConverter.class);
@@ -260,6 +262,70 @@ abstract class TypeAuditContract {
             var record = s.find(BillingRecord.class, 301L);
             assertThat(record.getBillingMonth()).isEqualTo(YearMonth.of(2027, 1));
             assertThat(record.getPrice()).isEqualTo(money("1", "EUR"));
+            return null;
+        });
+    }
+
+    @Test void optionalAccessorDoesNotChangePersistentTypeOrNullSemantics() {
+        tx(s -> {
+            s.persist(new OptionalFieldNote(1L, null));
+            s.persist(new OptionalFieldNote(2L, "present"));
+            s.persist(new OptionalPropertyNote(1L, null));
+            s.persist(new OptionalPropertyNote(2L, "present"));
+            return null;
+        });
+        tx(s -> {
+            var fieldNull = s.find(OptionalFieldNote.class, 1L);
+            var fieldPresent = s.find(OptionalFieldNote.class, 2L);
+            var propertyNull = s.find(OptionalPropertyNote.class, 1L);
+            var propertyPresent = s.find(OptionalPropertyNote.class, 2L);
+            assertThat(fieldNull.getNote()).isEmpty();
+            assertThat(fieldPresent.getNote()).contains("present");
+            assertThat(propertyNull.getNote()).isNull();
+            assertThat(propertyNull.getOptionalNote()).isEmpty();
+            assertThat(propertyPresent.getOptionalNote()).contains("present");
+
+            var metamodel = s.getSessionFactory().getMetamodel();
+            var fieldType = metamodel.entity(OptionalFieldNote.class);
+            var propertyType = metamodel.entity(OptionalPropertyNote.class);
+            assertThat(fieldType.getAttribute("note").getJavaType()).isEqualTo(String.class);
+            assertThat(propertyType.getAttribute("note").getJavaType()).isEqualTo(String.class);
+            assertThatThrownBy(() -> propertyType.getAttribute("optionalNote"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            assertThat(s.createQuery(
+                    "select n.id from AuditOptionalFieldNote n where n.note is null", Long.class)
+                    .getResultList()).containsExactly(1L);
+            assertThat(s.createQuery(
+                    "select n.id from AuditOptionalPropertyNote n where n.note=:note", Long.class)
+                    .setParameter("note", "present").getResultList()).containsExactly(2L);
+
+            fieldNull.changeNote("changed");
+            fieldPresent.changeNote(null);
+            propertyNull.setNote("changed");
+            propertyPresent.setNote(null);
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(OptionalFieldNote.class, 1L).getNote()).contains("changed");
+            assertThat(s.find(OptionalFieldNote.class, 2L).getNote()).isEmpty();
+            assertThat(s.find(OptionalPropertyNote.class, 1L).getOptionalNote()).contains("changed");
+            assertThat(s.find(OptionalPropertyNote.class, 2L).getOptionalNote()).isEmpty();
+            // Independent relational check of the committed String and SQL NULL values.
+            s.doWork(c -> {
+                for (String table : List.of("type_audit_optional_field", "type_audit_optional_property")) {
+                    try (var ps = c.prepareStatement("select id, note_text from " + table + " order by id");
+                         var rs = ps.executeQuery()) {
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getLong(1)).isEqualTo(1L);
+                        assertThat(rs.getString(2)).isEqualTo("changed");
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getLong(1)).isEqualTo(2L);
+                        assertThat(rs.getString(2)).isNull();
+                        assertThat(rs.next()).isFalse();
+                    }
+                }
+            });
             return null;
         });
     }

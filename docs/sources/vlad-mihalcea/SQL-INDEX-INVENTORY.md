@@ -212,3 +212,7 @@ Oracle plan article VM-SRC-020 re-reviewed; Hibernate hint article VM-SRC-140 in
 | PARTIAL_SOURCE | 10 | 1 | 0 | 11 |
 | DUPLICATE_ALIAS | 1 | 0 | 0 | 1 |
 | Total | 354 | 116 | 65 | 535 |
+
+## Final access pass — after merged #178 (2026-12-02)
+
+#178 merged after all three workflows succeeded. Retried all 11 residual original URLs; direct reader access still unavailable, but substantive indexed original sections retrieved and compared with canonical lessons for all eleven exact URLs. Keep PARTIAL_SOURCE for direct access; indexed review is a distinct evidence dimension. [Final ledger](FINAL-RECONCILIATION.md#final-access-pass--after-merged-pr-178-2026-12-02) records individual decisions. Extend existing VM-22 with one shared Optional accessor test (9 H2/11 PG methods guarded, pending CI), explicit FIELD/PROPERTY access, String metamodel, null/query/update and committed JDBC checks; no duplicate module, dependency, Optional-valued mapping or lazy proxy/serialization claim. Added version notes for historical SQL Server JSON/HSQLDB ARRAY and SQL Server deadlock diagnostics; PG17/Oracle19c distinctions, Oracle manual-only. No new source IDs; 456 unique catalog IDs/URLs, 32 VM IDs and 535 classified index positions. The remaining 11 direct access exceptions are documented, not a thematic backlog. Close #116 when final PR is green and merged; future sources or genuinely new gaps are separate scoped work.

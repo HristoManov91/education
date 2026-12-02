@@ -705,9 +705,9 @@ references:
     url: https://vladmihalcea.com/java-enum-custom-values/
     published: '2024-06-24'
     reviewed_at: '2026-12-02'
-    evidence: prior-http-429-retry-unavailable-existing-official-enum-contract-no-article-read-claim
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-22]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed custom code converter; existing explicit converter and JPA 3.2 EnumeratedValue contracts; no Hypersistence Utils dependency."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2024 custom numeric enum storage codes via third-party converter; existing explicit converter and Jakarta 3.2 EnumeratedValue contracts; no dependency or duplicate test."
   - id: VM-SRC-104
     title: JVM or database generated UUID
     url: https://vladmihalcea.com/uuid-identifier-jpa-hibernate/
@@ -1589,9 +1589,9 @@ references:
     url: https://vladmihalcea.com/sql-server-deadlock-trace-flags/
     published: '2021-03-31'
     reviewed_at: '2026-12-02'
-    evidence: partial-source-substantive-indexed-article-reviewed-direct-followup-http429-modern-extended-events-docs
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-20, VM-21]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed trace flags 1204/1222 and logs; conceptual SQL Server note, prefer authorized modern Extended Events, no SQL Server run."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2021 trace flags 1204/1222 and deadlock logs. Current Microsoft guide prefers xml_deadlock_report (system_health); no production global flag change or SQL Server execution."
   - id: VM-SRC-227
     title: "SQL Server Foreign Key Locking"
     url: https://vladmihalcea.com/sql-server-foreign-key-locking/
@@ -1922,9 +1922,9 @@ references:
     url: https://vladmihalcea.com/the-best-way-to-map-a-java-1-8-optional-entity-attribute-with-jpa-and-hibernate/
     published: '2016-10-03'
     reviewed_at: '2026-12-02'
-    evidence: partial-http-429-content-unavailable-no-new-review-claim
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-22]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed Optional field-access accessor vs property-access transient helper; no Optional entity-column or proxy/serialization test."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2016 nullable association/accessor example distinguishes field from property access. New scalar Optional-accessor H2/PG contract (pending CI), not lazy association, JSON serialization or portable Optional-valued mapping."
   - id: VM-SRC-273
     title: "Escaping reserved SQL identifiers with JPA and Hibernate"
     url: https://vladmihalcea.com/escape-sql-reserved-keywords-jpa-hibernate/
@@ -1952,9 +1952,9 @@ references:
     url: https://vladmihalcea.com/sql-server-json-hibernate/
     published: '2019-10-15'
     reviewed_at: '2026-12-02'
-    evidence: partial-http-429-content-unavailable-no-review-claim
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-22]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed SQL Server NVARCHAR JSON example; historical vendor storage, no newer native JSON claim or runtime."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2019 NVARCHAR storage, ISJSON check, JSON_VALUE/JSON_QUERY and explicit result types. Correct SQL Server NVARCHAR vs Oracle NVARCHAR2 spelling; current SQL Server native binary json is a separate version/driver contract, no runtime."
   - id: VM-SRC-277
     title: "Customize the Jackson ObjectMapper used by Hibernate Types"
     url: https://vladmihalcea.com/hibernate-types-customize-jackson-objectmapper/
@@ -1997,9 +1997,9 @@ references:
     url: https://vladmihalcea.com/hibernate-hsqldb-array-type/
     published: '2018-01-16'
     reviewed_at: '2026-12-02'
-    evidence: partial-http-429-content-unavailable-no-review-claim
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-22]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed HSQLDB array DDL/custom type; historical Hibernate advice differs from current arrays, no HSQLDB runtime."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2018 HSQLDB StringArrayType/IntArrayType, NULL and bound equality. Legacy provider assumptions not universal for Hibernate 6/7; PG17 array shape/mutability evidence is not HSQLDB execution."
   - id: VM-SRC-283
     title: "Entity equals, hashCode and toString"
     url: https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/
@@ -2543,9 +2543,9 @@ references:
     url: https://vladmihalcea.com/hibernate-4-bytecode-enhancement/
     published: '2014-09-08'
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-429-indexed-historical-Ant-Javassist-sections-inspected-no-legacy-runtime
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-09]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed Ant/Javassist instrumentation and 4.3 fallback; current enhancement tests only."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. Indexed Maven enhancement snippet for historical 4.2.8/4.3; existing current enhancement and lazy groups/dirty tracking tests. No new historical plugin or legacy dirty-checking claim from unseen sections."
 
   - id: VM-SRC-360
     title: "Hibernate SQM – Semantic Query Model"
@@ -2907,9 +2907,9 @@ references:
     url: https://vladmihalcea.com/flexy-pool-reactive-connection-pooling/
     published: '2014-04-25'
     reviewed_at: '2026-12-02'
-    evidence: direct-retrieval-unavailable-substantive-indexed-article-sections-acquire-lease-overflow-strategy-no-FlexyPool-runtime
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-05, VM-26]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed acquire/lease metrics and overflow/retry strategies; existing pool budget and admission tests, no FlexyPool resizing."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2014 acquire/lease histograms, overflow increment and retry strategies. Existing Hikari/admission tests retain shared capacity budget; no FlexyPool resizing or retry runtime."
   - id: VM-SRC-411
     title: "Professional connection pool sizing with FlexyPool"
     url: https://vladmihalcea.com/connection-pool-sizing-with-flexy-pool/
@@ -3042,9 +3042,9 @@ references:
     url: https://vladmihalcea.com/jdbc-driver-connection-url-strings/
     published: '2018-02-14'
     reviewed_at: '2026-12-02'
-    evidence: direct-retrieval-retry-unavailable-substantive-original-indexed-sections-PG-Oracle-service-syntax-verified-official
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-30]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed driver URL examples; service vs SID and actual JDBC/JDK compatibility, no historical credentials."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. Driver and URL/DataSource examples across vendors; historical driver names, dialect names and credentials are not production instructions. Verify actual JDBC engine/version and Oracle service vs SID independently."
   - id: VM-SRC-430
     title: "JDBC Driver Maven dependency list"
     url: https://vladmihalcea.com/jdbc-driver-maven-dependency/
@@ -3130,9 +3130,9 @@ references:
     url: https://vladmihalcea.com/database-specific-hibernate-features-portability/
     published: '2018-03-14'
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-unavailable-substantive-original-indexed-specialization-sections-current-HQL-JPA-and-vendor-contracts
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-21]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed generalization versus specialization; shared semantics, no new vendor adapter proof."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. Generalization vs separate dialect implementations; 2018 JPQL/HQL comparison predates Hibernate 6 CTE/window support. Existing shared semantic contracts, no new adapter runtime."
   - id: VM-SRC-442
     title: "Hibernate Session doWork and doReturningWork methods"
     url: https://vladmihalcea.com/hibernate-session-dowork-doreturningwork/
@@ -3173,9 +3173,9 @@ references:
     url: https://vladmihalcea.com/hibernate-application-performance-tuning/
     published: null
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-unavailable-substantive-indexed-original-Caveat-Emptor-mapping-configuration-events-commercial-context
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-21]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed historical Caveat Emptor/Hibernate 3.3 and commercial Optimizer; no commercial scanner or historical runtime."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. Caveat Emptor commercial Optimizer example classifies identifier, eager fetch, collection, version, batching and schema generation problems. Preserve existing local regression guards; no commercial license/scanner or historical performance reproduction."
   - id: VM-SRC-448
     title: "9 High-Performance Tips when using Oracle with JPA and Hibernate"
     url: https://vladmihalcea.com/tips-oracle-jpa-hibernate/
@@ -3216,9 +3216,9 @@ references:
     url: https://vladmihalcea.com/the-fastest-way-to-update-a-table-row-when-using-hibernate-and-oracle/
     published: '2017-05-22'
     reviewed_at: '2026-12-02'
-    evidence: direct-content-retry-unavailable-substantive-indexed-original-ROWID-plan-current-7.4-RowId-and-Oracle-PG-ctid-docs-no-locator-runtime
+    evidence: indexed-original-substantive-content-reviewed-final-direct-canonical-access-unavailable
     modules: [VM-14, VM-21]
-    latest_recheck: "2026-12-02 AJ4: direct page still inaccessible; substantive indexed original sections inspected; PARTIAL_SOURCE retained. Indexed ROWID access path and historical UPDATE-only behavior; Oracle manual, no timing claim."
+    latest_recheck: "2026-12-02 final pass after #178: canonical open failed; original article content retrieved from search index and assessed. PARTIAL_SOURCE retained for direct access. 2017 example compares PK index lookup with ROWID path at equal estimated cost. Row movement/reuse and optimistic version checks matter; current 7.4 RowId Javadoc differs from historical UPDATE example. Oracle manual-only, no measured speed claim."
 
   - id: VM-SRC-454
     title: "The best way to implement an audit log using Hibernate Envers"
@@ -3739,6 +3739,10 @@ implementations:
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-22-CALCULATED-AND-READ-MODELS.md
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
+    audit_phase_final_access_chapter: persistence/hibernate-performance/docs/VM-22-TEMPORAL-AND-DOMAIN-TYPES.md
+    audit_phase_final_access_status: implementation-in-review
+    audit_phase_final_access_oracle_validation: manual-only
+
 
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
