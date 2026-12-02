@@ -2533,6 +2533,77 @@ references:
     evidence: selected-sections-scalar-distinct-vs-Hibernate-6-fetch-entity-dedup-passDistinctThrough-removal
     modules: [VM-17]
 
+  - id: VM-SRC-366
+    title: "How to return a Map result from a JPA or Hibernate query"
+    url: https://vladmihalcea.com/jpa-query-map-result/
+    published: '2020-01-21'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-adapted-bounded-HQL-native-Tuple-map-zero-child-count-duplicate-key-rejection
+    modules: [VM-13]
+  - id: VM-SRC-367
+    title: "How to resolve the Hibernate global database schema and catalog for native SQL queries"
+    url: https://vladmihalcea.com/how-to-resolve-the-hibernate-global-database-schema-and-catalog-for-native-sql-queries/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-PG17-h-schema-vs-search-path-isolated-factory-catalog-domain-concept-only
+    modules: [VM-23]
+  - id: VM-SRC-368
+    title: "The JPA EntityManager createNativeQuery is a Magic Wand"
+    url: https://vladmihalcea.com/the-jpa-entitymanager-createnativequery-is-a-magic-wand/
+    published: '2017-01-18'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-adapted-native-latest-row-before-state-filter-stable-tie-breaker-not-original-domain
+    modules: [VM-17, VM-23]
+  - id: VM-SRC-369
+    title: "Why you should use the Hibernate ResultTransformer to customize result set mappings"
+    url: https://vladmihalcea.com/why-you-should-use-the-hibernate-resulttransformer-to-customize-result-set-mappings/
+    published: '2017-04-03'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-5.2-secondary-select-caveat-existing-entity-containing-record-and-transformer-evidence
+    modules: [VM-13]
+  - id: VM-SRC-370
+    title: "The best way to use a Hibernate ResultTransformer"
+    url: https://vladmihalcea.com/hibernate-resulttransformer/
+    published: '2020-01-07'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-legacy-functional-adapter-modern-TupleTransformer-and-ResultListTransformer-reused
+    modules: [VM-13]
+  - id: VM-SRC-371
+    title: "Query pagination with JPA and Hibernate"
+    url: https://vladmihalcea.com/query-pagination-jpa-hibernate/
+    published: '2018-10-09'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-offset-keyset-collection-paging-and-Hibernate-7.4-dialect-caveat
+    modules: [VM-13, VM-18]
+  - id: VM-SRC-372
+    title: "What’s new in JPA 2.2 – Stream the result of a Query execution"
+    url: https://vladmihalcea.com/whats-new-in-jpa-2-2-stream-the-result-of-a-query-execution/
+    published: '2017-07-04'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-existing-JPA-JDBC-stream-resource-and-fetch-size-contracts-no-timing-reproduction
+    modules: [VM-18]
+  - id: VM-SRC-373
+    title: "How to solve the PostgreSQL :: cast operator issue with JPA and Hibernate"
+    url: https://vladmihalcea.com/how-do-solve-the-postgresql-cast-operator-issue-with-jpa-and-hibernate/
+    published: '2017-10-03'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-portable-cast-syntax-PG-date-bind-invalid-date-SQLSTATE-no-current-parser-failure-claim
+    modules: [VM-23]
+  - id: VM-SRC-374
+    title: "How to execute SQL functions with multiple parameters in a JPQL query with Hibernate"
+    url: https://vladmihalcea.com/sql-functions-multiple-parameters-jpql-hibernate/
+    published: '2018-11-28'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-function-registration-current-7.4-FunctionContributor-PG-Oracle-timezone-boundary-no-custom-SPI-runtime
+    modules: [VM-17]
+  - id: VM-SRC-375
+    title: "How to bind custom Hibernate parameter types to JPA queries"
+    url: https://vladmihalcea.com/bind-custom-hibernate-parameter-type-jpa-query/
+    published: '2018-12-19'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-custom-array-binding-adapted-typed-integer-null-existing-JSON-array-tests-no-third-party-type-runtime
+    modules: [VM-23]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2728,7 +2799,7 @@ implementations:
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     status: implemented
-    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224, VM-SRC-228, VM-SRC-246, VM-SRC-247, VM-SRC-345, VM-SRC-348, VM-SRC-355, VM-SRC-358]
+    sources: [VM-SRC-008, VM-SRC-009, VM-SRC-010, VM-SRC-018, VM-SRC-091, VM-SRC-109, VM-SRC-125, VM-SRC-126, VM-SRC-127, VM-SRC-128, VM-SRC-129, VM-SRC-130, VM-SRC-169, VM-SRC-170, VM-SRC-171, VM-SRC-172, VM-SRC-197, VM-SRC-224, VM-SRC-228, VM-SRC-246, VM-SRC-247, VM-SRC-345, VM-SRC-348, VM-SRC-355, VM-SRC-358, VM-SRC-366, VM-SRC-369, VM-SRC-370, VM-SRC-371]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
     audit_phase_i_status: implemented
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-13-SPRING-DATA-WINDOW-ITERATOR.md
@@ -2751,6 +2822,10 @@ implementations:
     audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
     audit_phase_ah2b_status: implemented
     audit_phase_ah2b_oracle_validation: manual-only
+    audit_phase_ai1b_chapter: persistence/hibernate-performance/docs/VM-13-NESTED-PROJECTIONS.md
+    audit_phase_ai1b_status: implementation-in-review
+    audit_phase_ai1b_oracle_validation: manual-only
+
 
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
@@ -2789,7 +2864,7 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245, VM-SRC-261, VM-SRC-360, VM-SRC-363, VM-SRC-365]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245, VM-SRC-261, VM-SRC-360, VM-SRC-363, VM-SRC-365, VM-SRC-368, VM-SRC-374]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
@@ -2810,8 +2885,11 @@ implementations:
     audit_phase_ag1a_status: implemented
     audit_phase_ag1a_oracle_validation: manual-only
     audit_phase_ai1a_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
-    audit_phase_ai1a_status: implementation-in-review
+    audit_phase_ai1a_status: implemented
     audit_phase_ai1a_oracle_validation: manual-only
+    audit_phase_ai1b_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
+    audit_phase_ai1b_status: implementation-in-review
+    audit_phase_ai1b_oracle_validation: manual-only
 
 
   - id: VM-15
@@ -2831,7 +2909,7 @@ implementations:
   - id: VM-18
     chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
     status: implemented
-    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-163, VM-SRC-164, VM-SRC-166, VM-SRC-244, VM-SRC-354, VM-SRC-357]
+    sources: [VM-SRC-026, VM-SRC-027, VM-SRC-045, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-163, VM-SRC-164, VM-SRC-166, VM-SRC-244, VM-SRC-354, VM-SRC-357, VM-SRC-371, VM-SRC-372]
     extension_chapter: database/sql-labs/docs/VM-18-POSTGRESQL-PLAN-CACHE.md
     extension_status: implemented
     audit_phase_k_chapter: database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md
@@ -2846,6 +2924,10 @@ implementations:
     audit_phase_ah2b_chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
     audit_phase_ah2b_status: reviewed-existing-and-notes
     audit_phase_ah2b_oracle_validation: manual-only
+    audit_phase_ai1b_chapter: database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md
+    audit_phase_ai1b_status: reviewed-existing-and-notes
+    audit_phase_ai1b_oracle_validation: manual-only
+
 
   - id: VM-21
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
@@ -2884,7 +2966,7 @@ implementations:
     audit_phase_ae_oracle_validation: manual-only
     audit_phase_ae_tunnel_validation: conceptual-no-public-exposure
     audit_phase_ai1a_chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
-    audit_phase_ai1a_status: implementation-in-review
+    audit_phase_ai1a_status: implemented
     audit_phase_ai1a_oracle_validation: manual-only
 
 
@@ -2966,7 +3048,7 @@ implementations:
   - id: VM-23
     chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
     status: implemented
-    sources: [VM-SRC-020, VM-SRC-130, VM-SRC-155, VM-SRC-156, VM-SRC-157, VM-SRC-158, VM-SRC-159, VM-SRC-160, VM-SRC-161, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-180, VM-SRC-190, VM-SRC-191]
+    sources: [VM-SRC-020, VM-SRC-130, VM-SRC-155, VM-SRC-156, VM-SRC-157, VM-SRC-158, VM-SRC-159, VM-SRC-160, VM-SRC-161, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-180, VM-SRC-190, VM-SRC-191, VM-SRC-367, VM-SRC-368, VM-SRC-373, VM-SRC-375]
     audit_phase_m_chapter: database/sql-labs/docs/VM-23-STORED-ROUTINES-JDBC.md
     audit_phase_m_status: implemented
     audit_phase_m_oracle_validation: manual-only
@@ -2976,6 +3058,10 @@ implementations:
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
+    audit_phase_ai1b_chapter: database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md
+    audit_phase_ai1b_status: implementation-in-review
+    audit_phase_ai1b_oracle_validation: manual-only
+
 
   - id: VM-24
     chapter: database/sql-labs/docs/VM-24-ATOMIC-UPSERT.md
