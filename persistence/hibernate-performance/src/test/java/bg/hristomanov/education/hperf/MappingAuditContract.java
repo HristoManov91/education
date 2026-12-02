@@ -3,6 +3,8 @@ package bg.hristomanov.education.hperf;
 import bg.hristomanov.education.ormaudit.MappingExamples;
 import bg.hristomanov.education.ormaudit.MappingExamples.*;
 import org.hibernate.Session;
+import org.hibernate.FlushMode;
+import org.hibernate.query.QueryFlushMode;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
@@ -704,6 +706,107 @@ abstract class MappingAuditContract {
             assertThat(number(s, "select count(*) from audit_notification where id in (1302,1303) "
                     + "and notification_kind=20 and email_address is null and phone_number is not null"))
                     .isEqualTo(2);
+            return null;
+        });
+    }
+
+
+    @Test
+    void actionQueueCanInsertBeforeDeleteAndExplicitFlushChangesBoundary() {
+        tx(s -> {
+            s.persist(new RegistryItem(1401L, "REPLACE-1401", "original"));
+            return null;
+        });
+        // No dependent FK rows in this fixture; the only conflict is immediate UNIQUE.
+        assertThatThrownBy(() -> tx(s -> {
+            RegistryItem old = s.find(RegistryItem.class, 1401L);
+            sql.clear();
+            s.remove(old);
+            s.persist(new RegistryItem(1402L, "REPLACE-1401", "replacement"));
+            s.flush();
+            return null;
+        })).isInstanceOf(ConstraintViolationException.class);
+        assertThat(sql).anyMatch(statement -> statement.startsWith("insert into audit_registry_item"));
+        assertThat(sql).noneMatch(statement -> statement.startsWith("delete from audit_registry_item"));
+        tx(s -> {
+            assertThat(s.find(RegistryItem.class, 1401L)).isNotNull();
+            assertThat(s.find(RegistryItem.class, 1402L)).isNull();
+            return null;
+        });
+
+        // Preferred when the business identity is unchanged: modify the existing managed row.
+        tx(s -> {
+            RegistryItem existing = s.find(RegistryItem.class, 1401L);
+            sql.clear();
+            existing.rename("same identity");
+            s.flush();
+            assertThat(sql).anyMatch(statement -> statement.startsWith("update audit_registry_item"));
+            assertThat(sql).noneMatch(statement -> statement.startsWith("insert ")
+                    || statement.startsWith("delete "));
+            return null;
+        });
+
+        // If a genuinely new identity is required, use a deliberate intermediate flush.
+        tx(s -> {
+            RegistryItem old = s.find(RegistryItem.class, 1401L);
+            sql.clear();
+            s.remove(old);
+            s.flush();
+            s.persist(new RegistryItem(1402L, "REPLACE-1401", "new identity"));
+            s.flush();
+            List<String> writes = sql.stream()
+                    .filter(statement -> statement.startsWith("insert into audit_registry_item")
+                            || statement.startsWith("delete from audit_registry_item")).toList();
+            assertThat(writes).hasSize(2);
+            assertThat(writes.get(0)).startsWith("delete from audit_registry_item");
+            assertThat(writes.get(1)).startsWith("insert into audit_registry_item");
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(RegistryItem.class, 1401L)).isNull();
+            assertThat(s.find(RegistryItem.class, 1402L).getCode()).isEqualTo("REPLACE-1401");
+            return null;
+        });
+    }
+
+    @Test
+    void queryFlushOverrideIsLocalAndSynchronizedNativeQuerySeesPendingInsert() {
+        tx(s -> {
+            s.setHibernateFlushMode(FlushMode.AUTO);
+            s.persist(new RegistryItem(1501L, "FLUSH-1501", "pending"));
+            assertThat(number(s, "select count(*) from audit_registry_item where id=1501")).isZero();
+            // The same native SQL is made aware of its affected query space.
+            String count = "select count(*) from audit_registry_item where id=1501";
+            Long before = s.createNativeQuery(count, Long.class)
+                    .addSynchronizedEntityClass(RegistryItem.class)
+                    .setQueryFlushMode(QueryFlushMode.NO_FLUSH).getSingleResult();
+            assertThat(before).isZero();
+            assertThat(s.getHibernateFlushMode()).isEqualTo(FlushMode.AUTO);
+            sql.clear();
+            Long after = s.createNativeQuery(count, Long.class)
+                    .addSynchronizedEntityClass(RegistryItem.class)
+                    .getSingleResult();
+            assertThat(after).isEqualTo(1L);
+            assertThat(sql).anyMatch(statement -> statement.startsWith("insert into audit_registry_item"));
+
+            // A query-level FLUSH overrides COMMIT for that query, not for the session.
+            s.setHibernateFlushMode(FlushMode.COMMIT);
+            s.persist(new RegistryItem(1502L, "FLUSH-1502", "pending"));
+            Long delayed = s.createNativeQuery(
+                    "select count(*) from audit_registry_item where id=1502", Long.class)
+                    .addSynchronizedEntityClass(RegistryItem.class).getSingleResult();
+            assertThat(delayed).isZero();
+            Long forced = s.createNativeQuery(
+                    "select count(*) from audit_registry_item where id=1502", Long.class)
+                    .addSynchronizedEntityClass(RegistryItem.class)
+                    .setQueryFlushMode(QueryFlushMode.FLUSH).getSingleResult();
+            assertThat(forced).isEqualTo(1L);
+            assertThat(s.getHibernateFlushMode()).isEqualTo(FlushMode.COMMIT);
+            return null;
+        });
+        tx(s -> {
+            assertThat(number(s, "select count(*) from audit_registry_item where id in (1501,1502)"))
+                    .isEqualTo(2L);
             return null;
         });
     }
