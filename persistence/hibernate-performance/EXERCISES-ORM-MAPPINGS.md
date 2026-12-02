@@ -31,3 +31,9 @@ Answer each: what problem, when use/not, trade-off, alternative and evidence. H2
 - Trace pooled-lo allocations across two SessionFactory instances and a direct sequence writer; why is 7..10 unused? Explain increment mismatch, old blocks during migration and why sequences are not business numbering.
 - Inspect typed @IdGeneratorType generator; prove ID before INSERT and stable ID on update. Compare ordinary UUID, separate external reference and TSID. Distinguish before/on execution and historical @GenericGenerator.
 - Persist EMAIL/SMS destinations, change subtype, flush/clear and inspect discriminator/inactive NULL columns; explain why value inheritance is not entity inheritance. Compare existing SQL subtype constraints and Oracle manual checks.
+
+## AG3b — native identity and entity inheritance
+
+- Compare PG SERIAL, BY DEFAULT and ALWAYS (including explicit 100, generated 2 and NULL rejection), with Oracle BY DEFAULT ON NULL. Design a safe import without resetting a live sequence. Run the existing PostgresMappingAuditIT test.
+- Explain numeric discriminator vs business priority, TYPE filter and deterministic CASE+id ordering. Inspect the physical inactive NULL columns; compare existing subtype CHECK/FK tests. Do not copy MySQL TINYINT(1) to Oracle/PG.
+- Compare TABLE allocation transaction, batch sequence fetch, pooled-lo and TSID/JVM UUID; decide whether a new library or custom generator is justified. Notes are not additional runtime claims.
