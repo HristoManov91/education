@@ -134,6 +134,10 @@ POST /api/records/alice/approve (alice reviewer + CSRF in MockMvc) -> HTTP 200
 
 **Не твърдим**, че toy approval response доказва audit integrity, DB correctness, rate limiting, replay resistance или целия CRA compliance процес.
 
+## P1 допълнение — A10:2025 и fail-closed permission service
+
+[Fail-closed permissions — SEC-01](FAIL-CLOSED-PERMISSIONS.md) надгражда ownership/role проверките с отделна симулирана permission услуга. Изрично ALLOW е необходимо за write; DENY, null, timeout, transport failure и cancellation не водят до извикване на writer. Това е отделен unit lab, не нов endpoint. [Обща OWASP Top 10:2025 карта](../SECURITY-CURRICULUM.md).
+
 ## 8. Практическо упражнение и изход
 
 1. Махни `owner.equals(authentication.getName())` от policy и провери кой **отрицателен тест** става червен; възстанови проверката.

@@ -148,6 +148,10 @@ Reproducibility **не е**:
 
 [OSS Lifecycle / EOL strategy](OPEN-SOURCE-LIFECYCLE-EOL.md) обсъжда upgrade vs validated backport vs commercial ELS, supplier/SLAs и exit plan. [VEX evidence P1 lab](../../../spring/testing/testcontainers/VEX-BACKPORT-EVIDENCE.md) проверява CycloneDX BOM-Link към точния release/component; не бъркай битово идентична компилация с гаранция за security fix.
 
+## P1 разширение — Maven supply chain и trusted JAR signing
+
+[SEC-04 Maven supply chain](SEC-04-MAVEN-SUPPLY-CHAIN.md) — реален Maven Enforcer fixture с три negative build contracts, version pinning, repository filtering и provenance. [SEC-05 JAR signing](SEC-05-JAR-SIGNING.md) — реални JDK CLI проверки за доверен signer, unsigned, tampered, untrusted и appended unsigned content. Reproducibility не доказва authenticity. [Общ security curriculum](../../../spring/security/SECURITY-CURRICULUM.md).
+
 ## 6. Упражнения и проверка на разбирането
 
 1. Изпълни `clean package` два пъти и сравни SHA-256. Какво доказва това и какво **не**?

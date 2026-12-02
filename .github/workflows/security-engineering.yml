@@ -1,0 +1,64 @@
+name: Security Engineering — SEC-01–08
+
+on:
+  pull_request:
+    paths:
+      - 'spring/security/**'
+      - 'java/build/reproducible-maven/SEC-*.md'
+      - 'database/sql-labs/**'
+      - 'ai/security/**'
+      - '.github/workflows/security-engineering.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Permission, detection and vulnerability triage tests
+        run: mvn -B -ntp -pl spring/security/threat-modeling test
+      - name: Guard actual test execution
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('spring/security/threat-modeling/target/surefire-reports')
+          for name, count in [
+              ('threatmodel.PermissionApprovalServiceTest', 9),
+              ('securityengineering.SecurityEventDetectorTest', 8),
+              ('securityengineering.VulnerabilityTriageTest', 7),
+          ]:
+              suite = ET.parse(root / ('TEST-bg.hristomanov.education.' + name + '.xml')).getroot()
+              assert int(suite.get('tests', '0')) == count, name
+              assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors')), name
+              print(name, count)
+          PY
+      - name: Synthetic release evidence gate
+        run: python3 -m unittest discover -s spring/security/engineering-labs -p 'test_*.py' -v
+      - name: Real JDK 25 signature verification
+        run: bash spring/security/engineering-labs/jar-signature-proof.sh
+      - name: Real Maven Enforcer positive and negative contracts
+        run: bash spring/security/engineering-labs/maven-policy/proof.sh
+
+  redis-acl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Real Redis ACL allow and deny proof
+        run: bash spring/security/engineering-labs/redis-acl-proof.sh

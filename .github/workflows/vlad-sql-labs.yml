@@ -45,6 +45,7 @@ jobs:
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresAdvancedSqlIT.xml'), 9),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresSqlCorrectnessIT.xml'), 10),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresExecutionDiagnosticsIT.xml'), 3),
+              (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresLeastPrivilegeIT.xml'), 5),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresPaginationIT.xml'), 8),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresJsonRelationalIT.xml'), 7),
               (Path('database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresCdcIT.xml'), 8),
