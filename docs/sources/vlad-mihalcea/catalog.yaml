@@ -2974,6 +2974,70 @@ references:
     evidence: retrieved-original-sections-historical-idle-session-baseline-vs-pool-lease-return-existing-isolated-tests-no-global-detector
     modules: [VM-05, VM-21]
 
+  - id: VM-SRC-426
+    title: "A beginner's guide to JPA persistence.xml file"
+    url: https://vladmihalcea.com/jpa-persistence-xml/
+    published: '2020-03-10'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-JPA-2.2-XML-adapted-3.2-XSD-persistence-unit-and-cache-mode-correction-no-XML-runtime
+    modules: [VM-30]
+  - id: VM-SRC-427
+    title: "How to bootstrap Hibernate without the persistence.xml file"
+    url: https://vladmihalcea.com/how-to-bootstrap-hibernate-without-the-persistence-xml-file/
+    published: '2015-11-26'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-historical-builder-implementation-versus-existing-isolated-Configuration-and-MetadataSources-tests
+    modules: [VM-30]
+  - id: VM-SRC-428
+    title: "How to bootstrap JPA programmatically without the persistence.xml configuration file"
+    url: https://vladmihalcea.com/how-to-bootstrap-jpa-programmatically-without-the-persistence-xml-configuration-file/
+    published: '2017-12-19'
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-historical-PersistenceUnitInfo-adapted-JPA-3.2-PersistenceConfiguration-resource-local-PG-commit-rollback
+    modules: [VM-25, VM-30]
+  - id: VM-SRC-429
+    title: "JDBC Driver Connection URL strings"
+    url: https://vladmihalcea.com/jdbc-driver-connection-url-strings/
+    published: '2018-02-14'
+    reviewed_at: '2026-12-02'
+    evidence: direct-retrieval-retry-unavailable-substantive-original-indexed-sections-PG-Oracle-service-syntax-verified-official
+    modules: [VM-30]
+  - id: VM-SRC-430
+    title: "JDBC Driver Maven dependency list"
+    url: https://vladmihalcea.com/jdbc-driver-maven-dependency/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-PG-and-Oracle-coordinates-exact-JDK-driver-server-compatibility-no-new-dependency
+    modules: [VM-30]
+  - id: VM-SRC-431
+    title: "The best way to configure the Hibernate Dialect"
+    url: https://vladmihalcea.com/hibernate-dialect/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-Hibernate-6-auto-detection-version-aware-dialect-existing-H2-PG-guards-offline-metadata-caveat
+    modules: [VM-30]
+  - id: VM-SRC-432
+    title: "How to get access to database table metadata with Hibernate 5"
+    url: https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/
+    published: '2017-05-02'
+    reviewed_at: '2026-12-02'
+    evidence: direct-retrieval-retry-unavailable-substantive-original-indexed-Integrator-sections-current-boot-metadata-vs-JDBC-not-historical-SPI-runtime
+    modules: [VM-30]
+  - id: VM-SRC-433
+    title: "How to get the entity mapping to database table binding metadata from Hibernate"
+    url: https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-historical-Integrator-adapted-current-MetadataSources-mapped-status-vs-live-JDBC-column-drift
+    modules: [VM-25, VM-30]
+  - id: VM-SRC-434
+    title: "Hibernate hbm2ddl.auto schema generation"
+    url: https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: original-sections-native-vs-standard-action-distinction-corrected-JPA-3.2-standard-validate-real-PG-bootstrap-and-no-drop-on-close
+    modules: [VM-25, VM-30]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -3045,7 +3109,7 @@ implementations:
     audit_phase_ad_oracle_validation: manual-only
     audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
     audit_phase_ai2c_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
-    audit_phase_ai2c_status: implementation-in-review
+    audit_phase_ai2c_status: implemented
     audit_phase_ai2c_oracle_validation: manual-only
 
 
@@ -3241,7 +3305,7 @@ implementations:
     audit_phase_ai1c_status: implemented
     audit_phase_ai1c_oracle_validation: manual-only
     audit_phase_ai2c_chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
-    audit_phase_ai2c_status: implementation-in-review
+    audit_phase_ai2c_status: implemented
     audit_phase_ai2c_oracle_validation: manual-only
 
 
@@ -3490,7 +3554,7 @@ implementations:
   - id: VM-25
     chapter: database/sql-labs/docs/VM-25-FLYWAY-MIGRATIONS.md
     status: implemented
-    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305]
+    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305, VM-SRC-428, VM-SRC-433, VM-SRC-434]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
@@ -3506,6 +3570,10 @@ implementations:
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
+    audit_phase_aj1_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
+    audit_phase_aj1_status: implementation-in-review
+    audit_phase_aj1_oracle_validation: manual-only
+
 
   - id: VM-27
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
@@ -3568,7 +3636,7 @@ implementations:
     chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
     status: implemented
     form: compatibility-guard-plus-upgrade-runbook
-    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305]
+    sources: [VM-SRC-038, VM-SRC-228, VM-SRC-237, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305, VM-SRC-426, VM-SRC-427, VM-SRC-428, VM-SRC-429, VM-SRC-430, VM-SRC-431, VM-SRC-432, VM-SRC-433, VM-SRC-434]
     audit_phase_y_chapter: spring/boot4/06-CONFIGURATION-AND-DI.md
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
@@ -3581,6 +3649,10 @@ implementations:
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
+    audit_phase_aj1_chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
+    audit_phase_aj1_status: implementation-in-review
+    audit_phase_aj1_oracle_validation: manual-only
+
 
   - id: VM-31
     chapter: database/sql-labs/docs/VM-31-TABLE-PARTITIONING.md
