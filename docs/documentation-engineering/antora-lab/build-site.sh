@@ -2,6 +2,9 @@
 # Изолиран build: не променя history, branches или node dependencies на Education.
 set -euo pipefail
 lab=$(cd "$(dirname "$0")" && pwd)
+if [[ $# -gt 1 ]]; then echo "Usage: $0 [new output directory]" >&2; exit 2; fi
+output=""
+if [[ $# -eq 1 ]]; then output=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).absolute())' "$1"); fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp "$lab/package.json" "$lab/antora-playbook.yml" "$work/"
@@ -28,8 +31,8 @@ npm install --ignore-scripts --no-audit --no-fund
 ./node_modules/.bin/antora antora-playbook.yml
 python3 "$lab/verify-site.py" "$work/site" "$lab/content/modules/ROOT/examples/ExportPolicy.java"
 # Optional: preserve generated HTML in a new directory chosen by the caller.
-if [[ $# -eq 1 ]]; then
-    if [[ -e "$1" ]]; then echo "Output path already exists: $1" >&2; exit 1; fi
-    mkdir -p "$(dirname "$1")"
-    cp -R "$work/site" "$1"
+if [[ -n "$output" ]]; then
+    if [[ -e "$output" ]]; then echo "Output path already exists: $output" >&2; exit 1; fi
+    mkdir -p "$(dirname "$output")"
+    cp -R "$work/site" "$output"
 fi
