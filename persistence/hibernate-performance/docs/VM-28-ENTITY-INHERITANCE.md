@@ -108,7 +108,7 @@ where n.id between 1301 and 1303
 order by case when type(n) = AuditSmsNotification then 0 else 1 end, n.id
 ~~~
 
-[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) singleTablePolymorphismUsesStoredDiscriminatorButBusinessOrderIsExplicit проверява actual order 1302,1303,1301, правилните Java subtypes и fields, TYPE filter, generated SQL shape с discriminator/CASE/ORDER BY и native SQL physical discriminator/inactive NULL columns. Изричен ID tie-breaker дава детерминистичност. Не разчитай на implicit string/class name или internal virtual discriminator при JOINED/TABLE_PER_CLASS: не са стабилен приоритет. Няма execution plan или benchmark. H2/PG17 runtime pending CI. Това е Hibernate 7.4 fixture; не твърдим идентична SQL форма във всички стари версии или други providers.
+[Shared test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) singleTablePolymorphismUsesStoredDiscriminatorButBusinessOrderIsExplicit проверява actual order 1302,1303,1301, правилните Java subtypes и fields, TYPE filter, generated SQL shape с discriminator/CASE/ORDER BY и native SQL physical discriminator/inactive NULL columns. Изричен ID tie-breaker дава детерминистичност. Не разчитай на implicit string/class name или internal virtual discriminator при JOINED/TABLE_PER_CLASS: не са стабилен приоритет. Няма execution plan или benchmark. H2/PG17 passed #165. Това е Hibernate 7.4 fixture; не твърдим идентична SQL форма във всички стари версии или други providers.
 
 | Mapping | Кога / ограничения |
 | --- | --- |
