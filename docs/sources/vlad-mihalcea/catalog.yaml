@@ -52,6 +52,9 @@ references:
   - id: VM-SRC-007
     title: How to detect N+1 during testing
     url: https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/
+    published: '2014-02-01'
+    reviewed_at: '2026-12-02'
+    evidence: direct-article-rechecked-historical-proxy-count-validator-existing-isolated-query-count-tests-no-new-library
     modules: [VM-12, VM-21]
   - id: VM-SRC-008
     title: DTO projection mapping with JPA and Hibernate
@@ -3038,6 +3041,140 @@ references:
     evidence: original-sections-native-vs-standard-action-distinction-corrected-JPA-3.2-standard-validate-real-PG-bootstrap-and-no-drop-on-close
     modules: [VM-25, VM-30]
 
+  - id: VM-SRC-435
+    title: "20 years of Hibernate"
+    url: https://vladmihalcea.com/20-years-of-hibernate/
+    published: '2021-05-24'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-historical-anniversary-not-current-adoption-or-release-guide
+    modules: [VM-21]
+  - id: VM-SRC-436
+    title: "Java data access technology survey results"
+    url: https://vladmihalcea.com/java-data-access-technology/
+    published: '2022-05-24'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-self-selected-2019-2022-social-poll-not-representative-market-share
+    modules: [VM-21]
+  - id: VM-SRC-437
+    title: "Why and when you should use JPA"
+    url: https://vladmihalcea.com/why-and-when-use-jpa/
+    published: '2020-09-16'
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-JDBC-versus-managed-state-and-projection-decision-existing-contracts
+    modules: [VM-21]
+  - id: VM-SRC-438
+    title: "The best way to prevent JPA and Hibernate performance issues"
+    url: https://vladmihalcea.com/jpa-hibernate-performance-issues/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-regression-prevention-adapted-declared-fetch-policy-and-existing-runtime-budget-tests
+    modules: [VM-12, VM-21]
+  - id: VM-SRC-439
+    title: "JPA Association Fetching Validator"
+    url: https://vladmihalcea.com/jpa-association-fetching-validator/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-eager-default-negative-control-adapted-annotation-policy-not-original-runtime-fetch-validator
+    modules: [VM-12, VM-21]
+  - id: VM-SRC-440
+    title: "A beginner's guide to the high-performance-java-persistence GitHub repository"
+    url: https://vladmihalcea.com/high-performance-java-persistence-github-repository/
+    published: '2018-01-31'
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-unavailable-indexed-original-repository-orientation-inspected-no-claim-to-review-every-example
+    modules: [VM-21]
+  - id: VM-SRC-441
+    title: "How to use database-specific or Hibernate-specific features without sacrificing portability"
+    url: https://vladmihalcea.com/database-specific-hibernate-features-portability/
+    published: '2018-03-14'
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-unavailable-substantive-original-indexed-specialization-sections-current-HQL-JPA-and-vendor-contracts
+    modules: [VM-21]
+  - id: VM-SRC-442
+    title: "Hibernate Session doWork and doReturningWork methods"
+    url: https://vladmihalcea.com/hibernate-session-dowork-doreturningwork/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-callback-connection-and-return-value-adapted-H2-PG-flush-refresh-versioned-JDBC-rollback-no-network-timeout-test
+    modules: [VM-05, VM-21]
+  - id: VM-SRC-443
+    title: "14 High-Performance Java Persistence Tips"
+    url: https://vladmihalcea.com/14-high-performance-java-persistence-tips/
+    published: '2016-06-28'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-tuning-checklist-linked-to-existing-bounded-reads-batching-cache-and-concurrency-evidence-no-universal-benchmark
+    modules: [VM-21]
+  - id: VM-SRC-444
+    title: "Hypersistence Optimizer initial release"
+    url: https://vladmihalcea.com/hypersistence-optimizer-initial-release/
+    published: '2019-03-19'
+    reviewed_at: '2026-12-02'
+    evidence: direct-retry-accessible-historical-commercial-mapping-events-current-version-caveats-no-license-or-runtime
+    modules: [VM-21]
+  - id: VM-SRC-445
+    title: "9 High-Performance Tips when using MySQL with JPA and Hibernate"
+    url: https://vladmihalcea.com/9-high-performance-tips-when-using-mysql-with-jpa-and-hibernate/
+    published: '2017-10-17'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-historical-Hibernate5-MySQL-driver-identity-JSON-streaming-current-API-corrections-no-MySQL-runtime
+    modules: [VM-21]
+  - id: VM-SRC-446
+    title: "9 High-Performance Tips when using PostgreSQL with JPA and Hibernate"
+    url: https://vladmihalcea.com/9-postgresql-high-performance-performance-tips/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-PG-buffer-native-window-routine-JSON-and-real-test-concepts-existing-PG17-evidence
+    modules: [VM-21]
+  - id: VM-SRC-447
+    title: "Hibernate Application Performance Tuning"
+    url: https://vladmihalcea.com/hibernate-application-performance-tuning/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-unavailable-substantive-indexed-original-Caveat-Emptor-mapping-configuration-events-commercial-context
+    modules: [VM-21]
+  - id: VM-SRC-448
+    title: "9 High-Performance Tips when using Oracle with JPA and Hibernate"
+    url: https://vladmihalcea.com/tips-oracle-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-Oracle-cursor-cache-statement-cache-prefetch-Hibernate6-criteria-change-PG-plan-cache-correction-manual-only
+    modules: [VM-21]
+  - id: VM-SRC-449
+    title: "Hypersistence Optimizer Runtime Scanner"
+    url: https://vladmihalcea.com/hypersistence-optimizer-runtime-scanner/
+    published: '2020-02-18'
+    reviewed_at: '2026-12-02'
+    evidence: direct-retry-accessible-historical-runtime-pagination-flush-passDistinctThrough-Hibernate6-removal-no-commercial-runtime
+    modules: [VM-21]
+  - id: VM-SRC-450
+    title: "Hibernate slow query log"
+    url: https://vladmihalcea.com/hibernate-slow-query-log/
+    published: '2020-02-25'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-Hibernate5.4.5-execution-threshold-current-7.4-JdbcSettings-and-request-latency-boundary-no-timing-test
+    modules: [VM-21]
+  - id: VM-SRC-451
+    title: "Hibernate performance tuning tips"
+    url: https://vladmihalcea.com/hibernate-performance-tuning-tips/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-selected-fetch-read-only-batching-and-statement-caching-existing-current-tests-no-fixed-setting-recommendation
+    modules: [VM-21]
+  - id: VM-SRC-452
+    title: "JDBC Profiling with VisualVM"
+    url: https://vladmihalcea.com/jdbc-profiling-visualvm/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-JDBC-profile-stack-attribution-controlled-tooling-no-installation-or-profile-run
+    modules: [VM-21]
+  - id: VM-SRC-453
+    title: "The fastest way to update a table row when using Hibernate and Oracle"
+    url: https://vladmihalcea.com/the-fastest-way-to-update-a-table-row-when-using-hibernate-and-oracle/
+    published: '2017-05-22'
+    reviewed_at: '2026-12-02'
+    evidence: direct-content-retry-unavailable-substantive-indexed-original-ROWID-plan-current-7.4-RowId-and-Oracle-PG-ctid-docs-no-locator-runtime
+    modules: [VM-14, VM-21]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -3095,7 +3232,7 @@ implementations:
   - id: VM-05
     chapter: database/transaction-labs/docs/VM-05-JDBC-POOL.md
     status: implemented
-    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165, VM-SRC-229, VM-SRC-230, VM-SRC-231, VM-SRC-232, VM-SRC-252, VM-SRC-253, VM-SRC-408, VM-SRC-409, VM-SRC-410, VM-SRC-411, VM-SRC-412, VM-SRC-413, VM-SRC-425]
+    sources: [VM-SRC-001, VM-SRC-019, VM-SRC-086, VM-SRC-088, VM-SRC-162, VM-SRC-163, VM-SRC-165, VM-SRC-229, VM-SRC-230, VM-SRC-231, VM-SRC-232, VM-SRC-252, VM-SRC-253, VM-SRC-408, VM-SRC-409, VM-SRC-410, VM-SRC-411, VM-SRC-412, VM-SRC-413, VM-SRC-425, VM-SRC-442]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
     audit_phase_e_status: implemented
     audit_phase_n_chapter: database/transaction-labs/docs/VM-18-JDBC-STATEMENT-CACHING.md
@@ -3111,6 +3248,9 @@ implementations:
     audit_phase_ai2c_chapter: persistence/hibernate-performance/docs/VM-05-SPRING-LAZY-CONNECTIONS.md
     audit_phase_ai2c_status: implemented
     audit_phase_ai2c_oracle_validation: manual-only
+    audit_phase_aj2_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
+    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_oracle_validation: manual-only
 
 
   - id: VM-06
@@ -3235,7 +3375,7 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285, VM-SRC-340, VM-SRC-341, VM-SRC-342, VM-SRC-343, VM-SRC-344, VM-SRC-346, VM-SRC-347, VM-SRC-349, VM-SRC-350, VM-SRC-351, VM-SRC-352, VM-SRC-353, VM-SRC-355, VM-SRC-356]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285, VM-SRC-340, VM-SRC-341, VM-SRC-342, VM-SRC-343, VM-SRC-344, VM-SRC-346, VM-SRC-347, VM-SRC-349, VM-SRC-350, VM-SRC-351, VM-SRC-352, VM-SRC-353, VM-SRC-355, VM-SRC-356, VM-SRC-438, VM-SRC-439]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
@@ -3249,6 +3389,10 @@ implementations:
     audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     audit_phase_ah2b_status: implemented
     audit_phase_ah2b_oracle_validation: manual-only
+    audit_phase_aj2_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
+    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_oracle_validation: manual-only
+
 
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
@@ -3284,7 +3428,7 @@ implementations:
   - id: VM-14
     chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     status: implemented
-    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085, VM-SRC-118, VM-SRC-179, VM-SRC-188, VM-SRC-189, VM-SRC-190, VM-SRC-191, VM-SRC-240, VM-SRC-241, VM-SRC-378, VM-SRC-379, VM-SRC-381, VM-SRC-414, VM-SRC-415, VM-SRC-416, VM-SRC-417, VM-SRC-418, VM-SRC-419, VM-SRC-420, VM-SRC-421]
+    sources: [VM-SRC-013, VM-SRC-014, VM-SRC-059, VM-SRC-068, VM-SRC-069, VM-SRC-085, VM-SRC-118, VM-SRC-179, VM-SRC-188, VM-SRC-189, VM-SRC-190, VM-SRC-191, VM-SRC-240, VM-SRC-241, VM-SRC-378, VM-SRC-379, VM-SRC-381, VM-SRC-414, VM-SRC-415, VM-SRC-416, VM-SRC-417, VM-SRC-418, VM-SRC-419, VM-SRC-420, VM-SRC-421, VM-SRC-453]
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md
     audit_phase_d_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
@@ -3307,6 +3451,9 @@ implementations:
     audit_phase_ai2c_chapter: persistence/hibernate-performance/docs/VM-14-BATCH-BULK.md
     audit_phase_ai2c_status: implemented
     audit_phase_ai2c_oracle_validation: manual-only
+    audit_phase_aj2_chapter: persistence/hibernate-performance/docs/VM-14-DYNAMIC-UPDATE.md
+    audit_phase_aj2_status: reviewed-existing-and-notes
+    audit_phase_aj2_oracle_validation: manual-only
 
 
   - id: VM-16
@@ -3397,7 +3544,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257, VM-SRC-361, VM-SRC-362, VM-SRC-364, VM-SRC-420, VM-SRC-422, VM-SRC-423, VM-SRC-424, VM-SRC-425]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257, VM-SRC-361, VM-SRC-362, VM-SRC-364, VM-SRC-420, VM-SRC-422, VM-SRC-423, VM-SRC-424, VM-SRC-425, VM-SRC-435, VM-SRC-436, VM-SRC-437, VM-SRC-438, VM-SRC-439, VM-SRC-440, VM-SRC-441, VM-SRC-442, VM-SRC-443, VM-SRC-444, VM-SRC-445, VM-SRC-446, VM-SRC-447, VM-SRC-448, VM-SRC-449, VM-SRC-450, VM-SRC-451, VM-SRC-452, VM-SRC-453]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -3435,6 +3582,9 @@ implementations:
     audit_phase_ai2c_chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     audit_phase_ai2c_status: reviewed-existing-and-notes
     audit_phase_ai2c_oracle_validation: manual-only
+    audit_phase_aj2_chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
+    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_oracle_validation: manual-only
 
 
   - id: VM-26
@@ -3571,7 +3721,7 @@ implementations:
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
     audit_phase_aj1_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
-    audit_phase_aj1_status: implementation-in-review
+    audit_phase_aj1_status: implemented
     audit_phase_aj1_oracle_validation: manual-only
 
 
@@ -3650,7 +3800,7 @@ implementations:
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
     audit_phase_aj1_chapter: persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md
-    audit_phase_aj1_status: implementation-in-review
+    audit_phase_aj1_status: implemented
     audit_phase_aj1_oracle_validation: manual-only
 
 
