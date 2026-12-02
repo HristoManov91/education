@@ -12,14 +12,14 @@
 
 | Етап | Източник (прибл. по SRT) | Учебен резултат | Състояние / граници |
 | --- | --- | --- | --- |
-| SEC-01 · OWASP Top 10:2025 | 17–31 min: категории, exceptional conditions | Матрица risk → control → evidence; fail-closed permission lab | Реализиран код и тестове в [A10 lab](threat-modeling/FAIL-CLOSED-PERMISSIONS.md); CI се проверява в PR |
-| SEC-02 · Defense in Depth | 4–15 min: последователни пропуски в различни компоненти | Изолирани DB runtime/migration permissions, bind parameters, Redis ACL, network segmentation | Backlog; PostgreSQL real tests, Oracle manual или real evidence само при наличен engine, CNI enforcement отделно |
-| SEC-03 · Secure CI/CD | 32–51 min: four-eyes, shift-left, secrets, scanners | Security gates, untrusted PR isolation, scoped tokens, SAST/DAST/SCA/IaC decisions | Backlog; не активираме scanners и credentials глобално без review |
-| SEC-04 · Maven Supply Chain | ~1:55–2:19: dependency provenance, version pinning, repository controls | Maven Enforcer tests, repository routing и immutability | Backlog; без malicious packages; Maven 3/4 version notes |
-| SEC-05 · Signing & Verification | ~2:33, 2:39–2:46: signing demo | JDK 25 jarsigner, trusted signer + content coverage gate | Backlog; локални ephemeral keys; unsigned/tampered/untrusted negative cases |
-| SEC-06 · Detection & Alerting | ~1:20–1:32: detection patterns, correlation, SIEM | Structured audit, time-window tests, bounded state, privacy | Backlog; локални synthetic events, SIEM optional |
-| SEC-07 · Vulnerability Management | ~2:20–2:39: inventory, scanning, reachability, prioritization | SBOM/release identity, triage, EPSS/KEV/VEX | Backlog; EPSS/KEV като допълнителни официални източници, не приписани на лектора; без автоматична risk acceptance |
-| SEC-08 · AI & Cloud Posture | ~52–73 min, ~1:33–1:45: AI-assisted development, posture | Разширяване на AI security, attack-surface decisions, финален evidence audit | Backlog; vendor-neutral notes, без claims за реален cloud scan |
+| SEC-01 · OWASP Top 10:2025 | 17–31 min: категории, exceptional conditions | [A10 lab](threat-modeling/FAIL-CLOSED-PERMISSIONS.md) · OWASP evidence map | 9 Java unit tests |
+| SEC-02 · Defense in Depth | 4–15 min: последователни пропуски в различни компоненти | [Least privilege](SEC-02-DEFENSE-IN-DEPTH.md) · PostgreSQL/Oracle/Redis | 5 PG17 IT; real Redis CLI; Oracle/CNI manual |
+| SEC-03 · Secure CI/CD | 32–51 min: four-eyes, shift-left, scanners | [DevSecOps](SEC-03-DEVSECOPS.md) · synthetic evidence contract | 8 offline Python tests; не активира scanners |
+| SEC-04 · Maven Supply Chain | ~1:46–2:31: provenance, pinning, filtering | [Maven policy](../../java/build/reproducible-maven/SEC-04-MAVEN-SUPPLY-CHAIN.md) | Real Maven: 1 positive + 3 named failures; routing manual |
+| SEC-05 · Signing & Verification | ~2:31–2:33, 2:39–2:46: signing | [JAR signing](../../java/build/reproducible-maven/SEC-05-JAR-SIGNING.md) | Real JDK CLI: 1 accepted, 4 rejected |
+| SEC-06 · Detection & Alerting | ~1:20–1:32: monitoring, correlation, alerts | [Detection](SEC-06-DETECTION-ALERTING.md) · bounded Java detector | 8 Java unit tests; collector/SIEM manual |
+| SEC-07 · Vulnerability Management | ~2:20–2:39: inventory, reachability, Dependency-Track | [Vulnerability triage](SEC-07-VULNERABILITY-MANAGEMENT.md) · CVSS/EPSS/KEV/VEX | 7 Java unit tests, reuse SBOM/VEX; live feeds manual |
+| SEC-08 · AI & Cloud Posture | ~52–79 min, ~1:32–1:45: AI-assisted development, posture | [AI/cloud review](SEC-08-AI-CLOUD-POSTURE.md) · vendor-neutral decisions | Преизползвани AI tests; cloud posture manual |
 
 Всички осем учебни глави са реализирани; CI резултатите се проверяват на точния PR head, а manual сценариите остават отделно обозначени. Не е пълен security audit на целия repository. P1 е приоритет за Senior backend; P2 е инфраструктурно/архитектурно продължение. Java 25 и Spring Boot 4.x са базата на Education, не твърдение за точната версия на сцената.
 
