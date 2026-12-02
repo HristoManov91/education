@@ -342,55 +342,55 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-269 | Queries | Semantic query model | 03/13/17/18/23/24 | EXTENDED | VM-SRC-360 | [article](https://vladmihalcea.com/hibernate-sqm-semantic-query-model/) |
 | HIB-270 | Queries | Query parameter typing (also JSONB mismatch) | 03/13/17/18/23/24 | DUPLICATE_ALIAS | HIB-076 | [same URL](https://vladmihalcea.com/jpa-query-setparameter-hibernate/) |
 | HIB-271 | Queries | Query hints | 03/13/17/18/23/24 | EXTENDED | VM-SRC-361 | [article](https://vladmihalcea.com/jpa-hibernate-query-hints/) |
-| HIB-272 | Queries | HQL window functions | 03/17 | CATALOG_MATCH_CANDIDATE | VM-SRC-131 | [catalog URL](https://vladmihalcea.com/hibernate-jpql-window-functions/) |
-| HIB-273 | Queries | Recursive HQL | 17/29 | CATALOG_MATCH_CANDIDATE | VM-SRC-132 | [catalog URL](https://vladmihalcea.com/hibernate-with-recursive-query/) |
-| HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
-| HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | INDEXED_ONLY | — | — |
-| HIB-276 | Queries | HQL set operations | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-133 | [catalog URL](https://vladmihalcea.com/hibernate-union-intersect-except/) |
+| HIB-272 | Queries | HQL window functions | 03/17 | REVIEWED_EXISTING | VM-SRC-131 | [catalog article](https://vladmihalcea.com/hibernate-jpql-window-functions/) |
+| HIB-273 | Queries | Recursive HQL | 17/29 | REVIEWED_EXISTING | VM-SRC-132 | [catalog article](https://vladmihalcea.com/hibernate-with-recursive-query/) |
+| HIB-274 | Queries | Stateless upsert | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-376 | [article](https://vladmihalcea.com/hibernate-statelesssession-upsert/) |
+| HIB-275 | Queries | HQL conflict clause | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-377 | [article](https://vladmihalcea.com/hibernate-on-conflict-do-clause/) |
+| HIB-276 | Queries | HQL set operations | 17 | REVIEWED_EXISTING | VM-SRC-133 | [catalog article](https://vladmihalcea.com/hibernate-union-intersect-except/) |
 | HIB-277 | Queries | Query timeouts | 03/13/17/18/23/24 | EXTENDED | VM-SRC-362 | [article](https://vladmihalcea.com/query-timeout-jpa-hibernate/) |
 | HIB-278 | Queries | SQL result mapping | 13/23 | REVIEWED_EXISTING | VM-SRC-130 | [article](https://vladmihalcea.com/jpa-sqlresultsetmapping/) |
-| HIB-279 | Queries | Map-shaped results | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-366 | [article](https://vladmihalcea.com/jpa-query-map-result/) |
+| HIB-279 | Queries | Map-shaped results | 03/13/17/18/23/24 | EXTENDED | VM-SRC-366 | [article](https://vladmihalcea.com/jpa-query-map-result/) |
 | HIB-280 | Queries | JPQL EXISTS | 03/13/17/18/23/24 | EXTENDED | VM-SRC-363 | [article](https://vladmihalcea.com/exists-subqueries-jpa-hibernate/) |
-| HIB-281 | Queries | IN padding | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-083 | [catalog URL](https://vladmihalcea.com/improve-statement-caching-efficiency-in-clause-parameter-padding/) |
-| HIB-282 | Queries | Interpretation plan cache | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-082 | [catalog URL](https://vladmihalcea.com/hibernate-query-plan-cache/) |
-| HIB-283 | Queries | Plan cache statistics | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-084 | [catalog URL](https://vladmihalcea.com/optimize-jpql-criteria-api-query-plans-hibernate-statistics/) |
+| HIB-281 | Queries | IN padding | 17 | REVIEWED_EXISTING | VM-SRC-083 | [catalog article](https://vladmihalcea.com/improve-statement-caching-efficiency-in-clause-parameter-padding/) |
+| HIB-282 | Queries | Interpretation plan cache | 17 | REVIEWED_EXISTING | VM-SRC-082 | [catalog article](https://vladmihalcea.com/hibernate-query-plan-cache/) |
+| HIB-283 | Queries | Plan cache statistics | 17 | REVIEWED_EXISTING | VM-SRC-084 | [catalog article](https://vladmihalcea.com/optimize-jpql-criteria-api-query-plans-hibernate-statistics/) |
 | HIB-284 | Queries | StatementInspector | 03/13/17/18/23/24 | EXTENDED | VM-SRC-364 | [article](https://vladmihalcea.com/hibernate-statementinspector/) |
 | HIB-285 | Queries | JPQL distinct semantics | 03/13/17/18/23/24 | EXTENDED | VM-SRC-365 | [article](https://vladmihalcea.com/jpql-distinct-jpa-hibernate/) |
-| HIB-286 | Queries | Unrelated entity joins | 17 | CATALOG_MATCH_CANDIDATE | VM-SRC-134 | [catalog URL](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/) |
-| HIB-287 | Queries | Native schema/catalog tokens | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-367 | [article](https://vladmihalcea.com/how-to-resolve-the-hibernate-global-database-schema-and-catalog-for-native-sql-queries/) |
-| HIB-288 | Queries | Pivot or CASE | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-052 | [catalog URL](https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/) |
-| HIB-289 | Queries | Native SQL API | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-368 | [article](https://vladmihalcea.com/the-jpa-entitymanager-createnativequery-is-a-magic-wand/) |
+| HIB-286 | Queries | Unrelated entity joins | 17 | REVIEWED_EXISTING | VM-SRC-134 | [catalog article](https://vladmihalcea.com/how-to-join-unrelated-entities-with-jpa-and-hibernate/) |
+| HIB-287 | Queries | Native schema/catalog tokens | 03/13/17/18/23/24 | EXTENDED | VM-SRC-367 | [article](https://vladmihalcea.com/how-to-resolve-the-hibernate-global-database-schema-and-catalog-for-native-sql-queries/) |
+| HIB-288 | Queries | Pivot or CASE | 03 | REVIEWED_EXISTING | VM-SRC-052 | [catalog article](https://vladmihalcea.com/how-to-map-table-rows-to-columns-using-sql-pivot-or-case-expressions/) |
+| HIB-289 | Queries | Native SQL API | 03/13/17/18/23/24 | EXTENDED | VM-SRC-368 | [article](https://vladmihalcea.com/the-jpa-entitymanager-createnativequery-is-a-magic-wand/) |
 | HIB-290 | Queries | TupleTransformer | 13 | REVIEWED_EXISTING | VM-SRC-129 | [article](https://vladmihalcea.com/hibernate-tupletransformer/) |
 | HIB-291 | Queries | Legacy transformer customization | 03/13/17/18/23/24 | REVIEWED_EXISTING | VM-SRC-369 | [article](https://vladmihalcea.com/why-you-should-use-the-hibernate-resulttransformer-to-customize-result-set-mappings/) |
 | HIB-292 | Queries | Legacy ResultTransformer | 03/13/17/18/23/24 | REVIEWED_EXISTING | VM-SRC-370 | [article](https://vladmihalcea.com/hibernate-resulttransformer/) |
-| HIB-293 | Queries | SQL windows | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-022 | [catalog URL](https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/) |
+| HIB-293 | Queries | SQL windows | 03 | REVIEWED_EXISTING | VM-SRC-022 | [catalog article](https://vladmihalcea.com/why-you-should-definitely-learn-sql-window-functions/) |
 | HIB-294 | Queries | JPA query pagination | 03/13/17/18/23/24 | REVIEWED_EXISTING | VM-SRC-371 | [article](https://vladmihalcea.com/query-pagination-jpa-hibernate/) |
 | HIB-295 | Queries | JPA result streaming | 03/13/17/18/23/24 | REVIEWED_EXISTING | VM-SRC-372 | [article](https://vladmihalcea.com/whats-new-in-jpa-2-2-stream-the-result-of-a-query-execution/) |
-| HIB-296 | Queries | Oracle actual plan hints | 04/18/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-140 | [catalog URL](https://vladmihalcea.com/execution-plan-oracle-hibernate-query-hints/) |
-| HIB-297 | Queries | PG cast syntax | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-373 | [article](https://vladmihalcea.com/how-do-solve-the-postgresql-cast-operator-issue-with-jpa-and-hibernate/) |
+| HIB-296 | Queries | Oracle actual plan hints | 04/18/21 | REVIEWED_NOTE | VM-SRC-140 | [catalog article](https://vladmihalcea.com/execution-plan-oracle-hibernate-query-hints/) |
+| HIB-297 | Queries | PG cast syntax | 03/13/17/18/23/24 | EXTENDED | VM-SRC-373 | [article](https://vladmihalcea.com/how-do-solve-the-postgresql-cast-operator-issue-with-jpa-and-hibernate/) |
 | HIB-298 | Queries | Multiargument SQL function | 03/13/17/18/23/24 | REVIEWED_NOTE | VM-SRC-374 | [article](https://vladmihalcea.com/sql-functions-multiple-parameters-jpql-hibernate/) |
-| HIB-299 | Queries | Parent filter all children | 03 | CATALOG_MATCH_CANDIDATE | VM-SRC-041 | [catalog URL](https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/) |
-| HIB-300 | Queries | Custom typed query parameters | 03/13/17/18/23/24 | EXTENDED_PENDING_CI | VM-SRC-375 | [article](https://vladmihalcea.com/bind-custom-hibernate-parameter-type-jpa-query/) |
-| HIB-301 | Statement caching | SQL and prepared execution | 05/18/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-162 | [catalog URL](https://vladmihalcea.com/relational-database-sql-prepared-statements/) |
-| HIB-302 | Statement caching | PG JDBC statement cache | 05/18 | CATALOG_MATCH_CANDIDATE | VM-SRC-163 | [catalog URL](https://vladmihalcea.com/postgresql-jdbc-statement-caching/) |
-| HIB-303 | Statement caching | MySQL JDBC statement cache | 18 | CATALOG_MATCH_CANDIDATE | VM-SRC-166 | [catalog URL](https://vladmihalcea.com/mysql-jdbc-statement-caching/) |
-| HIB-304 | Bulk DML | Bulk update and delete | 14/17 | INDEXED_ONLY | — | — |
-| HIB-305 | Bulk DML | Criteria bulk operations | 14/17 | INDEXED_ONLY | — | — |
-| HIB-306 | Bulk DML | Bulk version checks | 14 | CATALOG_MATCH_CANDIDATE | VM-SRC-085 | [catalog URL](https://vladmihalcea.com/bulk-update-optimistic-locking/) |
-| HIB-307 | Criteria | Blaze criteria | 17 | INDEXED_ONLY | — | — |
-| HIB-308 | Criteria | Blaze bulk DML | 17 | INDEXED_ONLY | — | — |
-| HIB-309 | Criteria | Historical Codota criteria | 17 | INDEXED_ONLY | — | — |
-| HIB-310 | Criteria | Static metamodel | 17 | INDEXED_ONLY | — | — |
-| HIB-311 | Criteria | Subtype predicate | 17 | INDEXED_ONLY | — | — |
-| HIB-312 | Criteria | Generated SQL review | 17 | INDEXED_ONLY | — | — |
-| HIB-313 | Criteria | SQL functions in criteria | 17 | INDEXED_ONLY | — | — |
-| HIB-314 | Criteria | Class-loading overhead in old parsers | 17 | INDEXED_ONLY | — | — |
-| HIB-315 | Criteria | Criteria literals | 17 | INDEXED_ONLY | — | — |
-| HIB-316 | Routines | Procedure invocation | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-155 | [catalog URL](https://vladmihalcea.com/best-way-call-stored-procedure-jpa-hibernate/) |
-| HIB-317 | Routines | Oracle functions and procedures | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-158 | [catalog URL](https://vladmihalcea.com/how-to-call-oracle-stored-procedures-and-functions-from-hibernate/) |
-| HIB-318 | Routines | SQL Server routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-159 | [catalog URL](https://vladmihalcea.com/how-to-call-sql-server-stored-procedures-and-functions-from-hibernate/) |
-| HIB-319 | Routines | PG routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-160 | [catalog URL](https://vladmihalcea.com/how-to-call-postgresql-functions-from-hibernate/) |
-| HIB-320 | Routines | MySQL routines | 23 | CATALOG_MATCH_CANDIDATE | VM-SRC-161 | [catalog URL](https://vladmihalcea.com/how-to-call-mysql-stored-procedures-and-functions-with-jpa-and-hibernate/) |
+| HIB-299 | Queries | Parent filter all children | 03 | REVIEWED_EXISTING | VM-SRC-041 | [catalog article](https://vladmihalcea.com/sql-query-parent-rows-all-children-match-filtering-criteria/) |
+| HIB-300 | Queries | Custom typed query parameters | 03/13/17/18/23/24 | EXTENDED | VM-SRC-375 | [article](https://vladmihalcea.com/bind-custom-hibernate-parameter-type-jpa-query/) |
+| HIB-301 | Statement caching | SQL and prepared execution | 05/18/21 | REVIEWED_EXISTING | VM-SRC-162 | [catalog article](https://vladmihalcea.com/relational-database-sql-prepared-statements/) |
+| HIB-302 | Statement caching | PG JDBC statement cache | 05/18 | REVIEWED_EXISTING | VM-SRC-163 | [catalog article](https://vladmihalcea.com/postgresql-jdbc-statement-caching/) |
+| HIB-303 | Statement caching | MySQL JDBC statement cache | 18 | REVIEWED_NOTE | VM-SRC-166 | [catalog article](https://vladmihalcea.com/mysql-jdbc-statement-caching/) |
+| HIB-304 | Bulk DML | Bulk update and delete | 14/17 | REVIEWED_EXISTING | VM-SRC-378 | [article](https://vladmihalcea.com/bulk-update-delete-jpa-hibernate/) |
+| HIB-305 | Bulk DML | Criteria bulk operations | 14/17 | EXTENDED_PENDING_CI | VM-SRC-379 | [article](https://vladmihalcea.com/jpa-criteria-api-bulk-update-delete/) |
+| HIB-306 | Bulk DML | Bulk version checks | 14 | REVIEWED_EXISTING | VM-SRC-085 | [catalog article](https://vladmihalcea.com/bulk-update-optimistic-locking/) |
+| HIB-307 | Criteria | Blaze criteria | 17 | REVIEWED_NOTE | VM-SRC-380 | [article](https://vladmihalcea.com/blaze-persistence-jpa-criteria-queries/) |
+| HIB-308 | Criteria | Blaze bulk DML | 17 | REVIEWED_NOTE | VM-SRC-381 | [article](https://vladmihalcea.com/bulk-update-delete-blaze-persistence/) |
+| HIB-309 | Criteria | Historical Codota criteria | 17 | REVIEWED_NOTE | VM-SRC-382 | [article](https://vladmihalcea.com/codota-jpa-criteria-api/) |
+| HIB-310 | Criteria | Static metamodel | 17 | REVIEWED_NOTE | VM-SRC-383 | [article](https://vladmihalcea.com/jpa-criteria-metamodel/) |
+| HIB-311 | Criteria | Subtype predicate | 17 | EXTENDED_PENDING_CI | VM-SRC-384 | [article](https://vladmihalcea.com/query-entity-type-jpa-criteria-api/) |
+| HIB-312 | Criteria | Generated SQL review | 17 | EXTENDED_PENDING_CI | VM-SRC-385 | [article](https://vladmihalcea.com/hibernate-facts-always-check-criteria-api-sql-queries/) |
+| HIB-313 | Criteria | SQL functions in criteria | 17 | REVIEWED_NOTE | VM-SRC-386 | [article](https://vladmihalcea.com/hibernate-sql-function-jpql-criteria-api-query/) |
+| HIB-314 | Criteria | Class-loading overhead in old parsers | 17 | REVIEWED_NOTE | VM-SRC-387 | [article](https://vladmihalcea.com/the-performance-penalty-of-class-forname-when-parsing-jpql-and-criteria-queries/) |
+| HIB-315 | Criteria | Criteria literals | 17 | REVIEWED_EXISTING | VM-SRC-388 | [article](https://vladmihalcea.com/how-does-hibernate-handle-jpa-criteria-api-literals/) |
+| HIB-316 | Routines | Procedure invocation | 23 | REVIEWED_EXISTING | VM-SRC-155 | [catalog article](https://vladmihalcea.com/best-way-call-stored-procedure-jpa-hibernate/) |
+| HIB-317 | Routines | Oracle functions and procedures | 23 | REVIEWED_NOTE | VM-SRC-158 | [catalog article](https://vladmihalcea.com/how-to-call-oracle-stored-procedures-and-functions-from-hibernate/) |
+| HIB-318 | Routines | SQL Server routines | 23 | REVIEWED_NOTE | VM-SRC-159 | [catalog article](https://vladmihalcea.com/how-to-call-sql-server-stored-procedures-and-functions-from-hibernate/) |
+| HIB-319 | Routines | PG routines | 23 | REVIEWED_EXISTING | VM-SRC-160 | [catalog article](https://vladmihalcea.com/how-to-call-postgresql-functions-from-hibernate/) |
+| HIB-320 | Routines | MySQL routines | 23 | REVIEWED_NOTE | VM-SRC-161 | [catalog article](https://vladmihalcea.com/how-to-call-mysql-stored-procedures-and-functions-with-jpa-and-hibernate/) |
 | HIB-321 | Cache | Second-level cache | 19 | CATALOG_MATCH_CANDIDATE | VM-SRC-028 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-second-level-cache/) |
 | HIB-322 | Cache | Cache synchronization | 19 | INDEXED_ONLY | — | — |
 | HIB-323 | Cache | Enterprise caching trade-offs | 19 | INDEXED_ONLY | — | — |
@@ -707,3 +707,23 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 272 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AI1c — Criteria, bulk operations and ORM upsert (2026-12-02)
+
+#170 merged after all four workflows passed; AI1b five pending source rows and VM-13/17/23 statuses reconciled. AI1c adds 13 source records VM-SRC-376–388, directly opened or substantive retrieved sections inspected; the Blaze bulk direct retrieval initially failed but a retry succeeded. Reopened the original Hibernate index; matched 20 remaining query/statement-caching/bulk/routine labels to existing catalog records and prior content evidence (not a new direct review of all 20). VM-SRC-022 and 041 were directly rechecked, including prior 041 access issue. [VM-17 Criteria](../../../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-14](../../../persistence/hibernate-performance/docs/VM-14-BULK-OPTIMISTIC-LOCKING.md) · [VM-28](../../../persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md) · [VM-24 ORM upsert](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md). Two shared methods in existing [mapping](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) and [performance](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java) contracts: runtime typed metamodel, Path.type, explicit treat, supported lower, bound SQL shape; CriteriaUpdate/CriteriaDelete with ID/state/version, zero stale count, context staleness and clear, unrelated rows retained. Two [PG17-only methods](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java): assigned-ID StatelessSession.upsert insert/update/rollback; HQL conflict update/ignore affected counts. Six intended new executions; guards mapping 21 H2/22 PG, performance 14/14, advanced-query 15 H2/22 PG. JPA 2.1 bulk, Hibernate 5.2.12 literal handling vs 6.0 value handling, 6.3 stateless upsert, 6.5 HQL conflict, 7.0 explicit Criteria treat and stateless changes, current 7.4 processor/API distinction. No new module/suite/dependency, generated static metamodel, custom function SPI, historical parser benchmark, Blaze Criteria/DML or Oracle runtime; historical sponsored Codota disclosed. Oracle19c MERGE and version/manual comparisons; existing native PG concurrency evidence not generalized to ORM upsert. All HIB-269–320 positions classified incl one duplicate alias; no query-block indexed-only or candidate rows remain. 388 unique catalog records, 32 VM IDs, 354 inventory positions; CI pending. Next AI2 caching, locking, connections and remaining batching; #116 remains open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 68 |
+| CATALOG_MATCH_CANDIDATE | 75 |
+| EXTENDED | 49 |
+| REVIEWED_EXISTING | 76 |
+| URL_MATCH_CONFIRMED | 9 |
+| PARTIAL_SOURCE | 15 |
+| REVIEWED_NOTE | 54 |
+| CATALOG_PARTIAL_CANDIDATE | 2 |
+| DUPLICATE_ALIAS | 1 |
+| EXTENDED_PENDING_CI | 5 |
+| Total | 354 |
+
+285 distinct catalog-linked records; exact-match/candidate states are not content coverage.

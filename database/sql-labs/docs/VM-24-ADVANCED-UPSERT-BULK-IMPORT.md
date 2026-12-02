@@ -191,3 +191,26 @@ Run: mvn -pl database/sql-labs -Ppostgres-integration verify (Docker). [Exercise
 ## Sources and version boundaries
 
 Vlad original public sources (selected sections reviewed 2026-11-30): [UPSERT/MERGE, 2017-11-06](https://vladmihalcea.com/how-do-upsert-and-merge-work-in-oracle-sql-server-postgresql-and-mysql/), [MySQL batch rewrite, 2022-08-09](https://vladmihalcea.com/mysql-rewritebatchedstatements/), [SQL Server bulk copy batch, 2023-08-07](https://vladmihalcea.com/sql-server-usebulkcopyforbatchinsert/), [CSV import, 2014-05-08](https://vladmihalcea.com/how-to-import-csv-data-into-postgresql/), [COPY result export, 2024-05-22](https://vladmihalcea.com/postgresql-copy-result-set-file/). Historical driver benchmarks and server-file/shell examples not copied; our tests use isolated client streams and typed staging. Official [PG17 INSERT](https://www.postgresql.org/docs/17/sql-insert.html), [MERGE](https://www.postgresql.org/docs/17/sql-merge.html), [COPY](https://www.postgresql.org/docs/17/sql-copy.html), [pgJDBC Copy API](https://jdbc.postgresql.org/documentation/publicapi/org/postgresql/copy/CopyManager.html), [Oracle19c MERGE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html), [JDBC batching](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/performance-extensions.html), [PL/SQL bulk SQL](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/bulk-sql-and-bulk-binding.html), [SQL*Loader conventional/direct](https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-sql-loader-conventional-and-direct-loads.html), [Hibernate 7.4 HQL](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/).
+
+## AI1c — ORM upsert: explicit identity, conflict target and rollback
+
+[StatelessSession upsert (2023)](https://vladmihalcea.com/hibernate-statelesssession-upsert/) and [HQL ON CONFLICT (2024)](https://vladmihalcea.com/hibernate-on-conflict-do-clause/) describe provider extensions. Do not equate these with JPA EntityManager.merge, which copies entity state into a managed instance and is not an atomic native upsert.
+
+| API | Version / contract | Boundary |
+| --- | --- | --- |
+| StatelessSession.upsert | Hibernate 6.3+; assigned non-null ID, no ID generation | Explicit complete entity state, no persistence context, no cascades or automatic dirty checking |
+| StatelessSession.upsertMultiple | Hibernate 7.0+ | Explicit multiple operations; not tested here |
+| HQL insert ... on conflict | Hibernate 6.5+ | Entity attributes, conflict target, DO UPDATE or DO NOTHING; dialect translation |
+| Native PG INSERT ON CONFLICT | PostgreSQL 9.5+ | Database-specific conflict arbiter and concurrency guarantee for supported DO UPDATE |
+| Oracle19c MERGE | SQL DML with matched/not matched source/target clauses | Source uniqueness and absent-key concurrency must be handled explicitly |
+
+The two new PG17-only tests use existing unversioned Hit with assigned primary key. Stateless upsert inserts and updates the same ID, commits, then rolls back a replacement and a second inserted ID; fresh reads verify the committed value and missing rolled-back insert. No claims about versioned upsert, batch count, L2, generated ID, associations or concurrent conflicts. Hibernate 7.0 changed stateless L2 and batching behavior; do not infer old 6.x cache semantics from absence of a persistence context.
+
+```hql
+insert into QueryAuditHit (id, slug) values (:id, :slug)
+on conflict (id) do update set slug = excluded.slug
+```
+
+The other test verifies insert count 1, update count 1 and DO NOTHING count 0 with unchanged committed value. The simple single-table fixture makes counts interpretable; general polymorphic bulk counts can differ from physical rows. The dialect may render native ON CONFLICT or MERGE; do not claim identical generated SQL/concurrency across engines. A stateless upsert is not a partial-patch API; decide which attributes and version/revision policy are owned by the import, validate uniqueness and scope, and do not infer exactly-once side effects. Existing native PG race, source dedup and receipt contracts earlier in this chapter remain the evidence for restartability/concurrent semantics.
+
+Oracle19c has MERGE but not PostgreSQL ON CONFLICT. Oracle MERGE cannot update a column referenced in the ON condition; source duplicates and concurrent missing-key races have separate failure contracts. Run equivalent assigned-ID insert/update/skip and rollback in an authorized disposable owner, observe JDBC count and actual SQL on that dialect. Do not claim that HQL conflict syntax or count in PG proves Oracle behavior. [Oracle19c MERGE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html) · [PG17 INSERT](https://www.postgresql.org/docs/17/sql-insert.html) · [PG17 MERGE](https://www.postgresql.org/docs/17/sql-merge.html) · [StatelessSession 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/StatelessSession.html) · [HQL 7.4](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/) · [PG ORM tests](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java). New ORM tests await CI; Oracle manual-only.

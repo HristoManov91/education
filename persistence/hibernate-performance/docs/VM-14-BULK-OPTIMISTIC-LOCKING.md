@@ -53,3 +53,21 @@ Sources: [Vlad bulk update optimistic locking, 2019](https://vladmihalcea.com/bu
 ## Version-guarded bulk synchronization
 
 [VM-24 advanced bulk import](../../../database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) uses source revision as full-state policy, rejects conflicting same-current revision under cooperating owner lock, and applies receipt with target changes in one transaction. Source revision is not automatically equivalent to ORM @Version; choose and maintain both contracts where needed. PG17 tests, Oracle manual-only.
+
+## AI1c — CriteriaUpdate and CriteriaDelete with a write contract
+
+JPA 2.1 added CriteriaUpdate and CriteriaDelete. [Original Criteria bulk article](https://vladmihalcea.com/jpa-criteria-api-bulk-update-delete/) and [JPQL bulk article](https://vladmihalcea.com/bulk-update-delete-jpa-hibernate/) show set-based state transitions and cleanup. Building the predicate dynamically does not alter bulk semantics: entity callbacks/dirty checking/cascades and automatic version increment do not follow from a Criteria mutation. A multi-table inheritance mapping can require multiple SQL statements; affected-entity count is not universally physical SQL row count.
+
+The new shared test reuses versioned TaskRow, with three independent rows: target PENDING/v0, other PENDING and other DONE. Construct a CriteriaUpdate with typed runtime metamodel paths, parameters for target ID, expected version and old/new state, and explicitly assign version + 1. First execution must affect one entity, replay of the stale expected state/version zero. A previously loaded object remains stale until clear/reload. CriteriaDelete then requires target ID, DONE and expected version: stale v0 must affect zero, v1 exactly one. Clear again; verify the target is absent in a new transaction and unrelated rows remain unchanged.
+
+```java
+var update = cb.createCriteriaUpdate(TaskRow.class);
+var root = update.from(TaskRow.class);
+var version = root.<Long>get("version");
+update.set(version, cb.sum(version, 1L));
+// Use bound ID, expected version and status predicates, never a missing WHERE.
+```
+
+Define the scope and count contract before executeUpdate; reject missing scope, do not treat zero as an unconditional success. This is a fixed ID/state/version example, not a multi-tenant authorization implementation. For a tenant batch include mandatory tenant and business predicates, validate expected counts and ensure every writer participates in the version protocol. Flush needed pending work deliberately; use a fresh context or clear/refresh only when safe to discard remaining changes. Do not generalize this to database trigger behavior or external cache consistency.
+
+[Blaze bulk article (2021)](https://vladmihalcea.com/bulk-update-delete-blaze-persistence/) provides fluent dynamic builders as an alternative. We reuse standard Criteria for these cases; no new Blaze DML runtime. PG17 / Oracle19c numeric version and set-based predicate principles are shared, error/locking and generated SQL differ. Oracle19c manual: run a version-guarded UPDATE and DELETE in a disposable schema with one target and one unrelated row; assert SQL%ROWCOUNT or JDBC affected count, stale expected version and rollback. Existing [Oracle version DML](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) and [transaction failure boundaries](../../../database/transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure). No Oracle ORM runtime or benchmark. [Shared test](../src/test/java/bg/hristomanov/education/hperf/PerformanceAuditContract.java), CI pending.

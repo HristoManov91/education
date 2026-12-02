@@ -148,3 +148,36 @@ At cutoff 1 account 10's latest row is ID 2, which is negative; only ID 4 qualif
 [Multiple-argument SQL function article (2018, updated for Hibernate 6)](https://vladmihalcea.com/sql-functions-multiple-parameters-jpql-hibernate/) shows historical SQLFunctionTemplate and custom rendering of date_trunc with time-zone conversion. Hibernate 7.4 supports a FunctionContributor via ServiceLoader or programmatic registration; existing standard/dialect HQL functions or explicit native SQL often suffice. Do not register a global function overriding a builtin without checking its name, arity, argument and return types and dialect. For example PG date_trunc/AT TIME ZONE and Oracle TRUNC/AT TIME ZONE have different argument and type semantics. Do not assume a simple rename yields equivalent day boundaries around daylight-saving transitions. This is a review note; no new custom-function SPI or time-zone runtime proof. [FunctionContributor](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/boot/model/FunctionContributor.html).
 
 [Shared native latest-state test](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java); new methods await CI.
+
+## AI1c — Criteria: metamodel, subtype, SQL functions and query shape
+
+### Runtime vs generated static metamodel
+
+The [2020 metamodel article](https://vladmihalcea.com/jpa-criteria-metamodel/) uses the old Hibernate annotation processor and javax.persistence. Current [Hibernate Processor](https://hibernate.org/orm/processor/) uses org.hibernate.orm:hibernate-processor and generates Jakarta static metamodel classes. Configure an explicit annotation processor path (JDK 23+ does not automatically enable discovery from the ordinary classpath). Version-align with ORM; run a clean build and review generated sources. Static metamodel references such as Notification_.id provide compile-time field rename checks, but they do not prove authorization, SQL cardinality or business semantics.
+
+The new test deliberately uses the standard **runtime** metamodel, already available in the factory, with a typed SingularAttribute. It validates the attribute name/type at runtime and gives a typed Path; unlike generated classes it does not catch renames at compile time. No annotation processor dependency or generated static metamodel runtime claim.
+
+```java
+var id = session.getSessionFactory().getMetamodel()
+    .entity(Notification.class).getSingularAttribute("id", Long.class);
+var cb = session.getCriteriaBuilder();
+var q = cb.createQuery(Long.class);
+var n = q.from(Notification.class);
+q.select(n.get(id)).where(cb.equal(n.type(), EmailNotification.class));
+```
+
+TYPE (Path.type) filters actual entity subtype, not an arbitrary user-supplied class name. For subtype-only attributes use explicit cb.treat(root, EmailNotification.class); Hibernate 7.0 removes implicit Criteria downcasts ([migration guide](https://docs.hibernate.org/orm/7.0/migration-guide/)). The existing single-table discriminator model is reused. The new shared test selects both email IDs and then filters a treated email address via a lower function and a typed parameter: two distinct matching inputs and a missing input, stable SQL shape and no value concatenation. Inspect discriminator, function, bind and result cardinality; no guarantee that TYPE on JOINED and TABLE_PER_CLASS generates the same SQL as SINGLE_TABLE.
+
+### Criteria literals and function registration
+
+The [2017 literal article](https://vladmihalcea.com/how-does-hibernate-handle-jpa-criteria-api-literals/) describes Hibernate 5.2.12 and the old literal_handling_mode. The current [QuerySettings](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/QuerySettings.html) CRITERIA_VALUE_HANDLING_MODE uses binding by default for ordinary values; CriteriaBuilder.literal is inlined in both Hibernate bind and inline modes, while explicit ParameterExpression values remain bound in both modes. The value-handling setting is available from 6.0. Use typed ParameterExpression for stable reusable values rather than relying on an old default. A literal is an expression, not raw string concatenation; distinguish safe provider escaping from deliberately unbound user input. Do not equate fewer SQL shapes with fewer DB plans or guaranteed speedups.
+
+[SQL functions article](https://vladmihalcea.com/hibernate-sql-function-jpql-criteria-api-query/) illustrates historical Hibernate 5 registration differences and vendor aggregate functions. Hibernate 7.4 supports typed cb.function(name, returnType, arguments) and the function registry; FunctionContributor is the current extension point. Prefer cb.lower for standard string operations; our test uses the already supported lower function to illustrate explicit return type, not custom registration. Vendor functions still require validation of dialect, return type, NULL semantics and actual SQL. Names/SQL templates must come from trusted code, not request values. For case-insensitive queries compare functional indexes and collation; PG17 expression indexes versus Oracle19c function-based indexes, with NLS/collation/empty-string differences. Oracle manual-only.
+
+### Choosing an API
+
+The [2013 Criteria SQL article](https://vladmihalcea.com/hibernate-facts-always-check-criteria-api-sql-queries/) illustrates historical unexpected join shapes. Always inspect generated joins, predicates, binds, row counts and actual plans; do not assert current Hibernate emits the historical CROSS JOIN. Use explicit joins for clarity and test optional predicate grouping. [2016 Class.forName article](https://vladmihalcea.com/the-performance-penalty-of-class-forname-when-parsing-jpql-and-criteria-queries/) concerns old parser class lookup costs, not a current SQM benchmark. The [2019 Codota article](https://vladmihalcea.com/codota-jpa-criteria-api/) is explicitly sponsored historical IDE tooling; no current product recommendation or installation.
+
+[Blaze Criteria (2021)](https://vladmihalcea.com/blaze-persistence-jpa-criteria-queries/) demonstrates dynamically constructed derived-table and window queries. Standard JPA Criteria does not generally expose all advanced SQL features; current HibernateCriteriaBuilder has provider extensions such as derived roots and CTEs. Existing HQL, native SQL and ordinary Blaze Entity Views evidence is retained; no new Blaze Criteria runtime or dependency. For a fixed report HQL/native SQL may be simpler than a dynamic tree; for optional filters use standard Criteria or existing QueryDSL when expressive enough.
+
+[Mapping test](../src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [VM-28](VM-28-ENTITY-INHERITANCE.md) · [Query plan cache](VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md) · [HibernateCriteriaBuilder](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/criteria/HibernateCriteriaBuilder.html). New shared test awaits CI; no Oracle runtime.
