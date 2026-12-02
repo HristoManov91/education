@@ -1010,6 +1010,8 @@ references:
     reviewed_at: '2026-12-01'
     evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-read-uncommitted-tests
     modules: [VM-06]
+    latest_recheck: '2026-12-02 direct article still inaccessible; previous partial evidence and actual PG tests retained'
+
   - id: VM-SRC-150
     title: "A beginner's guide to Non-Repeatable Read anomaly"
     url: https://vladmihalcea.com/non-repeatable-read/
@@ -1024,6 +1026,8 @@ references:
     reviewed_at: '2026-12-01'
     evidence: partial-source-substantive-indexed-article-reviewed-2026-12-01-direct-http429-existing-pg-phantom-tests
     modules: [VM-06]
+    latest_recheck: '2026-12-02 direct article still inaccessible; previous partial evidence and actual PG tests retained'
+
   - id: VM-SRC-152
     title: "A beginner's guide to Serializability"
     url: https://vladmihalcea.com/serializability/
@@ -2786,6 +2790,63 @@ references:
     evidence: original-sections-missing-entity-versus-empty-query-results-and-ORM-insert-invalidation
     modules: [VM-19]
 
+  - id: VM-SRC-400
+    title: "The data knowledge stack"
+    url: https://vladmihalcea.com/the-data-knowledge-stack/
+    published: '2014-05-28'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-database-concurrency-and-ORM-learning-roadmap-existing-modules
+    modules: [VM-06]
+  - id: VM-SRC-401
+    title: "How does the entity version property work when using JPA and Hibernate"
+    url: https://vladmihalcea.com/jpa-entity-version-property-hibernate/
+    published: '2019-03-06'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-versioned-detached-merge-current-H2-PG-rollback-of-earlier-flushed-DML
+    modules: [VM-07, VM-08]
+  - id: VM-SRC-402
+    title: "The best way to map an entity version property with JPA and Hibernate"
+    url: https://vladmihalcea.com/best-way-map-entity-version-jpa-hibernate/
+    published: '2019-06-18'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-version-width-wraparound-workload-boundaries-JPA-3.1-vs-3.2-no-rollover-runtime
+    modules: [VM-07]
+  - id: VM-SRC-403
+    title: "A beginner's guide to Linearizability"
+    url: https://vladmihalcea.com/linearizability/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-replica-staleness-real-time-order-vs-serializability-correct-synchronous-replication-caveat
+    modules: [VM-06]
+  - id: VM-SRC-404
+    title: "How does Hibernate guarantee application-level repeatable reads"
+    url: https://vladmihalcea.com/hibernate-application-level-repeatable-reads/
+    published: '2014-10-23'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-READ-COMMITTED-managed-identity-vs-scalar-predicate-refresh-clear
+    modules: [VM-06, VM-08]
+  - id: VM-SRC-405
+    title: "Hibernate collections optimistic locking"
+    url: https://vladmihalcea.com/hibernate-collections-optimistic-locking/
+    published: '2014-11-01'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-owned-value-collection-vs-inverse-child-membership-and-scalar-version-contract
+    modules: [VM-07, VM-10]
+  - id: VM-SRC-406
+    title: "How to address the OptimisticLockException in JPA and Hibernate"
+    url: https://vladmihalcea.com/an-entity-modeling-strategy-for-scaling-optimistic-locking/
+    published: '2014-11-10'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-split-independent-write-concerns-vs-existing-cross-row-invariant-counterexample
+    modules: [VM-07]
+  - id: VM-SRC-407
+    title: "How does CascadeType.LOCK works in JPA and Hibernate"
+    url: https://vladmihalcea.com/hibernate-cascadetype-lock-gotchas/
+    published: '2015-03-12'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-sections-historical-native-lock-reattach-vs-JPA-scope-and-Hibernate-7-deprecated-enum-no-cascade-runtime
+    modules: [VM-07, VM-10]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2860,7 +2921,7 @@ implementations:
   - id: VM-06
     chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152, VM-SRC-213, VM-SRC-215, VM-SRC-220, VM-SRC-251, VM-SRC-254]
+    sources: [VM-SRC-011, VM-SRC-055, VM-SRC-056, VM-SRC-057, VM-SRC-058, VM-SRC-141, VM-SRC-142, VM-SRC-144, VM-SRC-145, VM-SRC-149, VM-SRC-150, VM-SRC-151, VM-SRC-152, VM-SRC-213, VM-SRC-215, VM-SRC-220, VM-SRC-251, VM-SRC-254, VM-SRC-400, VM-SRC-403, VM-SRC-404]
     audit_phase_b_chapter: database/sql-labs/docs/VM-06-WRITE-SKEW-TRIGGERS.md
     audit_phase_b_status: implemented
     audit_phase_l_chapter: database/transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md
@@ -2874,11 +2935,15 @@ implementations:
     audit_phase_ad_status: implemented
     audit_phase_ad_oracle_validation: manual-only
     audit_phase_ad_jta_validation: pg-xa-participant-only-no-coordinator-runtime
+    audit_phase_ai2b_chapter: database/transaction-labs/docs/VM-06-MVCC-ISOLATION.md
+    audit_phase_ai2b_status: implementation-in-review
+    audit_phase_ai2b_oracle_validation: manual-only
+
 
   - id: VM-07
     chapter: database/transaction-labs/docs/VM-07-LOCKING.md
     status: implemented
-    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154, VM-SRC-216, VM-SRC-227]
+    sources: [VM-SRC-011, VM-SRC-012, VM-SRC-044, VM-SRC-053, VM-SRC-054, VM-SRC-110, VM-SRC-111, VM-SRC-112, VM-SRC-113, VM-SRC-114, VM-SRC-115, VM-SRC-116, VM-SRC-117, VM-SRC-118, VM-SRC-119, VM-SRC-120, VM-SRC-141, VM-SRC-143, VM-SRC-144, VM-SRC-146, VM-SRC-147, VM-SRC-148, VM-SRC-153, VM-SRC-154, VM-SRC-216, VM-SRC-227, VM-SRC-401, VM-SRC-402, VM-SRC-405, VM-SRC-406, VM-SRC-407]
     audit_phase_g_chapters: [persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md, persistence/hibernate-performance/docs/VM-07-VERSIONLESS-LOCKING-AND-RETRY.md]
     audit_phase_g_status: implemented
     oracle_validation: manual-only
@@ -2899,14 +2964,22 @@ implementations:
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
     audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
+    audit_phase_ai2b_chapter: persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md
+    audit_phase_ai2b_status: implementation-in-review
+    audit_phase_ai2b_oracle_validation: manual-only
+
 
   - id: VM-08
     chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     status: implemented
-    sources: [VM-SRC-002, VM-SRC-003, VM-SRC-330, VM-SRC-331, VM-SRC-336]
+    sources: [VM-SRC-002, VM-SRC-003, VM-SRC-330, VM-SRC-331, VM-SRC-336, VM-SRC-401, VM-SRC-404]
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
     audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
+    audit_phase_ai2b_chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
+    audit_phase_ai2b_status: implementation-in-review
+    audit_phase_ai2b_oracle_validation: manual-only
+
 
   - id: VM-09
     chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
@@ -2927,7 +3000,7 @@ implementations:
   - id: VM-10
     chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     status: implemented
-    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296, VM-SRC-299, VM-SRC-301, VM-SRC-328, VM-SRC-329, VM-SRC-332, VM-SRC-337]
+    sources: [VM-SRC-015, VM-SRC-065, VM-SRC-066, VM-SRC-067, VM-SRC-106, VM-SRC-113, VM-SRC-116, VM-SRC-201, VM-SRC-239, VM-SRC-241, VM-SRC-242, VM-SRC-283, VM-SRC-284, VM-SRC-285, VM-SRC-286, VM-SRC-287, VM-SRC-288, VM-SRC-289, VM-SRC-290, VM-SRC-291, VM-SRC-292, VM-SRC-293, VM-SRC-294, VM-SRC-296, VM-SRC-299, VM-SRC-301, VM-SRC-328, VM-SRC-329, VM-SRC-332, VM-SRC-337, VM-SRC-405, VM-SRC-407]
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md
     audit_phase_c_status: implemented
     oracle_validation: manual-only
@@ -2943,6 +3016,10 @@ implementations:
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
     audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
+    audit_phase_ai2b_chapter: persistence/hibernate-performance/docs/VM-07-JPA-LOCK-MODES-AGGREGATES.md
+    audit_phase_ai2b_status: implementation-in-review
+    audit_phase_ai2b_oracle_validation: manual-only
+
 
   - id: VM-11
     chapter: persistence/hibernate-performance/docs/VM-11-IDENTIFIERS.md
@@ -3206,7 +3283,7 @@ implementations:
     audit_phase_c_status: implemented
     oracle_validation: manual-only
     audit_phase_ai2a_chapter: persistence/hibernate-performance/docs/VM-19-HIBERNATE-CACHE.md
-    audit_phase_ai2a_status: implementation-in-review
+    audit_phase_ai2a_status: implemented
     audit_phase_ai2a_db_validation: H2-JCache-single-factory-PG17-Oracle19c-manual-only
 
 
