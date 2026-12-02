@@ -1,9 +1,14 @@
 package bg.hristomanov.education.hperf;
 
 import bg.hristomanov.education.queryaudit.QueryExamples.TreeRow;
+import bg.hristomanov.education.queryaudit.QueryExamples.Hit;
 import org.junit.jupiter.api.Test;
 import org.hibernate.JDBCException;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.query.TypedParameterValue;
+import org.hibernate.type.StandardBasicTypes;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -75,6 +80,83 @@ class PostgresAdvancedQueryIT extends AdvancedQueryContract {
                 assertThat(s.createNativeQuery("select count(*) from qa_hit where id=:id",Long.class)
                         .setParameter("id",id).getSingleResult()).isZero();
                 assertThat(s.createNativeQuery("select 1",Integer.class).getSingleResult()).isEqualTo(1);
+                return null;
+            });
+        }
+    }
+
+    @Test void typedNullAndExplicitDateCastPreservePostgresParameterTypes() {
+        tx(s -> {
+            assertThat(s.createNativeQuery("select cast(pg_typeof(:probe) as text)",String.class)
+                    .setParameter("probe",new TypedParameterValue<>(StandardBasicTypes.INTEGER,null))
+                    .getSingleResult()).isEqualTo("integer");
+            assertThat(s.createNativeQuery("select cast(:dateText as date)",LocalDate.class)
+                    .setParameter("dateText","2026-02-28").getSingleResult())
+                    .isEqualTo(LocalDate.of(2026,2,28));
+            return null;
+        });
+        assertThatThrownBy(() -> tx(s -> s.createNativeQuery(
+                "select cast(:dateText as date)",LocalDate.class)
+                .setParameter("dateText","not-a-date").getSingleResult()))
+                .satisfies(failure -> {
+                    boolean invalidDate = false;
+                    for (Throwable cause=failure; cause!=null; cause=cause.getCause()) {
+                        if (cause instanceof JDBCException jdbc && "22007".equals(jdbc.getSQLState())
+                                || cause instanceof SQLException sql && "22007".equals(sql.getSQLState())) {
+                            invalidDate=true; break;
+                        }
+                    }
+                    assertThat(invalidDate).as("invalid date SQLSTATE 22007: %s",failure).isTrue();
+                });
+        tx(s -> {
+            assertThat(s.createNativeQuery("select 1",Integer.class).getSingleResult()).isEqualTo(1);
+            return null;
+        });
+    }
+
+    @Test void defaultSchemaPlaceholderSelectsMappedSchemaNotConnectionSearchPath() {
+        // The schema and table names are fixed test identifiers, never request input.
+        tx(s -> {
+            s.doWork(c -> {
+                try (var st=c.createStatement()) {
+                    st.execute("create schema qa_native_scope");
+                    st.execute("create table qa_native_scope.qa_hit (id bigint primary key, slug varchar(255) not null)");
+                    st.execute("insert into qa_native_scope.qa_hit(id,slug) values (1,'qualified')");
+                }
+            });
+            return null;
+        });
+        try {
+            var cfg = new Configuration().addAnnotatedClass(Hit.class);
+            cfg.setProperty("hibernate.connection.url",jdbcUrl());
+            cfg.setProperty("hibernate.connection.username",username());
+            cfg.setProperty("hibernate.connection.password",password());
+            cfg.setProperty("hibernate.default_schema","qa_native_scope");
+            cfg.setProperty("hibernate.hbm2ddl.auto","none");
+            cfg.setProperty("hibernate.cache.use_second_level_cache","false");
+            try (var scoped = cfg.buildSessionFactory(); var s = scoped.openSession()) {
+                var t=s.beginTransaction();
+                try {
+                    s.doWork(c -> {
+                        try (var st=c.createStatement()) { st.execute("set local search_path = public"); }
+                    });
+                    assertThat(s.createSelectionQuery("select h.slug from QueryAuditHit h where h.id=:id",String.class)
+                            .setParameter("id",1L).getSingleResult()).isEqualTo("qualified");
+                    assertThat(s.createNativeQuery("select slug from {h-schema}qa_hit where id=:id",String.class)
+                            .setParameter("id",1L).getSingleResult()).isEqualTo("qualified");
+                    assertThat(s.createNativeQuery("select slug from qa_hit where id=:id",String.class)
+                            .setParameter("id",1L).getSingleResult()).isEqualTo("alpha");
+                    t.commit();
+                } finally { if(t.isActive()) t.rollback(); }
+            }
+        } finally {
+            tx(s -> {
+                s.doWork(c -> {
+                    try (var st=c.createStatement()) {
+                        st.execute("drop table qa_native_scope.qa_hit");
+                        st.execute("drop schema qa_native_scope");
+                    }
+                });
                 return null;
             });
         }

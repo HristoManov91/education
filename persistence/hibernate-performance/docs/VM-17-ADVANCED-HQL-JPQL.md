@@ -128,3 +128,23 @@ Hibernate 6.0+ automatically filters duplicate parent references caused by a col
 The shared test contrasts collection fetch with and without explicit DISTINCT, then scalar label results with and without DISTINCT. The parent result must include the empty parent and both equal-label children. Object deduplication does not reduce joined DB rows or wire transfer. Oracle 19c additionally restricts DISTINCT over LOBs; do not add it blindly to an entity projection containing CLOB/BLOB columns. PostgreSQL type equality and collation also determine SQL duplicate semantics. Inspect the actual SELECT and projection; Oracle manual-only.
 
 Sources: [Vlad SQM (2022)](https://vladmihalcea.com/hibernate-sqm-semantic-query-model/), [EXISTS JPQL/Criteria (2022)](https://vladmihalcea.com/exists-subqueries-jpa-hibernate/), [JPQL DISTINCT](https://vladmihalcea.com/jpql-distinct-jpa-hibernate/), [Hibernate 6.0 migration](https://docs.hibernate.org/orm/6.0/migration-guide/), [7.4 HQL guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/), [Oracle19c SELECT restrictions](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html). [Shared tests](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java); new methods await CI. See [VM-21 query controls](../VM-21-SQL-OBSERVABILITY.md) for query hints, SQL inspector and cancellation.
+
+## AI1b — Latest state before filtering, SQL functions
+
+A snapshot report must select the latest eligible event per account as of a cutoff, then apply a condition on that state. Filtering by state value before choosing the last event can incorrectly revive an older state. The [2017 native SQL article](https://vladmihalcea.com/the-jpa-entitymanager-createnativequery-is-a-magic-wand/) has a similar history/assignment problem and predates Hibernate 6 window functions. Our adapted fixture reuses the four existing ledger rows rather than reproducing the article's domain.
+
+```sql
+select id from (
+  select id, account_id, amount,
+    row_number() over(partition by account_id order by event_order desc,id desc) as rn
+  from qa_ledger where event_order <= :cutoff
+) ranked
+where rn=1 and amount > :floor
+order by account_id
+```
+
+At cutoff 1 account 10's latest row is ID 2, which is negative; only ID 4 qualifies. Moving the value filter into the inner query incorrectly returns IDs 1 and 4. At cutoff 2 the correct rows are 3 and 4. A unique tie-breaker is necessary; MAX(timestamp) alone can match multiple events. This is a latest-row example, not calculation of account balance from transaction deltas. Real status histories need explicit effective date/recorded date semantics and a full tenant/group key. PG17 and Oracle19c both support ROW_NUMBER in a derived query; verify plan and scope, and choose a suitable composite index for representative data. Oracle manual-only; no universal speedup.
+
+[Multiple-argument SQL function article (2018, updated for Hibernate 6)](https://vladmihalcea.com/sql-functions-multiple-parameters-jpql-hibernate/) shows historical SQLFunctionTemplate and custom rendering of date_trunc with time-zone conversion. Hibernate 7.4 supports a FunctionContributor via ServiceLoader or programmatic registration; existing standard/dialect HQL functions or explicit native SQL often suffice. Do not register a global function overriding a builtin without checking its name, arity, argument and return types and dialect. For example PG date_trunc/AT TIME ZONE and Oracle TRUNC/AT TIME ZONE have different argument and type semantics. Do not assume a simple rename yields equivalent day boundaries around daylight-saving transitions. This is a review note; no new custom-function SPI or time-zone runtime proof. [FunctionContributor](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/boot/model/FunctionContributor.html).
+
+[Shared native latest-state test](../src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java); new methods await CI.

@@ -237,3 +237,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AI1a — query semantics and execution controls
 
 [VM-17 SQM/EXISTS/DISTINCT](docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-21 query controls](VM-21-SQL-OBSERVABILITY.md) · [Exercises](EXERCISES-ADVANCED-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-QUERIES.md). Four added shared query methods and one PG17-only timeout method; 13 H2/16 PG methods targeted, CI pending. AH2b passed all four workflows in #168; 13 performance methods per H2/PG engine. Oracle19c manual-only.
+
+## AI1b — native SQL and result mapping
+
+[VM-13 map projections and legacy migration](docs/VM-13-NESTED-PROJECTIONS.md) · [VM-17 latest-state query](docs/VM-17-ADVANCED-HQL-JPQL.md) · [VM-23 schema and parameter types](../../database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md) · [VM-18 stream](../../database/transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md) · [Exercises](EXERCISES-ADVANCED-QUERIES.md) · [NotebookLM](NOTEBOOKLM-ADVANCED-QUERIES.md). AI1a passed both workflows in #169. AI1b adds two shared and two PG17-only methods, 15 H2/20 PG advanced-query methods targeted; CI pending. Oracle19c manual-only.
