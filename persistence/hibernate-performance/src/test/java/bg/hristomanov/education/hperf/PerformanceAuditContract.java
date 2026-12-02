@@ -485,6 +485,75 @@ abstract class PerformanceAuditContract {
         });
     }
 
+    @Test void criteriaBulkTransitionAndDeleteRequireExplicitScopeVersionAndContextReset() {
+        tx(s -> {
+            s.persist(new TaskRow(501L, "criteria target", "PENDING"));
+            s.persist(new TaskRow(502L, "other pending", "PENDING"));
+            s.persist(new TaskRow(503L, "other done", "DONE"));
+            return null;
+        });
+        tx(s -> {
+            var managed = s.find(TaskRow.class, 501L);
+            assertThat(managed.getVersion()).isZero();
+            var cb = s.getCriteriaBuilder();
+            var model = factory.getMetamodel().entity(TaskRow.class);
+            var id = model.getSingularAttribute("id", Long.class);
+            var status = model.getSingularAttribute("status", String.class);
+            var version = model.getSingularAttribute("version", long.class);
+
+            var update = cb.createCriteriaUpdate(TaskRow.class);
+            var r = update.from(TaskRow.class);
+            var target = cb.parameter(Long.class, "target");
+            var expected = cb.parameter(Long.class, "expected");
+            var oldStatus = cb.parameter(String.class, "oldStatus");
+            var newStatus = cb.parameter(String.class, "newStatus");
+            update.set(r.get(status), newStatus);
+            update.set(r.get(version), cb.sum(r.get(version), 1L));
+            update.where(cb.equal(r.get(id), target), cb.equal(r.get(version), expected),
+                    cb.equal(r.get(status), oldStatus));
+            var mutation = s.createMutationQuery(update).setParameter(target, 501L)
+                    .setParameter(expected, 0L).setParameter(oldStatus, "PENDING")
+                    .setParameter(newStatus, "DONE");
+            sql.clear();
+            assertThat(mutation.executeUpdate()).isEqualTo(1);
+            assertThat(mutation.executeUpdate()).isZero();
+            assertThat(sql.stream().filter(q -> q.startsWith("update")).toList())
+                    .hasSize(2).allSatisfy(q -> assertThat(q)
+                            .contains("perf_audit_task", "task_status", "version", "?"));
+            // Bulk DML does not synchronize the already loaded entity.
+            assertThat(s.find(TaskRow.class, 501L)).isSameAs(managed);
+            assertThat(managed.getStatus()).isEqualTo("PENDING");
+            assertThat(managed.getVersion()).isZero();
+            s.clear();
+            var changed = s.find(TaskRow.class, 501L);
+            assertThat(changed.getStatus()).isEqualTo("DONE");
+            assertThat(changed.getVersion()).isEqualTo(1L);
+
+            var delete = cb.createCriteriaDelete(TaskRow.class);
+            var d = delete.from(TaskRow.class);
+            var deleteId = cb.parameter(Long.class, "id");
+            var deleteVersion = cb.parameter(Long.class, "version");
+            var deleteStatus = cb.parameter(String.class, "status");
+            delete.where(cb.equal(d.get(id), deleteId), cb.equal(d.get(version), deleteVersion),
+                    cb.equal(d.get(status), deleteStatus));
+            var deletion = s.createMutationQuery(delete).setParameter(deleteId, 501L)
+                    .setParameter(deleteStatus, "DONE");
+            assertThat(deletion.setParameter(deleteVersion, 0L).executeUpdate()).isZero();
+            assertThat(deletion.setParameter(deleteVersion, 1L).executeUpdate()).isEqualTo(1);
+            assertThat(s.find(TaskRow.class, 501L)).isSameAs(changed);
+            s.clear();
+            assertThat(s.find(TaskRow.class, 501L)).isNull();
+            return null;
+        });
+        tx(s -> {
+            assertThat(s.find(TaskRow.class, 501L)).isNull();
+            assertThat(s.find(TaskRow.class, 502L).getStatus()).isEqualTo("PENDING");
+            assertThat(s.find(TaskRow.class, 503L).getStatus()).isEqualTo("DONE");
+            assertThat(s.find(TaskRow.class, 503L).getVersion()).isZero();
+            return null;
+        });
+    }
+
     private <T> T tx(Function<Session,T> action) {
         try (Session s = factory.openSession()) {
             Transaction transaction = s.beginTransaction();
