@@ -46,6 +46,10 @@ flowchart LR
 
 [Offline lab](lab/README.md) · [Exercises](EXERCISES.md) · [Production checklist](PRODUCTION-CHECKLIST.md) · [NotebookLM](NOTEBOOKLM-PROMPT.md).
 
+## P1/P2 допълнение — SEC-08
+
+[AI coding security & cloud posture](../../spring/security/SEC-08-AI-CLOUD-POSTURE.md) свързва настоящите AS-05/10/11/12 labs с Maven provenance, signing, DevSecOps и vendor-neutral CNAPP/ASPM. Не дублираме AI authorization tests и не заявяваме live cloud scan.
+
 ## Граници
 Default Maven lab няма LLM calls, external tools, credentials или vector DB. Spring adapter използва реални framework types; тестовете му са директни adapter calls, не HTTP/JWT validation/model dispatch. Това е deterministic security-boundary lab. Няма claims за model robustness, live red-team results или production-ready deployment. Existing [AI Evaluation](../evaluation/README.md), [Agentic Development](../agentic-development/README.md), [Threat modeling](../../spring/security/threat-modeling/README.md), [OAuth2/MCP](../../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) остават canonical за своя scope.
 
