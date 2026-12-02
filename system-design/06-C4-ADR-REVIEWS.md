@@ -98,3 +98,7 @@ References:
 - нов export microservice + broker.
 
 За всяка опция посочи ownership, error/failure semantics, freshness, security, cost, тест и **условие за revisit**. Документът може да не използва AWS/Azure — концепциите са provider-agnostic.
+
+## DOC-01 / DOC-03 — документацията отвъд диаграмата
+
+[Audiences & altitudes](../docs/documentation-engineering/01-DOCUMENTATION-ENGINEERING.md) разглежда C4 като една част от knowledge spectrum. [Document the invisible](../docs/documentation-engineering/03-DECISIONS-HISTORY-DEBT.md) добавя rationale, rejected designs, history, technical debt, setup и how-to-extend. ADR остава canonical за значимото решение; не го дублираме в API JavaDoc или agent prompt.
