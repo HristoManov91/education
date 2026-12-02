@@ -11,6 +11,8 @@ import org.hibernate.query.Order;
 import org.hibernate.query.Page;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.SessionEventListener;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.engine.spi.SelfDirtinessTracker;
@@ -552,6 +554,67 @@ abstract class PerformanceAuditContract {
             assertThat(s.find(TaskRow.class, 503L).getVersion()).isZero();
             return null;
         });
+    }
+
+    @Test void sessionBatchSizeControlsInsertUpdateDeleteWithoutChangingFactoryDefault() {
+        Integer factoryDefault = tx(Session::getJdbcBatchSize);
+        for (int size : new int[]{0,3}) {
+            long first = size == 0 ? 601L : 611L;
+            var events = new AtomicInteger();
+            tx(s -> {
+                s.setJdbcBatchSize(size);
+                assertThat(s.getJdbcBatchSize()).isEqualTo(size);
+                s.addEventListeners(new SessionEventListener() {
+                    @Override public void jdbcExecuteBatchStart() { events.incrementAndGet(); }
+                });
+                for (long id=first; id<first+6; id++) {
+                    s.persist(new TaskRow(id,"batch-"+id,"PENDING"));
+                }
+                s.flush();
+                assertBatchEvents(size, events.get());
+                s.clear();
+                var rows = s.createSelectionQuery(
+                        "from AuditTaskRow t where t.id>=:first and t.id<:end order by t.id",TaskRow.class)
+                        .setParameter("first",first).setParameter("end",first+6).getResultList();
+                assertThat(rows).hasSize(6).allSatisfy(t -> assertThat(t.getVersion()).isZero());
+                events.set(0);
+                rows.forEach(t -> t.rename("batch-updated"));
+                s.flush();
+                assertBatchEvents(size,events.get());
+                return null;
+            });
+            assertThat(tx(Session::getJdbcBatchSize)).isEqualTo(factoryDefault);
+            tx(s -> {
+                var rows = s.createSelectionQuery(
+                        "from AuditTaskRow t where t.id>=:first and t.id<:end order by t.id",TaskRow.class)
+                        .setParameter("first",first).setParameter("end",first+6).getResultList();
+                assertThat(rows).hasSize(6).allSatisfy(t -> {
+                    assertThat(t.getTitle()).isEqualTo("batch-updated");
+                    assertThat(t.getVersion()).isEqualTo(1L);
+                });
+                s.setJdbcBatchSize(size);
+                events.set(0);
+                s.addEventListeners(new SessionEventListener() {
+                    @Override public void jdbcExecuteBatchStart() { events.incrementAndGet(); }
+                });
+                rows.forEach(s::remove);
+                s.flush();
+                assertBatchEvents(size,events.get());
+                return null;
+            });
+            tx(s -> {
+                assertThat(s.createSelectionQuery(
+                        "select count(t) from AuditTaskRow t where t.id>=:first and t.id<:end",Long.class)
+                        .setParameter("first",first).setParameter("end",first+6).getSingleResult()).isZero();
+                return null;
+            });
+        }
+        assertThat(tx(Session::getJdbcBatchSize)).isEqualTo(factoryDefault);
+    }
+
+    private static void assertBatchEvents(int size, int count) {
+        if (size==0) assertThat(count).isZero();
+        else assertThat(count).isPositive();
     }
 
     private <T> T tx(Function<Session,T> action) {
