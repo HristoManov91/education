@@ -12,3 +12,13 @@
 8. Define the schema contract test matrix for PG17 and Oracle19c, including actual driver metadata, constraints, sequence/type compatibility, least privilege and lock budgets. Identify what Hibernate validation does not establish.
 
 Record actual evidence and version. Do not infer zero downtime or startup acceleration from the tiny fixture.
+
+## AJ1 — Bootstrap and metadata
+
+1. Build the existing migrated PG17 document unit using Jakarta Persistence 3.2 PersistenceConfiguration. Identify which class is managed and why the old incompatible model must not be scanned; test commit, rollback and factory closure.
+2. Compare the Hibernate mapping metadata's status column with DatabaseMetaData before and after the disposable schema drift. Explain why mapping metadata and Flyway history are not live-schema proof.
+3. Translate the original JPA 2.2 XML and Hibernate 5 builder examples into current 3.2 configuration; choose Spring-managed versus standalone lifecycle, RESOURCE_LOCAL versus JTA.
+4. Predict the effects of create, create-only, drop-and-create, create-drop and validate in the correct setting namespace. Export/review DDL in an isolated fixture; do not run destructive DDL against a shared schema.
+5. For Oracle19c manually verify service/owner, exact driver/JDK compatibility and database metadata case/privileges before running the pre-created schema validation exercise.
+
+[VM-30](docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) · [VM-25/30](docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md). Nine PG tests targeted; two new methods await CI. No Oracle runtime.
