@@ -6,6 +6,7 @@
 
 | Търся | Основен урок | PostgreSQL ↔ Oracle специфика |
 | --- | --- | --- |
+| DB runtime vs migration role, object grants, owner, Redis ACL, defense in depth | [SEC-02](../spring/security/SEC-02-DEFENSE-IN-DEPTH.md) | [Real PG17 tests](sql-labs/src/test/java/bg/hristomanov/education/sql/PostgresLeastPrivilegeIT.java), [Oracle19c manual](sql-labs/sql/oracle/sec02-least-privilege.sql) |
 | Conditional debit/credit, stale business decision, read skew/phantoms, failed statement/savepoint, numeric vs timestamp version | [VM-06/07 transaction anomalies](transaction-labs/docs/VM-06-07-TRANSACTION-ANOMALIES.md) | [PG17 tests](transaction-labs/src/test/java/bg/hristomanov/education/tx/PostgresTransactionAnomaliesIT.java), [Oracle19c manual SQL](sql-labs/sql/oracle/vm116-transaction-anomalies.sql) |
 | ACID, MVCC, isolation, snapshots, dirty/non-repeatable/phantom read, write skew | [VM-06](transaction-labs/docs/VM-06-MVCC-ISOLATION.md) | [Transactions — isolation](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#isolation) |
 | COMMIT, ROLLBACK, savepoint, SQL error, rollback-only, deadlock/retry | [VM-15 Spring](../persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md), [VM-07 locks](transaction-labs/docs/VM-07-LOCKING.md) | [Transactions — failure](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#failure), [Spring propagation](transaction-labs/POSTGRESQL-ORACLE-TRANSACTIONS.md#spring) |
