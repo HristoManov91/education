@@ -28,6 +28,8 @@
 - За подходящи теми може да има `exercise` и `solution` варианти.
 - Използваме Java 25 като основна LTS версия и актуална съвместима Spring Boot 4.x версия.
 
+- [Documentation Style Guide](docs/DOCUMENTATION-STYLE-GUIDE.md) и [Documentation Review Checklist](docs/DOCUMENTATION-REVIEW-CHECKLIST.md): audience/altitude, canonical specification, invisible rationale, source/evidence, docs as code и AI context. При промяна на поведение обновяваме и свързаната документация в същия PR.
+
 ## Учебен flow
 
 ```text
@@ -47,6 +49,10 @@
 ## Авторски източници → тематични учебни програми
 
 - [Vlad Mihalcea — High-Performance Persistence & SQL: източници, карта на 30 теми и план за реализация](docs/sources/vlad-mihalcea/README.md). Това е **backlog и източников каталог**, а не обещание, че всички лаборатории са готови.
+
+## Software Documentation Engineering (DOC-01–06)
+
+- [**Documentation Engineering — Christian Heitzmann**](docs/documentation-engineering/README.md): audiences, altitudes, specification-first, rationale/debt, AsciiDoc/Antora, Markdown quality gates, AI-ready context. [Практическа Java 25 спецификация](docs/documentation-engineering/SPECIFICATION.md) · [NotebookLM и active recall](docs/documentation-engineering/NOTEBOOKLM-PROMPT.md).
 
 ## Помощни материали за учене
 
