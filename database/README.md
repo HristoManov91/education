@@ -107,3 +107,5 @@
 AH2a: [VM-12 — fetchgraph/loadgraph, multi-ID and proxy lifecycle](../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md) separates ORM behavior from PG17 array predicates and Oracle19c IN limits. H2/PG test contracts await CI; Oracle manual-only.
 
 AH2b: [VM-12 nested graphs and collection probes](../persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md), [VM-13 native keyed pagination](../persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md) and [VM-18 fetch size](transaction-labs/VM-18-JDBC-FETCH-SIZE-STREAMING.md). Distinguish shared ORM behavior, PG17/Oracle19c generated SQL and driver-specific prefetch. Oracle manual-only.
+
+AI1a: [VM-17 SQM, EXISTS and DISTINCT](../persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md) and [VM-21 query controls, StatementInspector and timeout](../persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md) distinguish ORM semantics, PG17 cancel/rollback and Oracle19c statement cancellation/LOB restrictions. Oracle manual-only.

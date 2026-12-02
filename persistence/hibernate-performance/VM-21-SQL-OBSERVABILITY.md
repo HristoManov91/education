@@ -151,3 +151,31 @@ SQL count ≠ DB round-trips ≠ pool occupancy ≠ latency. Hibernate може 
 ## Safe diagnostics endpoint and scoped transaction logging
 
 [VM-21 Safe diagnostics](../../spring/boot4/07-SAFE-DIAGNOSTICS-AND-LOCAL-INTEGRATION.md) adds real Actuator/Security MVC evidence and [four PG17 MDC tests](src/test/java/bg/hristomanov/education/observabilitycontracts/PostgresTransactionMdcIT.java): operation vs physical XID, explicit nonallocating sample, REQUIRES_NEW scope restoration, worker cleanup after failure. The original MDC article was directly accessible on recheck. Oracle19c PL/SQL/JDBC diagnostic is manual-only. No global session listener, optimizer runtime or log-export proof.
+
+## AI1a — query controls: hints, inspector and cancellation
+
+### Different layers, different promises
+
+| Control | Meaning |
+| --- | --- |
+| jakarta.persistence.query.timeout | JPA timeout hint in milliseconds, not a hard end-to-end deadline |
+| org.hibernate.timeout / setTimeout(int) | Hibernate timeout in seconds |
+| JDBC Statement.setQueryTimeout | Driver statement execution timeout in seconds; cancellation depends on driver/server |
+| PostgreSQL statement_timeout | Server-side statement duration bound; set LOCAL inside a transaction for a scoped experiment |
+| PostgreSQL lock_timeout | Time spent waiting to acquire a lock, not the whole query |
+| Transaction timeout | Transaction-level budget; integration may propagate remaining budget to individual statements |
+| Pool connectionTimeout / JDBC socket or read timeout | Acquisition wait / network read concerns, not a SQL execution guarantee |
+
+JPA timeout is a hint, with different units from Hibernate and JDBC; do not promise arbitrary millisecond accuracy after conversion to JDBC seconds. The 2019 source uses javax.persistence names and historical QueryHints constants; use current jakarta.persistence.query.timeout, HibernateHints and SpecHints or typed query methods where available. Query cache, read-only mode, fetch size, fetch graphs and plan cache are different controls and already have separate VM lessons. Provider hints are not Oracle optimizer hints. For actual DB hints see [VM-21 actual plans](../../database/sql-labs/docs/VM-21-ORACLE-EXECUTION-DIAGNOSTICS.md).
+
+### Session-scoped StatementInspector
+
+The API receives SQL before JDBC statement preparation. In the test a dedicated session inspector returns null (keep original SQL), captures two parameterized statements and verifies distinct returned IDs with equal SQL shapes; the factory inspector remains in effect for the next ordinary session. A shared factory inspector must be thread-safe; a test-local list is not a production logging strategy. It does not see JDBC bind values or prove execution count, elapsed time or wire round trips. Do not remove arbitrary SQL comments with a broad regex: Oracle optimizer hints use comment syntax and text literals may contain comment-like sequences. If adding diagnostics, use a small allowlisted operation tag, no IDs, secrets, request values or untrusted SQL rewriting. Per-request SQL comments may fragment statement/cursor reuse. No global setting changed.
+
+### Timeout and rollback: PostgreSQL17 vs Oracle19c
+
+The PG-only test performs a disposable transaction insert, then executes a bounded synthetic pg_sleep query through the JPA timeout hint; a second transaction uses SET LOCAL statement_timeout. Both must fail with SQLSTATE 57014, the transaction helper rolls back, and a fresh transaction verifies no inserted row and a working SELECT. No precise timing assertion. A canceled statement in a PostgreSQL explicit transaction normally leaves it failed until rollback (or a suitable savepoint recovery at JDBC level). Do not catch and continue a Hibernate unit of work as if nothing happened. SQLSTATE alone does not distinguish user cancel from server timeout; the test isolates the chosen control in each transaction. This is not proof of pool replacement, network-failure handling or hard response deadlines.
+
+Oracle 19c Thin JDBC setQueryTimeout uses cancellation and the driver/network/server must cooperate; timeout is not precise and does not guarantee thread unblocking under a broken connection. Ordinary statement cancellation typically rolls back the failed statement, not automatically the full prior transaction; the application must still close/rollback the failed unit of work according to the framework contract. In an authorized disposable Oracle schema manually create a synthetic row, arrange a bounded lock wait using two sessions and setQueryTimeout(1) on the blocked statement; use independent cleanup and network read timeout. Inspect ORA-01013 if produced, rollback both sessions, verify row state and a fresh query. Do not claim a matching SQLSTATE or exact timing. Oracle manual-only, no Oracle execution.
+
+Sources: [Vlad query hints (2019)](https://vladmihalcea.com/jpa-hibernate-query-hints/), [query timeout (2019)](https://vladmihalcea.com/query-timeout-jpa-hibernate/), [StatementInspector (2019)](https://vladmihalcea.com/hibernate-statementinspector/), [HibernateHints 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/jpa/HibernateHints.html), [StatementInspector 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/resource/jdbc/spi/StatementInspector.html), [JDBC 25 Statement](https://docs.oracle.com/en/java/javase/25/docs/api/java.sql/java/sql/Statement.html), [PG17 timeout settings](https://www.postgresql.org/docs/17/runtime-config-client.html), [Oracle19c JDBC cancellation](https://docs.oracle.com/en/database/oracle/oracle-database/19/jjdbc/JDBC-troubleshooting.html). [Shared inspector test](src/test/java/bg/hristomanov/education/hperf/AdvancedQueryContract.java), [PG timeout test](src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java). New tests await CI.

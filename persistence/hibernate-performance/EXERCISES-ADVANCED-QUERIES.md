@@ -21,3 +21,11 @@ mvn -pl persistence/hibernate-performance -Ppostgres-integration verify
 | Oracle | [manual SQL](../../database/sql-labs/sql/oracle/vm116-advanced-queries.sql), use fresh authorized disposable schema; capture expected vs observed output, actual Oracle ORM test separate |
 
 No Oracle runtime or Blaze MULTISET API proof. Test counts/SQL shape are correctness evidence, not performance benchmarks.
+
+## AI1a
+
+1. Compare scalar join, DISTINCT and correlated EXISTS for duplicate child matches; rewrite using Criteria with a typed parameter and test matching/missing values. Explain when child columns or a grouped query are actually needed.
+2. Trigger the invalid association-to-scalar comparison; locate the semantic failure before SQL. Fix it with a typed ID or entity reference.
+3. Compare explicit DISTINCT vs Hibernate 6+ fetch-join entity deduplication, and scalar DISTINCT. Inspect DB rows, not just Java list size.
+4. Register a local StatementInspector, keep SQL unchanged, compare SQL shapes and actual returned IDs, verify session isolation. Explain why a global comment-stripping regex is unsafe.
+5. On PG17 exercise both JPA timeout and server statement_timeout; check cancellation SQLSTATE, rollback of prior DML and successful fresh unit of work. For Oracle19c use the manual lock-wait exercise in [VM-21](VM-21-SQL-OBSERVABILITY.md) only; no hard millisecond guarantee or benchmark.

@@ -8,6 +8,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.loader.MultipleBagFetchException;
+import org.hibernate.query.SemanticException;
 import org.hibernate.resource.jdbc.spi.StatementInspector;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -236,6 +237,129 @@ abstract class AdvancedQueryContract {
                     new Summary(2L,"Beta",1L),new Summary(3L,"Gamma",0L));
             return null;
         });
+    }
+
+    @Test void existsFiltersParentsWithoutJoinMultiplicationAndCriteriaMatchesHql() {
+        tx(s -> {
+            String join = "select p.id from QueryAuditParent p join p.comments c "
+                    + "where c.text = :text order by p.id";
+            assertThat(s.createSelectionQuery(join,Long.class).setParameter("text","shared").getResultList())
+                    .containsExactly(1L,1L);
+            assertThat(s.createSelectionQuery(join.replace("select p.id","select distinct p.id"),Long.class)
+                    .setParameter("text","shared").getResultList()).containsExactly(1L);
+
+            sql.clear();
+            var hql = s.createSelectionQuery("""
+                    select p.id from QueryAuditParent p where exists
+                    (select 1 from QueryAuditComment c where c.parent = p and c.text = :text)
+                    order by p.id
+                    """,Long.class);
+            assertThat(hql.setParameter("text","shared").getResultList()).containsExactly(1L);
+            assertThat(selects()).singleElement().satisfies(q -> assertThat(q)
+                    .contains("exists", "qa_comment", "?").doesNotContain("distinct", "'shared'"));
+
+            var cb = s.getCriteriaBuilder();
+            var query = cb.createQuery(Long.class);
+            var p = query.from(Parent.class);
+            var sub = query.subquery(Integer.class);
+            var c = sub.from(Comment.class);
+            var text = cb.parameter(String.class,"text");
+            sub.select(cb.literal(1)).where(cb.equal(c.get("parent"),p), cb.equal(c.get("text"),text));
+            query.select(p.<Long>get("id")).where(cb.exists(sub)).orderBy(cb.asc(p.get("id")));
+            var criteria = s.createQuery(query);
+            sql.clear();
+            assertThat(criteria.setParameter(text,"shared").getResultList()).containsExactly(1L);
+            assertThat(criteria.setParameter(text,"only-comment").getResultList()).containsExactly(2L);
+            assertThat(criteria.setParameter(text,"missing").getResultList()).isEmpty();
+            assertThat(selects()).hasSize(3).allSatisfy(q -> assertThat(q)
+                    .contains("exists", "qa_comment", "?").doesNotContain("distinct", "'shared'"));
+            assertThat(new LinkedHashSet<>(selects())).hasSize(1);
+            return null;
+        });
+    }
+
+    @Test void semanticTypeValidationRejectsAssociationScalarComparisonBeforeSql() {
+        tx(s -> {
+            sql.clear();
+            assertThatThrownBy(() -> s.createSelectionQuery(
+                    "select c.id from QueryAuditComment c where c.parent = c.id",Long.class))
+                    .satisfies(failure -> {
+                        boolean semantic = false;
+                        for (Throwable cause=failure; cause!=null; cause=cause.getCause()) {
+                            if (cause instanceof SemanticException) { semantic=true; break; }
+                        }
+                        assertThat(semantic).as("semantic validation: %s",failure).isTrue();
+                    });
+            assertThat(sql).isEmpty();
+            assertThat(s.createSelectionQuery(
+                    "select c.id from QueryAuditComment c where c.parent.id = :id order by c.id",Long.class)
+                    .setParameter("id",1L).getResultList()).containsExactly(11L,12L);
+            assertThat(selects()).hasSize(1);
+            return null;
+        });
+    }
+
+    @Test void entityFetchDeduplicationDiffersFromScalarDistinct() {
+        tx(s -> {
+            sql.clear();
+            var parents = s.createSelectionQuery(
+                    "select p from QueryAuditParent p left join fetch p.comments order by p.id",Parent.class)
+                    .getResultList();
+            assertThat(parents).extracting(Parent::getId).containsExactly(1L,2L,3L);
+            assertThat(parents.getFirst().getComments()).extracting(Comment::getId)
+                    .containsExactlyInAnyOrder(11L,12L);
+            assertThat(parents.getLast().getComments()).isEmpty();
+            assertThat(selects()).singleElement().satisfies(q -> assertThat(q).doesNotContain("distinct"));
+            return null;
+        });
+        tx(s -> {
+            sql.clear();
+            var parents = s.createSelectionQuery(
+                    "select distinct p from QueryAuditParent p left join fetch p.comments order by p.id",Parent.class)
+                    .getResultList();
+            assertThat(parents).extracting(Parent::getId).containsExactly(1L,2L,3L);
+            assertThat(parents.getFirst().getComments()).hasSize(2);
+            assertThat(selects()).singleElement().satisfies(q -> assertThat(q).contains("select distinct"));
+            sql.clear();
+            assertThat(s.createSelectionQuery("select c.text from QueryAuditComment c order by c.text",String.class)
+                    .getResultList()).containsExactly("only-comment","shared","shared");
+            assertThat(s.createSelectionQuery("select distinct c.text from QueryAuditComment c order by c.text",String.class)
+                    .getResultList()).containsExactly("only-comment","shared");
+            assertThat(selects()).hasSize(2);
+            assertThat(selects().get(0)).doesNotContain("distinct");
+            assertThat(selects().get(1)).contains("select distinct");
+            return null;
+        });
+    }
+
+    @Test void sessionInspectorSeesSqlShapeNotBoundValuesAndDoesNotLeakToOtherSessions() {
+        var captured = new ArrayList<String>();
+        sql.clear();
+        try (Session session = factory.withOptions().statementInspector((StatementInspector) statement -> {
+            captured.add(statement);
+            // Returning null leaves SQL unchanged. No general SQL rewriting.
+            return null;
+        }).openSession()) {
+            var t = session.beginTransaction();
+            try {
+                var query = session.createSelectionQuery(
+                        "select p.id from QueryAuditParent p where p.slug = :slug",Long.class);
+                assertThat(query.setParameter("slug","alpha").getResultList()).containsExactly(1L);
+                assertThat(query.setParameter("slug","beta").getResultList()).containsExactly(2L);
+                t.commit();
+            } finally { if (t.isActive()) t.rollback(); }
+        }
+        assertThat(captured).hasSize(2).allSatisfy(q -> assertThat(q.toLowerCase(Locale.ROOT))
+                .contains("qa_parent","?").doesNotContain("'alpha'","'beta'"));
+        assertThat(captured.get(0)).isEqualTo(captured.get(1));
+        assertThat(sql).isEmpty();
+        tx(s -> {
+            assertThat(s.createSelectionQuery("select p.id from QueryAuditParent p where p.slug = :slug",Long.class)
+                    .setParameter("slug","gamma").getResultList()).containsExactly(3L);
+            return null;
+        });
+        assertThat(selects()).hasSize(1);
+        assertThat(captured).hasSize(2);
     }
 
     protected List<String> selects() {

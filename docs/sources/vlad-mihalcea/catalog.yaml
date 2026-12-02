@@ -2490,6 +2490,49 @@ references:
     evidence: direct-content-retry-429-indexed-historical-Ant-Javassist-sections-inspected-no-legacy-runtime
     modules: [VM-09]
 
+  - id: VM-SRC-360
+    title: "Hibernate SQM – Semantic Query Model"
+    url: https://vladmihalcea.com/hibernate-sqm-semantic-query-model/
+    published: '2022-04-18'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-Hibernate-6-SQM-stricter-path-type-validation-before-SQL-and-Criteria-equivalence
+    modules: [VM-17]
+  - id: VM-SRC-361
+    title: "A beginner’s guide to JPA and Hibernate query hints"
+    url: https://vladmihalcea.com/jpa-hibernate-query-hints/
+    published: '2019-06-25'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-historical-javax-QueryHints-adapted-current-timeout-units-and-existing-query-controls
+    modules: [VM-21]
+  - id: VM-SRC-362
+    title: "Query timeout with JPA and Hibernate"
+    url: https://vladmihalcea.com/query-timeout-jpa-hibernate/
+    published: '2019-07-10'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-PG17-JPA-JDBC-and-server-statement-timeout-cancellation-and-rollback-contract
+    modules: [VM-21]
+  - id: VM-SRC-363
+    title: "How to write EXISTS subqueries with JPA and Hibernate"
+    url: https://vladmihalcea.com/exists-subqueries-jpa-hibernate/
+    published: '2022-01-26'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-scalar-join-duplicates-EXISTS-and-parameterized-Criteria-shared-contract
+    modules: [VM-17]
+  - id: VM-SRC-364
+    title: "How to intercept and modify SQL queries with the Hibernate StatementInspector"
+    url: https://vladmihalcea.com/hibernate-statementinspector/
+    published: '2019-05-30'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-session-local-inspector-null-return-and-bound-SQL-shape-no-global-regex-rewrite
+    modules: [VM-21]
+  - id: VM-SRC-365
+    title: "The best way to use the JPQL DISTINCT keyword with JPA and Hibernate"
+    url: https://vladmihalcea.com/jpql-distinct-jpa-hibernate/
+    published: '2018-11-20'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-scalar-distinct-vs-Hibernate-6-fetch-entity-dedup-passDistinctThrough-removal
+    modules: [VM-17]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2679,7 +2722,7 @@ implementations:
     audit_phase_ah2a_status: implemented
     audit_phase_ah2a_oracle_validation: manual-only
     audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
-    audit_phase_ah2b_status: implementation-in-review
+    audit_phase_ah2b_status: implemented
     audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-13
@@ -2706,7 +2749,7 @@ implementations:
     audit_phase_ab_status: implemented
     audit_phase_ab_oracle_validation: manual-only
     audit_phase_ah2b_chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
-    audit_phase_ah2b_status: implementation-in-review
+    audit_phase_ah2b_status: implemented
     audit_phase_ah2b_oracle_validation: manual-only
 
   - id: VM-14
@@ -2746,7 +2789,7 @@ implementations:
   - id: VM-17
     chapter: persistence/specification-querydsl/VM-17-PAGE-SLICE-COUNT.md
     status: implemented
-    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245, VM-SRC-261]
+    sources: [VM-SRC-016, VM-SRC-018, VM-SRC-082, VM-SRC-083, VM-SRC-084, VM-SRC-128, VM-SRC-131, VM-SRC-132, VM-SRC-133, VM-SRC-134, VM-SRC-164, VM-SRC-169, VM-SRC-171, VM-SRC-172, VM-SRC-187, VM-SRC-243, VM-SRC-245, VM-SRC-261, VM-SRC-360, VM-SRC-363, VM-SRC-365]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-17-QUERY-PLAN-CACHE-AND-IN-PADDING.md
@@ -2766,6 +2809,10 @@ implementations:
     audit_phase_ag1a_chapter: persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md
     audit_phase_ag1a_status: implemented
     audit_phase_ag1a_oracle_validation: manual-only
+    audit_phase_ai1a_chapter: persistence/hibernate-performance/docs/VM-17-ADVANCED-HQL-JPQL.md
+    audit_phase_ai1a_status: implementation-in-review
+    audit_phase_ai1a_oracle_validation: manual-only
+
 
   - id: VM-15
     chapter: persistence/repository-unit-of-work/VM-15-SPRING-TRANSACTION-PROPAGATION.md
@@ -2804,7 +2851,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257, VM-SRC-361, VM-SRC-362, VM-SRC-364]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -2836,6 +2883,10 @@ implementations:
     audit_phase_ae_ci: five-workflows-passed-pr-156
     audit_phase_ae_oracle_validation: manual-only
     audit_phase_ae_tunnel_validation: conceptual-no-public-exposure
+    audit_phase_ai1a_chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
+    audit_phase_ai1a_status: implementation-in-review
+    audit_phase_ai1a_oracle_validation: manual-only
+
 
   - id: VM-26
     chapter: database/transaction-labs/VM-26-POOL-BACKPRESSURE.md
