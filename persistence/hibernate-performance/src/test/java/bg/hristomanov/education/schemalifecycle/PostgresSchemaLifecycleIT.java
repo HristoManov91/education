@@ -4,11 +4,16 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.SchemaValidationException;
+import jakarta.persistence.PersistenceConfiguration;
+import jakarta.persistence.PersistenceUnitTransactionType;
+import jakarta.persistence.SharedCacheMode;
 import jakarta.persistence.Table;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.tool.schema.spi.SchemaManagementException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -207,6 +212,85 @@ class PostgresSchemaLifecycleIT {
                 where n.nspname=current_schema() and idx.relname='edu_ac_failed_uq'
                   and i.indisvalid and i.indisready and i.indisunique
                 """)).isEqualTo(1);
+    }
+
+    @Test void jpa32ProgrammaticBootstrapUsesExplicitManagedClassesAndValidatesMigratedSchema()
+            throws SQLException {
+        var migrations = flyway("3");
+        migrations.migrate();
+        // No persistence.xml and no custom PersistenceUnitInfo implementation.
+        var configuration = new PersistenceConfiguration()
+                .name("aj1-" + schema)
+                .provider("org.hibernate.jpa.HibernatePersistenceProvider")
+                .transactionType(PersistenceUnitTransactionType.RESOURCE_LOCAL)
+                .managedClass(NewDocument.class)
+                .sharedCacheMode(SharedCacheMode.NONE)
+                .property("jakarta.persistence.jdbc.url",url())
+                .property("jakarta.persistence.jdbc.user",POSTGRES.getUsername())
+                .property("jakarta.persistence.jdbc.password",POSTGRES.getPassword())
+                .property("hibernate.default_schema",schema)
+                .property("hibernate.connection.pool_size","2")
+                .property("jakarta.persistence.schema-generation.database.action","validate");
+        try (var emf=configuration.createEntityManagerFactory()) {
+            assertThat(emf.getMetamodel().getEntities().stream()
+                    .map(type -> type.getJavaType().getName()).toList())
+                    .containsExactly(NewDocument.class.getName());
+            var nativeFactory=emf.unwrap(org.hibernate.engine.spi.SessionFactoryImplementor.class);
+            assertThat(nativeFactory.getJdbcServices().getDialect())
+                    .isInstanceOf(org.hibernate.dialect.PostgreSQLDialect.class);
+            emf.runInTransaction(em -> em.persist(new NewDocument(101L,"programmatic","OPEN")));
+            assertThatThrownBy(() -> emf.runInTransaction(em -> {
+                em.persist(new NewDocument(102L,"rolled back","OPEN"));
+                em.flush();
+                throw new IllegalStateException("rollback probe");
+            })).isInstanceOf(IllegalStateException.class).hasMessage("rollback probe");
+            String title=emf.callInTransaction(em -> em.find(NewDocument.class,101L).title);
+            assertThat(title).isEqualTo("programmatic");
+        }
+        // Closing the factory must not drop or alter the migrated schema.
+        assertThat(scalar("select count(*) from edu_ac_document where id=101")).isEqualTo(1);
+        assertThat(scalar("select count(*) from edu_ac_document where id=102")).isZero();
+        assertThat(migrations.validateWithResult().validationSuccessful).isTrue();
+    }
+
+    @Test void mappingMetadataDoesNotProvePhysicalColumnExists() throws SQLException {
+        flyway("3").migrate();
+        // Hibernate boot mapping metadata is independent of the live table definition.
+        var registry=new StandardServiceRegistryBuilder()
+                .applySetting("hibernate.connection.url",url())
+                .applySetting("hibernate.connection.username",POSTGRES.getUsername())
+                .applySetting("hibernate.connection.password",POSTGRES.getPassword())
+                .applySetting("hibernate.default_schema",schema)
+                .applySetting("hibernate.connection.pool_size","2")
+                .applySetting("hibernate.hbm2ddl.auto","none")
+                .build();
+        try {
+            var metadata=new MetadataSources(registry).addAnnotatedClass(NewDocument.class).buildMetadata();
+            var entity=metadata.getEntityBindings().stream()
+                    .filter(binding -> NewDocument.class.getName().equals(binding.getClassName()))
+                    .findFirst().orElseThrow();
+            assertThat(entity.getTable().getName()).isEqualTo("edu_ac_document");
+            assertThat(entity.getProperty("status").getColumns())
+                    .extracting(org.hibernate.mapping.Column::getName).containsExactly("status");
+            try (var c=open();
+                 var columns=c.getMetaData().getColumns(null,schema,"edu_ac_document","status")) {
+                assertThat(columns.next()).isTrue();
+                assertThat(columns.getString("COLUMN_NAME")).isEqualTo("status");
+                assertThat(columns.next()).isFalse();
+            }
+
+            // Intentional out-of-band drift, only in the disposable test schema.
+            execute("alter table edu_ac_document drop column status");
+            try (var c=open();
+                 var columns=c.getMetaData().getColumns(null,schema,"edu_ac_document","status")) {
+                assertThat(columns.next()).isFalse();
+            }
+            assertThat(entity.getProperty("status").getColumns())
+                    .extracting(org.hibernate.mapping.Column::getName).containsExactly("status");
+            missingColumn(NewDocument.class,"status");
+        } finally {
+            StandardServiceRegistryBuilder.destroy(registry);
+        }
     }
 
     private void missingColumn(Class<?> model,String column) {
