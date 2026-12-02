@@ -72,3 +72,39 @@ JPA Criteria/QueryDSL са удобни за бизнес филтри, но о�
 ## Native bulk transfer and typed staging
 
 [VM-14/23/24/25](VM-24-ADVANCED-UPSERT-BULK-IMPORT.md) covers PG17 client CopyManager import/export, CSV null/empty/quoting, conversion vs constraint error, Oracle19c standard JDBC batch, SQL*Loader and PL/SQL FORALL. No arbitrary SQL/path concatenation or Oracle runtime claim.
+
+## AI1b — Native SQL namespace, parameter and result contracts
+
+### Default schema is not connection search path
+
+Hibernate default_schema qualifies mapped table references generated for HQL; a literal native table name is resolved by the database connection. Hibernate-specific {h-schema}, {h-catalog}, {h-domain} placeholders refer to configured global namespace components (not bind parameters). [Original article](https://vladmihalcea.com/how-to-resolve-the-hibernate-global-database-schema-and-catalog-for-native-sql-queries/).
+
+```java
+var title = session.createNativeQuery(
+    "select slug from {h-schema}qa_hit where id=:id", String.class)
+    .setParameter("id", 1L).getSingleResult();
+```
+
+The PG17 test creates a dedicated schema and one same-named table in the existing disposable container, with the same ID as a public-schema row but a different slug. An isolated SessionFactory has default_schema=qa_native_scope, no automatic DDL and no shared L2 cache; the connection's transaction-local search_path is explicitly public. HQL and {h-schema} must return the qualified row; unqualified native SQL returns the public row. Cleanup drops only the dedicated table and schema. h-catalog/h-domain are documented concepts, not separately executed. These placeholders are for trusted configuration, not arbitrary tenant names; database permissions and scoped predicates remain necessary.
+
+PostgreSQL17 has databases containing schemas and search_path; a connection ordinarily accesses one database. Oracle19c schema corresponds to an owner/user, object names resolve through current schema and synonyms, and changing CURRENT_SCHEMA does not grant privileges. Do not translate a PostgreSQL catalog into an Oracle database link or copy CREATE SCHEMA syntax; choose a pre-provisioned disposable owner and required grants. Manually compare owner-qualified vs unqualified reads and capture generated Hibernate SQL. [PG schemas](https://www.postgresql.org/docs/17/ddl-schemas.html) · [Oracle resolution](https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-schema-objects.html). No Oracle runtime.
+
+### Explicit types: JDBC binding and SQL casting solve different problems
+
+The historical [PostgreSQL double-colon article (2017)](https://vladmihalcea.com/how-do-solve-the-postgresql-cast-operator-issue-with-jpa-and-hibernate/) describes the collision between a named parameter and :: syntax in old Hibernate. Prefer CAST(:value AS date) rather than relying on parser escaping, especially in shared code. We do not assert that every current parser rejects ::.
+
+```java
+var date = session.createNativeQuery("select cast(:dateText as date)", LocalDate.class)
+    .setParameter("dateText", "2026-02-28").getSingleResult();
+var type = session.createNativeQuery("select cast(pg_typeof(:probe) as text)", String.class)
+    .setParameter("probe", new TypedParameterValue<>(StandardBasicTypes.INTEGER, null))
+    .getSingleResult();
+```
+
+The PG-only test expects a LocalDate, invalid date text with SQLSTATE 22007 followed by rollback/fresh work, and database-observed integer type for typed NULL. This is a simple modern typed-binding adaptation, not a recreation of the old custom array type. For ordinary date input prefer validated Java LocalDate rather than locale-dependent text conversion. Oracle DATE includes time to seconds; use typed parameters or explicit TO_DATE(text,'YYYY-MM-DD') where text conversion is required; consider NLS, time zone and null/empty-string policy. Oracle has no pg_typeof, and Oracle19c scalar SELECT generally needs FROM dual. Compare explicit JDBC bind type, returned Java type and error policy; [Oracle CAST](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CAST.html).
+
+The [2018 custom type article](https://vladmihalcea.com/bind-custom-hibernate-parameter-type-jpa-query/) uses Hibernate 5 @TypeDef, third-party IntArrayType and explicit parameter binding. Current Hibernate 7.4 [TypedParameterValue](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/TypedParameterValue.html) and setParameter overloads accept an explicit bindable type where inference is insufficient. SQL CAST controls the DB expression type, not Java serialization; native SQL does not infer a column mapping from arbitrary SQL text. See [VM-22/17](../../../persistence/hibernate-performance/docs/VM-22-17-DOMAIN-TYPES-JSON-BINDING.md) for existing real PG JSONB/ARRAY and enum bindings. No new custom type or Hypersistence library.
+
+### Native query result selection
+
+Use typed scalar/record/entity selection or an explicit @SqlResultSetMapping depending on the output; createNativeMutationQuery for native DML. Native entity results are managed, and partial entity selects are not generally valid entity mappings. Use a DTO if the report needs a subset. Declare stable aliases and query spaces where needed; reuse AH1 flush/refresh and bulk DML contracts. [Current QueryProducer](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/QueryProducer.html) · [NativeQuery](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/query/NativeQuery.html). [PG tests](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/hperf/PostgresAdvancedQueryIT.java), new methods await CI.
