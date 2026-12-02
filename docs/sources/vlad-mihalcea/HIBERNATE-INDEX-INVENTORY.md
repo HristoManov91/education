@@ -99,18 +99,18 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-026 | Performance | N+1 detection tests | 12/21 | CATALOG_MATCH_CANDIDATE | VM-SRC-007 | [catalog URL](https://vladmihalcea.com/how-to-detect-the-n-plus-one-query-problem-during-testing/) |
 | HIB-027 | Performance | VisualVM JDBC profiling | 14/18/21/26 | INDEXED_ONLY | — | — |
 | HIB-028 | Performance | Oracle row update optimization | 14/18/21/26 | INDEXED_ONLY | — | — |
-| HIB-029 | Bootstrap | Persistence XML | 25/30 | INDEXED_ONLY | — | — |
-| HIB-030 | Bootstrap | Hibernate bootstrap without XML | 25/30 | INDEXED_ONLY | — | — |
-| HIB-031 | Bootstrap | Programmatic JPA bootstrap | 25/30 | INDEXED_ONLY | — | — |
-| HIB-032 | Bootstrap | JDBC URL formats | 25/30 | INDEXED_ONLY | — | — |
-| HIB-033 | Bootstrap | JDBC dependency coordinates | 25/30 | INDEXED_ONLY | — | — |
-| HIB-034 | Bootstrap | Dialect selection | 25/30 | INDEXED_ONLY | — | — |
-| HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | INDEXED_ONLY | — | — |
-| HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | INDEXED_ONLY | — | — |
-| HIB-037 | Bootstrap | Jakarta Data integration | 16/30 | CATALOG_MATCH_CANDIDATE | VM-SRC-237 | [catalog URL](https://vladmihalcea.com/jakarta-data-spring-hibernate/) |
-| HIB-038 | Schema | Flyway migrations | 25 | CATALOG_MATCH_CANDIDATE | VM-SRC-248 | [catalog URL](https://vladmihalcea.com/flyway-database-schema-migrations/) |
-| HIB-039 | Schema | Schema generation settings | 25/30 | INDEXED_ONLY | — | — |
-| HIB-040 | Schema | DDL validation | 25/30 | CATALOG_MATCH_CANDIDATE | VM-SRC-249 | [catalog URL](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/) |
+| HIB-029 | Bootstrap | Persistence XML | 25/30 | REVIEWED_NOTE | VM-SRC-426 | [article](https://vladmihalcea.com/jpa-persistence-xml/) |
+| HIB-030 | Bootstrap | Hibernate bootstrap without XML | 25/30 | REVIEWED_EXISTING | VM-SRC-427 | [article](https://vladmihalcea.com/how-to-bootstrap-hibernate-without-the-persistence-xml-file/) |
+| HIB-031 | Bootstrap | Programmatic JPA bootstrap | 25/30 | EXTENDED_PENDING_CI | VM-SRC-428 | [article](https://vladmihalcea.com/how-to-bootstrap-jpa-programmatically-without-the-persistence-xml-configuration-file/) |
+| HIB-032 | Bootstrap | JDBC URL formats | 25/30 | PARTIAL_SOURCE | VM-SRC-429 | [partial source](https://vladmihalcea.com/jdbc-driver-connection-url-strings/) |
+| HIB-033 | Bootstrap | JDBC dependency coordinates | 25/30 | REVIEWED_NOTE | VM-SRC-430 | [article](https://vladmihalcea.com/jdbc-driver-maven-dependency/) |
+| HIB-034 | Bootstrap | Dialect selection | 25/30 | REVIEWED_EXISTING | VM-SRC-431 | [article](https://vladmihalcea.com/hibernate-dialect/) |
+| HIB-035 | Bootstrap | Hibernate 5 table metadata | 25/30 | PARTIAL_SOURCE | VM-SRC-432 | [partial source](https://vladmihalcea.com/how-to-get-access-to-database-table-metadata-with-hibernate-5/) |
+| HIB-036 | Bootstrap | Entity-to-table metadata | 25/30 | EXTENDED_PENDING_CI | VM-SRC-433 | [article](https://vladmihalcea.com/how-to-get-the-entity-mapping-to-database-table-binding-metadata-from-hibernate/) |
+| HIB-037 | Bootstrap | Jakarta Data integration | 16/30 | REVIEWED_NOTE | VM-SRC-237 | [catalog article](https://vladmihalcea.com/jakarta-data-spring-hibernate/) |
+| HIB-038 | Schema | Flyway migrations | 25 | REVIEWED_EXISTING | VM-SRC-248 | [catalog article](https://vladmihalcea.com/flyway-database-schema-migrations/) |
+| HIB-039 | Schema | Schema generation settings | 25/30 | EXTENDED_PENDING_CI | VM-SRC-434 | [article](https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/) |
+| HIB-040 | Schema | DDL validation | 25/30 | REVIEWED_EXISTING | VM-SRC-249 | [catalog article](https://vladmihalcea.com/validate-ddl-schema-spring-hibernate/) |
 | HIB-041 | Basic types | Custom UserType | 22 | EXTENDED | VM-SRC-262 | [article](https://vladmihalcea.com/how-to-implement-a-custom-basic-type-using-hibernate-usertype/) |
 | HIB-042 | Basic types | Attribute conversion | 22 | REVIEWED_EXISTING | VM-SRC-096 | [catalog URL](https://vladmihalcea.com/jpa-attributeconverter/) |
 | HIB-043 | Basic types | Computed Formula | 22 | URL_MATCH_CONFIRMED | VM-SRC-073 | [catalog URL](https://vladmihalcea.com/how-to-map-calculated-properties-with-jpa-and-hibernate-formula-annotation/) |
@@ -225,7 +225,7 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-152 | Connections | FlexyPool monitoring | 05/15/26 | REVIEWED_NOTE | VM-SRC-411 | [article](https://vladmihalcea.com/connection-pool-sizing-with-flexy-pool/) |
 | HIB-153 | Connections | Java EE DataSource monitoring | 05/15/26 | REVIEWED_NOTE | VM-SRC-412 | [article](https://vladmihalcea.com/how-to-monitor-a-java-ee-datasource/) |
 | HIB-154 | Connections | Delayed acquisition via autocommit contract | 05 | REVIEWED_EXISTING | VM-SRC-088 | [catalog article](https://vladmihalcea.com/why-you-should-always-use-hibernate-connection-provider_disables_autocommit-for-resource-local-jpa-transactions/) |
-| HIB-155 | Connections | Aggressive connection release | 05/15/26 | EXTENDED_PENDING_CI | VM-SRC-413 | [article](https://vladmihalcea.com/hibernate-aggressive-connection-release/) |
+| HIB-155 | Connections | Aggressive connection release | 05/15/26 | EXTENDED | VM-SRC-413 | [article](https://vladmihalcea.com/hibernate-aggressive-connection-release/) |
 | HIB-156 | Persistence context | First-level cache | 08 | REVIEWED_EXISTING | VM-SRC-002 | [catalog URL](https://vladmihalcea.com/jpa-hibernate-first-level-cache/) |
 | HIB-157 | Persistence context | Entity state transitions | 08 | REVIEWED_EXISTING | VM-SRC-003 | [catalog URL](https://vladmihalcea.com/a-beginners-guide-to-jpa-hibernate-entity-state-transitions/) |
 | HIB-158 | Persistence context | Cascade semantics | 08/09/10/27 | REVIEWED_EXISTING | VM-SRC-328 | [article](https://vladmihalcea.com/a-beginners-guide-to-jpa-and-hibernate-cascade-types/) |
@@ -329,12 +329,12 @@ The web view exposes a limited number of link targets on the long index. Direct 
 | HIB-256 | Concurrency | Yugabyte consistency | 06 | REVIEWED_NOTE | VM-SRC-215 | [catalog article](https://vladmihalcea.com/strong-consistency-yugabytedb/) |
 | HIB-257 | Batching | Batch processing design | 14/24 | REVIEWED_EXISTING | VM-SRC-414 | [article](https://vladmihalcea.com/scheduled-jobs-best-practices/) |
 | HIB-258 | Batching | ORM batch processing | 14/24 | REVIEWED_EXISTING | VM-SRC-415 | [article](https://vladmihalcea.com/the-best-way-to-do-batch-processing-with-jpa-and-hibernate/) |
-| HIB-259 | Batching | Insert/update batching | 14/24 | EXTENDED_PENDING_CI | VM-SRC-416 | [article](https://vladmihalcea.com/how-to-batch-insert-and-update-statements-with-hibernate/) |
+| HIB-259 | Batching | Insert/update batching | 14/24 | EXTENDED | VM-SRC-416 | [article](https://vladmihalcea.com/how-to-batch-insert-and-update-statements-with-hibernate/) |
 | HIB-260 | Batching | MySQL insert batching | 14 | REVIEWED_NOTE | VM-SRC-240 | [catalog article](https://vladmihalcea.com/batch-insert-mysql-hibernate/) |
-| HIB-261 | Batching | Delete batching | 14/24 | EXTENDED_PENDING_CI | VM-SRC-417 | [article](https://vladmihalcea.com/how-to-batch-delete-statements-with-hibernate/) |
-| HIB-262 | Batching | Per-context batch size | 14/24 | EXTENDED_PENDING_CI | VM-SRC-418 | [article](https://vladmihalcea.com/how-to-customize-the-jdbc-batch-size-for-each-persistence-context-with-hibernate/) |
-| HIB-263 | Batching | StatelessSession batches | 14/24 | EXTENDED_PENDING_CI | VM-SRC-419 | [article](https://vladmihalcea.com/hibernate-statelesssession-jdbc-batching/) |
-| HIB-264 | Batching | Locate failed JDBC batch element | 14/24 | EXTENDED_PENDING_CI | VM-SRC-420 | [article](https://vladmihalcea.com/how-to-find-which-statement-failed-in-a-jdbc-batch-update/) |
+| HIB-261 | Batching | Delete batching | 14/24 | EXTENDED | VM-SRC-417 | [article](https://vladmihalcea.com/how-to-batch-delete-statements-with-hibernate/) |
+| HIB-262 | Batching | Per-context batch size | 14/24 | EXTENDED | VM-SRC-418 | [article](https://vladmihalcea.com/how-to-customize-the-jdbc-batch-size-for-each-persistence-context-with-hibernate/) |
+| HIB-263 | Batching | StatelessSession batches | 14/24 | EXTENDED | VM-SRC-419 | [article](https://vladmihalcea.com/hibernate-statelesssession-jdbc-batching/) |
+| HIB-264 | Batching | Locate failed JDBC batch element | 14/24 | EXTENDED | VM-SRC-420 | [article](https://vladmihalcea.com/how-to-find-which-statement-failed-in-a-jdbc-batch-update/) |
 | HIB-265 | Batching | Historical merge/update batching | 14/24 | REVIEWED_NOTE | VM-SRC-421 | [article](https://vladmihalcea.com/how-to-optimize-the-merge-operation-using-update-while-batching-with-jpa-and-hibernate/) |
 | HIB-266 | Batching | PG batch rewrite | 14 | REVIEWED_EXISTING | VM-SRC-059 | [catalog article](https://vladmihalcea.com/postgresql-multi-row-insert-rewritebatchedinserts-property/) |
 | HIB-267 | Batching | MySQL batch rewrite | 14 | REVIEWED_NOTE | VM-SRC-188 | [catalog article](https://vladmihalcea.com/mysql-rewritebatchedstatements/) |
@@ -785,3 +785,22 @@ Rules: don't treat an existing topic name as sufficient evidence; inspect the or
 | Total | 354 |
 
 322 distinct catalog-linked records; exact-match/candidate states are not content coverage.
+
+## AJ1 — bootstrap, schema actions and mapping metadata (2026-12-02)
+
+#174 merged after Verify, Transactions/PostgreSQL and Hibernate Performance/PostgreSQL and QueryDSL succeeded; six pending AI2c dispositions and VM-05/14 statuses reconciled. AJ1 starts the final reconciliation with all 12 HIB-029–040 bootstrap/schema positions. Nine new source records VM-SRC-426–434 resolved against the original index. Seven original articles' substantive sections accessed directly; HIB-032/035 direct content retries unavailable but substantive original indexed sections retrieved and inspected, so PARTIAL_SOURCE retained for these two. Three existing records VM-SRC-237/248/249 matched to prior documented evidence (Jakarta Data concept-only, Flyway and mapping validation actual tests); no new direct review claim for those three. [VM-30 bootstrap and metadata](../../../persistence/hibernate-performance/docs/VM-30-HIBERNATE-UPGRADE-PORTABILITY.md) · [VM-25/30 schema actions](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) · [existing PG schema suite](../../../persistence/hibernate-performance/src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java). Two additional PG17-only methods: JPA 3.2 PersistenceConfiguration with explicit managed types, standard database.action=validate, automatically detected PostgreSQL dialect, committed row and rolled-back flushed row with application-managed transaction helpers; native boot MetadataSources mapping compared with independent JDBC DatabaseMetaData before/after intentional physical column drift, requiring schema validation failure. Registry/factory closed; nine PG methods guarded, CI pending. JPA 2.2 XML vs Jakarta 3.0/3.2 XML and property namespace, 3.2 PersistenceConfiguration/transaction helpers and standard database.action=validate, native create versus standard create, Hibernate 6 dialect auto-detection and current 7.4 boot API. PG17/Oracle19c JDBC URL/service/owner/metadata, actual driver/JDK/server compatibility and DDL differences; Oracle manual-only. No new module/suite/dependency, XML/container/JTA runtime, Oracle runtime, old Integrator reproduction or benchmark. 434 unique catalog records, 32 VM IDs and 354 inventory positions. Remaining 54 indexed/candidate/URL-only positions plus 20 partial sources; finish practices/performance, mapping, audit/tenancy/testing and partial-source reconciliation before closure. Keep #116 open.
+
+| Current status | Entries |
+| --- | ---: |
+| INDEXED_ONLY | 22 |
+| CATALOG_MATCH_CANDIDATE | 23 |
+| REVIEWED_NOTE | 84 |
+| REVIEWED_EXISTING | 125 |
+| EXTENDED_PENDING_CI | 3 |
+| PARTIAL_SOURCE | 20 |
+| EXTENDED | 67 |
+| URL_MATCH_CONFIRMED | 9 |
+| DUPLICATE_ALIAS | 1 |
+| Total | 354 |
+
+331 distinct catalog-linked records; exact-match/candidate states are not content coverage.
