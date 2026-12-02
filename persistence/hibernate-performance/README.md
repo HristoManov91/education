@@ -220,4 +220,8 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 
 ## AG3b — identity import and entity inheritance (existing VM-11/28)
 
-[Identifiers](docs/VM-11-IDENTIFIERS.md) · [UUID/TSID](docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [Shared test](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [PG-only identity SQL](src/test/java/bg/hristomanov/education/hperf/PostgresMappingAuditIT.java). One added shared method and one PG-only method (18 H2/19 PG; three extra executions), CI pending. No new lesson/suite/dependency. Oracle manual-only; TABLE/TSID/batch sequence/mixed generators are reviewed decision notes, not runtime.
+[Identifiers](docs/VM-11-IDENTIFIERS.md) · [UUID/TSID](docs/VM-11-UUID-AND-KEY-STORAGE.md) · [Inheritance](docs/VM-28-ENTITY-INHERITANCE.md) · [Shared test](src/test/java/bg/hristomanov/education/hperf/MappingAuditContract.java) · [PG-only identity SQL](src/test/java/bg/hristomanov/education/hperf/PostgresMappingAuditIT.java). One added shared method and one PG-only method (18 H2/19 PG; three extra executions) passed #165. No new lesson/suite/dependency. Oracle manual-only; TABLE/TSID/batch sequence/mixed generators are reviewed decision notes, not runtime.
+
+## AH1 — persistence context internals (existing VM-08/09/10)
+
+[Lifecycle](../repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md) · [Flush](../repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md) · [Collection reconciliation](../repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md). Two added mapping methods (20 H2/21 PG) and one association method (9 per engine), six additional executions, CI pending. No new lesson/suite/dependency. Oracle manual-only.
