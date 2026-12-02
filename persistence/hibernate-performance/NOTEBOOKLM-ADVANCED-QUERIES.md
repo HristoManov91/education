@@ -5,3 +5,7 @@ Import [multiple collections](docs/VM-12-MULTIPLE-COLLECTION-FETCH.md), [nested 
 ## AI1a — query semantics and control
 
 Include [VM-17 advanced query language](docs/VM-17-ADVANCED-HQL-JPQL.md) and [VM-21 observability](VM-21-SQL-OBSERVABILITY.md). Teach the Hibernate 6.0 SQM migration, type validation before SQL, scalar join multiplication vs EXISTS and Criteria parameterization, fetch-root deduplication vs scalar DISTINCT, and removal of passDistinctThrough. Distinguish SQL shape inspection from bind/execution evidence. Compare JPA milliseconds, Hibernate/JDBC seconds, PG server statement timeout and Oracle cancellation limitations; explain rollback after query cancellation. Use the actual tests as executable contracts, not proof of elapsed-time or Oracle results.
+
+## AI1b — native mapping and namespace/type boundaries
+
+Use [VM-13 nested projections](docs/VM-13-NESTED-PROJECTIONS.md), [VM-17 latest-state query](docs/VM-17-ADVANCED-HQL-JPQL.md), [VM-23 native SQL](../../database/sql-labs/docs/VM-23-NATIVE-SQL-PROCEDURES.md), and the actual H2/PG tests. Teach Map key uniqueness/zero count, legacy transformer vs current 6+ APIs, rank-before-filter, deterministic latest row, schema configuration vs PG search_path/Oracle owner, typed NULL versus SQL CAST and explicit Oracle DATE/time/NLS differences. Distinguish source-inspired adaptations from exact historical fixture reproduction. Reuse earlier JDBC streaming and native type evidence. No Oracle execution, latency, legacy transformer or new custom SPI proof.
