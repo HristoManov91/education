@@ -2348,6 +2348,42 @@ references:
     evidence: selected-sections-historical-manual-dirtiness-SPI-revert-mutable-values-and-version-caveats
     modules: [VM-09]
 
+  - id: VM-SRC-340
+    title: "JPA Default Fetch Plan"
+    url: https://vladmihalcea.com/jpa-default-fetch-plan/
+    published: '2021-03-17'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-default-versus-query-plan-EAGER-and-secondary-select-boundary
+    modules: [VM-12]
+  - id: VM-SRC-341
+    title: "JPA Entity Graph"
+    url: https://vladmihalcea.com/jpa-entity-graph/
+    published: '2021-05-18'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-dynamic-entity-graph-and-load-versus-fetch-semantics
+    modules: [VM-12]
+  - id: VM-SRC-342
+    title: "The best way to fetch multiple entities by id using JPA and Hibernate"
+    url: https://vladmihalcea.com/multiple-entities-id-jpa/
+    published: '2019-10-24'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-Hibernate-7-findMultiple-positional-missing-duplicate-managed-identity-contract
+    modules: [VM-12]
+  - id: VM-SRC-343
+    title: "Overriding FetchType.EAGER with fetchgraph"
+    url: https://vladmihalcea.com/fetchtype-eager-fetchgraph/
+    published: '2024-05-08'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-Hibernate-5.5-EAGER-override-current-7.4-graph-contract
+    modules: [VM-12]
+  - id: VM-SRC-344
+    title: "How does a JPA Proxy work and how to unproxy it with Hibernate"
+    url: https://vladmihalcea.com/how-does-a-jpa-proxy-work-and-how-to-unproxy-it-with-hibernate/
+    published: '2017-04-18'
+    reviewed_at: '2026-12-02'
+    evidence: selected-sections-unproxy-identifier-initialization-detach-and-collection-boundary
+    modules: [VM-12]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -2467,7 +2503,7 @@ implementations:
     status: implemented
     sources: [VM-SRC-002, VM-SRC-003, VM-SRC-330, VM-SRC-331, VM-SRC-336]
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-08-ENTITY-LIFECYCLE.md
-    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
 
   - id: VM-09
@@ -2480,7 +2516,7 @@ implementations:
     audit_phase_y_status: implemented
     audit_phase_y_db_validation: configuration-only-existing-PG-evidence-linked-Oracle-manual
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-09-FLUSH-DIRTY-CHECKING.md
-    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
 
   - id: VM-10
@@ -2500,7 +2536,7 @@ implementations:
     audit_phase_ag2a_status: implemented
     audit_phase_ag2a_oracle_validation: manual-only
     audit_phase_ah1_chapter: persistence/repository-unit-of-work/VM-10-MAPPINGS-CASCADE-ORPHAN.md
-    audit_phase_ah1_status: implementation-in-review
+    audit_phase_ah1_status: implemented
     audit_phase_ah1_oracle_validation: manual-only
 
   - id: VM-11
@@ -2522,7 +2558,7 @@ implementations:
   - id: VM-12
     chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
     status: implemented
-    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285]
+    sources: [VM-SRC-006, VM-SRC-007, VM-SRC-015, VM-SRC-079, VM-SRC-080, VM-SRC-124, VM-SRC-125, VM-SRC-224, VM-SRC-285, VM-SRC-340, VM-SRC-341, VM-SRC-342, VM-SRC-343, VM-SRC-344]
     audit_phase_i_chapter: persistence/hibernate-performance/docs/VM-12-MULTIPLE-COLLECTION-FETCH.md
     audit_phase_i_status: implemented
     audit_phase_d_chapter: persistence/hibernate-performance/docs/VM-12-BATCH-SUBSELECT-FETCHING.md
@@ -2530,6 +2566,10 @@ implementations:
     audit_phase_x_chapter: database/sql-labs/docs/VM-13-NESTED-SQL-AND-IDENTITY.md
     audit_phase_x_status: implemented
     audit_phase_x_oracle_validation: manual-only
+    audit_phase_ah2a_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
+    audit_phase_ah2a_status: implementation-in-review
+    audit_phase_ah2a_oracle_validation: manual-only
+
 
   - id: VM-13
     chapter: persistence/hibernate-performance/docs/VM-13-DTO-PAGINATION.md
