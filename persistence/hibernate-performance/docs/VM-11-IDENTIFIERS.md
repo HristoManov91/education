@@ -116,7 +116,7 @@ flowchart LR
 | Hibernate 5 historical examples | Старият shared hibernate_sequence и default generation могат да се различават; виж конкретния mapping, не копирай SQL от 2014 г. |
 | Hibernate 6.0 | Implicit sequence naming се променя към sequence per hierarchy и implicit allocation size 50; legacy/single naming са compatibility options |
 | Hibernate 6.5 | GenericGenerator е deprecated; не го използваме за нов код |
-| Hibernate 7.4 / JDK25 / Boot 4.1.1 BOM | Explicit sequence name + allocationSize + isolated pooled-lo setting, shared H2 и PostgreSQL17 tests (CI pending) |
+| Hibernate 7.4 / JDK25 / Boot 4.1.1 BOM | Explicit sequence name + allocationSize + isolated pooled-lo setting, shared H2 и PostgreSQL17 tests (passed #164) |
 
 [2014 pooled optimizers](https://vladmihalcea.com/hibernate-hidden-gem-the-pooled-lo-optimizer/), [JPA sequence article](https://vladmihalcea.com/jpa-entity-identifier-sequence/), [6.0 migration guide](https://docs.hibernate.org/orm/6.0/migration-guide/), [7.4 MappingSettings](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/cfg/MappingSettings.html).
 
@@ -139,10 +139,46 @@ private String id;
 
 Hibernate 6.0 въвежда @IdGeneratorType; 6.5 deprecated @GenericGenerator (в 7.4 е deprecated for removal). Typed annotation конфигурира генератора непосредствено. Не добавяме @GeneratedValue към този custom mapping. BeforeExecutionGenerator генерира стойност за bind в INSERT; OnExecutionGenerator е за DB-generated value, различен договор. Конструкторът и SPI сигнатурите са от 7.4, не пренасяй ги механично към 6.0. [Hibernate 6.0 API](https://docs.hibernate.org/orm/6.0/javadocs/org/hibernate/annotations/IdGeneratorType.html) · [7.4 IdGeneratorType](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/annotations/IdGeneratorType.html) · [7.4 BeforeExecutionGenerator](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/generator/BeforeExecutionGenerator.html). [Vlad, 2025-12-02](https://vladmihalcea.com/replace-deprecated-genericgenerator/) предлага typed generator за TSID и optimizer annotation; използваме built-in UUID и configuration property без нова библиотека.
 
-Тестът typedIdGeneratorAssignsReferenceBeforeInsertAndRetainsItOnUpdate проверява generated REF-UUIDv4, различни identifiers, JDBC count=0 преди flush, два физически реда след flush и непроменен identifier след update/fresh find. H2/PG17 await CI; Oracle VARCHAR2(43 CHAR) може да представи формата, но Oracle driver/mapping не е тестван. Не доказваме TSID locality, monotonicity или mixed assigned/generated IDs.
+Тестът typedIdGeneratorAssignsReferenceBeforeInsertAndRetainsItOnUpdate проверява generated REF-UUIDv4, различни identifiers, JDBC count=0 преди flush, два физически реда след flush и непроменен identifier след update/fresh find. H2/PG17 passed #164; Oracle VARCHAR2(43 CHAR) може да представи формата, но Oracle driver/mapping не е тестван. Не доказваме TSID locality, monotonicity или mixed assigned/generated IDs.
 
 ### 4. Composite identifiers — уточнение, не дублирана лаборатория
 
 [Composite key article](https://vladmihalcea.com/the-best-way-to-map-a-composite-primary-key-with-jpa-and-hibernate/) се свързва със съществуващия [Membership/@EmbeddedId/@MapsId contract](VM-10-ENTITY-IDENTITY-AND-ASSOCIATIONS.md) и [composite FK integrity](../../../database/sql-labs/docs/VM-02-ADVANCED-MODELING-INTEGRITY.md). @IdClass държи key fields в entity и съответните им имена/типове в key class; @EmbeddedId групира стойностите. Съхранявай стабилни key components, value equality и съответстващи DB PK/FK. Association embedded directly in key е Hibernate-specific при някои mappings; предпочитай portable derived identity с @MapsId. Не дублираме вече доказания composite key. Старите изисквания за Serializable не са универсални за новите версии; виж JPA 3.2 и actual Hibernate version.
 
 Partially generated composite IDs: [2017 source](https://vladmihalcea.com/how-to-map-a-composite-identifier-using-an-automatically-generatedvalue-with-jpa-and-hibernate/) е недостъпен директно (HTTP429; има индексирано съдържание). [Hibernate 7.4 user guide, composite identifiers](https://docs.hibernate.org/orm/7.4/userguide/html_single/) документира partial generation при @IdClass, но изрично предупреждава за JPA portability. Не обявяваме старата @SQLInsert/IDENTITY техника за стандарт. Предпочитай surrogate ID + unique business pair, или изрично генерирай стойност преди persist при legacy composite schema. Това е compatibility note, не нов partial-generation runtime test.
+
+
+## AG3b — DB identity при импорт и избор на генератор
+
+### 1. SERIAL не е същият DDL договор като IDENTITY
+
+При миграция на стари записи трябва да запазим външни identifiers, но след това системата да генерира нови. JPA GenerationType.IDENTITY описва **кога** ID става известен на ORM (след INSERT), а SQL identity mode описва **какво приема базата** от INSERT. Това са различни нива.
+
+| SQL схема | Пропуснат ID / DEFAULT | Изрично ID | Изрично NULL |
+| --- | --- | --- | --- |
+| PostgreSQL17 BIGSERIAL | nextval от default | Приема | NOT NULL violation |
+| PostgreSQL17 GENERATED BY DEFAULT AS IDENTITY | Генерира | Приема | NOT NULL violation |
+| PostgreSQL17 GENERATED ALWAYS AS IDENTITY | Генерира | Отказва, освен при OVERRIDING SYSTEM VALUE | Не е начин за автоматично генериране |
+| Oracle19c GENERATED ALWAYS AS IDENTITY | Генерира | Отказва | Не е BY DEFAULT ON NULL |
+| Oracle19c GENERATED BY DEFAULT AS IDENTITY | Генерира | Приема | NOT NULL violation |
+| Oracle19c GENERATED BY DEFAULT ON NULL AS IDENTITY | Генерира | Приема | Генерира |
+
+PG identity е въведен в **PostgreSQL 10**, Oracle identity е наличен от 12c. SQL OVERRIDING SYSTEM VALUE е PostgreSQL вариант в нашия тест, не го копирай към Oracle19c. И в двата случая PK/UNIQUE е отделен инвариант. Explicit insert на ID=100 не премества автоматично generator boundary. Нужен е контролиран import с отделени диапазони или migration при спрени writers и проверени reserved ranges; виж AG3a. Не прави автоматичен reset по MAX(id) на активна система.
+
+[PG-only JDBC test](../src/test/java/bg/hristomanov/education/hperf/PostgresMappingAuditIT.java) postgresSerialAndIdentityDifferInExplicitImportRules използва три TEMP таблици и autocommit. За BIGSERIAL и BY DEFAULT проверява sequence values 1, explicit 100, generated 2 и отказ на NULL (23502). За ALWAYS проверява изричен override, следващ generated 2 и обикновен explicit INSERT rejection (428C9). Това не е нов Hibernate batching тест: съществуващият IDENTITY/SEQUENCE тест вече покрива ORM частта. [Oracle manual SQL](../../../database/sql-labs/sql/oracle/vm116-orm-mappings.sql) показва expected differences; Oracle execution не е извършено.
+
+Източници: [Vlad SERIAL/IDENTITY](https://vladmihalcea.com/postgresql-serial-column-hibernate-identity/), [PG10 release notes](https://www.postgresql.org/docs/10/release-10.html), [PG17 identity columns](https://www.postgresql.org/docs/17/ddl-identity-columns.html), [Oracle19c CREATE TABLE identity_clause](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html). Тестът е за PG17, не сравнява скорост или storage с Oracle.
+
+### 2. Останалите генератори — decision notes, не дублирани реализации
+
+| Подход / оригинален източник | Какво добавя към решението |
+| --- | --- |
+| [Default sequence naming (2023)](https://vladmihalcea.com/hibernate-default-entity-sequence/) | Hibernate 5 -> 6 migration вече е обяснена в AG3a. Explicit generator name/sequenceName/allocationSize правят DDL договора прегледен. |
+| [IDENTITY, SEQUENCE, TABLE (2014)](https://vladmihalcea.com/hibernate-identity-sequence-and-table-sequence-generator/) и [TABLE costs](https://vladmihalcea.com/why-you-should-never-use-the-table-identifier-generator-with-jpa-and-hibernate/) | TABLE е persistent counter с row-level locking и отделна allocation transaction (при RESOURCE_LOCAL може да вземе друга connection). Позволява pre-insert ID и batching, но създава contention/pool pressure. Pooling може да намали allocation calls. Не възпроизвеждаме исторически throughput числа; PG17/Oracle19c имат native sequences. |
+| [Hi/lo](https://vladmihalcea.com/the-hilo-algorithm/) и [enhanced generators](https://vladmihalcea.com/from-jpa-to-hibernates-legacy-and-enhanced-identifier-generators/) | За hi=1, increment=5, ids 1..5, hi=2 -> 6..10. Source value е block number, не usable PK за произволен външен writer. Не смесвай с pooled-lo. Legacy generator names/settings от Hibernate 4/5 не са препоръка за 7.4. AG3a доказва pooled-lo, не runtime hilo. |
+| [AUTO on MySQL](https://vladmihalcea.com/why-should-not-use-the-auto-jpa-generationtype-with-mysql-and-hibernate/) и [portable override](https://vladmihalcea.com/how-to-replace-the-table-identifier-generator-with-either-sequence-or-identity-in-a-portable-way/) | Старият Hibernate 4 -> 5 MySQL fallback към TABLE е конкретна migration история. AUTO е provider/dialect dependent; при PG/Oracle предпочитаме explicit SEQUENCE. XML override per target DB е възможен, но поддържай mapping/DDL/test per engine. Няма MySQL runtime. MariaDB 10.3 sequence support вече е описана в VM-02. |
+| [Batch Sequence Generator](https://vladmihalcea.com/hibernate-batch-sequence-generator/) | Важна различна техника при legacy INCREMENT BY 1: fetch на N действителни nextval values с една SQL заявка (PG generate_series), а не математически allocation на блок. JDBC INSERT batching е независимо. Oracle CONNECT BY LEVEL/sequence expression изисква проверен SQL и driver; не обещаваме същия statement или throughput. External library/annotation `@BatchSequence` изисква version compatibility и evaluation. Без нова зависимост и без runtime/benchmark за този генератор. |
+| [Assigned or generated (2016)](https://vladmihalcea.com/how-to-combine-the-hibernate-assigned-generator-with-a-sequence-or-an-identity-column/) | Mixed IDs изискват явно разделени ranges, collision policy и ORM new/detached semantics. Hibernate 6.5+ Generator.allowAssignedIdentifiers() позволява custom opt-in; Hibernate 7.0 добавя conditional generatedBeforeExecution(entity, session). Не копирай старите overrides на IdentityGenerator/SequenceStyleGenerator. Няма mixed-generator ORM test; PG SQL import rules са отделен доказуем договор. |
+| [String sequence generator (2016)](https://vladmihalcea.com/how-to-implement-a-custom-string-based-sequence-identifier-generator-with-hibernate/) | Prefix + DB sequence е възможен, но изисква width/overflow, stable formatting и DDL policy. AG3a typed reference вече доказва generator SPI с UUID suffix; не твърди DB-sequence String generator runtime. По-просто: numeric PK + UNIQUE external reference. |
+
+Current API: [Hibernate 7.4 Generator](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/generator/Generator.html), [TableGenerator](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/id/enhanced/TableGenerator.html). За portable JPA избери explicit стандартна стратегия. За TABLE/pool pressure виж съществуващите connection/transaction теми. За natural keys, UUID и TSID виж [VM-11 UUID and storage](VM-11-UUID-AND-KEY-STORAGE.md). No new benchmark, MySQL/MariaDB/Oracle runtime or library dependency.
