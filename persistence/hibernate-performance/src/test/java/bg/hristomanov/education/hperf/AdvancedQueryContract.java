@@ -335,7 +335,7 @@ abstract class AdvancedQueryContract {
     @Test void sessionInspectorSeesSqlShapeNotBoundValuesAndDoesNotLeakToOtherSessions() {
         var captured = new ArrayList<String>();
         sql.clear();
-        try (Session session = factory.withOptions().statementInspector(statement -> {
+        try (Session session = factory.withOptions().statementInspector((StatementInspector) statement -> {
             captured.add(statement);
             // Returning null leaves SQL unchanged. No general SQL rewriting.
             return null;
