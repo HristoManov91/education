@@ -219,8 +219,7 @@ class PostgresSchemaLifecycleIT {
         var migrations = flyway("3");
         migrations.migrate();
         // No persistence.xml and no custom PersistenceUnitInfo implementation.
-        var configuration = new PersistenceConfiguration()
-                .name("aj1-" + schema)
+        var configuration = new PersistenceConfiguration("aj1-" + schema)
                 .provider("org.hibernate.jpa.HibernatePersistenceProvider")
                 .transactionType(PersistenceUnitTransactionType.RESOURCE_LOCAL)
                 .managedClass(NewDocument.class)
