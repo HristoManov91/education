@@ -40,7 +40,8 @@ abstract class AdvancedLockingContract {
     @BeforeAll void initialize() {
         var config = new Configuration()
                 .addAnnotatedClass(Budget.class).addAnnotatedClass(BudgetLine.class)
-                .addAnnotatedClass(AllProfile.class).addAnnotatedClass(DirtyProfile.class);
+                .addAnnotatedClass(AllProfile.class).addAnnotatedClass(DirtyProfile.class)
+                .addAnnotatedClass(CollectionOwner.class).addAnnotatedClass(CollectionChild.class);
         config.setProperty("hibernate.connection.url", jdbcUrl());
         config.setProperty("hibernate.connection.username", username());
         config.setProperty("hibernate.connection.password", password());
@@ -290,6 +291,140 @@ abstract class AdvancedLockingContract {
         assertThat(calls.get()).isEqualTo(1);
         var finalRoot = tx(s -> s.find(Budget.class, 21L));
         assertThat(finalRoot.getLabel()).isEqualTo("winner-2");
+    }
+
+    @Test void versionedDetachedMergeRejectsStaleRevisionAndRollsBackEarlierWork() {
+        seed(40);
+        seed(41);
+        Budget detached = tx(s -> s.find(Budget.class, 40L));
+        assertThat(detached.getVersion()).isZero();
+        renameInAnotherTransaction(40, "winner");
+        detached.rename("stale-client-edit");
+
+        assertOptimisticFailure(() -> tx(s -> {
+            // A real, unrelated UPDATE was flushed before the stale merge.
+            var witness = s.find(Budget.class, 41L);
+            witness.rename("must-roll-back");
+            s.flush();
+            assertThat(witness.getVersion()).isEqualTo(1L);
+            s.merge(detached);
+            s.flush();
+            return null;
+        }));
+        tx(s -> {
+            var committed = s.find(Budget.class, 40L);
+            assertThat(committed.getLabel()).isEqualTo("winner");
+            assertThat(committed.getVersion()).isEqualTo(1L);
+            var witness = s.find(Budget.class, 41L);
+            assertThat(witness.getLabel()).isEqualTo("initial");
+            assertThat(witness.getVersion()).isZero();
+            return null;
+        });
+
+        Budget fresh = tx(s -> s.find(Budget.class, 40L));
+        fresh.rename("reviewed-edit");
+        tx(s -> {
+            Budget managed = s.merge(fresh);
+            assertThat(managed).isNotSameAs(fresh);
+            assertThat(s.contains(fresh)).isFalse();
+            assertThat(s.contains(managed)).isTrue();
+            s.flush();
+            assertThat(managed.getVersion()).isEqualTo(2L);
+            return null;
+        });
+        tx(s -> {
+            var committed = s.find(Budget.class, 40L);
+            assertThat(committed.getLabel()).isEqualTo("reviewed-edit");
+            assertThat(committed.getVersion()).isEqualTo(2L);
+            return null;
+        });
+    }
+
+    @Test void identityMapIsNotDatabaseRepeatableReadAndRefreshUsesNewCommittedState() {
+        seed(42);
+        try (Session a = factory.openSession()) {
+            Transaction ta = a.beginTransaction();
+            try {
+                int isolation = a.doReturningWork(c -> c.getTransactionIsolation());
+                assertThat(isolation).isEqualTo(java.sql.Connection.TRANSACTION_READ_COMMITTED);
+                Budget old = a.find(Budget.class, 42L);
+                assertThat(old.getLabel()).isEqualTo("initial");
+                assertThat(old.getVersion()).isZero();
+
+                renameInAnotherTransaction(42, "winner");
+                assertThat(a.find(Budget.class, 42L)).isSameAs(old);
+                // The SQL predicate sees the newly committed row, but an entity result
+                // resolves to the already-managed instance without overwriting its state.
+                var matching = a.createSelectionQuery(
+                        "from LockAuditRoot b where b.id=:id and b.label=:label", Budget.class)
+                        .setParameter("id",42L).setParameter("label","winner").getSingleResult();
+                assertThat(matching).isSameAs(old);
+                assertThat(matching.getLabel()).isEqualTo("initial");
+                assertThat(matching.getVersion()).isZero();
+                assertThat(a.createSelectionQuery(
+                        "select b.label from LockAuditRoot b where b.id=:id",String.class)
+                        .setParameter("id",42L).getSingleResult()).isEqualTo("winner");
+
+                a.refresh(old);
+                assertThat(old.getLabel()).isEqualTo("winner");
+                assertThat(old.getVersion()).isEqualTo(1L);
+                a.clear();
+                assertThat(a.find(Budget.class,42L)).isNotSameAs(old);
+                ta.commit();
+            } finally { if (ta.isActive()) ta.rollback(); }
+        }
+    }
+
+    @Test void ownedValuesIncrementOwnerVersionButInverseMembershipAndChildStateDoNot() {
+        tx(s -> {
+            s.persist(new CollectionOwner(1L));
+            return null;
+        });
+        tx(s -> {
+            var owner = s.find(CollectionOwner.class,1L);
+            assertThat(owner.getVersion()).isZero();
+            owner.getTags().add("owned-value");
+            s.flush();
+            assertThat(owner.getVersion()).isEqualTo(1L);
+            return null;
+        });
+        tx(s -> {
+            var owner = s.find(CollectionOwner.class,1L);
+            assertThat(owner.getTags()).containsExactly("owned-value");
+            assertThat(owner.getVersion()).isEqualTo(1L);
+            s.persist(owner.addChild(101L,"child"));
+            s.flush();
+            assertThat(owner.getVersion()).isEqualTo(1L);
+            return null;
+        });
+        tx(s -> {
+            var owner = s.find(CollectionOwner.class,1L);
+            assertThat(owner.getChildren()).extracting(CollectionChild::getId).containsExactly(101L);
+            var child = owner.getChildren().getFirst();
+            assertThat(child.getVersion()).isZero();
+            child.rename("changed-child");
+            s.flush();
+            assertThat(child.getVersion()).isEqualTo(1L);
+            assertThat(owner.getVersion()).isEqualTo(1L);
+            return null;
+        });
+        tx(s -> {
+            var owner = s.find(CollectionOwner.class,1L);
+            assertThat(owner.getChildren().getFirst().getLabel()).isEqualTo("changed-child");
+            assertThat(owner.getChildren().getFirst().getVersion()).isEqualTo(1L);
+            assertThat(owner.getVersion()).isEqualTo(1L);
+            assertThat(owner.getTags().remove("owned-value")).isTrue();
+            s.flush();
+            assertThat(owner.getVersion()).isEqualTo(2L);
+            return null;
+        });
+        tx(s -> {
+            var owner = s.find(CollectionOwner.class,1L);
+            assertThat(owner.getTags()).isEmpty();
+            assertThat(owner.getChildren()).hasSize(1);
+            assertThat(owner.getVersion()).isEqualTo(2L);
+            return null;
+        });
     }
 
     protected void seed(long id) {
