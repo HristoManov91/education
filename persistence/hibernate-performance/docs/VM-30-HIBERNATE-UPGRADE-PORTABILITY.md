@@ -121,7 +121,7 @@ try (var emf = configuration.createEntityManagerFactory()) {
 }
 ```
 
-The new [real PG17 schema lifecycle test](../src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) uses the existing migrated document fixture, explicitly registers only NewDocument, verifies the detected PostgreSQL dialect, commits one row and rolls back a flushed second row after a deliberately thrown exception. It checks the committed state and migration history after closing the factory. The JPA 3.2 runInTransaction/callInTransaction helpers manage resource-local transaction and persistence context lifecycle in this isolated unit; they are not Spring @Transactional, a JTA coordinator or an automatic retry. XML, JTA, alternate providers and Oracle are not executed in this new test.
+The new [real PG17 schema lifecycle test](../src/test/java/bg/hristomanov/education/schemalifecycle/PostgresSchemaLifecycleIT.java) uses the existing migrated document fixture, explicitly registers only NewDocument as an application entity (the existing Blaze integration contributes a synthetic ValuesEntity, explicitly allowlisted in the metamodel assertion; all other unexpected types still fail), verifies the detected PostgreSQL dialect, commits one row and rolls back a flushed second row after a deliberately thrown exception. It checks the committed state and migration history after closing the factory. The JPA 3.2 runInTransaction/callInTransaction helpers manage resource-local transaction and persistence context lifecycle in this isolated unit; they are not Spring @Transactional, a JTA coordinator or an automatic retry. XML, JTA, alternate providers and Oracle are not executed in this new test.
 
 ### JDBC driver coordinates, URL and dialect selection
 
