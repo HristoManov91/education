@@ -28,6 +28,10 @@
 - [Approved claims policy](lab/src/main/java/bg/hristomanov/education/ai/claims/ApprovedClaimsPolicy.java) → [tests](lab/src/test/java/bg/hristomanov/education/ai/claims/ClaimsModernizationTest.java).
 - [Exercises](EXERCISES.md) · [NotebookLM prompt](NOTEBOOKLM-PROMPT.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md).
 
+## Допълнение: DOC-02 / DOC-06
+
+[Specification-first и независим oracle](../../docs/documentation-engineering/02-SPECIFICATION-FIRST.md) — Java 25 positive/negative boundary proof, който показва как implementation-derived expected values могат да запазят дефект. [AI-ready context](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) — approved spec vs observed/inferred/unknown. Не дублираме claims lab.
+
 ## Изход
 
 След урока можеш да обясниш защо по-бърз код не гарантира по-бърза доставка, да измериш ограничението, да предложиш обратима промяна, да отделиш observed behavior от intended policy и да не превърнеш AI-generated артефакт в източник на истина. Проверяваш outcome, safety, общ cost и ownership преди scale. Не заменяш Domain Expert, architecture review или тестова стратегия с LLM.
