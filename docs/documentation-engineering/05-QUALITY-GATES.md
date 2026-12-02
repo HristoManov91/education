@@ -18,12 +18,12 @@
 
 Сложи Asciidoctor-style // tag::name[] и // end::name[] в Java source; Markdown marker непосредствено пред java fence. Пътят е relative към документа. Пример за **синтаксиса** (не активен marker):
 
-```markdown
+````markdown
 <!-- education-snippet: path/to/Example.java#name -->
 ```java
 return 42;
 ```
-```
+````
 
 Реалният пример е в [DOC-02](02-SPECIFICATION-FIRST.md). Gate сравнява source tag body с показания Java block, позволява общо indentation, outer blank lines и trailing whitespace. Невалиден/липсващ/дублиран tag, untracked source, nested tag, malformed marker или unclosed fence блокира. Source edits се проверяват и когато Markdown не е променен. Не маркирай pseudo-code/съкратени илюстрации като exact snippet; ясно ги обозначи.
 
