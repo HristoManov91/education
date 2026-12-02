@@ -77,3 +77,19 @@ Six common H2/PG tests: metadata/no-op, flush rollback, shared revision/delete/R
 [Association lifecycle](VM-10-ASSOCIATION-DELETE-LIFECYCLE.md) demonstrates a provider-specific DELETE listener in an isolated factory. Version predicates and POST_DELETE timing are compared with bulk and DB-side cascade, which bypass child ORM notifications. Prefer explicit service ownership and outbox for external delivery; do not install the fixture globally.
 
 AG2b source recheck: първоначалната статия за entity listener и embeddable metadata и статията за embeddable callbacks са повторно прегледани. Последната описва историческо Hibernate 5.2.17 поведение; current fixture използва explicit entity listener, не претендира за portable embeddable callback test. Запазваме съществуващите actor/rollback/Envers/native bypass contracts; не добавяме дублирана auditing лаборатория.
+
+## AJ3 — ревизия на транзакция, а не на flush
+
+Реален казус: редактираме документ, извикваме flush за проверка на constraint, после правим окончателна редакция и commit. Ако compliance изисква всички междинни действия, Envers не е достатъчен за това изискване. При тази конфигурация две UPDATE операции в една транзакция се обединяват в един committed snapshot. Друга entity може да създаде глобална ревизия, без нашият документ да има нов audit ред.
+
+| Подход | Кога | Кога не / цена |
+| --- | --- | --- |
+| DefaultAuditStrategy | Основно записване на история, ограничени point-in-time заявки | Изборът на последната приложима ревизия изисква допълнителна работа при четене; измери реалния план |
+| ValidityAuditStrategy | Чести исторически справки с интервална семантика | Допълнителен UPDATE на предходния audit ред, DDL/backfill, write contention и storage; не е immutable append-only log |
+| Отделен domain event / audit action | Всяко значимо действие трябва да е различимо | Дефинирай business event, атомичност и права; не разчитай на броя flush операции |
+
+При validity интервалът е [REV, REVEND), с NULL край за текущия audit ред; DEL не означава, че редът съществува към тази ревизия. Revision ID не е брояч на редакциите на конкретна entity и не доказва глобален ред на commit при конкурентни транзакции. Не мигрирай стратегия чрез смяна на property само: новата схема и backfill трябва да запазят историческите snapshots (включително delete/reinsert policy). Default strategy също не прави audit таблиците защитени от DBA/native SQL. Изборът се измерва на типични historical queries и запис, не се приема автоматично за performance improvement.
+
+[Нов shared test](../src/test/java/bg/hristomanov/education/hperf/AuditLifecycleContract.java) multipleFlushesProduceOneCommittedRevisionAndAsOfReadsCrossRevisionGaps доказва при успешно CI: две version increments, един нов committed audit snapshot, правилно as-of четене към несвързана ревизия, actor и два физически history реда с точно затворен първи интервал. Съществуващите rollback/delete/bypass tests остават. H2 и PG17; два нови intended executions, общо седем метода на engine. Oracle19c manual-only. И при PG и Oracle sequence gaps са допустими; Oracle NUMBER и DDL implicit commits спрямо PG transactional DDL изискват отделно миграционно доказателство. Не сравняваме производителността на двете стратегии, не променяме production config.
+
+Оригинал: [Vlad — Envers audit strategies (2017-08-22)](https://vladmihalcea.com/the-best-way-to-implement-an-audit-log-using-hibernate-envers/). Старият Maven group/примерен DDL не е текуща инструкция: използваме вече конфигуриран Hibernate 7.4 Envers, [AuditReader 7.4](https://docs.hibernate.org/orm/7.4/javadocs/org/hibernate/envers/AuditReader.html) и [Envers user guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/#envers). Доказателството е за Envers, не за друг audit provider.

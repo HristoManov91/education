@@ -96,6 +96,9 @@ references:
   - id: VM-SRC-015
     title: ManyToOne JPA/Hibernate association best practices
     url: https://vladmihalcea.com/manytoone-jpa-hibernate/
+    published: null
+    reviewed_at: '2026-12-02'
+    evidence: direct-index-match-selected-manytoone-lazy-per-use-case-fetching-existing-reference-insert-and-fetch-policy-tests
     modules: [VM-10, VM-12]
   - id: VM-SRC-016
     title: The Spring Data findAll anti-pattern
@@ -3175,6 +3178,28 @@ references:
     evidence: direct-content-retry-unavailable-substantive-indexed-original-ROWID-plan-current-7.4-RowId-and-Oracle-PG-ctid-docs-no-locator-runtime
     modules: [VM-14, VM-21]
 
+  - id: VM-SRC-454
+    title: "The best way to implement an audit log using Hibernate Envers"
+    url: https://vladmihalcea.com/the-best-way-to-implement-an-audit-log-using-hibernate-envers/
+    published: '2017-08-22'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-default-versus-validity-strategy-current-AuditReader-shared-multi-flush-contract-awaits-CI-no-plan-or-Oracle-runtime-claim
+    modules: [VM-27]
+  - id: VM-SRC-455
+    title: "Hibernate integration testing strategies"
+    url: https://vladmihalcea.com/hibernate-facts-integration-testing-strategies/
+    published: '2013-12-04'
+    reviewed_at: '2026-12-02'
+    evidence: direct-retry-succeeded-historical-JPA2-Bitronix-schema-generation-reconciled-existing-real-PG17-migration-and-isolation-contracts-no-legacy-JTA-runtime
+    modules: [VM-21, VM-25]
+  - id: VM-SRC-456
+    title: "How to install DB2 Express-C on Docker and set up the JDBC connection properties"
+    url: https://vladmihalcea.com/how-to-install-db2-express-c-on-docker-and-set-up-the-jdbc-connection-properties/
+    published: '2017-05-08'
+    reviewed_at: '2026-12-02'
+    evidence: direct-original-historical-image-and-driver-setup-concept-only-no-DB2-runtime-license-or-current-image-compatibility-claim
+    modules: [VM-21, VM-25]
+
 implementations:
   - id: VM-01
     chapter: database/sql-labs/docs/VM-01-SQL-SEMANTICS.md
@@ -3249,7 +3274,7 @@ implementations:
     audit_phase_ai2c_status: implemented
     audit_phase_ai2c_oracle_validation: manual-only
     audit_phase_aj2_chapter: persistence/hibernate-performance/docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md
-    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_status: implemented
     audit_phase_aj2_oracle_validation: manual-only
 
 
@@ -3390,7 +3415,7 @@ implementations:
     audit_phase_ah2b_status: implemented
     audit_phase_ah2b_oracle_validation: manual-only
     audit_phase_aj2_chapter: persistence/hibernate-performance/docs/VM-12-FETCH-NPLUS1.md
-    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_status: implemented
     audit_phase_aj2_oracle_validation: manual-only
 
 
@@ -3544,7 +3569,7 @@ implementations:
     chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
     status: implemented
     form: architecture-runbook-with-existing-executable-tests
-    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257, VM-SRC-361, VM-SRC-362, VM-SRC-364, VM-SRC-420, VM-SRC-422, VM-SRC-423, VM-SRC-424, VM-SRC-425, VM-SRC-435, VM-SRC-436, VM-SRC-437, VM-SRC-438, VM-SRC-439, VM-SRC-440, VM-SRC-441, VM-SRC-442, VM-SRC-443, VM-SRC-444, VM-SRC-445, VM-SRC-446, VM-SRC-447, VM-SRC-448, VM-SRC-449, VM-SRC-450, VM-SRC-451, VM-SRC-452, VM-SRC-453]
+    sources: [VM-SRC-001, VM-SRC-007, VM-SRC-061, VM-SRC-063, VM-SRC-093, VM-SRC-094, VM-SRC-020, VM-SRC-140, VM-SRC-162, VM-SRC-167, VM-SRC-168, VM-SRC-202, VM-SRC-203, VM-SRC-204, VM-SRC-205, VM-SRC-206, VM-SRC-208, VM-SRC-209, VM-SRC-210, VM-SRC-211, VM-SRC-212, VM-SRC-214, VM-SRC-221, VM-SRC-223, VM-SRC-225, VM-SRC-226, VM-SRC-229, VM-SRC-255, VM-SRC-256, VM-SRC-257, VM-SRC-361, VM-SRC-362, VM-SRC-364, VM-SRC-420, VM-SRC-422, VM-SRC-423, VM-SRC-424, VM-SRC-425, VM-SRC-435, VM-SRC-436, VM-SRC-437, VM-SRC-438, VM-SRC-439, VM-SRC-440, VM-SRC-441, VM-SRC-442, VM-SRC-443, VM-SRC-444, VM-SRC-445, VM-SRC-446, VM-SRC-447, VM-SRC-448, VM-SRC-449, VM-SRC-450, VM-SRC-451, VM-SRC-452, VM-SRC-453, VM-SRC-455, VM-SRC-456]
     audit_phase_e_chapter: persistence/hibernate-performance/docs/VM-21-TRANSACTION-BOUNDARY-TESTING.md
     audit_phase_e_status: implemented
     audit_phase_b_chapter: database/sql-labs/docs/VM-21-POSTGRESQL-DIAGNOSTICS-EXTENSION.md
@@ -3583,8 +3608,11 @@ implementations:
     audit_phase_ai2c_status: reviewed-existing-and-notes
     audit_phase_ai2c_oracle_validation: manual-only
     audit_phase_aj2_chapter: persistence/hibernate-performance/VM-21-SQL-OBSERVABILITY.md
-    audit_phase_aj2_status: implementation-in-review
+    audit_phase_aj2_status: implemented
     audit_phase_aj2_oracle_validation: manual-only
+    audit_phase_aj3_chapter: database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md
+    audit_phase_aj3_status: reviewed-existing-and-notes
+    audit_phase_aj3_oracle_validation: manual-only
 
 
   - id: VM-26
@@ -3704,7 +3732,7 @@ implementations:
   - id: VM-25
     chapter: database/sql-labs/docs/VM-25-FLYWAY-MIGRATIONS.md
     status: implemented
-    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305, VM-SRC-428, VM-SRC-433, VM-SRC-434]
+    sources: [VM-SRC-033, VM-SRC-034, VM-SRC-190, VM-SRC-202, VM-SRC-094, VM-SRC-248, VM-SRC-249, VM-SRC-297, VM-SRC-298, VM-SRC-302, VM-SRC-305, VM-SRC-428, VM-SRC-433, VM-SRC-434, VM-SRC-455, VM-SRC-456]
     audit_phase_r_chapter: database/sql-labs/docs/VM-24-ADVANCED-UPSERT-BULK-IMPORT.md
     audit_phase_r_status: implemented
     audit_phase_r_oracle_validation: manual-only
@@ -3723,13 +3751,16 @@ implementations:
     audit_phase_aj1_chapter: persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md
     audit_phase_aj1_status: implemented
     audit_phase_aj1_oracle_validation: manual-only
+    audit_phase_aj3_chapter: database/sql-labs/docs/VM-21-DATABASE-INTEGRATION-TESTING.md
+    audit_phase_aj3_status: reviewed-existing-and-notes
+    audit_phase_aj3_oracle_validation: manual-only
 
 
   - id: VM-27
     chapter: persistence/hibernate-performance/docs/VM-27-AUDITING-CDC.md
     status: implemented
     form: Envers-and-trigger-tests-plus-PG-logical-decoding-and-local-sink-tests
-    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242, VM-SRC-304, VM-SRC-337]
+    sources: [VM-SRC-035, VM-SRC-036, VM-SRC-060, VM-SRC-071, VM-SRC-072, VM-SRC-135, VM-SRC-136, VM-SRC-137, VM-SRC-138, VM-SRC-139, VM-SRC-157, VM-SRC-173, VM-SRC-174, VM-SRC-175, VM-SRC-183, VM-SRC-184, VM-SRC-185, VM-SRC-186, VM-SRC-217, VM-SRC-242, VM-SRC-304, VM-SRC-337, VM-SRC-454]
     audit_phase_j_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
     audit_phase_j_status: implemented
     audit_phase_c_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
@@ -3754,6 +3785,10 @@ implementations:
     audit_phase_ag2b_chapter: persistence/hibernate-performance/docs/VM-27-SOFT-DELETE.md
     audit_phase_ag2b_status: implemented
     audit_phase_ag2b_oracle_validation: manual-only
+    audit_phase_aj3_chapter: persistence/hibernate-performance/docs/VM-27-ENTITY-LISTENERS-AUDITING.md
+    audit_phase_aj3_status: implementation-in-review
+    audit_phase_aj3_oracle_validation: manual-only
+
 
   - id: VM-28
     chapter: persistence/hibernate-performance/docs/VM-28-ENTITY-INHERITANCE.md

@@ -146,6 +146,59 @@ abstract class AuditLifecycleContract {
         });
     }
 
+    @Test void multipleFlushesProduceOneCommittedRevisionAndAsOfReadsCrossRevisionGaps() {
+        create(71);
+        Number initial=revisions(71).getFirst();
+        create(72); // Друга entity създава глобална ревизия, но не променя Note 71.
+        Number gap=revisions(72).getFirst();
+        assertThat(gap.intValue()).isGreaterThan(initial.intValue());
+
+        tx(BOB,s -> {
+            var n=s.find(Note.class,71L);
+            n.rename("intermediate");
+            s.flush();
+            assertThat(n.getVersion()).isEqualTo(1);
+            n.rename("final");
+            s.flush();
+            assertThat(n.getVersion()).isEqualTo(2);
+            return null;
+        });
+
+        var revs=revisions(71);
+        assertThat(revs).hasSize(2);
+        assertThat(revs.getFirst()).isEqualTo(initial);
+        Number last=revs.getLast();
+        assertThat(last.intValue()).isGreaterThan(gap.intValue());
+        tx(CAROL,s -> {
+            var reader=AuditReaderFactory.get(s);
+            assertThat(reader.find(Note.class,71L,initial).getTitle()).isEqualTo("initial");
+            assertThat(reader.find(Note.class,71L,gap).getTitle()).isEqualTo("initial");
+            assertThat(reader.find(Note.class,71L,last).getTitle()).isEqualTo("final");
+            assertThat(reader.findRevision(ActorRevision.class,last).getActor()).isEqualTo("bob");
+            assertThat(s.find(Note.class,71L).getTitle()).isEqualTo("final");
+            assertThat(s.find(Note.class,71L).getVersion()).isEqualTo(2);
+            // Независима проверка на физическите интервали и липсата на междинен snapshot.
+            s.doWork(c -> {
+                try (var ps=c.prepareStatement(
+                        "select rev, revend, title from audit_lab_note_history where id=? order by rev")) {
+                    ps.setLong(1,71L);
+                    try (var rs=ps.executeQuery()) {
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getInt(1)).isEqualTo(initial.intValue());
+                        assertThat(rs.getInt(2)).isEqualTo(last.intValue());
+                        assertThat(rs.getString(3)).isEqualTo("initial");
+                        assertThat(rs.next()).isTrue();
+                        assertThat(rs.getInt(1)).isEqualTo(last.intValue());
+                        assertThat(rs.getObject(2)).isNull();
+                        assertThat(rs.getString(3)).isEqualTo("final");
+                        assertThat(rs.next()).isFalse();
+                    }
+                }
+            });
+            return null;
+        });
+    }
+
     @Test void bulkAndNativeWritesBypassCallbacksAndEnversAndMayLeaveManagedStateStale() {
         create(4);
         tx(BOB,s -> {
