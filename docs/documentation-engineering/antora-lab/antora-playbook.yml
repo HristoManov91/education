@@ -1,0 +1,16 @@
+site:
+  title: Education Documentation Lab
+  start_page: education-export::index.adoc
+content:
+  sources:
+    - url: ./content-repo
+      branches: [v1, v2]
+      worktrees: false
+ui:
+  bundle:
+    url: ./ui
+output:
+  dir: ./site
+runtime:
+  log:
+    failure_level: warn
