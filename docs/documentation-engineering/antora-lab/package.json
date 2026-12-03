@@ -1,0 +1,8 @@
+{
+  "name": "education-antora-doc-lab",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {
+    "antora": "3.1.15"
+  }
+}

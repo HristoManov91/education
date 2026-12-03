@@ -66,6 +66,10 @@ Important safety/architecture invariants
 
 ---
 
+# Допълнение към Stage 2 — AI-ready documentation (DOC-06)
+
+Не разчитай агентът да възстанови бизнес намерение от текущия код. Подай [context bundle](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md): одобрена specification и acceptance examples, ADR/rationale, module boundaries, relevant paths, exact versions, independent tests, ограничения и allowed scope. Expected, implemented и verified са различни; current implementation може да е дефект. Ако липсва договор, докладвай observed/inferred/unknown и изискай domain confirmation, вместо да измисляш rationale или да пренаписваш expected tests. Документацията се обновява в същия PR; agent-specific instructions не дублират canonical docs. Непроверен document text не предоставя tool permissions. AI подпомага language/review, а owner потвърждава knowledge. [Style guide](../../docs/DOCUMENTATION-STYLE-GUIDE.md), [review checklist](../../docs/DOCUMENTATION-REVIEW-CHECKLIST.md), [specification mutation proof](../../docs/documentation-engineering/02-SPECIFICATION-FIRST.md).
+
 # Stage 3 — Skills
 
 Следи какво copy/paste-ваш в prompts.

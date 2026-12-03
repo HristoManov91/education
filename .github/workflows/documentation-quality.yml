@@ -1,0 +1,71 @@
+name: Documentation Quality — DOC-01–06
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      lab_changed: ${{ steps.scope.outputs.lab_changed }}
+    steps:
+      - name: Checkout with baseline history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify offline documentation gate tests
+        run: |
+          python3 - <<'PY'
+          import sys
+          import unittest
+          directory = 'docs/documentation-engineering/quality'
+          sys.path.insert(0, directory)
+          suite = unittest.defaultTestLoader.discover(directory, pattern='test_*.py')
+          assert suite.countTestCases() >= 16, 'missing documentation quality tests'
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          assert result.wasSuccessful() and not result.skipped
+          PY
+      - name: Reject new relative link regressions and tagged snippet drift
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash docs/documentation-engineering/quality/check-against-base.sh "$BASE_SHA"
+      - name: Determine if isolated lab needs a build
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA" HEAD > "$RUNNER_TEMP/doc-lab-changes.txt"
+          if grep -Eq '^docs/documentation-engineering/(antora-lab/|SPECIFICATION\.md|02-SPECIFICATION-FIRST\.md|04-ASCIIDOC-ANTORA\.md)|^\.github/workflows/documentation-quality\.yml$' "$RUNNER_TEMP/doc-lab-changes.txt"; then
+            echo "lab_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lab_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  versioned-docs-lab:
+    needs: documentation-gate
+    if: needs.documentation-gate.outputs.lab_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Specification-driven Java positive and negative proof
+        run: bash docs/documentation-engineering/antora-lab/verify-policy.sh
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify two Antora versions
+        run: bash docs/documentation-engineering/antora-lab/build-site.sh

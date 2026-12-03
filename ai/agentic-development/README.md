@@ -759,3 +759,6 @@ Complexity има цена:
 > **„Какъв тип информация е това — durable rule, deep knowledge, reusable procedure, current task, capability, role или workflow state?“**
 
 Ако отговориш правилно на това, правилното място почти винаги става очевидно.
+## DOC-06 — AI-ready documentation
+
+[Documentation context, specification и independent tests](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) надгражда project setup: подай canonical expected behavior, rationale/ADR и evidence; agent не извежда бизнес истината от текущи бъгове. [Documentation review checklist](../../docs/DOCUMENTATION-REVIEW-CHECKLIST.md).
