@@ -21,6 +21,29 @@ stateDiagram-v2
 
 Цена в micro-USD, input/output тарифи отделно, round up на общата цена. [TokenPrice](../lab/src/main/java/bg/hristomanov/education/ai/budget/TokenPrice.java) използва BigInteger, проверява long overflow. Ledger пази едновременно user, team, project; extension за user не отменя team/project cap. Трите scope totals са views към един разход, не ги сумирай като triple invoice. [BudgetLedger](../lab/src/main/java/bg/hristomanov/education/ai/budget/BudgetLedger.java) и [12 tests](../lab/src/test/java/bg/hristomanov/education/ai/budget/BudgetLedgerTest.java).
 
+### Проверима Java операция
+
+Проверката на трите accounts и промяната на holds се изпълняват под един monitor, без network call. Това е single-process гаранция, не distributed lock.
+
+<!-- education-snippet: ../lab/src/main/java/bg/hristomanov/education/ai/budget/BudgetLedger.java#reserve-budget -->
+```java
+public synchronized boolean reserve(String id, Subject subject, long maximumMicros) {
+    requireText(id);
+    BigInteger amount = nonNegative(maximumMicros);
+    if (reservations.containsKey(id)) {
+        throw new IllegalStateException("Reservation ID already used");
+    }
+    List<Account> affected = resolve(subject);
+    if (affected.stream().anyMatch(a ->
+            a.limit.subtract(a.spent).subtract(a.reserved).compareTo(amount) < 0)) {
+        return false;
+    }
+    affected.forEach(a -> a.reserved = a.reserved.add(amount));
+    reservations.put(id, new Reservation(subject, amount));
+    return true;
+}
+```
+
 ### PostgreSQL / Oracle production design (concept-only)
 JVM synchronized не защитава няколко instances. За persistent ledger: period + scope kind + scope id PK, reservation unique ID, grant unique ID, FK към accounts; точни integer/decimal units, transactional check+hold върху всички scope rows в deterministic order (SELECT FOR UPDATE), commit before network, durable dispatch state, reconciliation/outbox, no lock across provider I/O. Lock ordering и retries при deadlock се тестват на конкретна база. PG bigint/numeric и Oracle NUMBER(19,0) + explicit long range при Java long; PostgreSQL ON CONFLICT не е Oracle MERGE; Oracle empty string is NULL. READ COMMITTED row locking е общ принцип, exact behavior/locking/waits/DDL различни. Виж [PG/Oracle comparison](../../../database/sql-labs/docs/VM-20-POSTGRESQL-ORACLE-COMPARISON.md) и [real concurrent state transition lab](../../../spring/architecture/strategic-ddd/design-debt/04-VALID-DOMAIN-MODEL.md). **Няма DB schema/JDBC test в този модул**, и локалният ledger не е crash-safe. Real invoice, rate revision, provider cap, cache/tool/reasoning billing и currency conversion изискват отделна validation. Не твърди absolute hard spending guarantee при in-flight provider charges.
 
