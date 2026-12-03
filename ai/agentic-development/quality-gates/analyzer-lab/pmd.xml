@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Teaching scope" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+    <description>One specific rule with a corresponding negative control; not comprehensive SAST.</description>
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>
+</ruleset>

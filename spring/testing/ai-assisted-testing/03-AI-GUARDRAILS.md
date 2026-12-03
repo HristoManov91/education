@@ -158,3 +158,7 @@ Contract-first / test-first може да помогне, но не замест
 - [ ] Feature flag / rollback / runbook преди risky deployment.
 
 **Източници:** [Devoxx](https://www.youtube.com/watch?v=d6D8nef-32c), [PIT Maven](https://pitest.org/quickstart/maven/), [Spring TestContext](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html), [Spring Boot 4.1 testing](https://docs.spring.io/spring-boot/reference/testing/).
+
+## AE-GATE-02/03 — All green, still wrong; named inventory
+
+[Date contract and counterexamples](../../../ai/agentic-development/quality-gates/02-STRICT-DATES.md) · [Surefire/Failsafe named test evidence](../../../ai/agentic-development/quality-gates/03-TEST-INVENTORY.md). Counts alone permit same-count replacement; named inventory still needs independent oracles, mutation and protected review.

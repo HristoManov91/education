@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>bg.hristomanov.education</groupId>
+    <artifactId>isolated-analyzer-fixture</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <skipTests>false</skipTests>
+        <maven.test.skip>false</maven.test.skip>
+        <maven.test.failure.ignore>false</maven.test.failure.ignore>
+    </properties>
+    <!-- Intentionally standalone: not part of the root reactor. -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version>
+                <configuration><compilerArgs><arg>-Xlint:all</arg><arg>-Werror</arg></compilerArgs></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-enforcer-plugin</artifactId><version>3.6.2</version>
+                <executions><execution><id>contract</id><goals><goal>enforce</goal></goals>
+                    <configuration><rules>
+                        <requireJavaVersion><version>[25,26)</version></requireJavaVersion>
+                        <requireProperty><property>skipTests</property><regex>false</regex><regexMessage>skipTests must be false</regexMessage></requireProperty>
+                        <requireProperty><property>maven.test.skip</property><regex>false</regex><regexMessage>maven.test.skip must be false</regexMessage></requireProperty>
+                        <requireProperty><property>maven.test.failure.ignore</property><regex>false</regex><regexMessage>maven.test.failure.ignore must be false</regexMessage></requireProperty>
+                    </rules></configuration>
+                </execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>com.github.spotbugs</groupId><artifactId>spotbugs-maven-plugin</artifactId><version>4.10.5.0</version>
+                <configuration>
+                    <effort>Max</effort><threshold>Low</threshold><failOnError>true</failOnError>
+                    <xmlOutput>true</xmlOutput><noClassOk>false</noClassOk>
+                </configuration>
+                <executions><execution><id>bytecode-gate</id><phase>verify</phase><goals><goal>check</goal></goals></execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-pmd-plugin</artifactId><version>3.28.0</version>
+                <configuration>
+                    <targetJdk>25</targetJdk><minimumTokens>40</minimumTokens><failOnViolation>true</failOnViolation>
+                    <linkXRef>false</linkXRef><rulesets><ruleset>${project.basedir}/pmd.xml</ruleset></rulesets>
+                </configuration>
+                <executions><execution><id>source-gates</id><phase>verify</phase><goals><goal>check</goal><goal>cpd-check</goal></goals></execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-checkstyle-plugin</artifactId><version>3.6.0</version>
+                <configuration>
+                    <configLocation>${project.basedir}/checkstyle.xml</configLocation>
+                    <consoleOutput>true</consoleOutput><failOnViolation>true</failOnViolation><linkXRef>false</linkXRef>
+                </configuration>
+                <executions><execution><id>conventions</id><phase>verify</phase><goals><goal>check</goal></goals></execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId><artifactId>spotless-maven-plugin</artifactId><version>3.10.2</version>
+                <configuration>
+                    <java><includes><include>src/main/java/**/*.java</include></includes>
+                        <googleJavaFormat><version>1.30.0</version></googleJavaFormat>
+                    </java>
+                </configuration>
+                <executions><execution><id>formatting</id><phase>verify</phase><goals><goal>check</goal></goals></execution></executions>
+            </plugin>
+        </plugins>
+    </build>
+    <profiles>
+        <profile>
+            <id>compiler-analysis</id>
+            <build><plugins><plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <fork>true</fork>
+                    <compilerArgs combine.self="override">
+                        <arg>-Xlint:all</arg><arg>-Werror</arg>
+                        <arg>-XDcompilePolicy=simple</arg><arg>--should-stop=ifError=FLOW</arg>
+                        <arg>-Xplugin:ErrorProne -XepDisableAllChecks -Xep:DeadException:ERROR -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=bg.hristomanov.education.aigate.fixture</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED</arg>
+                        <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED</arg>
+                    </compilerArgs>
+                    <annotationProcessorPaths>
+                        <path><groupId>com.google.errorprone</groupId><artifactId>error_prone_core</artifactId><version>2.45.0</version></path>
+                        <path><groupId>com.uber.nullaway</groupId><artifactId>nullaway</artifactId><version>0.13.0</version></path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin></plugins></build>
+        </profile>
+    </profiles>
+</project>

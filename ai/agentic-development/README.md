@@ -766,3 +766,7 @@ Complexity има цена:
 ## AE-SCALE-02/04/06 — Real-world coding agent adoption
 
 [Failure patterns and context](../decision-engineering/scale/02-FAILURE-PATTERNS.md), [ownership and enforced contribution rules](../decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md), [portable harness and routing policy](../decision-engineering/scale/06-MODEL-ROUTING.md). Допълват guidance/handoff/skills с rollout risks; agent instructions не са access control.
+
+## AE-GATE-01–08 — Agent-safe Java quality gates
+
+[Layered guardrails, date correctness, test inventory and analyzer negative controls](quality-gates/README.md) — Ed Burns, AI-S10. Deterministic evidence before probabilistic review; don't infer improved agent outcomes merely from installed tools.

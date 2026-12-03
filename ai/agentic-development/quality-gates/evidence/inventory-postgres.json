@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "database/sql-labs/target/failsafe-reports/TEST-bg.hristomanov.education.sql.PostgresDesignDebtIT.xml",
+      "class": "bg.hristomanov.education.sql.PostgresDesignDebtIT",
+      "required": [
+        "primaryKeyRejectsSecondSelectionForSameDirection",
+        "nullDirectionAndInvalidPriceAreRejected",
+        "replaceIsOneRowUpdateAndRollbackRestoresOriginal",
+        "concurrentTerminalTransitionsHaveExactlyOneWinner",
+        "staleVersionAndTerminalStatePreventUpdates"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}

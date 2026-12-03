@@ -6,6 +6,7 @@ on:
       - 'database/sql-labs/**'
       - 'pom.xml'
       - '.github/workflows/vlad-sql-labs.yml'
+      - 'ai/agentic-development/quality-gates/evidence/**'
   workflow_dispatch:
 
 jobs:
@@ -15,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java 25
         uses: actions/setup-java@v4
@@ -70,6 +73,11 @@ jobs:
               if tests < minimum or skipped or failures or errors:
                   raise SystemExit(f'Tests not fully executed: {report}')
           PY
+
+      - name: Guard named PostgreSQL design debt Failsafe evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-development/quality-gates/evidence/inventory-postgres.json "$PR_BASE_SHA"
 
       - name: Verify the same isolation contracts on disposable tmpfs
         run: mvn --batch-mode --no-transfer-progress -pl database/sql-labs -Ppostgres-integration -Dit.test=PostgresIntegrationIsolationIT -Deducation.pg.tmpfs=true verify
