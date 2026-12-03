@@ -31,3 +31,7 @@ Decision contract: за повторяеми AI workloads с реален раз
 ## Оригинални източници
 
 [Лекция](https://www.youtube.com/watch?v=2pSyF44THEc) · [FinOps for AI overview](https://www.finops.org/wg/finops-for-ai-overview/) · [FinOps unit economics](https://www.finops.org/framework/capabilities/unit-economics/) · [OWASP prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [OWASP sensitive disclosure](https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/).
+
+## AE-SCALE-05/06 — Budget enforcement & model routing
+
+[Atomic reservation and actual settlement](scale/05-BUDGET-ENFORCEMENT.md) и [policy-aware model routing](scale/06-MODEL-ROUTING.md) надграждат ROI и governance с [каноничен offline contract](scale/SPECIFICATION.md), scope limits, concurrent reservations, grant/timeout/overrun/retry и negative tests. Принципите за cost per accepted task остават тук; runtime pricing и capabilities са synthetic.
