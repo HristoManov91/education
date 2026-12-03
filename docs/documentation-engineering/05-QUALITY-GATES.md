@@ -42,6 +42,10 @@ python3 docs/documentation-engineering/quality/doc_gate.py --require-snippet
 
 Локално git add на новите файлове, защото gate проверява tracked index paths; baseline ref трябва да е fetch-нат. За explicit review на base vs head в CI използваме точния PR base SHA. Gate не проверява дали Markdown е удобен, Bulgarian text е ясен или спецификацията е одобрена. Това остава [review checklist](../DOCUMENTATION-REVIEW-CHECKLIST.md). Няма автоматично rewriting на docs/source/test за да стане зелено.
 
+### При прекъсване на CI
+
+Липсващ CI run не е успешен run. Зеленият Merge бутон може да означава само липса на merge conflicts, ако проверките не са задължителни по branch protection. След инцидент провери [официалния статус на GitHub](https://www.githubstatus.com/), точния PR head commit и действителните резултати от очакваните jobs. Ако triggering event е пропуснат и няма run за повторно изпълнение, задействай нов PR synchronize event чрез reviewed commit в същия branch. Не създавай дублиращ PR и не заобикаляй quality gate. Мърджвай само при потвърдено успешно изпълнение на приложимите проверки върху актуалния commit.
+
 ## Decision contract
 
 Кога: evolving repository, linked modules, exact snippets, CI. Кога НЕ: не добавяй custom parser, ако existing mature linter покрива contract с приемлива цена. Gain: deterministically catch механични regressions; cost: parser maintenance, false positives/negatives и CI time. По-просто: explicit links и review; след това opt-in gate. Proof: positive and adversarial unit cases, repository compare и actual site output. Изход: moved source/changed snippet не минава незабелязано, а стар unrelated debt не блокира нов PR.
