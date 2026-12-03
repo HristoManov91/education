@@ -29,3 +29,7 @@ Problem: uncontrolled dependency provenance/resolution. When: release builds, in
 - [Enforcer rules](https://maven.apache.org/enforcer/enforcer-rules/), [banDynamicVersions](https://maven.apache.org/enforcer/enforcer-rules/banDynamicVersions.html), [bannedDependencies](https://maven.apache.org/enforcer/enforcer-rules/bannedDependencies.html), [bannedRepositories](https://maven.apache.org/enforcer/enforcer-rules/bannedRepositories.html).
 - [Resolver remote repository filtering](https://maven.apache.org/resolver/remote-repository-filtering.html), [Maven mirror settings](https://maven.apache.org/guides/mini/guide-mirror-settings.html), [Maven dependency mechanism](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html).
 - [Reproducible builds](README.md), [Software gardening](SOFTWARE-GARDENING.md), [SBOM accuracy](../../../spring/testing/testcontainers/SBOM-ACCURACY.md).
+
+## AE-GATE-05 — Compatibility and test-skip controls
+
+[Build/API compatibility contracts](../../../ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md) supplement this dependency policy with isolated Enforcer skip checks and Java binary/source linkage controls. No global migration of build configuration.
