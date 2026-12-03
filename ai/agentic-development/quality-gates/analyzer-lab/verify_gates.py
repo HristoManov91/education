@@ -104,7 +104,7 @@ def analyzer_controls(work):
     return value.hashCode();
   }
 }""")
-    maven(project, "compile", "spotbugs:check", expected=("NP_ALWAYS_NULL", "BUILD FAILURE"))
+    maven(project, "compile", "spotbugs:check", expected=("spotbugs-maven-plugin:4.10.5.0:check", "BUILD FAILURE"))
     xml_find(project / "target/spotbugsXml.xml", "BugInstance",
              lambda node: node.get("type") == "NP_ALWAYS_NULL")
     print("PASS SpotBugs NP_ALWAYS_NULL negative control")
@@ -118,7 +118,7 @@ def analyzer_controls(work):
     }
   }
 }""")
-    maven(project, "compile", "pmd:check", expected=("EmptyCatchBlock", "BUILD FAILURE"))
+    maven(project, "compile", "pmd:check", expected=("maven-pmd-plugin:3.28.0:check", "BUILD FAILURE"))
     xml_find(project / "target/pmd.xml", "violation",
              lambda node: node.get("rule") == "EmptyCatchBlock")
     print("PASS PMD EmptyCatchBlock negative control")
@@ -137,7 +137,7 @@ def analyzer_controls(work):
   }"""
     for name in ("DuplicateA", "DuplicateB"):
         source(project, name, "public final class " + name + " {\n" + body + "\n}")
-    maven(project, "compile", "pmd:cpd-check", expected=("CPD", "BUILD FAILURE"))
+    maven(project, "compile", "pmd:cpd-check", expected=("maven-pmd-plugin:3.28.0:cpd-check", "BUILD FAILURE"))
     xml_find(project / "target/cpd.xml", "duplication",
              lambda node: {"DuplicateA.java", "DuplicateB.java"} <=
              {Path(child.get("path", "")).name for child in node
@@ -152,14 +152,14 @@ public final class Wildcard {
     return List.of("value");
   }
 }""")
-    maven(project, "checkstyle:check", expected=("AvoidStarImport", "BUILD FAILURE"))
+    maven(project, "checkstyle:check", expected=("maven-checkstyle-plugin:3.6.0:check", "BUILD FAILURE"))
     xml_find(project / "target/checkstyle-result.xml", "error",
              lambda node: "AvoidStarImport" in node.get("source", ""))
     print("PASS Checkstyle import convention negative control")
 
     project = variant("spotless")
     source(project, "BadFormat", "public final class BadFormat{public int n(){return 1;}}")
-    maven(project, "spotless:check", expected=("BadFormat.java", "BUILD FAILURE"))
+    maven(project, "spotless:check", expected=("spotless-maven-plugin:3.10.2:check", "BadFormat.java", "BUILD FAILURE"))
     print("PASS Spotless formatting negative control")
 
     for index, key in enumerate(("skipTests", "maven.test.skip", "maven.test.failure.ignore")):
