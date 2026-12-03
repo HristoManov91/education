@@ -20,6 +20,7 @@
         <module>claims-domain</module>
         <module>integration-lab</module>
         <module>modulith-lab</module>
+        <module>design-debt</module>
     </modules>
     <properties>
         <java.version>25</java.version>
