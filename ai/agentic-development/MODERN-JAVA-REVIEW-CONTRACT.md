@@ -73,3 +73,7 @@ record RequestPair(String id, int quantity) {
 - [Java 25 migration guide](https://docs.oracle.com/en/java/javase/25/migrate/preparing-migration.html).
 - [JEP 395 — Records](https://openjdk.org/jeps/395).
 - [JEP 444 — Virtual Threads](https://openjdk.org/jeps/444).
+
+## AE-GATE-01–08 — Executable quality gates
+
+[Guardrail maturity and static analysis](quality-gates/README.md): strict date contracts, named test identity, pinned isolated analyzer fixtures and Java source/binary linkage. See [guardrail protection](quality-gates/07-GUARD-THE-GUARDRAILS.md) and [empirical evidence](quality-gates/08-EXPERIMENTS-EVIDENCE.md); no claim of proven Java superiority.
