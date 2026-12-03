@@ -18,7 +18,7 @@ P1/P2 · Senior backend engineer, Tech Lead, Principal. Допълнение к�
 mvn -pl ai/decision-engineering/lab test
 ```
 
-Java 25 / JUnit, existing Maven reactor, no LLM, HTTP, paid tokens, Docker or database. Синтетични тарифи, една бюджетна епоха и един process. Не е billing platform, provider integration, GDPR certification, действително AI качество или измерен organizational rollout. Test status се потвърждава от CI. Workshop chapters не се представят като изпълними тестове. PostgreSQL/Oracle persistence design е концептуално допълнение в DD-SCALE-05, без DB runtime claim.
+Java 25 / JUnit, existing Maven reactor, no LLM, HTTP, paid tokens, Docker or database. Синтетични тарифи, една бюджетна епоха и един process. Не е billing platform, provider integration, GDPR certification, действително AI качество или измерен organizational rollout. Test status се потвърждава от CI. Workshop chapters не се представят като изпълними тестове. PostgreSQL/Oracle persistence design е концептуално допълнение в AE-SCALE-05, без DB runtime claim.
 
 ## Източници
 - [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU), SRT; [AI source register](../../SOURCE-REGISTER.md).
