@@ -35,3 +35,7 @@ Problem: unsafe release despite green CI. When: every build/release with externa
 - [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use), [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/).
 - [SLSA](https://slsa.dev/spec/), [OWASP ZAP](https://www.zaproxy.org/docs/), [CodeQL](https://codeql.github.com/docs/).
 - [Image hardening](../testing/testcontainers/JAVA-IMAGE-HARDENING.md), [SBOM accuracy](../testing/testcontainers/SBOM-ACCURACY.md), [CI efficiency](../../java/build/reproducible-maven/CI-EFFICIENCY.md).
+
+## AE-GATE-07 — Protect the guardrails themselves
+
+[Scope drift, baseline inventory and negative controls](../../ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md). Candidate CI is not its own authority; external review/permissions and provenance remain necessary.
