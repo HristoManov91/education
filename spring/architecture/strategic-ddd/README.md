@@ -57,6 +57,10 @@ Naive реакция: „да сложим Kafka и да разделим усл
 
 **Новият Port of Rotterdam case:** [Engineering Case Study 004](../../../docs/case-studies/004-port-of-rotterdam-modular-monolith.md). Имаме [отделен modulith-lab](modulith-lab/README.md) с един Spring Boot deployable, три business packages, named event interfaces и executable Modulith boundary/module tests. Той допълва старите Maven/ArchUnit labs, не ги заменя.
 
+## P1 продължение — Design Debt & Model Tension
+
+[DD-01–08](design-debt/README.md) — Topçu/Chevalier: intrinsic/extrinsic coupling, spork effect, model tension heuristics, valid domain model, model mitosis и socio-technical compensation. [Спецификация](design-debt/SPECIFICATION.md), Java 25 JUnit, PG17 real IT и Oracle19c manual. Разширява, а не дублира Strategic DDD.
+
 ## 4. Преди/след: защо един общ Vehicle модел е опасен
 
 **BAD — една универсална entity Vehicle:**
