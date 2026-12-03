@@ -13,6 +13,7 @@
 | AI-S07 | [AI Security Deep Dive — Brian Vermeer](https://www.youtube.com/watch?v=5AaJ3H9fG6M) | Прегледан предоставен auto-generated SRT 2:30:12; сценичните демонстрации не са повторени. | [AI Security](security/README.md), [evidence map](security/SOURCES-AND-EVIDENCE.md) |
 | AI-S08 | [OWASP LLM 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) · [OWASP Agentic 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) · [MCP security](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices) · Spring AI/Security, JDK Mac | Официални docs checked 2026-11-29; [source map](security/SOURCES-AND-EVIDENCE.md) distinguishes offline implementation from unverified live behavior. | [AS-13](security/13-OWASP-PRODUCTION.md) |
 | AI-S09 | [0 to 350 Engineers on Claude Code: What Could Go Wrong? — Nicolas Martignole](https://www.youtube.com/watch?v=HzbNrEDZkYU) | Предоставен auto-generated SRT, 00:00–44:30, прегледан 2026-12-03. Back Market case, author-reported cost/usage, без independent replication; vendor-specific claims dated, не са policy. | [Enterprise adoption AE-SCALE-01–07](decision-engineering/scale/README.md), [canonical offline lab contract](decision-engineering/scale/SPECIFICATION.md) |
+| AI-S10 | [10 boring reasons why Java is the best ecosystem for agentic development — Ed Burns](https://www.youtube.com/watch?v=Qg7Uu_XBvpI) · [slides](https://speakerdeck.com/edburns/10-boring-reasons-why-java-is-the-best-ecosystem-for-agentic-development) | Прегледан предоставен auto-generated SRT (~49:48), 2026-12-03. CargoTracker experiment: H1 supported, H2 partial, H3 insufficient evidence; original raw reports not independently replicated. | [Agent-safe Java AE-GATE-01–08](agentic-development/quality-gates/README.md), [canonical contracts](agentic-development/quality-gates/SPECIFICATION.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -25,3 +26,5 @@
 - 2026-11-29: AI-S07/S08 — 13 AI security chapters, offline policy and Spring tool adapter lab; canonical cross-links.
 
 - 2026-12-03: AI-S09 — четири collisions, review/ownership/cost/adoption; offline Java budget/routing lab, no paid inference.
+
+- 2026-12-03: AI-S10 — maturity ladder, strict date, named test evidence, isolated compiler/static analysis/formatting/compatibility controls and experiment design.
