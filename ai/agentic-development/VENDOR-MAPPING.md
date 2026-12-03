@@ -167,3 +167,7 @@ GEMINI.md
 - https://docs.github.com/en/copilot/reference/custom-instructions-support
 - https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
 - https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-custom-agents
+
+## OpenCode adapter — AE-SCALE-06 (2026-12-03)
+
+[OpenCode instructions](https://opencode.ai/docs/instructions/) и [skills](https://opencode.ai/docs/skills/) описват AGENTS.md hierarchy, CLAUDE.md fallback и skill resolution. Проверявай current docs/installed version; conflicts and permission behavior are harness-specific. [Migration and routing decision guide](../decision-engineering/scale/06-MODEL-ROUTING.md) разделя portable project truth, model provider, gateway и actual security boundary.

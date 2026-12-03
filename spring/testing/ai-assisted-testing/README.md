@@ -115,3 +115,7 @@ Test suite = **fast & trustworthy feedback**, не процент coverage. Ос
 10. [Gunter Rotsaert, Devoxx — Testing Architecture Made Simple](https://www.youtube.com/watch?v=asAxisu6EQ0)
 11. [Taikai — официална документация](https://enofex.github.io/taikai/documentation/)
 12. [ArchUnit — User Guide](https://www.archunit.org/userguide/html/000_Index.html)
+
+## AE-SCALE-02 — Green test echo chamber
+
+[Failure patterns](../../../ai/decision-engineering/scale/02-FAILURE-PATTERNS.md) и [spec-first proof](../../../docs/documentation-engineering/02-SPECIFICATION-FIRST.md): separation of sessions не замества independent acceptance oracle; green tests не доказват intended policy.

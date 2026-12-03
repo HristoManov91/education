@@ -762,3 +762,7 @@ Complexity има цена:
 ## DOC-06 — AI-ready documentation
 
 [Documentation context, specification и independent tests](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) надгражда project setup: подай canonical expected behavior, rationale/ADR и evidence; agent не извежда бизнес истината от текущи бъгове. [Documentation review checklist](../../docs/DOCUMENTATION-REVIEW-CHECKLIST.md).
+
+## AE-SCALE-02/04/06 — Real-world coding agent adoption
+
+[Failure patterns and context](../decision-engineering/scale/02-FAILURE-PATTERNS.md), [ownership and enforced contribution rules](../decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md), [portable harness and routing policy](../decision-engineering/scale/06-MODEL-ROUTING.md). Допълват guidance/handoff/skills с rollout risks; agent instructions не са access control.

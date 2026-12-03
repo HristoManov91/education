@@ -22,6 +22,10 @@
 
 Глави 01/02/05/06/07 са архитектурни/организационни бележки с възпроизводими упражнения, не отделни runnable Java labs. 03 и 04 споделят [Java 25/JUnit claims lab](lab/README.md). Не използваме live LLM; проверяваме механичните и бизнес гаранциите, не способностите на конкретен модел.
 
+## Enterprise AI Adoption — AE-SCALE-01–07 (AI-S09)
+
+[Back Market case study and seven lessons](scale/README.md) — review capacity, cross-team contributions, coding agent failure patterns, budget admission, model routing, organizational learning. [Canonical spec](scale/SPECIFICATION.md), Java 25 offline budget and routing proof в същия lab (23 JUnit methods). Без live provider, paid tokens или Oracle/PG runtime в този нов lab.
+
 ## README → код / упражнения
 
 - [Legacy claims service](lab/src/main/java/bg/hristomanov/education/ai/claims/LegacyClaimsService.java) → [структурно рефакториран вариант](lab/src/main/java/bg/hristomanov/education/ai/claims/RefactoredClaimsService.java).

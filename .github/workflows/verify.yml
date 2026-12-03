@@ -46,6 +46,19 @@ jobs:
       - name: Verify
         run: mvn --no-transfer-progress verify
 
+      - name: Guard offline AI budget and model routing contracts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          base = Path('ai/decision-engineering/lab/target/surefire-reports')
+          for name, count in [('BudgetLedgerTest', 12), ('ModelRoutingGatewayTest', 11)]:
+              suite = ET.parse(base / ('TEST-bg.hristomanov.education.ai.budget.' + name + '.xml')).getroot()
+              assert int(suite.get('tests', '0')) == count, name
+              assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors')), name
+              print(f'{name}: {count} executed contracts')
+          PY
+
       - name: Guard design debt contracts
         run: |
           python3 - <<'PY'

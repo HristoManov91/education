@@ -35,3 +35,7 @@ Lab е включен и в root Maven reactor. Не изисква LLM ключ
 ## Оригинални източници
 
 [Lecture/evidence map](../SOURCES-AND-EVIDENCE.md) · [Refactoring](../03-AI-REFACTORING.md) · [Archaeology](../04-AI-ARCHAEOLOGY.md).
+
+## AE-SCALE-05/06 — Offline AI budget and routing
+
+[Spec](../scale/SPECIFICATION.md) · [budget chapter](../scale/05-BUDGET-ENFORCEMENT.md) · [routing chapter](../scale/06-MODEL-ROUTING.md) · [BudgetLedgerTest (12)](src/test/java/bg/hristomanov/education/ai/budget/BudgetLedgerTest.java) · [ModelRoutingGatewayTest (11)](src/test/java/bg/hristomanov/education/ai/budget/ModelRoutingGatewayTest.java). Същата Maven команда. Single-process synthetic fixtures, no network/credentials, no live inference; real billing/persistence/reconciliation adapters са извън lab.
