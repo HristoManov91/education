@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.budget.BudgetLedgerTest.xml",
+      "class": "bg.hristomanov.education.ai.budget.BudgetLedgerTest",
+      "required": [
+        "admissionHoldsAllThreeScopesAndSettlementReturnsRemainder",
+        "insufficientUserBudgetDoesNotChangeTeamOrProject",
+        "teamExhaustionBlocksDifferentUserWithoutPartialReservation",
+        "projectExhaustionBlocksOtherwiseFundedUserAndTeam",
+        "unknownAccountFailsClosedWithoutPartialHold",
+        "competingReservationsCannotBothSpendSameTeamBalance",
+        "onlyKnownPreDispatchCancellationReleasesHold",
+        "timeoutAfterDispatchRetainsBudgetUntilVerifiedSettlement",
+        "repeatedDispatchOrReservationCannotCreateSecondCharge",
+        "overrunIsAccountedForAndBlocksNewAdmissions",
+        "approvalIsScopedAndGrantCannotBeReplayedOrSelfApproved",
+        "invalidAmountsAndSettlementBeforeDispatchAreRejected"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.budget.ModelRoutingGatewayTest.xml",
+      "class": "bg.hristomanov.education.ai.budget.ModelRoutingGatewayTest",
+      "required": [
+        "priceUsesInputAndOutputRatesWithCeilingAtMicroUsd",
+        "priceRejectsNegativeAndDetectsOverflowInsteadOfWrapping",
+        "simpleInternalTaskChoosesCheapestApprovedEligibleEndpoint",
+        "complexTaskCannotUseModelWithoutValidatedCapability",
+        "endpointAllowlistIsEnforcedEvenForPublicData",
+        "internalPolicyRejectsNonEuRetentionAndUnknownRegion",
+        "restrictedDataHasNoExternalRoute",
+        "insufficientBudgetDoesNotFallbackToIneligibleModel",
+        "unresolvedAttemptBlocksRetryAndRetryLimitSurvivesSettlement",
+        "retryCannotChangeTrustedTaskContract",
+        "equalPriceUsesStableEndpointOrderAndDuplicateEndpointIsInvalid"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "spring/architecture/strategic-ddd/design-debt/target/surefire-reports/TEST-bg.hristomanov.education.designdebt.CruiseModelsTest.xml",
+      "class": "bg.hristomanov.education.designdebt.CruiseModelsTest",
+      "required": [
+        "searchStrictlyExcludesPastAndNow",
+        "badSearchReuseHidesHistoricalBooking",
+        "searchCopiesMutableInput",
+        "invalidFareRejected",
+        "legacyFlagsCanRepresentTwoSelectedOutboundFares",
+        "replacingFareChangesOnlyOneDirectionAndPreservesPreviousSnapshot",
+        "mapCannotBeMutatedOutsideSelection",
+        "draftCannotCreateBooking",
+        "completeSelectionHasExactPrice",
+        "priceOverflowIsNotSilent",
+        "bookingKeepsOriginalSnapshotAfterSelectionChanges",
+        "completionAndCancellationAreDistinctTerminalStates",
+        "invalidTargetCannotBeApplied",
+        "migrateUnambiguousSnapshotPreservesExpectedPriceAndDirection",
+        "migrationDoesNotInventMissingSelection"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-development/quality-gates/lab/target/surefire-reports/TEST-bg.hristomanov.education.aigate.DeadlineContractTest.xml",
+      "class": "bg.hristomanov.education.aigate.DeadlineContractTest",
+      "required": [
+        "canonicalDateIsParsedExactly",
+        "leapDayIsValidOnlyInLeapYear",
+        "rejectsImpossibleCalendarDates",
+        "rejectsNonCanonicalYearWidthsAndSigns",
+        "rejectsVariableMonthAndDayWidth",
+        "rejectsTrailingPrefixWhitespaceWrongSeparatorAndUnicodeDigits",
+        "supportedYearBoundariesRoundTrip",
+        "strictLegacyFormatterStillAcceptsWrongYearAndPartialInput",
+        "fullConsumptionPatchStillDoesNotEnforceCanonicalWidths",
+        "happyPathAloneCannotDistinguishTheBrokenImplementation"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
