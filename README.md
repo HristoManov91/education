@@ -50,6 +50,10 @@
 
 - [Vlad Mihalcea — High-Performance Persistence & SQL: източници, карта на 30 теми и план за реализация](docs/sources/vlad-mihalcea/README.md). Това е **backlog и източников каталог**, а не обещание, че всички лаборатории са готови.
 
+## Design Debt & Model Tension (DD-01–08)
+
+- [**Design Debt — Topçu & Chevalier**](spring/architecture/strategic-ddd/design-debt/README.md): explicit models, valid states, intrinsic/extrinsic coupling, model mitosis и socio-technical debt; Java 25 и PG17/Oracle19c evidence.
+
 ## Software Documentation Engineering (DOC-01–06)
 
 - [**Documentation Engineering — Christian Heitzmann**](docs/documentation-engineering/README.md): audiences, altitudes, specification-first, rationale/debt, AsciiDoc/Antora, Markdown quality gates, AI-ready context. [Практическа Java 25 спецификация](docs/documentation-engineering/SPECIFICATION.md) · [NotebookLM и active recall](docs/documentation-engineering/NOTEBOOKLM-PROMPT.md).

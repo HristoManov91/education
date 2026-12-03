@@ -27,3 +27,7 @@ Decision contract: за споделен повтаряем capability и док
 ## Оригинални източници
 
 [Лекция](https://www.youtube.com/watch?v=2pSyF44THEc) · [Team Topologies interaction modes](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) · [DORA platform engineering](https://dora.dev/capabilities/platform-engineering/) · [DORA metrics](https://dora.dev/guides/dora-metrics/).
+
+## DD-07 — Socio-technical design debt
+
+[Compensation systems, Conway и model fragmentation](../../spring/architecture/strategic-ddd/design-debt/07-SOCIO-TECHNICAL-DEBT.md): разграничи полезна coordination от системна компенсация на неправилно ownership.

@@ -217,3 +217,7 @@ dangerousgoods ── [DangerousGoodsAssessed] ────┘
 3. [Alberto Brandolini — Introducing EventStorming](https://www.eventstorming.com/book/).
 4. [Allegro Engineering — EventStorming Workshop](https://blog.allegro.tech/2022/07/event-storming-workshops.html).
 5. [Spring Modulith — Application Modules](https://docs.spring.io/spring-modulith/reference/fundamentals.html).
+
+## DD-03 — Model tension heuristics
+
+[Диагностика на implicit concepts](design-debt/03-MODEL-TENSION.md): linguistic tension, cognitive binding, lifecycle и invalid states. Workshop не служи за потвърждение на стария модел; търсим counterexamples и correlated evidence.

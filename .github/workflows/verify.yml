@@ -46,6 +46,17 @@ jobs:
       - name: Verify
         run: mvn --no-transfer-progress verify
 
+      - name: Guard design debt contracts
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = 'spring/architecture/strategic-ddd/design-debt/target/surefire-reports/TEST-bg.hristomanov.education.designdebt.CruiseModelsTest.xml'
+          suite = ET.parse(path).getroot()
+          assert int(suite.get('tests', '0')) == 15
+          assert all(int(suite.get(k, '0')) == 0 for k in ('skipped', 'failures', 'errors'))
+          print('Fifteen design debt domain contracts executed')
+          PY
+
       - name: Guard Spring configuration contracts
         run: |
           python3 - <<'PY'
