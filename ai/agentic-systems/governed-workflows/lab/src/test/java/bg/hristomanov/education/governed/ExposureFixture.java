@@ -15,8 +15,16 @@ final class ExposureFixture {
     static final Request REQUEST = new Request("tenant-a", "analyst", "customer-1");
 
     static ApprovedSkill skill(Source source) {
-        String body = "Interpret " + source.name() + " as a separate exposure dimension.";
-        return new ApprovedSkill(new Skill(source.name().toLowerCase(java.util.Locale.ROOT) + "-interpretation",
+        String name = source.name().toLowerCase(java.util.Locale.ROOT) + "-interpretation";
+        String body;
+        try (java.io.InputStream input = ExposureFixture.class.getResourceAsStream(
+                "/approved-skills/" + name + "/v1.md")) {
+            body = new String(java.util.Objects.requireNonNull(input).readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException failure) {
+            throw new java.io.UncheckedIOException(failure);
+        }
+        return new ApprovedSkill(new Skill(name,
                 "v1", source.owner(), sha256(body)), body);
     }
 
@@ -38,6 +46,23 @@ final class ExposureFixture {
         return new Release(graph.tenant(), graph.id(), graph.revision(), artifact.graphDigest(),
                 artifact.compilerVersion(), artifact.sourceDigest(), "reviewer",
                 graph.steps().stream().map(Step::skill).collect(Collectors.toSet()));
+    }
+
+    static Release reviewedV1() {
+        java.util.Properties p = new java.util.Properties();
+        try (java.io.InputStream input = ExposureFixture.class.getResourceAsStream("/reviewed-release-v1.properties")) {
+            p.load(java.util.Objects.requireNonNull(input));
+        } catch (java.io.IOException failure) {
+            throw new java.io.UncheckedIOException(failure);
+        }
+        Set<Skill> expected = p.stringPropertyNames().stream().filter(k -> k.startsWith("skill."))
+                .map(k -> {
+                    String[] fields = p.getProperty(k).split("\\|");
+                    return new Skill(k.substring(6), fields[0], fields[1], fields[2]);
+                }).collect(Collectors.toUnmodifiableSet());
+        return new Release(p.getProperty("tenant"), p.getProperty("workflow"),
+                Long.parseLong(p.getProperty("revision")), p.getProperty("graphDigest"),
+                p.getProperty("compilerVersion"), p.getProperty("sourceDigest"), p.getProperty("reviewer"), expected);
     }
 
     static Set<String> capabilities(Graph graph) {
