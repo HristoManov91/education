@@ -49,3 +49,6 @@ public Outcome approve(Identity actor, String id, Approval approval) {
 PG17 test uses bigint, boolean, varchar and composite PK. Oracle19c has NUMBER(19,0) + explicit Java long bound, NUMBER(1) CHECK(0,1) for SQL boolean, VARCHAR2; Oracle23ai+ SQL BOOLEAN support is version-specific. SELECT FOR UPDATE and transactions exist on both, lock timeout/deadlock/error codes and DDL semantics differ; Oracle DDL implicit commit. Use Flyway/Liquibase per engine, same business invariants, separate real tests; no Oracle runtime claim. Need durable relay/idempotent consumer and external payment idempotency/reconciliation; local unique effect != exactly once external side effect. See [Outbox](../../spring/messaging/outbox-inbox/README.md), [Saga](../../spring/messaging/saga/README.md), [Idempotency](../../spring/reliability/idempotency/README.md).
 
 Decision: persist when human wait or restart matters, not every stateless read. Gain resume, audit and dedup; cost schema, migrations, retention, recovery. Alternative synchronous deterministic service when no wait. No external model or Kafka dependency in this lab.
+
+
+Native Spring AI 2.1 confirmation integration reuses this actual ApprovalWorkflow and canonical schema: [SA-HARNESS-13](spring-harness/13-DURABLE-CONFIRMATION.md).
