@@ -1000,3 +1000,7 @@ publish event
 ## Log-based relay — actual source database evidence
 
 [VM-27 CDC](../../../database/sql-labs/docs/VM-27-CDC-LOG-DECODING-AND-RECOVERY.md) adds a real PG17 WAL test: business row and outbox row share XID/commit, rollback excludes both; separate local durable consumer replay test and stale delete protection for full-state projections. [Oracle19c/PG17 operational runbook](../../../database/sql-labs/docs/VM-27-CDC-OPERATIONS-RUNBOOK.md) compares slots, redo/LogMiner, retention, snapshot/offset and recovery. Manual-only Oracle and connector configuration; no Debezium/Kafka delivery test.
+
+## AA-08 — Durable agentic human approval
+
+[Spring Boot / PostgreSQL approval workflow](../../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) applies transactional inbox, local effect and outbox to a persisted proposal and separate human approval. Six dedicated PG integration contracts; no new Kafka relay or external exactly-once claim.
