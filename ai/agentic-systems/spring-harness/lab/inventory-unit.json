@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.AdvisorLoopTest.xml",
+      "class": "bg.hristomanov.education.harness.AdvisorLoopTest",
+      "required": [
+        "orderAndRecursiveCopyOnlyRepeatDownstreamAdvisors",
+        "nestedLoopsMultiplyModelCallsAndKeepOuterAdvisorOnce",
+        "realStructuredOutputValidatorRetriesSchemaMismatchThenConverts",
+        "structurallyValidQuoteStillRequiresIndependentBusinessValidation",
+        "markedGuardrailRefusalIsNotRetriedBySchemaValidator"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.ToolLoopTest.xml",
+      "class": "bg.hristomanov.education.harness.ToolLoopTest",
+      "required": [
+        "realAdvisorLoopsAndFeedsActualToolResponseBackToModel",
+        "realManagerPausesWholeReplyBeforeAnyToolExecutes",
+        "actualAdvisorReturnsPendingCallWithoutRunningEitherTool",
+        "resumeWithFreshManagerExecutesOnlyAllowedCall",
+        "incompleteDecisionsOrUnknownCallIdsRejectBeforeSideEffect",
+        "confirmedCallCanRunButFrameworkDecisionIsNotIdempotency",
+        "toolLimitStopsRepeatedCallAcrossActualManagerHistory"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.SessionContractTest.xml",
+      "class": "bg.hristomanov.education.harness.SessionContractTest",
+      "required": [
+        "turnCompactionPreservesToolPairAndOriginalHistory",
+        "scopedRecallCannotReadAnotherTenantOrSubject",
+        "staleVersionBatchDoesNotAppend"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.RagDecisionTest.xml",
+      "class": "bg.hristomanov.education.harness.RagDecisionTest",
+      "required": [
+        "actualFilterRejectsInjectionAndSimilarityWithoutAnswerEvidence",
+        "unavailableInjectionScreenFailsOpenByDefaultButCanFailClosed",
+        "refusalIsNotAProbabilityOfZero",
+        "actualRerankerPlacesScoredEvidenceBeforeUnscoredDocuments"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.ToolDiscoveryTest.xml",
+      "class": "bg.hristomanov.education.harness.ToolDiscoveryTest",
+      "required": [
+        "actualToolSearchAdvisorDisclosesOnlyDiscoveredToolOnNextRound",
+        "regexIndexKeepsSessionCatalogsSeparateAndSupportsExplicitEviction",
+        "actualDecisionIndexCanAbstainAndEmptySessionNeverCallsModel"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.EvaluationAndDelegationTest.xml",
+      "class": "bg.hristomanov.education.harness.EvaluationAndDelegationTest",
+      "required": [
+        "actualAugmentedCallbackSeparatesDiagnosticArgumentFromBusinessInput",
+        "decisionJudgeRetriesWithinBudgetAndIndependentOracleChecksResult",
+        "lowScoresNeverProduceSuccessAfterBudgetIsExhausted",
+        "refusalDoesNotTriggerJudgeOrRetry",
+        "actualNestedChatClientsSegregateContextAndReturnOnlySummary"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
