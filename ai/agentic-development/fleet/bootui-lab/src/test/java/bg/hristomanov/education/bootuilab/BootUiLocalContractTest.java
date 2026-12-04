@@ -71,10 +71,13 @@ class BootUiLocalContractTest {
     }
 
     private ConfigurableApplicationContext start(String profile, String mcp) {
-        return new SpringApplicationBuilder(DiagnosticsApplication.class)
-                .profiles(profile)
-                .run("--server.port=0", "--bootui.mcp.enabled=" + mcp,
-                        "--spring.main.banner-mode=off");
+        SpringApplicationBuilder builder = new SpringApplicationBuilder(DiagnosticsApplication.class)
+                .profiles(profile);
+        if ("ON".equals(mcp)) {
+            return builder.run("--server.port=0", "--bootui.mcp.enabled=ON", "--spring.main.banner-mode=off");
+        }
+        // Exercise the actual checked-in OFF setting, not a command-line OFF override.
+        return builder.run("--server.port=0", "--spring.main.banner-mode=off");
     }
 
     private int port(ConfigurableApplicationContext context) {
