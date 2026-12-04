@@ -132,4 +132,18 @@ class GovernedRuntimeTest {
         assertEquals(Verdict.ESCALATE, new DecisionAssessment(p -> { throw new IllegalStateException("offline"); })
                 .assess(facts, skills));
     }
+
+    @Test void permissionRevokedDuringAssessmentBlocksReturningReport() {
+        Graph graph = graph(false);
+        Set<String> grants = new HashSet<>(capabilities(graph));
+        AtomicInteger calls = new AtomicInteger();
+        assertThrows(SecurityException.class, () -> run(graph, (r, c) -> grants.contains(c),
+                ExposureFixture::evidence, (e, k) -> {
+                    calls.incrementAndGet();
+                    grants.remove("crm:read");
+                    return Verdict.REVIEW;
+                }));
+        // The assessment already ran; rechecking egress cannot retract that disclosure.
+        assertEquals(1, calls.get());
+    }
 }
