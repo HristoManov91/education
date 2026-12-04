@@ -1,5 +1,22 @@
 package bg.hristomanov.education.harness;
 
+import bg.hristomanov.education.agentic.ApprovalWorkflow;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.model.tool.ToolCallingChatOptions;
+import org.springframework.ai.tool.method.MethodToolCallbackProvider;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.chat.model.Generation;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.ai.model.tool.ToolCallingManager;
+import org.springframework.ai.model.tool.ToolCallConfirmationRequiredException;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.model.tool.ToolCallDecisions;
+import org.springframework.ai.model.tool.ToolCallDecision;
+import org.springframework.ai.model.tool.ToolExecutionResult;
+import org.springframework.ai.chat.messages.ToolResponseMessage;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -124,4 +141,103 @@ class PostgresSessionIT {
                     new SessionBoundary.Identity("tenant-b", "alice"), id, "fixture"));
         }
     }
+    public static final class ApprovalTool {
+        private final ApprovalWorkflow workflow;
+        private final ApprovalWorkflow.Identity actor;
+        ApprovalTool(ApprovalWorkflow workflow,
+                     ApprovalWorkflow.Identity actor) {
+            this.workflow = workflow;
+            this.actor = actor;
+        }
+
+        @Tool(name = "confirm_quote",
+                description = "Apply the stored synthetic approval", requiresConfirmation = true)
+        public String confirm(String proposal) {
+            if (!"w1".equals(proposal)) throw new IllegalArgumentException("Unexpected proposal");
+            // Event ID, revision and amount come from the trusted approval fixture, not model arguments.
+            return workflow.approve(actor, proposal,
+                    new ApprovalWorkflow.Approval(
+                            "approval-event-1", 2, 14900, true)).name();
+        }
+    }
+
+    private Prompt approvalPrompt(
+            UserMessage user, ApprovalTool tool) {
+        return new Prompt(List.of(user),
+                ToolCallingChatOptions.builder().toolCallbacks(
+                        MethodToolCallbackProvider.builder()
+                                .toolObjects(tool).build().getToolCallbacks()).build());
+    }
+
+    private ChatResponse response(
+            AssistantMessage message) {
+        return new ChatResponse(List.of(
+                new Generation(message)));
+    }
+
+    private ApprovalWorkflow approvalWorkflow(DataSource ds) {
+        return new ApprovalWorkflow(new JdbcTemplate(ds),
+                new TransactionTemplate(
+                        new DataSourceTransactionManager(ds)));
+    }
+
+    @Test void persistedToolConfirmationResumesThroughExistingTransactionalApprovalWithoutDuplicateEffect() {
+        DataSource ds = source();
+        JdbcTemplate db = new JdbcTemplate(ds);
+        db.execute("DROP TABLE IF EXISTS aa_outbox, aa_effect, aa_inbox, aa_workflow");
+        new ResourceDatabasePopulator(new ClassPathResource(
+                "education/agentic/approval-schema.sql")).execute(ds);
+        ApprovalWorkflow.Identity owner =
+                new ApprovalWorkflow.Identity("tenant-a", "alice");
+        UserMessage user = new UserMessage("Confirm stored quote");
+        AssistantMessage pending =
+                AssistantMessage.builder().content("")
+                        .toolCalls(List.of(new AssistantMessage.ToolCall(
+                                "confirm-1", "function", "confirm_quote", "{\"proposal\":\"w1\"}"))).build();
+        try (AnnotationConfigApplicationContext first = start()) {
+            SessionService sessions = first.getBean(SessionService.class);
+            sessions.create(CreateSessionRequest.builder().id("approval-fixture").build());
+            ApprovalWorkflow service =
+                    approvalWorkflow(first.getBean(DataSource.class));
+            service.create(owner, "w1", 2, 14900);
+            ToolCallingManager manager =
+                    ToolCallingManager.builder().resolutionFallbackEnabled(false).build();
+            assertThrows(ToolCallConfirmationRequiredException.class,
+                    () -> manager.executeToolCalls(approvalPrompt(user, new ApprovalTool(service, owner)), response(pending)));
+            sessions.appendMessage("approval-fixture", user);
+            sessions.appendMessage("approval-fixture", pending);
+            assertEquals(0L, db.queryForObject("SELECT count(*) FROM aa_effect", Long.class));
+        }
+        try (AnnotationConfigApplicationContext second = start()) {
+            SessionService sessions = second.getBean(SessionService.class);
+            ApprovalWorkflow service =
+                    approvalWorkflow(second.getBean(DataSource.class));
+            assertThrows(SecurityException.class, () -> service.load(
+                    new ApprovalWorkflow.Identity("tenant-b", "alice"), "w1"));
+            assertEquals(14900, service.load(owner, "w1").cents());
+            List<Message> stored = sessions.getMessages("approval-fixture");
+            UserMessage storedUser = assertInstanceOf(UserMessage.class, stored.getFirst());
+            AssistantMessage storedReply = assertInstanceOf(
+                    AssistantMessage.class, stored.getLast());
+            assertEquals("confirm-1", storedReply.getToolCalls().getFirst().id());
+            ToolCallDecisions decision =
+                    ToolCallDecisions.of(
+                            ToolCallDecision.allow("confirm-1"));
+            Prompt original = approvalPrompt(storedUser, new ApprovalTool(service, owner));
+            for (String expected : List.of("APPLIED", "REPLAY")) {
+                ToolExecutionResult result =
+                        ToolCallingManager.builder().resolutionFallbackEnabled(false)
+                                .build().executeToolCalls(original, response(storedReply), decision);
+                ToolResponseMessage last = assertInstanceOf(
+                        ToolResponseMessage.class, result.conversationHistory().getLast());
+                assertTrue(last.getResponses().getFirst().responseData().contains(expected));
+            }
+            assertEquals(1L, db.queryForObject("SELECT count(*) FROM aa_effect", Long.class));
+            assertEquals(1L, db.queryForObject("SELECT count(*) FROM aa_inbox", Long.class));
+            assertEquals(1L, db.queryForObject("SELECT count(*) FROM aa_outbox", Long.class));
+            assertEquals(ApprovalWorkflow.Status.ACCEPTED,
+                    service.load(owner, "w1").status());
+        }
+    }
+
 }
