@@ -19,3 +19,27 @@ flowchart TD
 [Reviewed source](lab/src/test/resources/reviewed-exposure-v1.java.txt), [release manifest](lab/src/test/resources/reviewed-release-v1.properties), [6 compiler tests](lab/src/test/java/bg/hristomanov/education/governed/WorkflowCompilerTest.java): same graph shuffled → exact same artifact; invalid graph/injected identifier reject; added fifth step changes artifact; skill revision changes graph digest even with same source; tampered source rejected even with recomputed source hash.
 
 За algorithm fundamentals виж [Graph Algorithms](../../../java/algorithms/07-graph-algorithms/README.md); за съществуващ execution planner [AA-03](../03-PLANNER-SUPERVISOR.md) и [AA-04](../04-GOAP-P2P-BLACKBOARD.md). Compiler избира approved path ahead of execution; не е runtime LLM supervisor.
+
+## Source-verified generator
+
+<!-- education-snippet: lab/src/main/java/bg/hristomanov/education/governed/WorkflowCompiler.java#emit-workflow -->
+```java
+public Artifact generate(Graph graph) {
+    List<Step> ordered = order(graph);
+    StringBuilder java = new StringBuilder("""
+            package bg.hristomanov.education.governed.generated;
+
+            import bg.hristomanov.education.governed.GovernedRuntime;
+
+            public final class ExposureProgram implements GovernedRuntime.Program {
+                @Override public void run(GovernedRuntime.RunSession session) {
+            """);
+    for (Step step : ordered) {
+        // Step identifiers have already been validated; no free-form code is emitted.
+        java.append("        session.step(\"").append(step.id()).append("\");\n");
+    }
+    java.append("    }\n}\n");
+    String source = java.toString();
+    return new Artifact(VERSION, sha256(canonical(graph)), source, sha256(source));
+}
+```
