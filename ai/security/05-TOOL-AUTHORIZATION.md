@@ -28,3 +28,6 @@ Trusted context + owner-scoped service: mandatory for private tools. Don't propa
 [BookingGateway.java](lab/src/main/java/bg/hristomanov/education/aisecurity/BookingGateway.java), [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java), [SpringBookingToolsTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SpringBookingToolsTest.java): missing context, spoofed context map, foreign owner, absent scope, no approval method. Tests call adapter directly and inspect annotations, not actual networked model or JWT decoder. [Secured MCP/OAuth2](../../spring/security/bootiful-security/OAUTH2-BFF-MCP.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+
+Native tool confirmation is separate from authorization/idempotency. Actual manager and existing transactional AA-08 recovery: [SA-HARNESS-13](../agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md).
