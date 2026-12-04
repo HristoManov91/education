@@ -139,7 +139,7 @@ class EvaluationAndDelegationTest {
                     prompt.getInstructions().stream().anyMatch(m -> m.toString().contains("EUR 149")));
             return text("Final: EUR 149");
         };
-        String result = ChatClient.builder(parent).defaultTools(new Delegate(child))
+        String result = ChatClient.builder(new ToolAwareModel(parent)).defaultTools(new Delegate(child))
                 .defaultAdvisors(ToolCallingAdvisor.builder()
                         .toolCallingManager(ToolCallingManager.builder().resolutionFallbackEnabled(false).build())
                         .build())
