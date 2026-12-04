@@ -175,6 +175,74 @@
         "classificationCannotBeDowngradedBySenderAndRecipientCeilingEnforced"
       ],
       "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/lab/target/surefire-reports/TEST-bg.hristomanov.education.agentic.WorkflowEngineTest.xml",
+      "class": "bg.hristomanov.education.agentic.WorkflowEngineTest",
+      "required": [
+        "sequenceCreatesExpectedQuoteAndNewPlannerPerInvocation",
+        "independentWorkersActuallyRunConcurrentlyBeforeJoin",
+        "conditionalSelectsOnlyApprovedBranch",
+        "supervisorProposalCannotInvokeUnknownOrPrematureWorker",
+        "simultaneousWritersRejectedBeforeAnyWorkerExecutes",
+        "batchFailureDoesNotPublishPartialFactsButConsumesBudget",
+        "unexpectedOutputKeysAreNotCommitted",
+        "budgetAndCallLimitRejectEntireBatchBeforeDispatch",
+        "goalPlanSkipsKnownPriceAndSelectsLeastCostPath",
+        "unreachableGoalAndNoReadyActionAreNotSuccess",
+        "blackboardResolvesReadyWorkersDeterministically",
+        "alreadySatisfiedGoalNeedsNoCalls"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/lab/target/surefire-reports/TEST-bg.hristomanov.education.agentic.DecisionPoliciesTest.xml",
+      "class": "bg.hristomanov.education.agentic.DecisionPoliciesTest",
+      "required": [
+        "multiIntentIncludesThresholdAndHonorsIndependentAuthorization",
+        "rejectsMissingScoresInvalidProbabilityAndThreshold",
+        "thresholdTradeoffIsMeasuredAgainstIndependentLabels",
+        "votingRequiresAllNamedCriticsAndValidRange",
+        "adaptiveEditingEscalatesAtExactThresholdAndStopsAtVerifiedGoal",
+        "highScoreWithoutIndependentVerificationCannotEndSuccessfully",
+        "totalBudgetPreventsEscalationBeforeEditorInvocation",
+        "verifiedInitialGoalAvoidsUnnecessaryModelCall"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/lab/target/surefire-reports/TEST-bg.hristomanov.education.agentic.RemoteBoundaryTest.xml",
+      "class": "bg.hristomanov.education.agentic.RemoteBoundaryTest",
+      "required": [
+        "routingTenantIsNotAuthorization",
+        "changedAgentInterfaceAndProtocolAreRejected",
+        "knownTransientReadRetriesAndRecordsAttemptsWithoutPayload",
+        "exhaustedReadUsesExplicitFallbackButAuthorizationDoesNotRetry"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/lab/target/surefire-reports/TEST-bg.hristomanov.education.agentic.DeliberationTest.xml",
+      "class": "bg.hristomanov.education.agentic.DeliberationTest",
+      "required": [
+        "newBeliefPreemptsLowerPriorityAtSafeBoundary",
+        "noViableDesireIsNotProofOfGlobalGoal",
+        "debateConvergesButSharedWrongAnswerStillFailsIndependentOracle",
+        "debateUsesPriorRoundOnlyAndStopsAtBound"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/lab/target/surefire-reports/TEST-bg.hristomanov.education.agentic.FrameworkAdaptersTest.xml",
+      "class": "bg.hristomanov.education.agentic.FrameworkAdaptersTest",
+      "required": [
+        "realLangChain4jSequencePassesAgenticScopeOutputToNextAgent",
+        "actualPlannerSpiUsesFreshStateForEachExecution",
+        "realDecisionRouterSelectsBothSpecialistsAtThreshold",
+        "realDecisionRouterAbstainsWhenNoScoreReachesThreshold",
+        "springAiChatClientUsesScriptedChatModelWithoutProvider"
+      ],
+      "allowAdditional": false
     }
   ]
 }
