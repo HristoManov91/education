@@ -400,3 +400,7 @@ orchestrated state machine + approvals + observability
 [ ] Handoff-ът derived snapshot ли е, а не competing source of truth?
 [ ] Има ли trace/audit trail?
 ```
+
+## AE-FLEET-02/08 — Parallel admission and integration
+
+[Task DAG and resource leases](fleet/02-TASK-DAG.md) and [delivery loop](fleet/08-DELIVERY-LOOP.md) make WIP, dependency completion, stale-base CI/review and timeout reconciliation explicit. [Git/Maven isolation](fleet/03-WORKTREE-ISOLATION.md) is not a security sandbox.

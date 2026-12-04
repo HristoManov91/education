@@ -318,3 +318,7 @@ pin source/version when practical
 ## Продължение: Security
 
 [AI Security — MCP and toxic flows](../security/09-MCP-SECURITY.md), [skills supply chain](../security/10-SKILLS-SUPPLY-CHAIN.md), [sandboxing and independent CI](../security/11-SANDBOXING.md) — отделен canonical module с defensive policy tests. Tool approval не отменя data-flow policy и sandbox.
+
+## AE-FLEET-05/07/09 — Semantic tools and verified procedures
+
+[Java LSP](fleet/05-JAVA-LSP.md), [release preflight skill](fleet/07-RELEASE-SKILLS.md), [BootUI diagnostics](fleet/09-BOOTUI-DIAGNOSTICS.md): a tool supplies evidence, a skill describes procedure; neither grants authorization.

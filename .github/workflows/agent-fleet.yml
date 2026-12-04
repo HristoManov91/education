@@ -1,0 +1,51 @@
+name: Multi-agent Engineering — AE-FLEET-01–09
+
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/fleet/**'
+      - 'ai/decision-engineering/lab/**'
+      - 'ai/agentic-development/quality-gates/evidence/**'
+      - '.github/workflows/agent-fleet.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  git-maven-release-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Real isolated Git and Maven artifact proof
+        run: python3 ai/agentic-development/fleet/git-lab/verify_worktrees.py
+      - name: Local release integrity positive and negative controls
+        run: python3 ai/agentic-development/fleet/release-lab/verify_release.py
+
+  bootui-local-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-development/fleet/bootui-lab/pom.xml
+      - name: Pinned BootUI local HTTP and MCP contracts
+        run: mvn -B --no-transfer-progress -f ai/agentic-development/fleet/bootui-lab/pom.xml clean test
+      - name: Guard named BootUI integration evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-development/fleet/bootui-lab/inventory.json "$PR_BASE_SHA"

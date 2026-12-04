@@ -6,7 +6,7 @@
 
 | Област | Статус на материалите | Начало |
 | --- | --- | --- |
-| AI-assisted / agentic development (P1) | Налична | [Instructions, skills, planning, tools, orchestration](agentic-development/README.md) |
+| AI-assisted / agentic development (P1) | Налична | [Instructions, skills, planning, tools, orchestration](agentic-development/README.md) · [Parallel agents and delivery AE-FLEET-01–09](agentic-development/fleet/README.md) |
 | AI-era software engineering (P1/P2) | Налична | [Decisions, refactoring, archaeology, organization, ROI](decision-engineering/README.md) · [Enterprise adoption, review, FinOps & routing (AE-SCALE-01–07)](decision-engineering/scale/README.md) |
 | AI-assisted code testing (P1) | Налична | [AI-generated tests, mutation, architecture checks](../spring/testing/ai-assisted-testing/README.md) |
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |

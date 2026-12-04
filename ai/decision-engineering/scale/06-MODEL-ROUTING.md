@@ -31,3 +31,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 
 ## Източници
 [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU); [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection), [OpenCode instructions](https://opencode.ai/docs/instructions/); [AI Security](../../security/README.md), [AI Evaluation](../../evaluation/README.md).
+
+## AE-FLEET-06 — Cache-aware routing
+
+[Expected cost vs worst-case budget reservation](../../agentic-development/fleet/06-CACHE-ECONOMICS.md): trusted normalized per-endpoint tariffs and cache hints, unchanged eligibility, reconciliation and retry limit.

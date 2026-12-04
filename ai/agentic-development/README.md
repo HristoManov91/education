@@ -770,3 +770,7 @@ Complexity има цена:
 ## AE-GATE-01–08 — Agent-safe Java quality gates
 
 [Layered guardrails, date correctness, test inventory and analyzer negative controls](quality-gates/README.md) — Ed Burns, AI-S10. Deterministic evidence before probabilistic review; don't infer improved agent outcomes merely from installed tools.
+
+## AE-FLEET-01–09 — Multi-agent software engineering
+
+[Julien Dubois / BootUI case, task DAG, worktrees, review synthesis, LSP, cache-aware economics, release and delivery](fleet/README.md). Offline Java and disposable Git/Maven proofs; separate pinned BootUI local integration. No live agent productivity claim.
