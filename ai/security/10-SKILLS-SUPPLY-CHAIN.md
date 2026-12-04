@@ -16,3 +16,6 @@ Third-party skills: when clear repeated workflow and trustworthy reviewed implem
 ## AS-SBX-04 — Docker Kits
 
 [Reproducible kits and approval](sandbox/04-REPRODUCIBLE-KITS.md): runtime/credential requests are not automatic grants. Exact digest and normalized policy admission tests, manual versioned shell-only V3 mixin.
+
+
+Actual community SkillsTool with local synthetic knowledge, no untrusted script execution: [SA-HARNESS-09](../agentic-systems/spring-harness/09-RUNTIME-SKILLS.md).
