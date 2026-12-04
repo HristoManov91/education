@@ -56,7 +56,7 @@ class ToolDiscoveryTest {
                 assertEquals(3, n);
                 return new ChatResponse(List.of(new Generation(new AssistantMessage("EUR 149.00"))));
             };
-            ChatClient client = ChatClient.builder(model).defaultTools(tools).defaultAdvisors(
+            ChatClient client = ChatClient.builder(new ToolAwareModel(model)).defaultTools(tools).defaultAdvisors(
                     ToolSearchToolCallingAdvisor.builder().toolIndex(index).sessionIdKeyName("trusted-scope")
                             .toolCallingManager(ToolCallingManager.builder().resolutionFallbackEnabled(false).build())
                             .maxResults(1).build()).build();
