@@ -22,7 +22,7 @@ public class QuoteService {
         @Agent(outputKey="quote") String quote(@V("price") String price);
     }
     public interface Flow {
-        @Agent(outputKey="quote") String quote(@V("product") String product);
+        @Agent(name="quoteFlow", outputKey="quote") String quote(@V("product") String product);
     }
 
     public String quote(String product) {
