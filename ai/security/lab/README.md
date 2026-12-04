@@ -14,3 +14,7 @@ Five main classes: in-memory booking service, HMAC envelope, scoped document gat
 A controlled end-to-end live model experiment is optional future work using [existing opt-in eval harness](../../evaluation/live/README.md) and synthetic data; no live profile is added here. Tests deliberately simulate untrusted proposals, classifier failure and false negatives. The pure policies are not a real browser sanitizer, OAuth server, vector DB, network/sandbox engine or production crypto protocol. Use [production checklist](../PRODUCTION-CHECKLIST.md) for remaining implementation/verification.
 
 Validation status at authoring: the local tool environment has JDK 21, no Maven and no GitHub network from the container. Maven/JDK 25 build and integration with existing reactor require GitHub Verify CI; do not claim passed until run evidence exists.
+
+## AS-SBX — New offline host-side contracts
+
+[Canonical contracts](../sandbox/SPECIFICATION.md) · [CredentialBrokerTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/CredentialBrokerTest.java) (11) · [SandboxAdmissionTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/SandboxAdmissionTest.java) (6) · [ArtifactHandoffTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/ArtifactHandoffTest.java) (5). Existing Maven command, fake credential/transport, real SHA-256 over fixture bytes, no LLM. Separate [Docker lab](../sandbox/docker-lab/README.md) is actual container proof, not microVM or MCP gateway execution.
