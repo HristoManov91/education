@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 
 import static bg.hristomanov.education.ai.budget.BudgetLedger.*;
 import static bg.hristomanov.education.ai.budget.TokenPrice.Usage;
@@ -43,7 +44,7 @@ public final class ModelRoutingGateway {
     }
 
     public record Admission(String reservationId, Model model, long reservedMicros, int attempt) {}
-    private record Quote(Model model, long cost) {}
+    private record Quote(Model model, long cost, long reserveCost) {}
     private record History(Task task, Admission last) {}
 
     private final BudgetLedger ledger;
@@ -66,6 +67,20 @@ public final class ModelRoutingGateway {
     }
 
     public synchronized Optional<Admission> admit(Task task) {
+        return admit(task, model -> {
+            long cost = model.price().quote(task.cap());
+            return Optional.of(new Quote(model, cost, cost));
+        });
+    }
+
+    /** Trusted per-endpoint normalized estimates and tariffs; never assume predicted cache hits. */
+    public synchronized Optional<Admission> admitCacheAware(Task task, Map<String, CacheTokenPrice.Plan> plans) {
+        Map<String, CacheTokenPrice.Plan> snapshot = Map.copyOf(plans);
+        return admit(task, model -> Optional.ofNullable(snapshot.get(model.endpoint()))
+                .map(plan -> new Quote(model, plan.expectedCost(task.cap()), plan.reserveCost(task.cap()))));
+    }
+
+    private Optional<Admission> admit(Task task, Function<Model, Optional<Quote>> quoteForModel) {
         Objects.requireNonNull(task);
         History previous = history.get(task.id());
         int attempt = 1;
@@ -81,14 +96,14 @@ public final class ModelRoutingGateway {
 
         List<Quote> quotes = catalog.stream()
                 .filter(model -> eligible(model, task))
-                .map(model -> new Quote(model, model.price().quote(task.cap())))
+                .flatMap(model -> quoteForModel.apply(model).stream())
                 .sorted(Comparator.comparingLong(Quote::cost)
                         .thenComparing(quote -> quote.model().endpoint()))
                 .toList();
         String id = task.id() + "/" + attempt;
         for (Quote quote : quotes) {
-            if (ledger.reserve(id, task.subject(), quote.cost())) {
-                Admission admission = new Admission(id, quote.model(), quote.cost(), attempt);
+            if (ledger.reserve(id, task.subject(), quote.reserveCost())) {
+                Admission admission = new Admission(id, quote.model(), quote.reserveCost(), attempt);
                 history.put(task.id(), new History(task, admission));
                 return Optional.of(admission);
             }
