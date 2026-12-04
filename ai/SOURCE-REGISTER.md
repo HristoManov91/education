@@ -16,6 +16,7 @@
 | AI-S10 | [10 boring reasons why Java is the best ecosystem for agentic development — Ed Burns](https://www.youtube.com/watch?v=Qg7Uu_XBvpI) · [slides](https://speakerdeck.com/edburns/10-boring-reasons-why-java-is-the-best-ecosystem-for-agentic-development) | Прегледан предоставен auto-generated SRT (~49:48), 2026-12-03. CargoTracker experiment: H1 supported, H2 partial, H3 insufficient evidence; original raw reports not independently replicated. | [Agent-safe Java AE-GATE-01–08](agentic-development/quality-gates/README.md), [canonical contracts](agentic-development/quality-gates/SPECIFICATION.md) |
 | AI-S11 | [223 Pull Requests in 11 Days — Julien Dubois](https://www.youtube.com/watch?v=0A2jqCqSIjg) · [slides](https://www.julien-dubois.com/conferences/building-with-ai-agents/index-en.html) | Прегледан SRT (~50:25), 2026-12-04; original BootUI files reviewed, v1.0 author metrics vs later source snapshot, no replicated productivity experiment. | [AE-FLEET-01–09](agentic-development/fleet/README.md), [source map](agentic-development/fleet/SOURCES-AND-EVIDENCE.md) |
 | AI-S12 | [A Fleet of AI Agents, Each in Its Own Sandbox — Jean-Laurent de Morlhon](https://www.youtube.com/watch?v=mnoUXIT4nMY) | Прегледан SRT 00:00:03–20:48, 2026-12-04; Docker architecture and internal factory, author report. Current official docs checked separately; no live microVM/cloud experiment. | [AS-SBX-01–07](security/sandbox/README.md), [evidence map](security/sandbox/SOURCES-AND-EVIDENCE.md) |
+| AI-S13 | [A Year of Agentic AI Evolution — Mario Fusco & Kevin Dubois](https://www.youtube.com/watch?v=nEW0kosJjc8) · [Workshop](https://quarkus.io/quarkus-workshop-langchain4j/) | Прегледан SRT 00:00:01–51:35, 2026-12-04; tagged LangChain4j APIs, original workshop and MCP/A2A specs inspected. Own offline fixtures, no live original demo. | [AA-01–11](agentic-systems/README.md), [source map](agentic-systems/SOURCES-AND-EVIDENCE.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -34,3 +35,5 @@
 - 2026-12-04: AI-S11 — task DAG, worktree resource isolation, review synthesis, Java semantic navigation, cache-aware budget, release and local BootUI diagnostics.
 
 - 2026-12-04: AI-S12 — sandbox trust boundaries, credential proxy and capability grants, actual Docker container controls, kit/lifecycle and artifact handoff.
+
+- 2026-12-04: AI-S13 — enterprise runtime agentic architecture, pattern catalog, decision models, bounded model selection, durable approval, MCP/A2A and isolated framework adapters.
