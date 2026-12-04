@@ -1,0 +1,43 @@
+# AA-01–11 · Enterprise agentic application architecture
+
+P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://www.youtube.com/watch?v=nEW0kosJjc8). Предоставен английски auto-generated SRT, 00:00:01–51:35, прегледан 2026-12-04. Учим **AI в продукта**, не coding-agent management; [AE-FLEET](../agentic-development/fleet/README.md) остава отделна тема. Няма универсална progression от AI service до autonomous supervisor.
+
+## Учебен ред
+
+| ID | Глава | Доказателство |
+| --- | --- | --- |
+| [AA-01](01-AI-SERVICES.md) | AI Services & LangChain4j foundations | real scripted ChatClient/AI service |
+| [AA-02](02-WORKFLOW-PATTERNS.md) | Sequence, parallel, conditional, loop | pure engine + real LangChain4j sequence |
+| [AA-03](03-PLANNER-SUPERVISOR.md) | Supervisor, Planner SPI | actual Planner + deterministic validation |
+| [AA-04](04-GOAP-P2P-BLACKBOARD.md) | GOAP, P2P, Blackboard | uniform-cost plan, ready-wave, conflicts |
+| [AA-05](05-VOTING-DEBATE-BDI.md) | Voting, Debate, BDI | score and deliberation tests |
+| [AA-06](06-ADAPTIVE-MODELS.md) | Adaptive model selection | bounded cost and quality policies |
+| [AA-07](07-DECISION-MODELS.md) | Decision Models and multi-intent router | actual DecisionRouterPlanner + threshold fixtures |
+| [AA-08](08-DURABLE-WORKFLOWS.md) | Durable HITL, transaction and resume | 6 real Spring Boot/PG17 tests |
+| [AA-09](09-RELIABILITY-OBSERVABILITY.md) | Guardrails, retries, telemetry | bounded deterministic read and existing labs |
+| [AA-10](10-MCP-A2A.md) | Protocol versions, remote agents | normalized access tests; protocol exercise manual |
+| [AA-11](11-INTEGRATED-LABS.md) | LangChain4j, Spring AI, Quarkus | actual adapters, isolated Quarkus CDI |
+
+[Pattern catalog](PATTERN-CATALOG.md) · [Canonical contracts](SPECIFICATION.md) · [Source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
+
+## Start here: executable labs
+
+| Component | Source → proof |
+| --- | --- |
+| Pure workflow engine | [WorkflowEngine](lab/src/main/java/bg/hristomanov/education/agentic/WorkflowEngine.java) → [12 tests](lab/src/test/java/bg/hristomanov/education/agentic/WorkflowEngineTest.java) |
+| Decision routing/quality | [DecisionPolicies](lab/src/main/java/bg/hristomanov/education/agentic/DecisionPolicies.java) → [8 tests](lab/src/test/java/bg/hristomanov/education/agentic/DecisionPoliciesTest.java) |
+| Debate/BDI | [Deliberation](lab/src/main/java/bg/hristomanov/education/agentic/Deliberation.java) → [4 tests](lab/src/test/java/bg/hristomanov/education/agentic/DeliberationTest.java) |
+| Remote boundary/retry | [RemoteBoundary](lab/src/main/java/bg/hristomanov/education/agentic/RemoteBoundary.java) → [4 tests](lab/src/test/java/bg/hristomanov/education/agentic/RemoteBoundaryTest.java) |
+| Actual framework APIs | [5 tests](lab/src/test/java/bg/hristomanov/education/agentic/FrameworkAdaptersTest.java) |
+| Durable business state | [ApprovalWorkflow](lab/src/main/java/bg/hristomanov/education/agentic/ApprovalWorkflow.java) → [6 PG integration tests](lab/src/test/java/bg/hristomanov/education/agentic/PostgresApprovalWorkflowIT.java) |
+| Quarkus runtime | [CDI service](quarkus-lab/src/main/java/bg/hristomanov/education/quarkusagentic/QuoteService.java) → [2 tests](quarkus-lab/src/test/java/bg/hristomanov/education/quarkusagentic/QuoteServiceTest.java) |
+
+```bash
+mvn -pl ai/agentic-systems/lab clean test
+mvn -pl ai/agentic-systems/lab -Ppostgres-integration clean verify
+mvn -f ai/agentic-systems/quarkus-lab/pom.xml clean verify
+```
+
+Java 25; Spring Boot 4.1.1 / Spring AI 2.0.1; LangChain4j core 1.22.0, experimental agentic/agentic-patterns 1.22.0-beta32; isolated Quarkus 3.40.1.2 LTS. No provider starter, secrets, paid models, Codex or inference network calls. Maven downloads and local Testcontainers PostgreSQL are required for relevant tests. 33 default JUnit tests, 6 PG integration tests, 2 isolated Quarkus tests (41 methods). [CI](../../.github/workflows/agentic-applications.yml). Status only from actual CI.
+
+Our domain is synthetic quote/approval, not original car-rental/trip planner. No real Quarkus Flow, Kafka event delivery, persisted LangChain4j scope, live A2A/MCP SDK, native image, token invoice, or Oracle runtime test. BDI/debate, GOAP, P2P and supervisor guard are small application-side models, not assertions about every LangChain4j pattern. The original workshop requires model access; read relevant steps, do not run it automatically.
