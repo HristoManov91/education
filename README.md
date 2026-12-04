@@ -367,6 +367,7 @@ education/
 
 ### AI / Agentic Development
 
+- **[P1 Spring AI Agent Harness — SA-HARNESS-00–14](ai/agentic-systems/spring-harness/README.md)** — Spring AI 2.1 advisors, Session API, tool discovery, decision loops, durable confirmation, community tools and experimental Agent.
 - **[P1 Enterprise Agentic Application Architecture — AA-01–11](ai/agentic-systems/README.md)** — pattern catalog, actual LangChain4j and Spring AI APIs with fixture models, durable PostgreSQL approval, isolated Quarkus CDI, MCP/A2A.
 
 - **[P1 Secure agent sandboxes — AS-SBX-01–07](ai/security/sandbox/README.md)** — microVM vs container, host credential broker, kit/MCP policy, real Docker proof and artifact handoffs.
