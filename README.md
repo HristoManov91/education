@@ -367,6 +367,8 @@ education/
 
 ### AI / Agentic Development
 
+- **[P1 Enterprise Agentic Application Architecture — AA-01–11](ai/agentic-systems/README.md)** — pattern catalog, actual LangChain4j and Spring AI APIs with fixture models, durable PostgreSQL approval, isolated Quarkus CDI, MCP/A2A.
+
 - **[P1 Secure agent sandboxes — AS-SBX-01–07](ai/security/sandbox/README.md)** — microVM vs container, host credential broker, kit/MCP policy, real Docker proof and artifact handoffs.
 
 - **[P1 Multi-agent engineering — AE-FLEET-01–09](ai/agentic-development/fleet/README.md)** — task DAG, Git/Maven isolation, independent critique, Java LSP, cache-aware routing, release integrity and local BootUI diagnostics.

@@ -29,3 +29,7 @@ Toxic flow (composition): read private data + external post. Allowlist of tools 
 ## AS-SBX-05 — Centralized capability policy
 
 [Gateway and exact operation grants](sandbox/05-MCP-CAPABILITIES.md) complements toxic-flow policy with host-side credential isolation, session/task/repository/method/path admission. Gateway access policy does not constrain direct connections; independently enforce network policy. No actual MCP provider call.
+
+## AA-10 — Protocol version boundary (2026-12-04)
+
+[2025-11-25 vs 2026-07-28 MCP and A2A](../agentic-systems/10-MCP-A2A.md). New MCP stateless protocol core does not remove business state or authorization; no unconditional migration of older examples. Check exact SDK version and capabilities.

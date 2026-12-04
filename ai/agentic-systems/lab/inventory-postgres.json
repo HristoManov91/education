@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/lab/target/failsafe-reports/TEST-bg.hristomanov.education.agentic.PostgresApprovalWorkflowIT.xml",
+      "class": "bg.hristomanov.education.agentic.PostgresApprovalWorkflowIT",
+      "required": [
+        "resumesAfterActualSpringContextRestartAndDoesNotApplyDuplicateApproval",
+        "duplicateEventWithChangedPayloadIsNotAnIdempotentReplay",
+        "staleRevisionAmountAndWrongIdentityCannotCreateSideEffects",
+        "competingTerminalDecisionsHaveExactlyOneWinner",
+        "databaseFailureRollsBackInboxEffectAndCheckpointTogether",
+        "rejectedApprovalIsTerminalAndCannotLaterCreateAnEffect"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}

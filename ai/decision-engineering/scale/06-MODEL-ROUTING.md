@@ -35,3 +35,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 ## AE-FLEET-06 — Cache-aware routing
 
 [Expected cost vs worst-case budget reservation](../../agentic-development/fleet/06-CACHE-ECONOMICS.md): trusted normalized per-endpoint tariffs and cache hints, unchanged eligibility, reconciliation and retry limit.
+
+## AA-06/07 — Runtime adaptive selection and Decision Models
+
+[Bounded review loop](../../agentic-systems/06-ADAPTIVE-MODELS.md) and [Decision Router](../../agentic-systems/07-DECISION-MODELS.md): separate relevance, quality, policy eligibility and budget. Synthetic round costs, not a live gateway integration.

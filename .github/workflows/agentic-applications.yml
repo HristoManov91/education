@@ -1,0 +1,56 @@
+name: Agentic Applications — AA-01–11
+
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/**'
+      - 'ai/agentic-development/quality-gates/evidence/**'
+      - 'pom.xml'
+      - '.github/workflows/agentic-applications.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  durable-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/lab/pom.xml
+      - name: Real Spring Boot PostgreSQL approval recovery contracts
+        run: mvn -B --no-transfer-progress -pl ai/agentic-systems/lab -Ppostgres-integration clean verify
+      - name: Guard named durable approval Failsafe evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/lab/inventory-postgres.json "$PR_BASE_SHA"
+
+  quarkus-cdi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/quarkus-lab/pom.xml
+      - name: Real Quarkus CDI and LangChain4j fixture flow
+        run: mvn -B --no-transfer-progress -f ai/agentic-systems/quarkus-lab/pom.xml clean verify
+      - name: Guard named Quarkus adapter test evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/quarkus-lab/inventory.json "$PR_BASE_SHA"

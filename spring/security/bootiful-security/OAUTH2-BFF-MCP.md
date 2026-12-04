@@ -241,3 +241,7 @@ MCP Server --verified identity + scopes + ownership policy--> appointments
 
 
 AI-specific trust boundaries, tool composition and supply chain: [AS-09 MCP Security & Toxic Flows](../../../ai/security/09-MCP-SECURITY.md). Тази глава остава canonical за OAuth2/BFF/resource-server architecture.
+
+## AA-10 — MCP 2026-07-28 and A2A
+
+[Version-specific protocol comparison](../../../ai/agentic-systems/10-MCP-A2A.md) distinguishes earlier initialize/session lifecycle from the newer stateless protocol core. The existing example is unchanged; authentication/authorization and tenant-scoped business state remain necessary.
