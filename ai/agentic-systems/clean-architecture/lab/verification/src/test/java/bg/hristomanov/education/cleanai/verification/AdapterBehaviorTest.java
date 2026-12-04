@@ -80,7 +80,9 @@ class AdapterBehaviorTest {
         AtomicInteger calls = new AtomicInteger();
         for (RecipeExtractionPort port : adapters(input, drifted, calls)) {
             // Valid JSON and valid Recipe do not establish faithful extraction.
-            assertThrows(AssertionError.class, () -> verify(PASTA, input, port));
+            Recipe actual = new ImportRecipeUseCase(port).preview(input);
+            assertEquals(List.of("pasta", "cheese"), actual.ingredients());
+            assertThrows(AssertionError.class, () -> assertEquals(PASTA, actual));
         }
         assertEquals(2, calls.get());
     }
