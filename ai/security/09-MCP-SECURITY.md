@@ -25,3 +25,7 @@ Toxic flow (composition): read private data + external post. Allowlist of tools 
 [BoundaryPolicies.java](lab/src/main/java/bg/hristomanov/education/aisecurity/BoundaryPolicies.java) approved and mayFlow/join; [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): changed artifact/definition/scope denied, sensitive join cannot reach external sink. No actual MCP server, hash computation, OAuth or network traffic; host integration and sandbox tests remain. [MCP security best practices (2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices), [secured MCP](../../spring/security/bootiful-security/OAUTH2-BFF-MCP.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AS-SBX-05 — Centralized capability policy
+
+[Gateway and exact operation grants](sandbox/05-MCP-CAPABILITIES.md) complements toxic-flow policy with host-side credential isolation, session/task/repository/method/path admission. Gateway access policy does not constrain direct connections; independently enforce network policy. No actual MCP provider call.

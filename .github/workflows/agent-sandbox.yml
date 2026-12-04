@@ -1,0 +1,25 @@
+name: Agent Sandbox Architecture — AS-SBX-01–07
+
+on:
+  pull_request:
+    paths:
+      - 'ai/security/sandbox/**'
+      - 'ai/security/lab/**'
+      - '.github/workflows/agent-sandbox.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Real hardened Docker filesystem and network controls
+        env:
+          EDUCATION_HOST_ONLY: synthetic-fixture
+        run: python3 ai/security/sandbox/docker-lab/verify_isolation.py

@@ -31,7 +31,7 @@ flowchart LR
 | AS-08 | [Secure Agent Architecture & Orchestration](08-SECURE-ORCHESTRATION.md) |
 | AS-09 | [MCP Security & Toxic Flows](09-MCP-SECURITY.md) |
 | AS-10 | [Agent Skills & Supply Chain Security](10-SKILLS-SUPPLY-CHAIN.md) |
-| AS-11 | [Secure Agentic Development & Sandboxing](11-SANDBOXING.md) |
+| AS-11 | [Secure Agentic Development & Sandboxing](11-SANDBOXING.md) · [AS-SBX-01–07 hands-on extension](sandbox/README.md) |
 | AS-12 | [Security Testing, Red Teaming & CI/CD](12-SECURITY-TESTING.md) |
 | AS-13 | [OWASP AI Security & Production Checklist](13-OWASP-PRODUCTION.md) |
 
@@ -45,6 +45,10 @@ flowchart LR
 | Typed proposal / output / flow / grant / budget | [BoundaryPolicies.java](lab/src/main/java/bg/hristomanov/education/aisecurity/BoundaryPolicies.java) | [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java) |
 
 [Offline lab](lab/README.md) · [Exercises](EXERCISES.md) · [Production checklist](PRODUCTION-CHECKLIST.md) · [NotebookLM](NOTEBOOKLM-PROMPT.md).
+
+## AS-SBX-01–07 — Sandbox architecture
+
+[Credential broker, kit/runtime admission, artifact handoffs and real Docker isolation](sandbox/README.md). 22 new named offline Java contracts in existing lab plus dedicated Docker runner. SBX microVM and V3 kit build remain manual; no cloud/LLM.
 
 ## P1/P2 допълнение — SEC-08
 

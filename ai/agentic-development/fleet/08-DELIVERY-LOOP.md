@@ -13,3 +13,7 @@ For persistent coordinator, PostgreSQL and Oracle can use transactional lease/un
 
 ## Decision contract
 Кога: multiday tasks with observable checkpoints and independent scope. Кога НЕ: uncertain policy, insufficient review capacity or unavailable authorization. Benefit: asynchronous throughput; cost: queues, rework, resource pressure. Alternative: serial task batches. Exercise: simulate timeout, stale PR and failed dependency; decide resume vs stop with evidence. Proof: scheduler tests + worksheet; no actual overnight run.
+
+## AS-SBX-07 — Safe artifact handoff
+
+[Factory workflow with trusted admission and receipt guards](../../security/sandbox/07-FACTORY-HANDOFF.md) composes existing scheduler contracts with runtime boundary and exact artifact identity. No second scheduler or automatic remote dispatch.

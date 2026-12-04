@@ -14,3 +14,7 @@ Sandbox mandatory for executing untrusted code/tools; do not give VM overhead to
 Use [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java) for budget and reviewed artifact policies. No operating-system sandbox or scanner invoked by this lab. In a disposable owned container, validate via harmless fixtures that out-of-workspace write, disallowed egress and unavailable secret fail; valid build still works. Record actual configuration and denial, not a prompt. Existing [Java container hardening](../../spring/testing/testcontainers/JAVA-IMAGE-HARDENING.md) and [AI-assisted testing](../../spring/testing/ai-assisted-testing/README.md) are canonical for those techniques.
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AS-SBX-01–07 — Runtime evidence and credential separation
+
+[Seven-chapter sandbox extension](sandbox/README.md) develops the existing architecture note with actual ordinary Docker filesystem/network positive/negative controls and deterministic Java credential, admission and receipt guards. Manual SBX shell is not a tested microVM guarantee.
