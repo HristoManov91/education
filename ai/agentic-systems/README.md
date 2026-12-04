@@ -38,6 +38,10 @@ mvn -pl ai/agentic-systems/lab -Ppostgres-integration clean verify
 mvn -f ai/agentic-systems/quarkus-lab/pom.xml clean verify
 ```
 
-Java 25; Spring Boot 4.1.1 / Spring AI 2.0.1; LangChain4j core 1.22.0, experimental agentic/agentic-patterns 1.22.0-beta32; isolated Quarkus 3.40.1.2 LTS. No provider starter, secrets, paid models, Codex or inference network calls. Maven downloads and local Testcontainers PostgreSQL are required for relevant tests. 33 default JUnit tests, 6 PG integration tests, 2 isolated Quarkus tests (41 methods). [CI](../../.github/workflows/agentic-applications.yml). Status only from actual CI.
+Java 25; Spring Boot 4.1.1 / Spring AI 2.0.3 (patched from 2.0.1); LangChain4j core 1.22.0, experimental agentic/agentic-patterns 1.22.0-beta32; isolated Quarkus 3.40.1.2 LTS. No provider starter, secrets, paid models, Codex or inference network calls. Maven downloads and local Testcontainers PostgreSQL are required for relevant tests. 33 default JUnit tests, 6 PG integration tests, 2 isolated Quarkus tests (41 methods). [CI](../../.github/workflows/agentic-applications.yml). Status only from actual CI.
 
 Our domain is synthetic quote/approval, not original car-rental/trip planner. No real Quarkus Flow, Kafka event delivery, persisted LangChain4j scope, live A2A/MCP SDK, native image, token invoice, or Oracle runtime test. BDI/debate, GOAP, P2P and supervisor guard are small application-side models, not assertions about every LangChain4j pattern. The original workshop requires model access; read relevant steps, do not run it automatically.
+
+## Spring AI internals extension
+
+[SA-HARNESS-00–14](spring-harness/README.md) extends these patterns with actual Spring AI 2.1 APIs, Session JDBC/PG17, community utilities and experimental typed graphs. Existing AA-08 service and schema are reused by the confirmation integration test. [Dependency/security audit](spring-harness/00-DEPENDENCY-SECURITY.md).
