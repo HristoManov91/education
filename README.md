@@ -367,6 +367,7 @@ education/
 
 ### AI / Agentic Development
 
+- **[P1 Governed Agentic Workflows — AGW-01–09](ai/agentic-systems/governed-workflows/README.md)** — context graphs, negative transfer, trajectory mining, actual Neo4j/Cypher, graph-to-Java compiler, drift and runtime grants.
 - **[P1 Spring AI Agent Harness — SA-HARNESS-00–14](ai/agentic-systems/spring-harness/README.md)** — Spring AI 2.1 advisors, Session API, tool discovery, decision loops, durable confirmation, community tools and experimental Agent.
 - **[P1 Enterprise Agentic Application Architecture — AA-01–11](ai/agentic-systems/README.md)** — pattern catalog, actual LangChain4j and Spring AI APIs with fixture models, durable PostgreSQL approval, isolated Quarkus CDI, MCP/A2A.
 
