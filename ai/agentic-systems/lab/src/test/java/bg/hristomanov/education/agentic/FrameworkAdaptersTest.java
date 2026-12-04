@@ -39,7 +39,7 @@ public class FrameworkAdaptersTest {
         String quote(@V("price") String price);
     }
     public interface QuoteFlow {
-        @Agent(outputKey="quote")
+        @Agent(name="quoteFlow", outputKey="quote")
         String quote(@V("product") String product);
     }
     public interface Billing {
