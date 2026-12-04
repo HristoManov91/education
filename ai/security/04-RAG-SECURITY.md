@@ -27,3 +27,6 @@ flowchart LR
 [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): чужд tenant/owner, quarantine, unknown/exception, oversize и false negative. Последният тест показва, че harmful document може да стигне до LLM и пак да не получи чужди booking права. Production допълнение: vector-db filter integration, concurrent ACL revocation, parser limits и timeout; в demo screening е синхронен и не бива да се извиква remote под глобален lock. [RAG evaluation](../evaluation/05-RAG-EVALUATION.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+
+Actual Spring AI 2.1 DecisionDocumentFilter/Reranker, unavailable/refused screen behavior: [SA-HARNESS-04](../agentic-systems/spring-harness/04-MODULAR-RAG.md).

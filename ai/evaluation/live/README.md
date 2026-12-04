@@ -1,6 +1,6 @@
 # Opt-in live experiment — Spring AI + Dokimos
 
-**External model requests can cost money.** This separate module is not in the default reactor or CI. It uses only synthetic conference facts. No live run claimed. JDK25, Maven, approved API access; Spring AI 2.0.1 / Dokimos 0.31.0. Choose supported pinned agent and judge model IDs explicitly (do not assume model aliases remain stable). JudgeLM is a small adapter around actual Spring AI ChatModel, not a simulated judge.
+**External model requests can cost money.** This separate module is not in the default reactor; CI only compiles its tests, never runs live inference. It uses only synthetic conference facts. No live run claimed. JDK25, Maven, approved API access; Spring AI 2.0.3 / Dokimos 0.31.0. Choose supported pinned agent and judge model IDs explicitly (do not assume model aliases remain stable). JudgeLM is a small adapter around actual Spring AI ChatModel, not a simulated judge.
 
 From repository root, configure environment using approved secret management (never commit credentials):
  
@@ -22,4 +22,6 @@ Use when you need subjective/semantic evaluation and have accepted data/cost con
 
 ## Original sources
 
-[Spring AI 2.0.1 OpenAI options](https://docs.spring.io/spring-ai/docs/2.0.1/api/org/springframework/ai/openai/OpenAiChatOptions.html) · [Dokimos experiment API](https://dokimos.dev/getting-started/evaluation/) · [Evidence map](../SOURCES-AND-EVIDENCE.md).
+[Spring AI 2.0.x OpenAI options](https://docs.spring.io/spring-ai/docs/2.0.x/api/org/springframework/ai/openai/OpenAiChatOptions.html) · [Dokimos experiment API](https://dokimos.dev/getting-started/evaluation/) · [Evidence map](../SOURCES-AND-EVIDENCE.md).
+
+Version audit: [SA-HARNESS-00](../../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md).

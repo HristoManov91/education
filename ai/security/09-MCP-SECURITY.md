@@ -33,3 +33,6 @@ Toxic flow (composition): read private data + external post. Allowlist of tools 
 ## AA-10 — Protocol version boundary (2026-12-04)
 
 [2025-11-25 vs 2026-07-28 MCP and A2A](../agentic-systems/10-MCP-A2A.md). New MCP stateless protocol core does not remove business state or authorization; no unconditional migration of older examples. Check exact SDK version and capabilities.
+
+
+Progressive discovery is not permission: [SA-HARNESS-06](../agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md); version-specific protocol comparison [SA-HARNESS-14](../agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md).

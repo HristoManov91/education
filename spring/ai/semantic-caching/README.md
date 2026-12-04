@@ -102,7 +102,7 @@ CI не трябва да зависи от:
 
 Идеята е да докажем semantics-а стабилно.
 
-Production mapping е описан по-долу със Spring AI 2.0.1 + Redis Semantic Cache.
+Production mapping по-долу е историческият Spring AI 2.0.1 + Redis Semantic Cache API, с **задължителна security актуализация до 2.0.3/2.1.0**.
 
 ---
 
@@ -464,7 +464,7 @@ Redis vector search / Spring AI скриват тази indexing layer.
 
 # 15. Spring AI 2.0.1 SemanticCache
 
-Към текущия stable Spring AI **2.0.1** има first-class:
+В Spring AI **2.0.1** е въведен следният first-class API; виж security patch по-долу:
 
 ```text
 SemanticCache
@@ -527,7 +527,7 @@ miss
 
 Този module не pin-ва Spring AI dependency, защото искаме основният semantic-cache algorithm да остава runnable без Redis Stack/model download/API credentials.
 
-README обаче е versioned към Spring AI 2.0.1 current stable API.
+README описва концепцията от 2.0.1; за реална интеграция използвай patched 2.0.3 или 2.1.0 и техния exact API.
 
 ---
 
@@ -803,7 +803,7 @@ mvn -pl spring/ai/semantic-caching -am test
   https://docs.spring.io/spring-ai/docs/2.0.x/api/org/springframework/ai/chat/cache/semantic/SemanticCache.html
 - Spring AI — Redis Vector Store / Semantic Caching:  
   https://docs.spring.io/spring-ai/reference/api/vectordbs/redis.html
-- Spring AI releases — 2.0.1 current stable line:  
+- Spring AI releases — historical 2.0.x line:  
   https://github.com/spring-projects/spring-ai/releases
 
 ---
@@ -817,3 +817,8 @@ mvn -pl spring/ai/semantic-caching -am test
 питай:
 
 > **0.93 similarity означава ли действително, че същият answer е correct при същия tenant, system prompt, model, knowledge version, time semantics и permissions — или само че изреченията звучат подобно?**
+
+
+## Security update — 2026-12-04
+
+[CVE-2026-59417](https://spring.io/security/cve-2026-59417/) описва cross-user semantic cache poisoning. Spring AI 2.0.3 и 2.1.0 поправят проблема. За actual Redis semantic-cache integration конфигурирай **trusted SemanticCacheScopeResolver**, който извежда scope от authenticated server-side principal, tenant и authorization context, не от model/user-supplied strings. Не reuse-вай резултат при unavailable/ambiguous scope; включи policy/version и relevant permissions в cache partition. Изтрий/изолирай старите unscoped entries при migration; провери cross-user/cross-tenant negative controls с реален cache. Този pure Java lab няма Spring AI dependency и не доказва поправката в Redis runtime. Виж [SA-HARNESS-00](../../../ai/agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md) и [официалния GA release](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/).

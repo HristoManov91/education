@@ -1,0 +1,103 @@
+name: Spring AI Harness — SA-HARNESS-00–14
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/**'
+      - 'ai/security/lab/**'
+      - 'ai/evaluation/live/**'
+      - 'ai/agentic-development/quality-gates/evidence/**'
+      - '.github/workflows/spring-ai-harness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security-patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: |
+            ai/evaluation/live/pom.xml
+            ai/security/lab/pom.xml
+            ai/agentic-systems/lab/pom.xml
+      - name: Compile opt-in live evals only and run existing offline suites
+        run: |
+          mvn -B --no-transfer-progress -f ai/evaluation/live/pom.xml clean test-compile
+          mvn -B --no-transfer-progress -f ai/security/lab/pom.xml clean test
+          mvn -B --no-transfer-progress -f ai/agentic-systems/lab/pom.xml clean test
+      - name: Audit resolved Spring AI dependencies on patched line
+        run: |
+          set -euo pipefail
+          for spec in "ai/evaluation/live:spring-ai-openai" "ai/security/lab:spring-ai-model" "ai/agentic-systems/lab:spring-ai-model"; do
+            module="${spec%:*}"
+            artifact="${spec##*:}"
+            mvn -B --no-transfer-progress -f "$module/pom.xml" org.apache.maven.plugins:maven-dependency-plugin:3.9.0:list -DincludeGroupIds=org.springframework.ai -DoutputFile="$PWD/$module/target/resolved-spring-ai.txt"
+            python3 ai/agentic-systems/spring-harness/audit/verify_dependencies.py "$module/target/resolved-spring-ai.txt" 2.0.3 "$artifact"
+          done
+  core-and-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: |
+            ai/agentic-systems/lab/pom.xml
+            ai/agentic-systems/spring-harness/lab/pom.xml
+      - name: Install existing AA-08 service from exact checkout
+        run: mvn -B --no-transfer-progress -f ai/agentic-systems/lab/pom.xml clean install -DskipTests
+      - name: Real Spring AI 2.1 advisors, tools, decisions and PostgreSQL restart contracts
+        run: mvn -B --no-transfer-progress -f ai/agentic-systems/spring-harness/lab/pom.xml -Ppostgres-integration clean verify
+      - name: Audit resolved 2.1 dependencies
+        run: |
+          mvn -B --no-transfer-progress -f ai/agentic-systems/spring-harness/lab/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.9.0:list -DincludeGroupIds=org.springframework.ai -DoutputFile="$PWD/ai/agentic-systems/spring-harness/lab/target/resolved-spring-ai.txt"
+          python3 ai/agentic-systems/spring-harness/audit/verify_dependencies.py ai/agentic-systems/spring-harness/lab/target/resolved-spring-ai.txt 2.1.0 spring-ai-client-chat
+      - name: Guard named harness unit and PostgreSQL evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/spring-harness/lab/inventory-unit.json "$PR_BASE_SHA"
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/spring-harness/lab/inventory-postgres.json "$PR_BASE_SHA"
+  extensions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [community-lab, preview-lab]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ${{ format('ai/agentic-systems/spring-harness/{0}/pom.xml', matrix.module) }}
+      - name: Execute isolated extension against scripted models or local fixtures
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          mvn -B --no-transfer-progress -f "ai/agentic-systems/spring-harness/$MODULE/pom.xml" clean test
+          mvn -B --no-transfer-progress -f "ai/agentic-systems/spring-harness/$MODULE/pom.xml" org.apache.maven.plugins:maven-dependency-plugin:3.9.0:list -DincludeGroupIds=org.springframework.ai -DoutputFile="$PWD/ai/agentic-systems/spring-harness/$MODULE/target/resolved-spring-ai.txt"
+          python3 ai/agentic-systems/spring-harness/audit/verify_dependencies.py "ai/agentic-systems/spring-harness/$MODULE/target/resolved-spring-ai.txt" 2.1.0 spring-ai-client-chat
+      - name: Guard named extension evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MODULE: ${{ matrix.module }}
+        run: bash ai/agentic-development/quality-gates/evidence/check_inventory.sh "ai/agentic-systems/spring-harness/$MODULE/inventory.json" "$PR_BASE_SHA"

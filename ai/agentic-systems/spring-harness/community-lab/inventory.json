@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/spring-harness/community-lab/target/surefire-reports/TEST-bg.hristomanov.education.harness.community.CommunityToolsTest.xml",
+      "class": "bg.hristomanov.education.harness.community.CommunityToolsTest",
+      "required": [
+        "actualSkillsToolDisclosesBodyOnlyOnActivation",
+        "actualTodoToolPublishesValidStructuredProgress",
+        "invalidTwoInProgressTasksNeverReachEventHandler",
+        "askUserQuestionUsesRegisteredHandlerNotModelSuppliedAnswers",
+        "actualFileMemorySurvivesFreshInstanceAndSeparateRootsDoNotShareFacts",
+        "actualMemoryRejectsParentTraversalAndAmbiguousReplacement"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}

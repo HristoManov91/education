@@ -52,3 +52,6 @@ flowchart LR
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Dokimos — official docs](https://dokimos.dev/) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+
+Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with independent fixture oracle: [SA-HARNESS-07](../agentic-systems/spring-harness/07-EVALUATOR-OPTIMIZER.md).

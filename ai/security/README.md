@@ -1,6 +1,6 @@
 # AI Security — Securing Agents and AI Applications
 
-> P1 · Java 25 / Spring AI 2.0.1 · defensive engineering. По [Brian Vermeer — AI Security Deep Dive](https://www.youtube.com/watch?v=5AaJ3H9fG6M), предоставен auto-generated SRT (~2:30:12). Нашият booking case, diagrams, lab и тестове са авторска адаптация, не оригиналният demo. [Source map](SOURCES-AND-EVIDENCE.md).
+> P1 · Java 25 / Spring AI 2.0.3 · defensive engineering. По [Brian Vermeer — AI Security Deep Dive](https://www.youtube.com/watch?v=5AaJ3H9fG6M), предоставен auto-generated SRT (~2:30:12). Нашият booking case, diagrams, lab и тестове са авторска адаптация, не оригиналният demo. [Source map](SOURCES-AND-EVIDENCE.md).
 
 ## Вход: AI booking assistant
 Потребителят чете и отменя своя резервация. Добавяме conversation memory, RAG условия, tool calling, output rendering. Изведнъж всяко поле, съдържащо текст, може да повлияе на поведението на модела. Моделът няма право да решава identity, ownership, business policy или consent. Външни tools/skills също могат да бъдат supply-chain риск.
@@ -59,3 +59,5 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 
 ## Изход
 Обясни защо LLM не е authorization layer; разграничи memory integrity от safe content; защити retrieval и tool execution; опиши approval/egress/supply chain/CI controls. При всеки модел, tool, corpus или policy change повтаряй threat model и negative regression. Не приемай merged lesson за усвоено знание.
+
+[SA-HARNESS security audit](../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md) documents the November 2026 Spring AI fixes and resolved dependency guard; new 2.1 examples are isolated.

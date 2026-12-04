@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/spring-harness/lab/target/failsafe-reports/TEST-bg.hristomanov.education.harness.PostgresSessionIT.xml",
+      "class": "bg.hristomanov.education.harness.PostgresSessionIT",
+      "required": [
+        "compactionSurvivesActualContextRestartAndRecallRetainsArchivedTurns",
+        "eventIdReplayDoesNotDuplicateOrAdvanceVersionAfterRestart",
+        "concurrentVersionCheckedAppendsHaveExactlyOneWinner",
+        "persistedMetadataIsRecheckedBeforeRecallAfterRestart",
+        "persistedToolConfirmationResumesThroughExistingTransactionalApprovalWithoutDuplicateEffect"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
