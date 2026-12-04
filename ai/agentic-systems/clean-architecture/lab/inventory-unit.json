@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/clean-architecture/lab/core/target/surefire-reports/TEST-bg.hristomanov.education.cleanai.coretest.RecipeCoreTest.xml",
+      "class": "bg.hristomanov.education.cleanai.coretest.RecipeCoreTest",
+      "required": [
+        "pureCorePreviewUsesOnlyExtractionPort",
+        "separatePublicationUseCaseAcceptsOnlyReviewedDomainValue",
+        "nullExtractionDoesNotBecomeAValidProposal",
+        "domainRejectsPizzaWithForbiddenIngredientIndependentOfModel",
+        "recipeValidationAndDefensiveCopiesKeepDomainInvariants",
+        "documentDefensivelyCopiesAndRejectsUnsupportedOrOversizedInput"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/clean-architecture/lab/verification/target/surefire-reports/TEST-bg.hristomanov.education.cleanai.verification.AdapterBehaviorTest.xml",
+      "class": "bg.hristomanov.education.cleanai.verification.AdapterBehaviorTest",
+      "required": [
+        "actualSpringAiAndLangChain4jMediaApisSatisfySameGoldenContracts",
+        "schemaCompatibleButChangedModelBehaviorFailsIndependentContract",
+        "unknownExtraDuplicateAndMissingFieldsAreRejectedAcrossBothFrameworks",
+        "nonStringIngredientAndOversizedOutputAreNotCoercedOrAccepted",
+        "businessPolicyRejectsWellFormedModelOutputAcrossBothFrameworks",
+        "invalidPngAndExcessiveDimensionsAreRejectedBeforeModelInvocation",
+        "refusalAndProviderExceptionAreSanitizedWithoutAutomaticRetry"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/clean-architecture/lab/verification/target/surefire-reports/TEST-bg.hristomanov.education.cleanai.verification.ArchitectureBoundaryTest.xml",
+      "class": "bg.hristomanov.education.cleanai.verification.ArchitectureBoundaryTest",
+      "required": [
+        "actualProductionBytecodeKeepsFrameworkFreeCoreAndIndependentAdapters",
+        "negativeDomainFixtureActuallyViolatesSameCoreRule",
+        "negativeAiFixtureCannotReachJdbcAdapterThroughPackageConvention",
+        "compilerClasspathOfCoreAcceptsDomainButRejectsFrameworkImport"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
