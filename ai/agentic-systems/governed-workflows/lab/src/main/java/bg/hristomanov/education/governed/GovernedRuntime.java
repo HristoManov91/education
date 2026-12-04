@@ -86,6 +86,7 @@ public final class GovernedRuntime {
         for (Step step : steps) requireGrant(grants, request, step.source());
         List<ApprovedSkill> orderedSkills = steps.stream().map(s -> skills.get(s.skill())).toList();
         Verdict verdict = Objects.requireNonNull(assessor.assess(evidence, orderedSkills));
+        for (Step step : steps) requireGrant(grants, request, step.source());
         long unpaid = evidence.stream().filter(e -> e.source() == Source.INVOICES).findFirst().orElseThrow().value();
         long contract = evidence.stream().filter(e -> e.source() == Source.CONTRACTS).findFirst().orElseThrow().value();
         // These are two potentially overlapping measures; do not add them as total financial exposure.
