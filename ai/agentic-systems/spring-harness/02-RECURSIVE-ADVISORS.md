@@ -23,3 +23,17 @@ sequenceDiagram
 **Практика:** промени местоположението на trace advisor и предвиди броя invocations; не променяй очакванията само за да стане тестът зелен. Streaming и asynchronous advisors имат свои contracts; тези fixtures са синхронни.
 
 [Tagged Spring AI 2.1 source](https://github.com/spring-projects/spring-ai/tree/v2.1.0/spring-ai-client-chat), [Advisors reference](https://docs.spring.io/spring-ai/reference/api/advisors.html).
+
+## Source-verified recursive call
+
+<!-- education-snippet: lab/src/test/java/bg/hristomanov/education/harness/AdvisorLoopTest.java#recursive-copy -->
+```java
+@Override public ChatClientResponse adviseCall(ChatClientRequest request, CallAdvisorChain chain) {
+    trace.add(name + ":enter");
+    ChatClientResponse result = null;
+    for (int i = 0; i < rounds; i++) {
+        result = chain.copy(this).nextCall(request);
+    }
+    return java.util.Objects.requireNonNull(result);
+}
+```
