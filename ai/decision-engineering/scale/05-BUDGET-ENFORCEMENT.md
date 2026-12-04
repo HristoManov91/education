@@ -52,3 +52,7 @@ JVM synchronized не защитава няколко instances. За persistent
 
 ## Източници
 [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU); [FinOps unit economics](https://www.finops.org/framework/capabilities/unit-economics/).
+
+## AE-FLEET-06 — Cache-aware token economics
+
+[Cache pricing and conservative reservation](../../agentic-development/fleet/06-CACHE-ECONOMICS.md) extends the same ledger and existing admission path. Estimated cache hit affects routing, not worst-case hold; actual settlement still uses verified usage.
