@@ -31,3 +31,5 @@ Trusted context + owner-scoped service: mandatory for private tools. Don't propa
 
 
 Native tool confirmation is separate from authorization/idempotency. Actual manager and existing transactional AA-08 recovery: [SA-HARNESS-13](../agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md).
+
+[AGW-07](../agentic-systems/governed-workflows/07-DRIFT-GOVERNANCE.md): reviewed graph/source/skill digests do not grant capabilities. Preflight and runtime rechecks reject missing/revoked grants; source endpoint auth and in-flight egress remain separate obligations.
