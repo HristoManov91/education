@@ -132,6 +132,49 @@
         "unresolvedAttemptAndSharedRetryLimitApplyAcrossBothAdmissionMethods"
       ],
       "allowAdditional": false
+    },
+    {
+      "report": "ai/security/lab/target/surefire-reports/TEST-bg.hristomanov.education.aisecurity.sandbox.CredentialBrokerTest.xml",
+      "class": "bg.hristomanov.education.aisecurity.sandbox.CredentialBrokerTest",
+      "required": [
+        "injectsFixtureCredentialOnlyInsideTrustedTransport",
+        "roleMatrixDeniesWriteBeforeSecretLookup",
+        "sameHostDoesNotAuthorizeDifferentPathRepositoryOrServer",
+        "rejectsUncanonicalAndInsecureDestinations",
+        "unknownSessionWrongTaskAndRevokedSessionFailClosed",
+        "exactExpiryIsDeniedWithoutDispatch",
+        "timeoutAndProviderFailureDoNotRefundCallBudgetOrLeakMessage",
+        "redirectStatusIsNotFollowedAndMissingSecretIsNotExposed",
+        "bodyPolicyRejectsUnboundedOrUnexpectedReadPayload",
+        "concurrentCallsCannotSpendTheSameLastPermit",
+        "grantsCannotCombineRepositoriesOrDuplicateSessionIdentity"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/security/lab/target/surefire-reports/TEST-bg.hristomanov.education.aisecurity.sandbox.SandboxAdmissionTest.xml",
+      "class": "bg.hristomanov.education.aisecurity.sandbox.SandboxAdmissionTest",
+      "required": [
+        "digestIsComputedFromActualBytesAndApprovedManifestAdmitted",
+        "requiresApprovedIsolationAndResourceCeiling",
+        "hostHomeSshAndDockerSocketNeverBecomeAllowedMounts",
+        "kitCannotAddNewEndpointOrCredentialByRequestingIt",
+        "observedUnsafeRuntimeFlagsFailEvenForApprovedKit",
+        "narrowerRuntimePolicyAndCapabilitiesAreAccepted"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/security/lab/target/surefire-reports/TEST-bg.hristomanov.education.aisecurity.sandbox.ArtifactHandoffTest.xml",
+      "class": "bg.hristomanov.education.aisecurity.sandbox.ArtifactHandoffTest",
+      "required": [
+        "exactApprovedArtifactAcceptedAtReceiverBoundary",
+        "staleHeadDesignOrDifferentTaskRejectedEvenWithSameBytes",
+        "unapprovedProducerOrRecipientRejected",
+        "changedBytesMissingMetadataAndOversizedArtifactRejected",
+        "classificationCannotBeDowngradedBySenderAndRecipientCeilingEnforced"
+      ],
+      "allowAdditional": false
     }
   ]
 }
