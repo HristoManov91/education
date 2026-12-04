@@ -48,6 +48,7 @@
         <module>system-design/cloud-architecture/lab</module>
         <module>ai/decision-engineering/lab</module>
         <module>ai/agentic-development/quality-gates/lab</module>
+        <module>ai/agentic-systems/lab</module>
         <module>ai/evaluation/lab</module>
         <module>ai/security/lab</module>
         <module>database/sql-labs</module>
