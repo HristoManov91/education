@@ -23,3 +23,7 @@ Example commands for own disposable branch; ignore .m2, use absolute paths for c
 
 ## Decision contract
 Кога: multiple builds or agent sessions. Кога НЕ: tiny serial change. Benefit: fewer accidental cross-task writes; cost: disk/dependency downloads/processes. Alternative: one build at a time, separate CI runners. Proof: actual Git/Maven fixtures, not a measured host benchmark. [Git worktree manual](https://git-scm.com/docs/git-worktree), [Maven install-file](https://maven.apache.org/plugins/maven-install-plugin/install-file-mojo.html).
+
+## AS-SBX-01–03 — Execution boundary beyond worktrees
+
+[Worktree vs container vs microVM](../../security/sandbox/01-TRUST-BOUNDARIES.md) and [real Docker runtime controls](../../security/sandbox/03-RUNTIME-POLICIES.md) add actual containment evidence for ordinary containers and separate manual SBX scenarios.
