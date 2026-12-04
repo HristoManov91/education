@@ -31,7 +31,7 @@ class AgentPreviewTest {
     @Test void actualTypedGraphComposesParsingAndIndependentArithmetic() {
         Node<String, Integer> parse = AgentNodes.builder("parse-price")
                 .inputType(String.class).outputType(Integer.class)
-                .action(Integer::parseInt).build();
+                .action((String cents) -> Integer.parseInt(cents)).build();
         Node<Integer, Integer> total = AgentNodes.builder("two-items")
                 .inputType(Integer.class).outputType(Integer.class)
                 .action(cents -> Math.multiplyExact(cents, 2)).build();
