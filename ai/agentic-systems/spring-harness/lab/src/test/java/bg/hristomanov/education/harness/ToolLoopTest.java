@@ -64,7 +64,7 @@ class ToolLoopTest {
                     .anyMatch(r -> r.id().equals("read-1") && r.responseData().contains("14900")));
             return new ChatResponse(List.of(new Generation(new AssistantMessage("EUR 149.00"))));
         };
-        ChatClient client = ChatClient.builder(model).defaultTools(tools).defaultAdvisors(
+        ChatClient client = ChatClient.builder(new ToolAwareModel(model)).defaultTools(tools).defaultAdvisors(
                 ToolCallingAdvisor.builder().toolCallingManager(manager()).build()).build();
         assertEquals("EUR 149.00", client.prompt("fixture").call().content());
         assertEquals(2, calls.get());
@@ -88,7 +88,7 @@ class ToolLoopTest {
             modelCalls.incrementAndGet();
             return response(call("r", "lookup"), call("c", "confirm"));
         };
-        ChatResponse paused = ChatClient.builder(model).defaultTools(tools).defaultAdvisors(
+        ChatResponse paused = ChatClient.builder(new ToolAwareModel(model)).defaultTools(tools).defaultAdvisors(
                 ToolCallingAdvisor.builder().toolCallingManager(manager()).build()).build()
                 .prompt("fixture").call().chatResponse();
         assertTrue(ToolCallDecisions.isAwaitingDecision(paused));
