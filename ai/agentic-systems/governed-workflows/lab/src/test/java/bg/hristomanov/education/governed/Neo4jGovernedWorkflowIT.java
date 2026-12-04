@@ -156,7 +156,7 @@ class Neo4jGovernedWorkflowIT {
         assertEquals(canonical(initial), canonical(loaded));
         WorkflowCompiler.Artifact artifact = compiler.generate(loaded);
         AtomicInteger calls = new AtomicInteger();
-        Report report = execute(loaded, artifact, approved(loaded, artifact),
+        Report report = execute(loaded, artifact, reviewedV1(),
                 (r, c) -> capabilities(loaded).contains(c), store::evidence,
                 new DecisionAssessment(prompt -> {
                     calls.incrementAndGet();
