@@ -33,3 +33,12 @@ sequenceDiagram
 ## PostgreSQL / Oracle
 
 The executable schema is [PostgreSQL V1](lab/adapter-jdbc/src/main/resources/db/aca/V1__recipe_catalog.sql), with UUID, VARCHAR, INTEGER and PK/FK. Oracle 19c would use RAW(16) (or consistently encoded VARCHAR2) for UUID, NUMBER for integral values, VARCHAR2(... CHAR/BYTE) with deliberately chosen length semantics and driver mapping. Java String.length counts UTF-16 code units, not DB bytes or Unicode code points; align validation with actual column constraints. Both engines have DML transaction/rollback; DDL implicit commit in Oracle differs from typical transactional PostgreSQL DDL. Keep engine-specific migrations and run real engine tests before deployment; Oracle here is design-only. [VM-25 Flyway](../../../database/sql-labs/docs/VM-25-FLYWAY-MIGRATIONS.md) and [AS-07 guardrails](../../security/07-GUARDRAILS-APPROVAL.md) remain canonical.
+
+## Source-verified transaction decorator
+
+<!-- education-snippet: lab/adapter-jdbc/src/main/java/bg/hristomanov/education/cleanai/adapterjdbc/TransactionalRecipePublisher.java#publish-transaction -->
+```java
+@Override public void publish(UUID id, Recipe reviewed) {
+    transactions.executeWithoutResult(status -> publisher.publish(id, reviewed));
+}
+```
