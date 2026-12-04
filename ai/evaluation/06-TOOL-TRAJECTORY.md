@@ -30,3 +30,5 @@ Decision: use trace eval for tool agents, not for pure chat without tools; hard 
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Dokimos Spring AI integration](https://dokimos.dev/integrations/spring-ai/) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+[AGW-03 trajectory mining](../agentic-systems/governed-workflows/03-TRAJECTORY-MINING.md) uses independently labeled discovery and disjoint validation to find procedure candidates; frequent sequences and self-reported success are not sufficient for promotion.

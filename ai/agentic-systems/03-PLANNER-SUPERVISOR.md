@@ -9,3 +9,5 @@ In pinned tag 1.22.0, Planner has init(InitPlanningContext), firstAction/nextAct
 Bad: allow arbitrary tool names/arguments from supervisor, allow self-declared completion. Good: narrow registered operations, validated typed input, max invocations/cost/deadline, independent completion predicate. If a valid fixed sequence exists, no LLM planning required. Do not mix this runtime planner with coding task scheduler [AE-FLEET-02](../agentic-development/fleet/02-TASK-DAG.md).
 
 Decision: dynamic planner only when route depends on uncertain evidence. Benefit flexibility/composability; cost model calls, risk and reproducibility. Alternative deterministic conditional or goal planner. Proof: real SPI + scripted model, invalid plan negatives; no live LLM supervisor.
+
+[AGW-06](governed-workflows/06-WORKFLOW-COMPILER.md): once a known workflow is independently validated, compile a versioned graph to fixed Java calls; no model-owned control flow or automatic permission escalation.

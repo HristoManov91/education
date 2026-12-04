@@ -18,6 +18,7 @@
 | AI-S12 | [A Fleet of AI Agents, Each in Its Own Sandbox — Jean-Laurent de Morlhon](https://www.youtube.com/watch?v=mnoUXIT4nMY) | Прегледан SRT 00:00:03–20:48, 2026-12-04; Docker architecture and internal factory, author report. Current official docs checked separately; no live microVM/cloud experiment. | [AS-SBX-01–07](security/sandbox/README.md), [evidence map](security/sandbox/SOURCES-AND-EVIDENCE.md) |
 | AI-S13 | [A Year of Agentic AI Evolution — Mario Fusco & Kevin Dubois](https://www.youtube.com/watch?v=nEW0kosJjc8) · [Workshop](https://quarkus.io/quarkus-workshop-langchain4j/) | Прегледан SRT 00:00:01–51:35, 2026-12-04; tagged LangChain4j APIs, original workshop and MCP/A2A specs inspected. Own offline fixtures, no live original demo. | [AA-01–11](agentic-systems/README.md), [source map](agentic-systems/SOURCES-AND-EVIDENCE.md) |
 | AI-S14 | [Agent Loops, Decoded — Christian Tzolov](https://www.youtube.com/watch?v=Q91obeWeWNQ) · [slides](https://speakerdeck.com/tzolov/agentic-engineering-and-tooling-agentic-engineering-and-tooling-deep-dive-180min-216-agent-loops-decoded-fundamentals-to-agentic-patterns-in-spring-ai) | Прегледан SRT 00:00–02:41:59 на 2026-12-04; original demo repo fetch unsuccessful; checked tagged APIs and December GA/experimental docs separately. Own deterministic fixtures, no provider calls. | [SA-HARNESS-00–14](agentic-systems/spring-harness/README.md), [source map](agentic-systems/spring-harness/SOURCES-AND-EVIDENCE.md) |
+| AI-S15 | [Agents Shouldn't Control Control Flow — Jeremy Adams](https://www.youtube.com/watch?v=oey2TbFvfWE) | Прегледан SRT 00:00:03–40:24 на 2026-12-04; original demo repo unconfirmed; official Neo4j and Spring AI sources checked. Own fixtures, no provider calls. | [AGW-01–09](agentic-systems/governed-workflows/README.md), [source map](agentic-systems/governed-workflows/SOURCES-AND-EVIDENCE.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -40,3 +41,5 @@
 - 2026-12-04: AI-S13 — enterprise runtime agentic architecture, pattern catalog, decision models, bounded model selection, durable approval, MCP/A2A and isolated framework adapters.
 
 - 2026-12-04: AI-S14 — context engineering, recursive advisors, sessions, progressive tools, decision filtering, community harness, durable confirmation and separate Agent preview; patch 2.0.3 security line.
+
+- 2026-12-04: AI-S15 — context graphs, negative transfer, trajectory promotion, fixed retrieval, real Neo4j/Cypher, actual Java compiler and drift/grant governance.

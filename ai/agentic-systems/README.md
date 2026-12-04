@@ -45,3 +45,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## Spring AI internals extension
 
 [SA-HARNESS-00–14](spring-harness/README.md) extends these patterns with actual Spring AI 2.1 APIs, Session JDBC/PG17, community utilities and experimental typed graphs. Existing AA-08 service and schema are reused by the confirmation integration test. [Dependency/security audit](spring-harness/00-DEPENDENCY-SECURITY.md).
+
+## Governed workflows: from exploration to compiled procedures
+
+[AGW-01–09](governed-workflows/README.md) adds context graphs, versioned memory and trajectory validation, actual Neo4j/Cypher and graph-to-Java compilation, reviewed release digests and live capability rechecks. Prefer deterministic execution for a known, verified business path; keep dynamic planning for unknown problems under the same authorization boundary.

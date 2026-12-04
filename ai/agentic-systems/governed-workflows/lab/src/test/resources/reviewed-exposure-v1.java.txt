@@ -1,0 +1,12 @@
+package bg.hristomanov.education.governed.generated;
+
+import bg.hristomanov.education.governed.GovernedRuntime;
+
+public final class ExposureProgram implements GovernedRuntime.Program {
+    @Override public void run(GovernedRuntime.RunSession session) {
+        session.step("contracts");
+        session.step("incidents");
+        session.step("invoices");
+        session.step("services");
+    }
+}

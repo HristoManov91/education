@@ -1,0 +1,33 @@
+name: Governed Workflows — AGW-01–09
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/governed-workflows/**'
+      - 'ai/agentic-development/quality-gates/evidence/**'
+      - '.github/workflows/governed-workflows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  neo4j-workflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/governed-workflows/lab/pom.xml
+      - name: Real Neo4j Cypher, canonical Java compilation and governed execution
+        run: mvn -B --no-transfer-progress -f ai/agentic-systems/governed-workflows/lab/pom.xml -Pneo4j-integration clean verify
+      - name: Guard named compiler, governance and actual Neo4j integration evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/governed-workflows/lab/inventory-unit.json "$PR_BASE_SHA"
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/governed-workflows/lab/inventory-neo4j.json "$PR_BASE_SHA"

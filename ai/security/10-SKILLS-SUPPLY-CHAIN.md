@@ -19,3 +19,5 @@ Third-party skills: when clear repeated workflow and trustworthy reviewed implem
 
 
 Actual community SkillsTool with local synthetic knowledge, no untrusted script execution: [SA-HARNESS-09](../agentic-systems/spring-harness/09-RUNTIME-SKILLS.md).
+
+[AGW-08](../agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) illustrates owning-team versioned interpretation text and independently pinned fixture release manifest; graph/skill drift is distinct from generated-source drift.

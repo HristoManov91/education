@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Isolated graph/decision lab, without provider starters or cloud services. -->
+    <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version><relativePath/></parent>
+    <groupId>bg.hristomanov.education</groupId><artifactId>governed-workflows-lab</artifactId><version>1.0-SNAPSHOT</version>
+    <properties>
+        <java.version>25</java.version><maven.compiler.release>25</maven.compiler.release>
+        <spring-ai.version>2.1.0</spring-ai.version><neo4j-driver.version>5.28.15</neo4j-driver.version>
+    </properties>
+    <dependencies>
+        <dependency><groupId>org.neo4j.driver</groupId><artifactId>neo4j-java-driver</artifactId><version>${neo4j-driver.version}</version></dependency>
+        <dependency><groupId>org.springframework.ai</groupId><artifactId>spring-ai-model</artifactId><version>${spring-ai.version}</version></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>org.testcontainers</groupId><artifactId>testcontainers-junit-jupiter</artifactId><scope>test</scope></dependency>
+    </dependencies>
+    <profiles><profile><id>neo4j-integration</id><build><plugins><plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId>
+        <executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
+    </plugin></plugins></build></profile></profiles>
+</project>

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/governed-workflows/lab/target/surefire-reports/TEST-bg.hristomanov.education.governed.WorkflowCompilerTest.xml",
+      "class": "bg.hristomanov.education.governed.WorkflowCompilerTest",
+      "required": [
+        "stableTopologyAndGeneratedSourceMatchReviewedGoldenArtifact",
+        "cyclicAndUnknownDependenciesFailBeforeGeneration",
+        "missingDimensionDuplicateSourceAndInjectedIdentifierAreRejected",
+        "fifthDimensionChangesGraphAndSourceEvenWhenFourOriginalStepsRemain",
+        "skillVersionAndGraphOwnerAreBoundEvenIfGeneratedStatementsUnchanged",
+        "alteredSourceIsNotCompiledEvenWithRecomputedSourceDigest"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/governed-workflows/lab/target/surefire-reports/TEST-bg.hristomanov.education.governed.GovernedRuntimeTest.xml",
+      "class": "bg.hristomanov.education.governed.GovernedRuntimeTest",
+      "required": [
+        "actualGeneratedJavaGathersFourSourcesThenCallsTypedDecisionModelOnce",
+        "graphDriftRejectsOldReleaseBeforeAnySourceOrModelCall",
+        "missingSecurityGrantBlocksEntirePreflightAndGrantedRevisionRunsFiveSources",
+        "runtimeRevocationBlocksNextSourceAndPreventsPartialReport",
+        "revokedEarlierSourceGrantBlocksFinalModelDisclosure",
+        "wrongTenantCustomerOrStaleEvidenceCannotReachDecisionModel",
+        "incompleteEvidenceStopsWithoutFabricatingZeroExposure",
+        "unapprovedSkillOrChangedBodyBlocksExecution",
+        "typedRefusalOrUnavailableDecisionEscalatesWithoutChoosingNewTools",
+        "permissionRevokedDuringAssessmentBlocksReturningReport"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/agentic-systems/governed-workflows/lab/target/surefire-reports/TEST-bg.hristomanov.education.governed.TrajectoryKnowledgeTest.xml",
+      "class": "bg.hristomanov.education.governed.TrajectoryKnowledgeTest",
+      "required": [
+        "moreSimilarObsoleteCrossTenantAndUnverifiedMemoriesCannotWin",
+        "candidateIsBasedOnVerifiedOutcomesNotPopularityOrSuccessOnlyLogs",
+        "independentHeldOutReplayIsRequiredBeforeCandidateReview",
+        "reusedCaseOrRunCannotLeakIntoIndependentValidation",
+        "cannotPromoteDifferentSequenceOrIncompatibleContextUsingHeldOutResults"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
