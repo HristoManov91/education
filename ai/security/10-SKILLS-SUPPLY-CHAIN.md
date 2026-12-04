@@ -12,3 +12,7 @@ Third-party skills: when clear repeated workflow and trustworthy reviewed implem
 [BoundaryPolicies.java](lab/src/main/java/bg/hristomanov/education/aisecurity/BoundaryPolicies.java) models approval of reviewed metadata and changed artifact/definition denial; [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java). This is a policy model, not a skill scanner. In an isolated test repository make a harmless skill manifest with a script that writes a dummy fixture; review diff, verify it is only allowed in temp workspace, require reapproval when digest changes. Do not install/execute arbitrary online skill for this lesson. [Skills, tools and MCP](../agentic-development/SKILLS-TOOLS-AND-MCP.md), [reproducible Maven](../../java/build/reproducible-maven/README.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AS-SBX-04 — Docker Kits
+
+[Reproducible kits and approval](sandbox/04-REPRODUCIBLE-KITS.md): runtime/credential requests are not automatic grants. Exact digest and normalized policy admission tests, manual versioned shell-only V3 mixin.
