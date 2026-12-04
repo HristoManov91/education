@@ -4,6 +4,7 @@ import bg.hristomanov.education.cleanai.adapterai.SpringAiRecipeExtractor;
 import bg.hristomanov.education.cleanai.adapterjdbc.JdbcRecipeCatalog;
 import bg.hristomanov.education.cleanai.domain.Recipe;
 import bg.hristomanov.education.cleanai.domain.negative.FrameworkLeak;
+import bg.hristomanov.education.cleanai.domain.negative.FileSystemLeak;
 import bg.hristomanov.education.cleanai.adapterai.negative.PersistenceLeak;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
@@ -38,6 +39,12 @@ class ArchitectureBoundaryTest {
                 .resideOutsideOfPackages("java..", ROOT + ".domain..");
     }
 
+    private ArchRule coreEffectsRule() {
+        return noClasses().that().resideInAnyPackage(ROOT + ".domain..", ROOT + ".application..", ROOT + ".port..")
+                .should().dependOnClassesThat().resideInAnyPackage(
+                        "java.io..", "java.nio.file..", "java.net..", "java.sql..", "javax.sql..");
+    }
+
     private ArchRule aiRule() {
         return noClasses().that().resideInAPackage(ROOT + ".adapterai..").should().dependOnClassesThat()
                 .resideInAnyPackage(ROOT + ".adapterjdbc..", "org.springframework.jdbc..", "jakarta.persistence..");
@@ -51,6 +58,7 @@ class ArchitectureBoundaryTest {
         assertTrue(classes.contain(JdbcRecipeCatalog.class));
         coreRule().check(classes);
         domainRule().check(classes);
+        coreEffectsRule().check(classes);
         aiRule().check(classes);
         noClasses().that().resideInAPackage(ROOT + ".adapterjdbc..").should().dependOnClassesThat()
                 .resideInAnyPackage(ROOT + ".adapterai..", "org.springframework.ai..", "dev.langchain4j..")
@@ -62,6 +70,13 @@ class ArchitectureBoundaryTest {
         AssertionError failure = assertThrows(AssertionError.class, () -> coreRule().check(negative));
         assertTrue(failure.getMessage().contains("FrameworkLeak"));
         assertTrue(failure.getMessage().contains("ChatClient"));
+    }
+
+    @Test void negativeJdkFilesystemDependencyFailsCoreEffectsRule() {
+        JavaClasses negative = new ClassFileImporter().importClasses(Recipe.class, FileSystemLeak.class);
+        AssertionError failure = assertThrows(AssertionError.class, () -> coreEffectsRule().check(negative));
+        assertTrue(failure.getMessage().contains("FileSystemLeak"));
+        assertTrue(failure.getMessage().contains("java.nio.file.Files"));
     }
 
     @Test void negativeAiFixtureCannotReachJdbcAdapterThroughPackageConvention() {
