@@ -31,3 +31,5 @@ python3 ai/agentic-development/quality-gates/evidence/verify_test_inventory.py -
 [Surefire reports](https://maven.apache.org/surefire/maven-surefire-plugin/); [Failsafe](https://maven.apache.org/surefire/maven-failsafe-plugin/).
 
 [AE-FLEET-09 BootUI](../fleet/09-BOOTUI-DIAGNOSTICS.md) adds a separate inventory for five local HTTP/MCP tests; the normal reactor manifest remains scoped to reactor tests.
+
+[AS-SBX](../../security/sandbox/README.md) adds 22 Java cases to the reactor inventory (98 named unit contracts after AI-S12). Separate Docker runtime job verifies actual containment fixtures; no fake XML for non-JUnit controls.
