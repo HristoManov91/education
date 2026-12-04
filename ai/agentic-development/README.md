@@ -774,3 +774,7 @@ Complexity има цена:
 ## AE-FLEET-01–09 — Multi-agent software engineering
 
 [Julien Dubois / BootUI case, task DAG, worktrees, review synthesis, LSP, cache-aware economics, release and delivery](fleet/README.md). Offline Java and disposable Git/Maven proofs; separate pinned BootUI local integration. No live agent productivity claim.
+
+## AI in the product — AA-01–11
+
+[Enterprise Agentic Application Architecture](../agentic-systems/README.md) is the runtime application curriculum (LangChain4j, Spring AI, durable approvals and Quarkus). Do not confuse product agentic planners with coding-agent task scheduling.
