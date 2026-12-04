@@ -57,6 +57,19 @@ class BootUiLocalContractTest {
         }
     }
 
+    @Test void readOnlyCannotToggleMcpThroughRuntimeAction() throws Exception {
+        try (ConfigurableApplicationContext context = start("dev", "OFF")) {
+            int port = port(context);
+            HttpResponse<String> denied = Probe.post(port, "/bootui/api/mcp-server/toggle", "{\"enabled\":true}");
+            assertTrue(denied.statusCode() >= 400 && denied.statusCode() < 500,
+                    "Expected read-only action refusal: " + denied.statusCode());
+            HttpResponse<String> status = Probe.get(port, "/bootui/api/mcp-server");
+            assertEquals(200, status.statusCode());
+            assertFalse(JSON.readTree(status.body()).path("enabled").asBoolean());
+            assertTrue(JSON.readTree(status.body()).has("enabled"));
+        }
+    }
+
     private ConfigurableApplicationContext start(String profile, String mcp) {
         return new SpringApplicationBuilder(DiagnosticsApplication.class)
                 .profiles(profile)
