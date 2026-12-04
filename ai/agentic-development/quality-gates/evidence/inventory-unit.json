@@ -76,6 +76,62 @@
         "happyPathAloneCannotDistinguishTheBrokenImplementation"
       ],
       "allowAdditional": false
+    },
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.fleet.TaskFleetTest.xml",
+      "class": "bg.hristomanov.education.ai.fleet.TaskFleetTest",
+      "required": [
+        "rejectsCyclesAndUnknownDependencies",
+        "rejectsDuplicateTasksAndInvalidLimits",
+        "independentTasksFillCapacityAndReviewCountsAsWorkInProgress",
+        "overlappingResourcesSerializeEvenAcrossWorktrees",
+        "dependencyWaitsForVerifiedMergeNotJustGreenCandidate",
+        "permanentFailureBlocksTransitiveDependentsButNotIndependentWork",
+        "exhaustedRetriesAndStaleLeaseAreRejected",
+        "uncertainTimeoutCannotReleaseResource",
+        "outOfScopeWritesKeepLeaseUnresolved",
+        "staleHeadBaseReviewAndMissingApprovalCannotIntegrate",
+        "concurrentStartsCannotDoubleClaimSharedScope",
+        "freshAttemptCanIntegrateAfterRevalidationAgainstNewBase"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.fleet.ReviewSynthesisTest.xml",
+      "class": "bg.hristomanov.education.ai.fleet.ReviewSynthesisTest",
+      "required": [
+        "majorityIsNotProofAndSingleVerifiedCriticalIssueBlocks",
+        "duplicatesFromSameReviewerDoNotInflateConsensus",
+        "staleAdjudicationIsUnresolvedAndStaleFindingRejected",
+        "highestClaimedSeverityUsedUntilEvidenceReconciled",
+        "verifiedLowFollowUpAndRejectedFindingsDoNotBlock"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.fleet.SemanticNavigationTest.xml",
+      "class": "bg.hristomanov.education.ai.fleet.SemanticNavigationTest",
+      "required": [
+        "identicalMethodTextResolvesToDifferentOwners",
+        "stringBasedRegistrationIsOutsideSemanticMethodReferences",
+        "brokenClasspathOrSourceCannotProveAbsenceOfReferences"
+      ],
+      "allowAdditional": false
+    },
+    {
+      "report": "ai/decision-engineering/lab/target/surefire-reports/TEST-bg.hristomanov.education.ai.budget.CacheTokenPriceTest.xml",
+      "class": "bg.hristomanov.education.ai.budget.CacheTokenPriceTest",
+      "required": [
+        "normalizedBucketsChargeExactlyOnceAndRoundUp",
+        "overflowAndNegativeAmountsFailClosed",
+        "cacheHintExpiresAtExactBoundaryAndIsBoundToEndpointScopePrefix",
+        "worstCaseIncludesCacheWriteRateNotJustFreshInput",
+        "cachedModelCanBeCheaperButAdmissionHoldsWorstCase",
+        "insufficientWorstCaseHoldUsesOnlyEligibleAffordableAlternative",
+        "restrictedTasksAndMissingPlansDoNotBypassExistingPolicy",
+        "unresolvedAttemptAndSharedRetryLimitApplyAcrossBothAdmissionMethods"
+      ],
+      "allowAdditional": false
     }
   ]
 }
