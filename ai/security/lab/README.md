@@ -1,6 +1,6 @@
 # Offline AI Security lab
 
-Java 25, Maven, Spring AI 2.0.1, Spring Security (Boot 4.1.1 dependency management), JUnit. No paid model, credentials, network requests by tests, MCP processes, live endpoint or vector database. Maven requires dependencies locally or repository access for initial resolution.
+Java 25, Maven, Spring AI 2.0.3, Spring Security (Boot 4.1.1 dependency management), JUnit. No paid model, credentials, network requests by tests, MCP processes, live endpoint or vector database. Maven requires dependencies locally or repository access for initial resolution.
 
 From repository root:
 
@@ -18,3 +18,5 @@ Validation status at authoring: the local tool environment has JDK 21, no Maven 
 ## AS-SBX — New offline host-side contracts
 
 [Canonical contracts](../sandbox/SPECIFICATION.md) · [CredentialBrokerTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/CredentialBrokerTest.java) (11) · [SandboxAdmissionTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/SandboxAdmissionTest.java) (6) · [ArtifactHandoffTest](src/test/java/bg/hristomanov/education/aisecurity/sandbox/ArtifactHandoffTest.java) (5). Existing Maven command, fake credential/transport, real SHA-256 over fixture bytes, no LLM. Separate [Docker lab](../sandbox/docker-lab/README.md) is actual container proof, not microVM or MCP gateway execution.
+
+Security patch context: [SA-HARNESS-00](../../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md).
