@@ -24,6 +24,7 @@ class WorkflowCompilerTest {
         List<Step> shuffled = new ArrayList<>(graph.steps());
         Collections.reverse(shuffled);
         assertEquals(artifact, compiler.generate(new Graph(graph.tenant(), graph.id(), graph.revision(), graph.owner(), shuffled)));
+        ReleaseFingerprintCheck.assertReviewed(graph, artifact);
         assertNotNull(compiler.compile(graph, artifact));
     }
 
