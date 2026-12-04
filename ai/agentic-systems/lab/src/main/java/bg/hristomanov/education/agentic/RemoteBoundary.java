@@ -11,15 +11,28 @@ import java.util.function.Supplier;
 public final class RemoteBoundary {
     private RemoteBoundary() {}
     public enum Operation { SEND, GET, CANCEL }
-    public record Interface(URI url, String routingTenant, String protocolVersion) {}
-    public record Identity(String principal, String tenant, Set<Operation> scopes) {
-        public Identity { scopes = Set.copyOf(scopes); }
+    public record Interface(URI url, String routingTenant, String protocolVersion) {
+        public Interface {
+            Objects.requireNonNull(url);
+            required(routingTenant);
+            required(protocolVersion);
+        }
     }
-    public record Task(String id, String owner, String tenant) {}
+    public record Identity(String principal, String tenant, Set<Operation> scopes) {
+        public Identity { required(principal); required(tenant); scopes = Set.copyOf(scopes); }
+    }
+    public record Task(String id, String owner, String tenant) {
+        public Task { required(id); required(owner); required(tenant); }
+    }
+    private static void required(String value) {
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing identity or routing value");
+    }
     public static boolean permitted(Interface approved, Interface requested, Identity identity,
                                     Task task, Operation operation) {
         return approved != null && approved.equals(requested) && identity != null && task != null
-                && "https".equals(approved.url().getScheme())
+                && operation != null && "https".equals(approved.url().getScheme())
+                && approved.url().getHost() != null && approved.url().getRawUserInfo() == null
+                && approved.url().getRawFragment() == null
                 && Objects.equals(approved.routingTenant(), task.tenant())
                 && Objects.equals(identity.tenant(), task.tenant())
                 && Objects.equals(identity.principal(), task.owner())
