@@ -101,6 +101,54 @@ public final class Neo4jExposureStore {
         }
     }
 
+
+    /** Actual graph of observed runs, ordered calls and independently labeled evaluations.
+     * Missing labels count as UNKNOWN; the graph is not an approval store.
+     */
+    public List<TrajectoryKnowledge.Trial> trials(TrajectoryKnowledge.Context context) {
+        try (Session session = driver.session(SessionConfig.forDatabase("neo4j"))) {
+            return session.executeRead(tx -> {
+                List<Record> rows = tx.run("""
+                        MATCH (r:AGWRun {tenant:$tenant, task:$task, apiVersion:$api, policyVersion:$policy})
+                        RETURN r AS run, [(r)-[:HAS_STEP]->(i) | i] AS calls,
+                               [(r)-[:EVALUATED_BY]->(e) | e] AS evaluations
+                        ORDER BY r.id
+                        """, Map.of("tenant", context.tenant(), "task", context.task(),
+                        "api", context.apiVersion(), "policy", context.policyVersion())).list();
+                List<TrajectoryKnowledge.Trial> trials = new ArrayList<>();
+                for (Record row : rows) {
+                    Node run = row.get("run").asNode();
+                    String id = run.get("id").asString();
+                    String runKey = run.get("key").asString();
+                    List<Node> calls = row.get("calls").asList(Value::asNode);
+                    List<Node> ordered = calls.stream().sorted(java.util.Comparator.comparingLong(
+                            n -> n.get("position").asLong())).toList();
+                    List<String> operations = new ArrayList<>();
+                    for (int position = 0; position < ordered.size(); position++) {
+                        Node call = ordered.get(position);
+                        require(call.hasLabel("AGWInvocation") && runKey.equals(call.get("runKey").asString())
+                                && call.get("position").asLong() == position, "Invalid trajectory step");
+                        operations.add(call.get("operation").asString());
+                    }
+                    List<Node> evals = row.get("evaluations").asList(Value::asNode);
+                    require(evals.size() <= 1, "Ambiguous evaluation");
+                    TrajectoryKnowledge.Outcome outcome = TrajectoryKnowledge.Outcome.UNKNOWN;
+                    String reference = id;
+                    if (!evals.isEmpty()) {
+                        Node eval = evals.getFirst();
+                        require(eval.hasLabel("AGWEvaluation") && runKey.equals(eval.get("runKey").asString()),
+                                "Wrong evaluation provenance");
+                        outcome = TrajectoryKnowledge.Outcome.valueOf(eval.get("outcome").asString());
+                        reference = eval.get("reference").asString();
+                    }
+                    trials.add(new TrajectoryKnowledge.Trial(id, run.get("caseId").asString(), context,
+                            operations, outcome, run.get("tokens").asLong(), reference));
+                }
+                return List.copyOf(trials);
+            }, BOUNDED);
+        }
+    }
+
     private static Node single(Value value, String label) {
         List<Node> nodes = value.asList(Value::asNode);
         require(nodes.size() == 1 && nodes.getFirst().hasLabel(label), "Invalid " + label + " link");
