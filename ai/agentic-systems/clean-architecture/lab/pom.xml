@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version><relativePath/></parent>
+    <groupId>bg.hristomanov.education</groupId><artifactId>clean-ai-architecture</artifactId>
+    <version>1.0-SNAPSHOT</version><packaging>pom</packaging>
+    <modules>
+        <module>core</module><module>adapter-ai</module><module>adapter-jdbc</module><module>verification</module>
+    </modules>
+    <properties>
+        <java.version>25</java.version><maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <spring-ai.version>2.1.0</spring-ai.version><langchain4j.version>1.22.0</langchain4j.version>
+    </properties>
+    <dependencyManagement><dependencies>
+        <dependency><groupId>org.springframework.ai</groupId><artifactId>spring-ai-bom</artifactId>
+            <version>${spring-ai.version}</version><type>pom</type><scope>import</scope></dependency>
+    </dependencies></dependencyManagement>
+</project>
