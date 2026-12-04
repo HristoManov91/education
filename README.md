@@ -367,6 +367,8 @@ education/
 
 ### AI / Agentic Development
 
+- **[P1 Multi-agent engineering — AE-FLEET-01–09](ai/agentic-development/fleet/README.md)** — task DAG, Git/Maven isolation, independent critique, Java LSP, cache-aware routing, release integrity and local BootUI diagnostics.
+
 - **[P1 Agent-safe Java quality gates — AE-GATE-01–08](ai/agentic-development/quality-gates/README.md)** — Ed Burns; date contracts, named test evidence, isolated analyzer/compatibility negative controls and experiment design.
 
 - **[P1 Modern Java 25 Code Review Contract за coding agents](ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md)** — semantics, security, tools, независими тестове и compatibility
