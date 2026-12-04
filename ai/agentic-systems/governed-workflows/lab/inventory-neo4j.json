@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/governed-workflows/lab/target/failsafe-reports/TEST-bg.hristomanov.education.governed.Neo4jGovernedWorkflowIT.xml",
+      "class": "bg.hristomanov.education.governed.Neo4jGovernedWorkflowIT",
+      "required": [
+        "databaseGraphCompilesAndExecutesActualFourSourceWorkflow",
+        "actualFifthGraphDimensionNeedsNewReleaseAndGrantBeforeReading",
+        "actualDependencyTraversalShowsSecurityDependsOnServicesAndIncidents",
+        "graphReaderRejectsCrossRevisionDependenciesAndWrongSourceMetadata",
+        "evidenceQueryScopesTenantAndRejectsMissingOrAmbiguousRows",
+        "uniqueConstraintAndExplicitRollbackPreserveGraphIntegrity",
+        "storedTrajectoriesRetainOrderFailuresAndEvaluationProvenance",
+        "foreignEvaluationCannotBeUsedAsProofOfSuccessfulRun"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}
