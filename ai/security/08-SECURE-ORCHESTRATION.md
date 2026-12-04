@@ -24,3 +24,7 @@ Compartmentalization for agents mixing untrusted data and privileged effects; do
 [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): budgetStopsRunawayAndDeadline, toxicFlowBlockedEvenWhenToolsIndividuallyApproved, pendingHasNoSideEffectAndCannotBeApprovedByOtherUser. [Fault tolerance](../../spring/reliability/fault-tolerance/README.md), [Agent planning](../agentic-development/PLANNING-AGENTS-ORCHESTRATION.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AA-02–10 — Runtime agentic application contracts
+
+[Agentic systems](../agentic-systems/README.md) extends the runtime orchestration perspective with pure-workflow guards, independent decision routing, durable approval and tenant-scoped remote access fixtures. Existing security boundary remains mandatory.
