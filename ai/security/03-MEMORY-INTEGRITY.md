@@ -26,3 +26,6 @@ HMAC за чувствителна persistent memory, когато trust в stor
 [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): hmacDetectsChangedRoleTextOrderAndTruncation, hmacRejectsTransplantAndRollbackWithTrustedRevision, rotation, malformed tag/Unicode, signedContentCanStillBeUntrusted. Тестовите ключове са фиктивни. Това не е криптографски protocol audit и не реализира KMS, DB, distributed atomicity или encryption. [JDK Mac](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/javax/crypto/Mac.html).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+
+Runtime session events, active view, scoped recall and separate JDBC persistence: [SA-HARNESS-03](../agentic-systems/spring-harness/03-SESSION-COMPACTION-RECALL.md); local long-term memory and AutoDream boundary: [SA-HARNESS-12](../agentic-systems/spring-harness/12-LONGTERM-MEMORY.md).
