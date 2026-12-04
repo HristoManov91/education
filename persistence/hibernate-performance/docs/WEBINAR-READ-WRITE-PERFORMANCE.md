@@ -250,3 +250,7 @@ SQL е **conceptual query**, не runnable repository file; конкретнат
 ## Nested projections and MULTISET alternatives
 
 [Практическо надграждане](VM-13-NESTED-PROJECTIONS.md) — current Hibernate 7.4 / Jakarta Persistence 3.2, actual H2/PG17 contracts and Oracle19c comparison where applicable. Oracle runtime manual-only.
+
+## AE-FLEET-09 — BootUI local diagnostics
+
+[Hands-on pinned BootUI lab](../../../ai/agentic-development/fleet/09-BOOTUI-DIAGNOSTICS.md) adds real local Spring HTTP/MCP smoke contracts without adding BootUI to the Hibernate application. Safe local read-only development, not production APM.
