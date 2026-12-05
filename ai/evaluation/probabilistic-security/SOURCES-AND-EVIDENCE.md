@@ -7,3 +7,5 @@ Primary: [lecture](https://www.youtube.com/watch?v=MmSvjJhZl3A), supplied SRT re
 - Statistics are instructional extension: [NIST binomial proportion intervals](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/binomial.htm) and [PUnit statistical companion](https://github.com/mavai-org/punit/blob/main/docs/STATISTICAL-COMPANION.md) for further reading; exact formula and tests are our own. Paired McNemar, confusion matrix, session-level unit, and release decisions are additions beyond talk. No independent bias audit, no EU AI Act compliance claim.
 
 Source checked via repository files and public documentation; local runtime has Java 21 and no Maven. CI validates Java 25. No external scan, actual model fingerprinting, or original demo run. PostgreSQL/Oracle evidence storage concept only; no database-specific runtime claims.
+
+Adapter extension uses actual Spring AI 2.1.0 and LangChain4j 1.22.0 API shapes already tested in ACA-01–08. Scripted, deterministic proposals and independently asserted business effect; not the lecture's demo application or a live LLM test.

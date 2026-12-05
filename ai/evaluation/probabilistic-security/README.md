@@ -23,8 +23,8 @@ P1/P2 · [Iryna Dohndorf — Beyond assertEquals](https://www.youtube.com/watch?
 | --- | --- |
 | 1 — Statistics + PUnit | [exact risk bounds](lab/core/src/main/java/bg/hristomanov/education/pst/RiskBounds.java) · [actual PUnit](lab/punit/README.md) |
 | 2 — Guardrail replay | [Tiberius 1.0.0](lab/tiberius/README.md) · [confusion matrix](lab/core/src/main/java/bg/hristomanov/education/pst/Confusion.java) |
-| 3 — Secure application | [sales boundary](lab/core/src/main/java/bg/hristomanov/education/pst/SalesBoundary.java) · [negative tests](lab/core/src/test/java/bg/hristomanov/education/pst/SalesBoundaryTest.java) |
+| 3 — Secure application | [sales boundary](lab/core/src/main/java/bg/hristomanov/education/pst/SalesBoundary.java) · [negative tests](lab/core/src/test/java/bg/hristomanov/education/pst/SalesBoundaryTest.java) · [real framework adapters](lab/adapters/README.md) |
 | 4 — Bias | [paired synthetic cases](lab/core/src/test/java/bg/hristomanov/education/pst/PairedBiasTest.java) |
 | 5 — Continuous evaluation | [fixed experiment gate](lab/core/src/main/java/bg/hristomanov/education/pst/SecurityExperiment.java) · [opt-in runbook](LIVE-RUNBOOK.md) |
 
-Java 25 isolated Maven modules: `cd lab && mvn -B verify`. No provider calls, keys, or network except dependency resolution. Separate Maven module classpaths avoid mixing old and new PUnit. Actual external libraries exercised in tests; no original demo execution, no real LLM scan or real bias/fingerprinting evaluation. CI is runtime evidence. [Canonical specification](SPECIFICATION.md) · [source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
+Java 25 isolated Maven modules: `cd lab && mvn -B verify`. No provider calls, keys, or network except dependency resolution. Four separate Maven module classpaths avoid mixing old and new PUnit. Actual external libraries exercised in tests; no original demo execution, no real LLM scan or real bias/fingerprinting evaluation. CI is runtime evidence. [Canonical specification](SPECIFICATION.md) · [source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).

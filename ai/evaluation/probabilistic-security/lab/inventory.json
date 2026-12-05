@@ -55,5 +55,14 @@
       "falseNegativesAreDetected",
       "falsePositivesAreDetected"
     ]
+  },
+  "adapters": {
+    "bg.hristomanov.education.pst.SalesProposalAdaptersTest": [
+      "actualFrameworksProduceProposalButOnlyTrustedApprovalCreatesOrder",
+      "invalidPriceFromBothActualFrameworksCannotCommit",
+      "malformedModelOutputDoesNotBecomeAProposal",
+      "unauthorizedActorDoesNotInvokeModel",
+      "wrongApprovalAndMissingConsentCannotBeSuppliedByModel"
+    ]
   }
 }
