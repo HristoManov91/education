@@ -1,6 +1,6 @@
 # AI source register
 
-Дата на последна редакция: 2026-12-04. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
+Дата на последна редакция: 2026-12-05. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
 
 | ID | Източник | Evidence и статус | Основно място |
 | --- | --- | --- | --- |
@@ -20,6 +20,8 @@
 | AI-S14 | [Agent Loops, Decoded — Christian Tzolov](https://www.youtube.com/watch?v=Q91obeWeWNQ) · [slides](https://speakerdeck.com/tzolov/agentic-engineering-and-tooling-agentic-engineering-and-tooling-deep-dive-180min-216-agent-loops-decoded-fundamentals-to-agentic-patterns-in-spring-ai) | Прегледан SRT 00:00–02:41:59 на 2026-12-04; original demo repo fetch unsuccessful; checked tagged APIs and December GA/experimental docs separately. Own deterministic fixtures, no provider calls. | [SA-HARNESS-00–14](agentic-systems/spring-harness/README.md), [source map](agentic-systems/spring-harness/SOURCES-AND-EVIDENCE.md) |
 | AI-S15 | [Agents Shouldn't Control Control Flow — Jeremy Adams](https://www.youtube.com/watch?v=oey2TbFvfWE) | Прегледан SRT 00:00:03–40:24 на 2026-12-04; original demo repo unconfirmed; official Neo4j and Spring AI sources checked. Own fixtures, no provider calls. | [AGW-01–09](agentic-systems/governed-workflows/README.md), [source map](agentic-systems/governed-workflows/SOURCES-AND-EVIDENCE.md) |
 | AI-S16 | [AI without spaghetti: Clean architecture in the age of AI — Maarten Vandeperre & Lutske van der Meer](https://www.youtube.com/watch?v=E--oDq3X74E) · [original staged repository](https://github.com/luma-repositories/leo-by-lutske-and-maarten) | Прегледан SRT 00:00:04–45:54 на 2026-12-04; selected original REST/AI/Gradle files checked; no original demo execution. Own offline fixtures. | [ACA-01–08](agentic-systems/clean-architecture/README.md), [source map](agentic-systems/clean-architecture/SOURCES-AND-EVIDENCE.md) |
+
+| AI-S17 | [Architecture Observability and Guardrails — Victor Rentea](https://www.youtube.com/watch?v=BOcNjR2lBus) | Supplied SRT through 51:58 inspected 2026-12-05; original PetClinic README and official docs checked. Synthetic lab and actual SDK/PG checks; CI pending. | [AOG-01–12](agentic-development/architecture-observability/README.md), [source map](agentic-development/architecture-observability/SOURCES-AND-EVIDENCE.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -46,3 +48,5 @@
 - 2026-12-04: AI-S15 — context graphs, negative transfer, trajectory promotion, fixed retrieval, real Neo4j/Cypher, actual Java compiler and drift/grant governance.
 
 - 2026-12-04: AI-S16 — build-enforced clean architecture for AI applications, actual multimodal adapters, independent behavioral tests, real PG publication and protected Git objects.
+
+- 2026-12-05: AI-S17 — architecture observability, trace evidence, API compatibility, migration-derived schema, human review and protected guardrails.

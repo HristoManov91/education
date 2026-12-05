@@ -1,0 +1,23 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Order lab",
+    "version": "1"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "CreateOrder": {
+        "type": "object",
+        "required": [
+          "sku"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

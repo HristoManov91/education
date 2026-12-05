@@ -1,0 +1,30 @@
+# AI-S17 — Architecture Observability & Guardrails
+
+P1/P2 · Victor Rentea — [Architecture Observability and Guardrails](https://www.youtube.com/watch?v=BOcNjR2lBus). Прегледан предоставен SRT 00:00:03–51:58. Цел: видима и проверима архитектура, без платени AI заявки. Не дублираме ArchUnit, N+1, OpenTelemetry agent и protected-baseline лабораториите.
+
+| ID | Глава |
+| --- | --- |
+| AOG-01 | [Evidence-driven Human Review](01.md) |
+| AOG-02 | [Adversarial Review & Risk Scoring](02.md) |
+| AOG-03 | [OpenAPI & AsyncAPI Compatibility](03.md) |
+| AOG-04 | [Living Architecture Documentation](04.md) |
+| AOG-05 | [Database Schema & Domain Model Drift](05.md) |
+| AOG-06 | [Executable C4, PlantUML & Draw.io](06.md) |
+| AOG-07 | [Runtime Tracing to Sequence Diagrams](07.md) |
+| AOG-08 | [Runtime Fitness & N+1](08.md) |
+| AOG-09 | [Requirement-to-Test Traceability](09.md) |
+| AOG-10 | [Code City & Architecture Metrics](10.md) |
+| AOG-11 | [Playwright Replay & Fixtures](11.md) |
+| AOG-12 | [Protected Guardrails & CI](12.md) |
+
+## Практически лаборатории
+
+| Lab | Evidence |
+| --- | --- |
+| Runtime architecture + trace performance | [Java SDK tests](lab/otel/README.md), [normalized evidence gate](lab/evidence.py) |
+| API compatibility | [real oasdiff runner](lab/api_check.py) and synthetic OpenAPI fixtures; AsyncAPI concept only |
+| Living database architecture | [real PostgreSQL schema snapshots](lab/db/README.md); Oracle manual only |
+| Human review report | [CLI](lab/evidence.py), [synthetic evidence bundle](lab/fixtures/evidence.json), [negative controls](lab/test_evidence.py) |
+| UI replay | [manual Playwright exercise](lab/PLAYWRIGHT.md), not browser CI |
+
+From module directory: `cd lab && python3 -m unittest -v`; `python3 evidence.py fixtures/evidence.json fixtures/policy.json`. Dedicated CI also invokes real pinned oasdiff, PostgreSQL and Java SDK tests. See [canonical specification](SPECIFICATION.md), [source map](SOURCES-AND-EVIDENCE.md) and [recall](NOTEBOOKLM.md). CI is authoritative for runtime pass. No production telemetry, external AI, actual author demo, Grafana deployment or enterprise approval automation.

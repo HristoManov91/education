@@ -1,0 +1,37 @@
+{
+  "head": "head-1",
+  "spans": [
+    {
+      "id": "s1",
+      "parent": null,
+      "trace": "t1",
+      "module": "order",
+      "operation": "accept"
+    },
+    {
+      "id": "s2",
+      "parent": "s1",
+      "trace": "t1",
+      "module": "notification",
+      "operation": "notify"
+    },
+    {
+      "id": "s3",
+      "parent": "s1",
+      "trace": "t1",
+      "module": "order-db",
+      "operation": "sql"
+    }
+  ],
+  "tests": [
+    {
+      "name": "acceptance-order",
+      "status": "passed",
+      "head": "head-1"
+    }
+  ],
+  "changed_paths": [
+    "service/Order.java"
+  ],
+  "deleted_tests": []
+}
