@@ -1,0 +1,35 @@
+name: Agent First Principles — AFP-01–08
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/first-principles/**'
+      - '.github/workflows/agent-first-principles.yml'
+      - 'ai/agentic-systems/spring-harness/audit/verify_dependencies.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/agentic-systems/first-principles/lab/pom.xml'
+      - run: mvn -B --no-transfer-progress -f ai/agentic-systems/first-principles/lab/pom.xml clean verify
+      - run: python3 ai/agentic-systems/first-principles/lab/verify_inventory.py
+      - run: |
+          mvn -B --no-transfer-progress -f ai/agentic-systems/first-principles/lab/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.9.0:list -DincludeGroupIds=org.springframework.ai -DoutputFile="$PWD/ai/agentic-systems/first-principles/lab/target/resolved-spring-ai.txt"
+          python3 ai/agentic-systems/spring-harness/audit/verify_dependencies.py ai/agentic-systems/first-principles/lab/target/resolved-spring-ai.txt 2.1.0 spring-ai-client-chat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: afp-test-evidence
+          path: 'ai/agentic-systems/first-principles/lab/target/surefire-reports'
+          if-no-files-found: warn

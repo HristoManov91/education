@@ -24,3 +24,7 @@ Decision: continuous eval when model/prompt/data evolves; don't run costly live 
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Langfuse evaluation](https://langfuse.com/docs/evaluation/overview) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+## AFP-08: task-level acceptance rate
+
+[Acceptance rate and observability](../agentic-systems/first-principles/08.md) defines a unique eligible task cohort and first-attempt acceptance, reporting rework, rejected, abandoned, unknown and hard violations separately. Acceptance is not correctness; no model token invoice or measured production effect in the synthetic lab.
