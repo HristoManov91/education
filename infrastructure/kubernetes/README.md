@@ -189,3 +189,7 @@ Spring Boot конфигурацията и Deployment probes са в един �
 - [Kubernetes probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/); [Spring Boot Availability Probes](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes).
 - [Kubernetes Pod termination](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination); [JEP/Java 25 runtime flags](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html).
 - [Kubernetes security checklist](https://kubernetes.io/docs/concepts/security/application-security-checklist/); [Kubernetes In-place Container Resource Resize](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/).
+
+## AI agent deployment and network policy extension
+
+[AIG-01–12](../../ai/agentic-systems/production-infrastructure/README.md) adds a dedicated disposable kind + Calico policy test and standalone agentgateway, real positive/negative L4/L7/MCP checks. Existing Java lifecycle lab remains prerequisite; no inference provider.

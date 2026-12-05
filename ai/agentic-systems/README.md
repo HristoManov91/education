@@ -57,3 +57,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## Clean Architecture in the AI Era
 
 [ACA-01–08](clean-architecture/README.md) applies existing hexagonal architecture to actual Spring AI/LangChain4j multimodal adapters, independent behavior contracts, PostgreSQL publication boundaries and protected test/migration history. Core has no production framework dependency; a separate Maven reactor and actual ArchUnit/javac negative controls enforce the teaching architecture.
+
+## Production agent infrastructure
+
+[AIG-01–12](production-infrastructure/README.md) extends application-side agents with actual local kind/Calico/gateway enforcement and independent signed delegation, lifecycle and telemetry labs. No duplication of AA-08 durable state.

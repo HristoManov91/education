@@ -1,0 +1,25 @@
+binds:
+- port: 8080
+  listeners:
+  - routes:
+    - policies:
+        authorization:
+          rules:
+          - 'request.method == "GET" && request.path == "/read"'
+      backends:
+      - host: fixture.aig.svc.cluster.local:8080
+- port: 3000
+  listeners:
+  - routes:
+    - policies:
+        mcpAuthorization:
+          rules:
+          - 'mcp.tool.name == "readFixture"'
+      backends:
+      - mcp:
+          targets:
+          - name: fixture
+            openapi:
+              schema:
+                file: /config/openapi.json
+              host: fixture.aig.svc.cluster.local:8080

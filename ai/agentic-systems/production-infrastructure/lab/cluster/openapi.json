@@ -1,0 +1,55 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Synthetic AIG fixture",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/read": {
+      "get": {
+        "operationId": "readFixture",
+        "summary": "Read synthetic value",
+        "responses": {
+          "200": {
+            "description": "Synthetic value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/write": {
+      "post": {
+        "operationId": "writeFixture",
+        "summary": "Increment disposable synthetic effect counter",
+        "responses": {
+          "200": {
+            "description": "Synthetic write",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "written": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
