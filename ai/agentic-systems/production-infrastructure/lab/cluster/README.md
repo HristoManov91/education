@@ -9,3 +9,7 @@ No cloud, external API credentials, actual inference, actual kagent/substrate/SP
 ## MCP version correction
 
 The pinned v1.7.0 supports stateless MCP 2026-07-28. The wire test uses server/discover, per-request _meta, Mcp-Protocol-Version, Mcp-Method and Mcp-Name for tool calls; it does not mix legacy initialize/session lifecycle with the modern revision. A mismatched tool name header/body must return HTTP 400. An ephemeral 32-byte random SESSION_KEY is supplied from a disposable Kubernetes Secret, not written to the read-only config; the modern stateless test does not prove legacy session encryption.
+
+## Authorization error semantics (v1.7.0)
+
+HTTP POST /write remains forbidden with HTTP 403. A well-formed MCP tools/call for an unauthorized tool instead returns HTTP 400 with a JSON-RPC error -32602, message `unknown resource`, and the corresponding request ID. This is intentional existence hiding, not a malformed request. The client now validates the exact envelope; unrelated 400 errors cannot satisfy this assertion. Header/body name mismatch is checked separately by its distinct error and diagnostic, and the backend effect remains zero. Sources: [proxy status/response mapping](https://github.com/agentgateway/agentgateway/blob/v1.7.0/crates/agentgateway/src/proxy/mod.rs), [MCP error mapping](https://github.com/agentgateway/agentgateway/blob/v1.7.0/crates/agentgateway/src/mcp/mod.rs).
