@@ -71,7 +71,7 @@ class MealWorkflowTest {
         assertTrue(w.bookings(ALICE,"s").isEmpty());assertEquals(4,w.remaining("R1"));
     }
     @Test void exactApprovalAppliesOnceAndReplayDoesNotConsumeCapacity(){
-        var w=workflow();var s=exploring(w,ALICE,"s","R1");w.select(ALICE,"s",s.revision(),s.generation(),"R1");
+        var w=workflow();var s=exploring(w,ALICE,"s","R1");s=w.select(ALICE,"s",s.revision(),s.generation(),"R1");
         var a=approval(s,"R1","e");
         assertEquals(BookingOutcome.APPLIED,w.book(ALICE,"s",a));
         assertEquals(BookingOutcome.REPLAY,w.book(ALICE,"s",a));
@@ -90,8 +90,8 @@ class MealWorkflowTest {
     @Test void capacityRecheckedAcrossSessions(){
         var w=workflow();var a=exploring(w,ALICE,"a","R1");var b=exploring(w,BOB,"b","R1");
         var c=exploring(w,OTHER,"c","R1");
-        w.select(ALICE,"a",a.revision(),a.generation(),"R1");w.select(BOB,"b",b.revision(),b.generation(),"R1");
-        w.select(OTHER,"c",c.revision(),c.generation(),"R1");
+        a=w.select(ALICE,"a",a.revision(),a.generation(),"R1");b=w.select(BOB,"b",b.revision(),b.generation(),"R1");
+        c=w.select(OTHER,"c",c.revision(),c.generation(),"R1");
         assertEquals(BookingOutcome.APPLIED,w.book(ALICE,"a",approval(a,"R1","ea")));
         assertEquals(BookingOutcome.APPLIED,w.book(BOB,"b",approval(b,"R1","eb")));
         assertEquals(BookingOutcome.UNAVAILABLE,w.book(OTHER,"c",approval(c,"R1","ec")));
@@ -115,5 +115,17 @@ class MealWorkflowTest {
             assertEquals(Set.of(BookingOutcome.APPLIED,BookingOutcome.UNAVAILABLE),Set.of(x.get(5,TimeUnit.SECONDS),y.get(5,TimeUnit.SECONDS)));
         }
         assertEquals(1,w.remaining("R1"));
+    }
+    @Test void selectingAnotherOptionRevokesPriorApprovalEvenAfterReselectingOriginal(){
+        var w=workflow();var s=confirmed(w,ALICE,"s");var ticket=w.beginPlan(ALICE,"s",s.revision());
+        assertTrue(w.publish(ALICE,ticket,List.of("R1","R6"),Set.of("R1","R6")));
+        var first=w.select(ALICE,"s",ticket.revision(),ticket.generation(),"R1");
+        var old=approval(first,"R1","old");
+        w.select(ALICE,"s",ticket.revision(),ticket.generation(),"R6");
+        var again=w.select(ALICE,"s",ticket.revision(),ticket.generation(),"R1");
+        assertNotEquals(first.selectionRevision(),again.selectionRevision());
+        assertEquals(BookingOutcome.STALE,w.book(ALICE,"s",old));
+        assertEquals(BookingOutcome.APPLIED,w.book(ALICE,"s",approval(again,"R1","new")));
+        assertEquals(1,w.bookings(ALICE,"s").size());
     }
 }

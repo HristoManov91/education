@@ -63,8 +63,8 @@ class SpringMealAgentTest {
         assertEquals(new PlanResult(PlanStatus.READY,1,3,2,1),r);
         assertEquals(3,calls.get());
         var view=w.snapshot(ALICE,"s");assertEquals(List.of("R1"),view.shortlist());assertTrue(w.bookings(ALICE,"s").isEmpty());
-        w.select(ALICE,"s",view.revision(),view.generation(),"R1");
-        assertEquals(BookingOutcome.APPLIED,w.book(ALICE,"s",approval(view,"R1","approved")));
+        var selected=w.select(ALICE,"s",view.revision(),view.generation(),"R1");
+        assertEquals(BookingOutcome.APPLIED,w.book(ALICE,"s",approval(selected,"R1","approved")));
         assertEquals(1,w.bookings(ALICE,"s").size());assertTrue(p.favorites(ALICE).isEmpty());
     }
     @Test void validJsonWithoutSearchAndCheckEvidenceCannotPublish(){
@@ -130,5 +130,18 @@ class SpringMealAgentTest {
             assertFalse(p.getUserMessage().getText().contains("Cake"));return text("{\"status\":\"PASS\"}");
         }));
         assertEquals(ConstraintChecks.Status.UNSURE,a.advisory(r,"client dinner",p->text("not valid json")));
+    }
+    @Test void toolErrorAfterGoodEvidenceCannotBeHiddenByFinalAnswer(){
+        var w=workflow();var s=confirmed(w,ALICE,"s");var agent=new SpringMealAgent(w,new PreferenceStore(w.catalogIds()),CLOCK);
+        var calls=new AtomicInteger();
+        var result=agent.plan(ALICE,"s",s.revision(),p->switch(calls.incrementAndGet()){
+            case 1->tool("s","findAvailableRestaurants","{}");
+            case 2->tool("c","checkRestaurantCandidate","{\"restaurantId\":\"R1\"}");
+            case 3->tool("bad","checkRestaurantCandidate","{\"restaurantId\":\"R99\"}");
+            default->text("{\"ids\":[\"R1\"]}");
+        },1,8,6);
+        assertEquals(PlanStatus.NO_VERIFIED_RESULT,result.status());
+        assertEquals(3,calls.get());
+        assertTrue(w.snapshot(ALICE,"s").shortlist().isEmpty());
     }
 }

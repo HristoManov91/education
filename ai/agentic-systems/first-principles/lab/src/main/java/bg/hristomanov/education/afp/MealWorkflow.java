@@ -21,19 +21,19 @@ public final class MealWorkflow {
     public record Patch(String date,String time,Integer partySize,Integer budgetCents,Integer maxNoise,
                         Integer maxTravel,Boolean vegetarian,String purpose,String avoid) {}
     public record Snapshot(String id,long revision,long generation,Phase phase,Requirements requirements,
-                           List<String> shortlist,String selected) {}
+                           List<String> shortlist,String selected,long selectionRevision) {}
     public record Ticket(String session,long revision,long generation,Requirements requirements) {}
-    public record Approval(String eventId,long revision,long generation,String restaurant) {
+    public record Approval(String eventId,long revision,long generation,String restaurant,long selectionRevision) {
         public Approval { if(eventId==null||!eventId.matches("[A-Za-z0-9_-]{1,80}")||restaurant==null) throw new IllegalArgumentException("Invalid approval"); }
     }
     public record Booking(String session,String restaurant,int partySize,String eventId) {}
     private static final class State {
         final Actor actor; final String id;
-        long revision=1,generation=0; Phase phase=Phase.GATHERING;
+        long revision=1,generation=0,selectionRevision=0; Phase phase=Phase.GATHERING;
         Requirements requirements=new Requirements(null,null,null,null,null,null,null,null,null);
         List<String> shortlist=List.of(); String selected; Approval applied;
         State(Actor actor,String id){this.actor=actor;this.id=id;}
-        Snapshot view(){return new Snapshot(id,revision,generation,phase,requirements,shortlist,selected);}
+        Snapshot view(){return new Snapshot(id,revision,generation,phase,requirements,shortlist,selected,selectionRevision);}
         void clearPlan(){shortlist=List.of();selected=null;}
     }
     private final Clock clock;
@@ -148,7 +148,8 @@ public final class MealWorkflow {
         State s=owned(actor,id);
         if(s.phase!=Phase.EXPLORING||s.revision!=revision||s.generation!=generation||!s.shortlist.contains(restaurant))
             throw new IllegalStateException("Selection unavailable");
-        s.selected=restaurant;return s.view();
+        if(!Objects.equals(s.selected,restaurant)){s.selected=restaurant;s.selectionRevision++;}
+        return s.view();
     }
     /** Explicit trusted approval endpoint; one process only. No model is invoked under lock. */
     public synchronized BookingOutcome book(Actor actor,String id,Approval a) {
@@ -157,7 +158,7 @@ public final class MealWorkflow {
         if(s.applied!=null) return s.applied.eventId().equals(a.eventId())
                 ?s.applied.equals(a)?BookingOutcome.REPLAY:BookingOutcome.DENIED:BookingOutcome.STALE;
         if(s.phase!=Phase.EXPLORING||s.revision!=a.revision()||s.generation!=a.generation()
-                ||!Objects.equals(s.selected,a.restaurant())||!s.shortlist.contains(a.restaurant()))
+                ||s.selectionRevision!=a.selectionRevision()||!Objects.equals(s.selected,a.restaurant())||!s.shortlist.contains(a.restaurant()))
             return BookingOutcome.STALE;
         try{validate(s.requirements);}catch(IllegalArgumentException expired){return BookingOutcome.UNAVAILABLE;}
         if(!evidence(s.requirements,a.restaurant()).eligible()) return BookingOutcome.UNAVAILABLE;

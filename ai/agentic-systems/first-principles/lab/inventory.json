@@ -12,6 +12,7 @@
     "ownerTenantAndSessionAreNotModelArguments",
     "partialPatchPreservesFieldsAndNeedsConfirmation",
     "pastDateRejected",
+    "selectingAnotherOptionRevokesPriorApprovalEvenAfterReselectingOriginal",
     "unchangedPatchIsNotConsent"
   ],
   "bg.hristomanov.education.afp.ConstraintChecksTest": [
@@ -40,6 +41,7 @@
     "globalToolBudgetPreventsFurtherActualToolExecution",
     "modelPatchCannotOverwriteConcurrentRevision",
     "newRevisionDuringModelCallInvalidatesOldPlan",
+    "toolErrorAfterGoodEvidenceCannotBeHiddenByFinalAnswer",
     "validJsonWithoutSearchAndCheckEvidenceCannotPublish"
   ]
 }

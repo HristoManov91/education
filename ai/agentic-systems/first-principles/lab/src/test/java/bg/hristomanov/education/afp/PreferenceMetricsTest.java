@@ -15,7 +15,8 @@ class PreferenceMetricsTest {
     }
     @Test void selectionAndBookingNeverRememberAutomatically(){
         var w=workflow();var p=new PreferenceStore(w.catalogIds());var s=exploring(w,ALICE,"s","R1");
-        w.select(ALICE,"s",s.revision(),s.generation(),"R1");w.book(ALICE,"s",approval(s,"R1","e"));
+        var selected=w.select(ALICE,"s",s.revision(),s.generation(),"R1");
+        assertEquals(bg.hristomanov.education.afp.MealWorkflow.BookingOutcome.APPLIED,w.book(ALICE,"s",approval(selected,"R1","e")));
         assertTrue(p.favorites(ALICE).isEmpty());
     }
     @Test void firstAcceptanceIncludesUnknownInDenominatorAndReportsViolations(){

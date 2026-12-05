@@ -31,5 +31,5 @@ final class Fixtures {
         if(!w.publish(a,t,List.of(rid),Set.of(rid)))throw new AssertionError("Fixture not eligible");
         return w.snapshot(a,id);
     }
-    static Approval approval(Snapshot s,String rid,String event){return new Approval(event,s.revision(),s.generation(),rid);}
+    static Approval approval(Snapshot s,String rid,String event){return new Approval(event,s.revision(),s.generation(),rid,s.selectionRevision());}
 }

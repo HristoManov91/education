@@ -109,7 +109,8 @@ public final class SpringMealAgent {
                 PlanningTools tools=new PlanningTools(workflow,actor,ticket,budget);
                 try{
                     var manager=ToolCallingManager.builder().resolutionFallbackEnabled(false)
-                            .maxTotalToolCalls(toolLimit).maxCallsPerTool(toolLimit).build();
+                            .maxTotalToolCalls(toolLimit).maxCallsPerTool(toolLimit)
+                            .toolExecutionExceptionProcessor(ex->{throw new IllegalStateException("Tool execution failed");}).build();
                     ChatClient client=ChatClient.builder(new BoundedModel(model,budget)).defaultTools(tools)
                             .defaultAdvisors(new PreferenceAdvisor(preferences,actor,budget),
                                     ToolCallingAdvisor.builder().toolCallingManager(manager).build()).build();
