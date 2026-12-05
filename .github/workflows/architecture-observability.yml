@@ -61,5 +61,5 @@ jobs:
           java-version: '25'
           cache: maven
           cache-dependency-path: ai/agentic-development/architecture-observability/lab/otel/pom.xml
-      - run: mvn -B test
+      - run: mvn -B verify -Ppostgres-integration
         working-directory: ai/agentic-development/architecture-observability/lab/otel

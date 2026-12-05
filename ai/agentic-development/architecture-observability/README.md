@@ -21,9 +21,9 @@ P1/P2 · Victor Rentea — [Architecture Observability and Guardrails](https://w
 
 | Lab | Evidence |
 | --- | --- |
-| Runtime architecture + trace performance | [Java SDK tests](lab/otel/README.md), [normalized evidence gate](lab/evidence.py) |
+| Runtime architecture + trace performance | [Java SDK tests](lab/otel/README.md), [normalized evidence gate (synthetic bundle); real HTTP/JDBC cardinality and forbidden dependency tests](lab/evidence.py) |
 | API compatibility | [real oasdiff runner](lab/api_check.py) and synthetic OpenAPI fixtures; AsyncAPI concept only |
-| Living database architecture | [real PostgreSQL schema snapshots](lab/db/README.md); Oracle manual only |
+| Living database architecture | [real PostgreSQL schema snapshots + Flyway/Testcontainers upgrade](lab/db/README.md); Oracle manual only |
 | Human review report | [CLI](lab/evidence.py), [synthetic evidence bundle](lab/fixtures/evidence.json), [negative controls](lab/test_evidence.py) |
 | UI replay | [manual Playwright exercise](lab/PLAYWRIGHT.md), not browser CI |
 
