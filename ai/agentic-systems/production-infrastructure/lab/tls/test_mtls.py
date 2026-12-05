@@ -31,14 +31,16 @@ class MutualTlsTest(unittest.TestCase):
             subprocess.run(["openssl",*args],cwd=cls.root,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=20)
         for ca in ("ca","rogue"):
             run("req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj",f"/CN={ca}",
-                "-keyout",f"{ca}.key","-out",f"{ca}.pem","-addext","basicConstraints=critical,CA:TRUE")
+                "-keyout",f"{ca}.key","-out",f"{ca}.pem","-addext","basicConstraints=critical,CA:TRUE",
+                "-addext","keyUsage=critical,keyCertSign,cRLSign","-addext","subjectKeyIdentifier=hash")
         for name,ca,ext in (
             ("server","ca","subjectAltName=DNS:localhost\nextendedKeyUsage=serverAuth"),
             ("reader","ca",f"subjectAltName=URI:{IDENTITY}\nextendedKeyUsage=clientAuth"),
             ("wrong","ca","subjectAltName=URI:spiffe://lab.example/ns/aig/sa/other\nextendedKeyUsage=clientAuth"),
             ("untrusted","rogue",f"subjectAltName=URI:{IDENTITY}\nextendedKeyUsage=clientAuth")):
             run("req","-new","-newkey","rsa:2048","-nodes","-subj",f"/CN={name}","-keyout",f"{name}.key","-out",f"{name}.csr")
-            (cls.root/f"{name}.ext").write_text(ext+"\n")
+            (cls.root/f"{name}.ext").write_text(ext+"\n"+"basicConstraints=critical,CA:FALSE\n"
+                +"keyUsage=critical,digitalSignature,keyEncipherment\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid,issuer\n")
             run("x509","-req","-in",f"{name}.csr","-CA",f"{ca}.pem","-CAkey",f"{ca}.key","-CAcreateserial",
                 "-days","1","-extfile",f"{name}.ext","-out",f"{name}.pem")
         ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
