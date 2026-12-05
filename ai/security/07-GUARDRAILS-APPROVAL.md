@@ -26,3 +26,5 @@ Guardrails: input, retrieved content, tool calls, output. Semantic classifier п
 [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): pending no effect, foreign user denial, replay, expiry, revoked scope and business-time boundary. Synchronized in-memory implementation is single-process only. [Idempotency](../../spring/reliability/idempotency/README.md), [Spring Security lab](../../spring/security/bootiful-security/README.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+[ACA-06](../agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md) locates technical and domain guardrails at their respective architecture boundaries and tests a separate preview/publication flow against actual PostgreSQL. Publication represents an independently reviewed value; durable consent remains the existing approval architecture.

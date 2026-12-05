@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "report": "ai/agentic-systems/clean-architecture/lab/verification/target/failsafe-reports/TEST-bg.hristomanov.education.cleanai.verification.PostgresRecipePublicationIT.xml",
+      "class": "bg.hristomanov.education.cleanai.verification.PostgresRecipePublicationIT",
+      "required": [
+        "actualAiPreviewOutsideDatabaseTransactionAndReviewedPublicationInsideOne",
+        "laterIngredientConstraintFailureRollsBackRecipeAndAllPriorIngredients",
+        "ambientTransactionIsRejectedBeforeExternalInferenceOrPublication",
+        "persistenceAdapterCannotWriteWithoutItsOwnDatabaseTransaction",
+        "malformedExtractionCannotProduceProposalAndHasNoDatabaseEffect"
+      ],
+      "allowAdditional": false
+    }
+  ]
+}

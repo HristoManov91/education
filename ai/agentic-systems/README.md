@@ -49,3 +49,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## Governed workflows: from exploration to compiled procedures
 
 [AGW-01–09](governed-workflows/README.md) adds context graphs, versioned memory and trajectory validation, actual Neo4j/Cypher and graph-to-Java compilation, reviewed release digests and live capability rechecks. Prefer deterministic execution for a known, verified business path; keep dynamic planning for unknown problems under the same authorization boundary.
+
+## Clean Architecture in the AI Era
+
+[ACA-01–08](clean-architecture/README.md) applies existing hexagonal architecture to actual Spring AI/LangChain4j multimodal adapters, independent behavior contracts, PostgreSQL publication boundaries and protected test/migration history. Core has no production framework dependency; a separate Maven reactor and actual ArchUnit/javac negative controls enforce the teaching architecture.

@@ -1218,3 +1218,7 @@ REST adapter
 Питай:
 
 > **Кои са стабилните business/application contracts, кои неща са външни details, и сочат ли compile-time dependencies към core-а или core-ът е започнал да зависи от REST/JPA/Kafka конкретики?**
+
+## P1 extension — Clean Architecture in the AI Era
+
+[ACA-01–08](../../../ai/agentic-systems/clean-architecture/README.md) reuses the inside/outside architecture principles with an independent AI recipe preview and publication case. Real Spring AI/LangChain4j adapters, behavioral contracts, JDK filesystem negative control, isolated Maven artifacts, PostgreSQL transaction boundaries and protection of the architecture checks. The original order lab remains unchanged.

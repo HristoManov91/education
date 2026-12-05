@@ -1,0 +1,67 @@
+name: Clean AI Architecture — ACA-01–08
+
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/clean-architecture/**'
+      - 'database/sql-labs/src/test/resources/vm25/sql/**'
+      - 'ai/agentic-development/quality-gates/evidence/**'
+      - '.github/workflows/clean-ai-architecture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  protected-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exercise actual Git baseline positive and negative controls
+        run: python3 -m unittest discover -s ai/agentic-systems/clean-architecture/gates -p 'test_*.py'
+      - name: Compare protected tests and versioned migrations with trusted base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE" ]]; then
+            echo "Manual run: no PR base; only fixture checks apply."
+            exit 0
+          fi
+          checker="$(mktemp)"
+          trap 'rm -f "$checker"' EXIT
+          path="ai/agentic-systems/clean-architecture/gates/verify_protected.py"
+          if git cat-file -e "$BASE:$path" 2>/dev/null; then
+            git show "$BASE:$path" > "$checker"
+          else
+            echo "Initial policy introduction: candidate verifier requires independent review."
+            cp "$path" "$checker"
+          fi
+          python3 "$checker" --repo "$PWD" --base "$BASE" --head "$(git rev-parse HEAD)"
+
+  java-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/clean-architecture/lab/**/pom.xml
+      - name: Actual Maven module boundaries, AI adapter contracts and PostgreSQL publication
+        run: mvn -B --no-transfer-progress -f ai/agentic-systems/clean-architecture/lab/pom.xml -Ppostgres-integration clean verify
+      - name: Guard named clean architecture and PostgreSQL evidence
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/clean-architecture/lab/inventory-unit.json "$PR_BASE_SHA"
+          bash ai/agentic-development/quality-gates/evidence/check_inventory.sh ai/agentic-systems/clean-architecture/lab/inventory-postgres.json "$PR_BASE_SHA"

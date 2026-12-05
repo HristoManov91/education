@@ -87,3 +87,7 @@ PostgreSQL обичайно поддържа transactional DDL, но някои 
 ## Actual ORM schema validation and old/new compatibility
 
 [VM-25/30 Schema Lifecycle](../../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) extends the existing Flyway tests with real PG17 migration plus Hibernate validation, old/new mapping compatibility across expand/contract, out-of-band drift and explicit Spring startup ordering. It also demonstrates direct-JDBC concurrent-index failure residue. [Oracle19c manual exercises](../../../persistence/hibernate-performance/VM-25-ORACLE-MIGRATION-EXERCISES.md) distinguish implicit DDL commits and partial migration recovery. No Oracle or nontransactional Flyway execution claim.
+
+## AI coding and protected migration history
+
+[ACA-07](../../../ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md) complements this actual Flyway checksum lab with Git base-object protection for existing VM25 and ACA versioned fixture migrations. New migrations are allowed; editing or removing existing protected versions is rejected. This is a separate scoped CI policy, not a Flyway repair mechanism.
