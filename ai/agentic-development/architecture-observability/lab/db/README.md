@@ -1,0 +1,3 @@
+# PostgreSQL 17 — migration-derived snapshots
+
+CI provisions a disposable service DB. From lab/db, set PGHOST, PGPORT, PGDATABASE, PGUSER and PGPASSWORD for a disposable database only, then `bash run.sh`. V1 and V2 are the same Flyway-named incremental SQL scripts used by the Java Testcontainers experiment. This shell script itself uses psql; the [Java lab](../otel/README.md) runs actual Flyway upgrade and validates history. Reuse existing VM25 for checksum and upgrade mechanics. Snapshot from information_schema, ordered by stable names. Output PlantUML tables and FK graph from normalized TSV. Scope only this schema; Oracle needs a separate metadata adapter, manual only. No destructive operation outside the isolated test DB.

@@ -1,0 +1,33 @@
+{
+  "head": "head-1",
+  "allowed_edges": [
+    [
+      "order",
+      "notification"
+    ],
+    [
+      "order",
+      "order-db"
+    ]
+  ],
+  "required_edges": [
+    [
+      "order",
+      "notification"
+    ],
+    [
+      "order",
+      "order-db"
+    ]
+  ],
+  "query_budget": 1,
+  "requirements": {
+    "R1": [
+      "acceptance-order"
+    ]
+  },
+  "protected_paths": [
+    "policy.json",
+    "evidence.py"
+  ]
+}
