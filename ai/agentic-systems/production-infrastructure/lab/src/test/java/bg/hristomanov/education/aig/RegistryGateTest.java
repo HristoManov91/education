@@ -22,5 +22,6 @@ class RegistryGateTest {
         assertThrows(SecurityException.class,()->gate.approve(rev()));
         assertFalse(gate.eligible(bound,digest('e')));assertThrows(SecurityException.class,()->gate.start("v1",digest('e')));
         gate.revoke("v1");assertFalse(gate.eligible(bound,digest('d')));
+        assertThrows(SecurityException.class,()->gate.approve(rev()));
     }
 }

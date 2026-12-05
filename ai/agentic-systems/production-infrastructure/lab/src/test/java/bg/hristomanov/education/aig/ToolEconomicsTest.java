@@ -10,7 +10,7 @@ class ToolEconomicsTest {
         var serial=ToolEconomics.serial(all());var batch=ToolEconomics.batched(all());
         assertEquals(24,serial.items().size());assertEquals(serial.items(),batch.items());
         assertEquals(25,serial.calls());assertEquals(2,batch.calls());
-        assertEquals(40,serial.schemaBytes());assertTrue(batch.schemaBytes()>0);
+        assertEquals(41,serial.schemaBytes());assertEquals(60,batch.schemaBytes());
         assertEquals(8,batch.items().stream().filter(p->p.status().equals("ready")).count());
     }
     @Test void batchCannotSmuggleUnauthorizedItem(){

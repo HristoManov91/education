@@ -8,7 +8,10 @@ public final class RoutingPolicy {
     public enum Region { EU, NON_EU }
     public enum Reason { ALLOWED, UNKNOWN_CLASS, UNAPPROVED_ROUTE, RESIDENCY, BUDGET }
     public record Route(String id,Region region,boolean approved,Set<Classification> allowed){
-        public Route { allowed=Set.copyOf(allowed); }
+        public Route {
+            if(id==null||id.isBlank()||region==null)throw new IllegalArgumentException("Invalid route");
+            allowed=Set.copyOf(allowed);
+        }
     }
     public record Decision(Reason reason,String route,long reserved){
         public boolean allowed(){return reason==Reason.ALLOWED;}

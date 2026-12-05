@@ -6,7 +6,7 @@ k() { kubectl --context "$context" "$@"; }
 # Guard against deploying into a non-disposable cluster.
 kind get clusters | grep -Fx education-aig
 k cluster-info
-test "$(k config view --minify -o jsonpath='{.current-context}' --context "$context")" = "$context"
+test "$(k config view --minify -o jsonpath='{.current-context}')" = "$context"
 if k get namespace aig >/dev/null 2>&1; then echo "Refusing existing lab namespace"; exit 1; fi
 # CNI install only on explicitly disposable kind cluster, pinned tagged upstream manifest.
 k apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.32.3/manifests/calico.yaml
