@@ -114,6 +114,10 @@ spec:
       - name: gateway
         image: cr.agentgateway.dev/agentgateway:v1.7.0
         args: ["-f", "/config/gateway.yaml"]
+        env:
+        - name: SESSION_KEY
+          valueFrom:
+            secretKeyRef: {name: gateway-session, key: key}
         ports:
         - {containerPort: 8080}
         - {containerPort: 3000}

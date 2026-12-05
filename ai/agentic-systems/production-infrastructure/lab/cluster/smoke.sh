@@ -18,6 +18,8 @@ docker build -f "$here/Dockerfile" -t education-aig-fixture:dev "$here/.."
 kind load docker-image education-aig-fixture:dev --name education-aig
 k apply -f "$here/namespace.yaml"
 k -n aig create configmap gateway-config --from-file="$here/gateway.yaml" --from-file="$here/openapi.json"
+# Ephemeral random gateway session key; never committed or printed.
+k -n aig create secret generic gateway-session --from-literal=key="$(openssl rand -hex 32)"
 k apply -f "$here/workloads.yaml"
 for d in fixture agent gateway; do k -n aig rollout status deployment/"$d" --timeout=180s; done
 probe() { k -n aig exec deployment/agent -- java -cp /app/classes bg.hristomanov.education.aig.Probe "$@"; }
