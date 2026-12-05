@@ -45,8 +45,11 @@ class AcpContractTest {
         PromptResponse prompt(String session,String text) { return client.prompt(PromptRequest.text(session,text)); }
         String last(String session) { return chunks.stream().filter(c->c.session().equals(session)).reduce((a,b)->b).orElseThrow().text(); }
         BuilderWorkflow.Reply candidate(String session) {
+            int start=chunks.size();
             var response=prompt(session,"candidate");
-            return new BuilderWorkflow.Reply(last(session),response.stopReason());
+            String payload=chunks.subList(start,chunks.size()).stream().filter(c->c.session().equals(session))
+                .map(Chunk::text).collect(java.util.stream.Collectors.joining());
+            return new BuilderWorkflow.Reply(payload,response.stopReason());
         }
         @Override public void close() { client.close(); }
     }

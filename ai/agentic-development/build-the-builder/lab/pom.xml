@@ -3,6 +3,6 @@
 <groupId>bg.hristomanov.education</groupId><artifactId>bba-labs</artifactId><version>1.0-SNAPSHOT</version><packaging>pom</packaging>
 <modules><module>acp</module><module>koog</module></modules>
 <properties><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
-<dependencyManagement><dependencies><dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.14.4</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
+<dependencyManagement><dependencies><dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.12.2</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
 <build><pluginManagement><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.3</version><configuration><failIfNoTests>true</failIfNoTests></configuration></plugin></plugins></pluginManagement></build>
 </project>
