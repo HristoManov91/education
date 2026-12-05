@@ -2,6 +2,10 @@
 
 P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://www.youtube.com/watch?v=nEW0kosJjc8). Предоставен английски auto-generated SRT, 00:00:01–51:35, прегледан 2026-12-04. Учим **AI в продукта**, не coding-agent management; [AE-FLEET](../agentic-development/fleet/README.md) остава отделна тема. Няма универсална progression от AI service до autonomous supervisor.
 
+## Start here — first principles
+
+[AFP-01–08](first-principles/README.md) is the introductory progressive meal-agent lab: requirements, explicit confirmation, both loops, evidence, selection/approval, preferences and acceptance metrics. It precedes advanced AA patterns without replacing them.
+
 ## Учебен ред
 
 | ID | Глава | Доказателство |

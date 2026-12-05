@@ -26,6 +26,8 @@
 
 | AI-S19 | [Build the Builder — Vadim Briliantov](https://www.youtube.com/watch?v=y4F1XBtQeDw) | SRT 00:00:10.719–49:40.839 inspected 2026-12-05; tagged Java ACP and Koog 1.3.0 sources, Kotlin SDK/TCK README checked. Synthetic fixtures; no original demo execution. | [BBA-01–12](agentic-development/build-the-builder/README.md), [source map](agentic-development/build-the-builder/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S20 | [Building AI Agents from First Principles — Adib Saikali](https://www.youtube.com/watch?v=SC5nO6iadsU) | Actual supplied SRT 3317 blocks, targeted passages and original workshop POM/README modules inspected; independent synthetic lab and actual Spring AI APIs, no live demo execution. | [AFP-01–08](agentic-systems/first-principles/README.md), [source map](agentic-systems/first-principles/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -57,3 +59,5 @@
 - 2026-12-05: AI-S18 — statistical security contracts, Tiberius replay, PUnit, exact risk bounds and paired synthetic fairness.
 
 - 2026-12-05: AI-S19 — ACP wire lifecycle, Koog graph, delegation and IDE intelligence.
+
+- 2026-12-05: AI-S20 — first principles, intent revisions, verified planning, scoped memory and acceptance metrics.

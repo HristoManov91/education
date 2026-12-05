@@ -1,0 +1,47 @@
+{
+  "bg.hristomanov.education.afp.MealWorkflowTest": [
+    "allHardConstraintsAndObservedIdsRequired",
+    "capacityRecheckedAcrossSessions",
+    "compareAndSelectDoNotBook",
+    "competingApprovalsDoNotOversellWithinOneJvm",
+    "editingRevokesConfirmationAndSelection",
+    "exactApprovalAppliesOnceAndReplayDoesNotConsumeCapacity",
+    "explicitConfirmationRequiresCompleteAndOwnedRevision",
+    "invalidPatchAndStaleWriteHaveNoEffect",
+    "olderPlanGenerationCannotPublish",
+    "ownerTenantAndSessionAreNotModelArguments",
+    "partialPatchPreservesFieldsAndNeedsConfirmation",
+    "pastDateRejected",
+    "selectingAnotherOptionRevokesPriorApprovalEvenAfterReselectingOriginal",
+    "unchangedPatchIsNotConsent"
+  ],
+  "bg.hristomanov.education.afp.ConstraintChecksTest": [
+    "absentMainCourseDoesNotInvokeJudge",
+    "currentExclusionIsHardEvenWithAvailableCapacity",
+    "exactBudgetRangeSemantics",
+    "missingDietEvidenceAndCapacityAreNotPass",
+    "positiveSoftJudgmentCannotOverrideHardFailure",
+    "softJudgeOnlyReceivesMainCourseEvidence"
+  ],
+  "bg.hristomanov.education.afp.PreferenceMetricsTest": [
+    "duplicateTaskRejectedAndEmptyRateUndefined",
+    "explicitRememberForgetIsUserAndTenantScoped",
+    "firstAcceptanceIncludesUnknownInDenominatorAndReportsViolations",
+    "selectionAndBookingNeverRememberAutomatically"
+  ],
+  "bg.hristomanov.education.afp.SpringMealAgentTest": [
+    "actualHybridModelReceivesOnlyMainNamesAndIsAdvisory",
+    "actualOuterLoopRepairsInvalidFirstAttemptWithinBudget",
+    "actualPreferenceAdvisorLoadsOncePerAttemptAndNeverOverridesExclusion",
+    "actualStructuredExtractionMergesButDoesNotConfirm",
+    "actualToolLoopAndIndependentPlanThenExplicitBooking",
+    "checkedMaybeAndFailRemainIneligible",
+    "checkedWrongIdDoesNotAuthorizeDifferentRecommendation",
+    "globalModelBudgetStopsRepeatedToolRequests",
+    "globalToolBudgetPreventsFurtherActualToolExecution",
+    "modelPatchCannotOverwriteConcurrentRevision",
+    "newRevisionDuringModelCallInvalidatesOldPlan",
+    "toolErrorAfterGoodEvidenceCannotBeHiddenByFinalAnswer",
+    "validJsonWithoutSearchAndCheckEvidenceCannotPublish"
+  ]
+}
