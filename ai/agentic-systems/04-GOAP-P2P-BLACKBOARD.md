@@ -23,3 +23,5 @@ Lecture's medical support blackboard is an illustration, not medical validation;
 Decision: GOAP for alternate routes with explicit preconditions and costs; not arbitrary external effects with irreversible changes. Blackboard when evolving state needs centralized decisions, P2P when independent ready producers. Benefit skip redundant work; cost planning/conflicts/state governance. Simpler fixed DAG/sequence. [Agentic patterns docs](https://docs.langchain4j.dev/tutorials/agents/). [Tests](lab/src/test/java/bg/hristomanov/education/agentic/WorkflowEngineTest.java) prove our restricted contracts, not actual library GOAP/P2P/blackboard implementation.
 
 For an already known, approved graph rather than runtime exploration, see [AGW-06 graph-to-Java compiler](governed-workflows/06-WORKFLOW-COMPILER.md). Actual dependency topology and drift evidence are separate from goal search.
+
+[ADP-03 actual framework GOAP](design-patterns-extension/03.md) adds LC4j 1.22.0-beta32 and ADK 1.16.0 runtime proof, DFS/A* and missing-output guard. Distinct from this restricted uniform-cost engine.

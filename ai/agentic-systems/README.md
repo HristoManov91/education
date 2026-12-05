@@ -61,3 +61,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## Production agent infrastructure
 
 [AIG-01–12](production-infrastructure/README.md) extends application-side agents with actual local kind/Calico/gateway enforcement and independent signed delegation, lifecycle and telemetry labs. No duplication of AA-08 durable state.
+
+## Actual ADK and LangChain4j pattern extension
+
+[ADP-01–06](design-patterns-extension/README.md) adds real Google ADK hierarchy/GOAP, LC4j actual GOAP/parallel mapper and Skills, independent best-of-N and local interaction lifecycle. Existing AA pure-engine material remains canonical for its own contracts.

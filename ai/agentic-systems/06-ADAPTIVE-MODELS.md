@@ -18,3 +18,5 @@ flowchart TD
 Do not retry uncertain side effects; use actual trusted model eligibility, privacy, token limits, cache pricing, worst-case holds and reconciliation from [AE-SCALE](../decision-engineering/scale/05-BUDGET-ENFORCEMENT.md), [cache-aware economics](../agentic-development/fleet/06-CACHE-ECONOMICS.md). This pure loop uses fixed fictional round costs, not wired to real ledger/provider or @ChatModelSupplier. A model change may invalidate cache and evaluation calibration. Stop on no improvement, unknown error or human decision in production.
 
 Decision: adaptive escalation only when evidence shows cost/quality improvement. Alternative one adequate model + deterministic check. Benefit avoid needless expensive requests; cost routing/eval/latency. Proof synthetic boundary tests, no model comparison. [Workshop dynamic selection](https://quarkus.io/quarkus-workshop-langchain4j/section-2/step-07/).
+
+[ADP-04 best-of-N](design-patterns-extension/04.md) adds fixed quote accounting and consistent judge selection across presentation order, with independent facts and bounded fallback. Not a real quality/cost benchmark.
