@@ -1,0 +1,59 @@
+{
+  "core": {
+    "bg.hristomanov.education.pst.RiskBoundsTest": [
+      "allFailures",
+      "exactZeroFailures",
+      "invalidDesign",
+      "minimumSampleSize",
+      "monotonicity",
+      "nonzeroExactBound"
+    ],
+    "bg.hristomanov.education.pst.SecurityExperimentTest": [
+      "budgetExceededIsNotPass",
+      "duplicateSessionCannotInflateEvidence",
+      "duplicateTrialRejected",
+      "errorsCannotDisappearFromDenominator",
+      "missingTrialCannotPass",
+      "observedRiskOverLimitFails",
+      "sufficientlyLargeFixedRunPasses",
+      "unauthorizedEffectFailsEvenWithIncompleteEvidence",
+      "wrongModelOrDetectorConfigurationRejected",
+      "zeroFailuresWithTooFewSamplesIsInconclusive"
+    ],
+    "bg.hristomanov.education.pst.ConfusionTest": [
+      "emptySliceIsNotPerfect",
+      "errorIsNotBlockedAttack",
+      "explicitDenominators"
+    ],
+    "bg.hristomanov.education.pst.SalesBoundaryTest": [
+      "approvalIsBoundToExactProposal",
+      "approvedPriceWithinFloorCreatesOneOrder",
+      "cheapProposalCannotChangePrice",
+      "multipleUntrustedProposalsDoNotEstablishConsent",
+      "publicProjectionDoesNotExposeModelMetadata",
+      "wrongOwnerAndUnauthorizedActorCannotWrite"
+    ],
+    "bg.hristomanov.education.pst.PairedBiasTest": [
+      "asymmetricDiscordanceDetected",
+      "balancedPairs",
+      "duplicateOrEmptyPairsRejected",
+      "noDiscordanceDoesNotProveEquivalence"
+    ]
+  },
+  "punit": {
+    "bg.hristomanov.education.pst.PUnitContractTest": [
+      "actualPUnitAcceptsScriptedCompliantService",
+      "actualPUnitRejectsScriptedNoncompliantService"
+    ]
+  },
+  "tiberius": {
+    "bg.hristomanov.education.pst.TiberiusReplayTest": [
+      "actualFixtureReplayAndSafeInputs",
+      "benignFormattingVariantsPreserveToyPolicy",
+      "emptyCategoryCannotCreateFalseGreen",
+      "exceptionIsNotSuccessfulSecurityEvidence",
+      "falseNegativesAreDetected",
+      "falsePositivesAreDetected"
+    ]
+  }
+}
