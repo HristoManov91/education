@@ -1,0 +1,27 @@
+{
+  "acp": {
+    "bg.hristomanov.education.bba.AcpContractTest": [
+      "actualCancellationAndFreshTurn",
+      "actualInvalidRepairExhaustsBudget",
+      "actualLifecycleAndStreamedUpdate",
+      "actualTwoProcessDelegatesAndIndependentRepair",
+      "allowedPermissionAndSessionIsolation",
+      "incompleteTurnDoesNotBecomeReadyOrRetry",
+      "rejectedPermissionLeavesNoEffect",
+      "unknownSessionIsProtocolError"
+    ],
+    "bg.hristomanov.education.bba.WorkspaceReaderTest": [
+      "oversizedDenied",
+      "readsOnlyReviewedFixture",
+      "symlinkDenied",
+      "traversalAbsoluteAndOtherFilesDenied"
+    ]
+  },
+  "koog": {
+    "bg.hristomanov.education.bba.KoogGraphTest": [
+      "invalidRepairStopsWithFailure",
+      "invalidThenValidCandidateRepairsExactlyOnce",
+      "validFirstCandidateSkipsRepair"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Actual Koog graph 1.3.0
+
+Java25, koog-agents-jvm + agents-test-jvm from same version; [KoogGraphTest](src/test/java/bg/hristomanov/education/bba/KoogGraphTest.java) exercises actual typed AIAgentGraphStrategy builder, custom typed nodes and conditional edges, mock executor (no real model request; implementation/repair nodes produce deterministic values). Independent verification rejects invalid values, one repair only. The graph's typed state is not evidence that real code was written or verified. Kotlin DSL and 1.4.0 version differences source-guided. `mvn -B test` from directory. Not wired to ACP lab at runtime; conceptual integration via typed delegate interface.

@@ -24,6 +24,8 @@
 
 | AI-S18 | [Beyond assertEquals — Iryna Dohndorf](https://www.youtube.com/watch?v=MmSvjJhZl3A) | SRT 00:00:03–36:29 inspected 2026-12-05; Tiberius POM/fixture API and PUnit v0.12.1 source checked; synthetic experiments, no original demo or live inference. | [PST-01–12](evaluation/probabilistic-security/README.md), [source map](evaluation/probabilistic-security/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S19 | [Build the Builder — Vadim Briliantov](https://www.youtube.com/watch?v=y4F1XBtQeDw) | SRT 00:00:10.719–49:40.839 inspected 2026-12-05; tagged Java ACP and Koog 1.3.0 sources, Kotlin SDK/TCK README checked. Synthetic fixtures; no original demo execution. | [BBA-01–12](agentic-development/build-the-builder/README.md), [source map](agentic-development/build-the-builder/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -53,3 +55,5 @@
 - 2026-12-05: AI-S17 — architecture observability, trace evidence, API compatibility, migration-derived schema, human review and protected guardrails.
 
 - 2026-12-05: AI-S18 — statistical security contracts, Tiberius replay, PUnit, exact risk bounds and paired synthetic fairness.
+
+- 2026-12-05: AI-S19 — ACP wire lifecycle, Koog graph, delegation and IDE intelligence.
