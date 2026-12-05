@@ -1,0 +1,36 @@
+name: Build the Builder — BBA-01–12
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/build-the-builder/**'
+      - '.github/workflows/build-the-builder.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai/agentic-development/build-the-builder/lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/agentic-development/build-the-builder/lab/**/pom.xml'
+      - run: mvn -B verify
+      - run: python3 verify_inventory.py
+      - run: mvn -B dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+        working-directory: ai/agentic-development/build-the-builder/lab/acp
+      - run: python3 -m unittest -v wire_test.py
+        working-directory: ai/agentic-development/build-the-builder/lab/acp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bba-junit-evidence
+          path: 'ai/agentic-development/build-the-builder/lab/**/target/surefire-reports'
+          if-no-files-found: warn

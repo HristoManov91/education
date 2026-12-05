@@ -778,3 +778,7 @@ Complexity има цена:
 ## AI in the product — AA-01–11
 
 [Enterprise Agentic Application Architecture](../agentic-systems/README.md) is the runtime application curriculum (LangChain4j, Spring AI, durable approvals and Quarkus). Do not confuse product agentic planners with coding-agent task scheduling.
+
+## BBA-01–12 — Build the Builder
+
+[ACP, Koog & IDE Intelligence](build-the-builder/README.md): actual STDIO Java SDK, independent protocol subset, typed Koog graph, local delegate repair, workspace and manual IDE/debugger. Reuses fleet and security labs.
