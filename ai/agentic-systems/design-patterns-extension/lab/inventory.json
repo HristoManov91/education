@@ -1,0 +1,47 @@
+{
+  "core": {
+    "bg.hristomanov.education.adp.BestOfNTest": [
+      "bestOfThreeWithIndependentFactsAndConsistentJudge",
+      "chargedAttemptsIncludeFailedGeneratorAndJudge",
+      "invalidAndOverflowingQuotesRejectBeforeCalls",
+      "invalidFactExcludedEvenIfJudgePrefersIt",
+      "noValidCandidateAndBadFallbackNeverPublish",
+      "positionBiasTriggersAbstentionWithoutBudgetForFallback",
+      "reserveBeforeAnySmallCallsAndFallbackWithinBudget"
+    ],
+    "bg.hristomanov.education.adp.InteractionLifecycleTest": [
+      "actionRequiredAndUnknownAreNotSuccess",
+      "blankCompletedPayloadAndFailedOrExpiredDoNotPublish",
+      "boundedPollingStopsWithoutClaimingProviderFailure",
+      "cancellationRequestIsNotConfirmationAndLateCompletionDoesNotPublish",
+      "confirmedCancellationIsTerminal",
+      "ownerRevisionAndRemoteIdentityMustMatch",
+      "resumeFromCheckpointWithoutNewRemoteCreate"
+    ]
+  },
+  "adk": {
+    "bg.hristomanov.education.adp.AdkWorkflowTest": [
+      "actualAStarDifferentGoalDoesNotRunQuoteOrStock",
+      "actualEscalationStopsLoopBeforeMaximum",
+      "actualFailStopMissingOutputCannotReachQuote",
+      "actualGoapFullQuoteAndPrefilledPriceSkipProducer",
+      "actualGoapImpossibleGoalNeverPublishesQuote",
+      "actualLoopStopsAtConfiguredBound",
+      "actualRunnerSeparateSessionsKeepStateIsolated",
+      "actualSequentialParallelJoinWithOverlappingWorkers"
+    ]
+  },
+  "lc4j": {
+    "bg.hristomanov.education.adp.Lc4jPatternsTest": [
+      "actualParallelMapperIndependentRepeatedArticleCallsOverlap",
+      "actualParallelMapperPreservesInputAssociation",
+      "impossibleGoalDoesNotCallAnyModel",
+      "realGoapRoutesByInitialFactsAndGoal"
+    ],
+    "bg.hristomanov.education.adp.SkillsDisclosureTest": [
+      "actualClasspathSkillProgressivelyDisclosesBodyThenResource",
+      "newServiceTurnStartsWithMetadataOnly",
+      "traversalAndScriptAreNotPreloadedResources"
+    ]
+  }
+}

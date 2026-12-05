@@ -1,0 +1,3 @@
+# Independent policy lab
+
+[BestOfN](src/main/java/bg/hristomanov/education/adp/BestOfN.java): fixed synthetic quotes, full small+judge admission, actual attempted call accounting, exact fact filter, order reversal, fallback or abstention. Sequential policy calls; actual parallel mapping separately in LC4j. No token invoice or model quality proof. [InteractionLifecycle](src/main/java/bg/hristomanov/education/adp/InteractionLifecycle.java): owner/revision/remote ID, local checkpoint and bounded poll/cancel/publication policy; restore record not DB serialization, no remote API. Production deadline/backoff, create idempotency/reconciliation, durable receipt/outbox and auth external. Run `mvn -B test`.

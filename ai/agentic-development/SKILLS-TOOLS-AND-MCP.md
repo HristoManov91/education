@@ -322,3 +322,5 @@ pin source/version when practical
 ## AE-FLEET-05/07/09 — Semantic tools and verified procedures
 
 [Java LSP](fleet/05-JAVA-LSP.md), [release preflight skill](fleet/07-RELEASE-SKILLS.md), [BootUI diagnostics](fleet/09-BOOTUI-DIAGNOSTICS.md): a tool supplies evidence, a skill describes procedure; neither grants authorization.
+
+[ADP-05 actual runtime Skills](../agentic-systems/design-patterns-extension/05.md) exercises the pinned LC4j classpath loader, activation and resource tools, scripted model context and path negative controls.
