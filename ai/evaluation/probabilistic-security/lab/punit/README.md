@@ -1,0 +1,3 @@
+# Actual PUnit 0.12.1
+
+Java 25 / JUnit 5.14.4; `mvn -B -f pom.xml test` from this directory. [PUnitContractTest](src/test/java/bg/hristomanov/education/pst/PUnitContractTest.java) uses tagged Contract.inline and PUnit.testing APIs with always-pass and always-fail deterministic services. These verify framework verdict wiring, not statistical independence, confidence calibration or model quality. Separate exact risk-bound lab illustrates fixed sample design. [Maven configuration](https://github.com/mavai-org/punit/blob/main/docs/MAVEN-CONFIGURATION.md) for reports. No real inference, no latency benchmark. PUnit result/report semantics are version-specific. CI rejects skipped/inconclusive cases.

@@ -22,6 +22,8 @@
 | AI-S16 | [AI without spaghetti: Clean architecture in the age of AI — Maarten Vandeperre & Lutske van der Meer](https://www.youtube.com/watch?v=E--oDq3X74E) · [original staged repository](https://github.com/luma-repositories/leo-by-lutske-and-maarten) | Прегледан SRT 00:00:04–45:54 на 2026-12-04; selected original REST/AI/Gradle files checked; no original demo execution. Own offline fixtures. | [ACA-01–08](agentic-systems/clean-architecture/README.md), [source map](agentic-systems/clean-architecture/SOURCES-AND-EVIDENCE.md) |
 | AI-S17 | [Architecture Observability and Guardrails — Victor Rentea](https://www.youtube.com/watch?v=BOcNjR2lBus) | Supplied SRT through 51:58 inspected 2026-12-05; original PetClinic README and official docs checked. Synthetic lab and actual SDK/PG checks; CI pending. | [AOG-01–12](agentic-development/architecture-observability/README.md), [source map](agentic-development/architecture-observability/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S18 | [Beyond assertEquals — Iryna Dohndorf](https://www.youtube.com/watch?v=MmSvjJhZl3A) | SRT 00:00:03–36:29 inspected 2026-12-05; Tiberius POM/fixture API and PUnit v0.12.1 source checked; synthetic experiments, no original demo or live inference. | [PST-01–12](evaluation/probabilistic-security/README.md), [source map](evaluation/probabilistic-security/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -49,3 +51,5 @@
 - 2026-12-04: AI-S16 — build-enforced clean architecture for AI applications, actual multimodal adapters, independent behavioral tests, real PG publication and protected Git objects.
 
 - 2026-12-05: AI-S17 — architecture observability, trace evidence, API compatibility, migration-derived schema, human review and protected guardrails.
+
+- 2026-12-05: AI-S18 — statistical security contracts, Tiberius replay, PUnit, exact risk bounds and paired synthetic fairness.

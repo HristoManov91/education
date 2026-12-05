@@ -61,3 +61,5 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 Обясни защо LLM не е authorization layer; разграничи memory integrity от safe content; защити retrieval и tool execution; опиши approval/egress/supply chain/CI controls. При всеки модел, tool, corpus или policy change повтаряй threat model и negative regression. Не приемай merged lesson за усвоено знание.
 
 [SA-HARNESS security audit](../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md) documents the November 2026 Spring AI fixes and resolved dependency guard; new 2.1 examples are isolated.
+
+[PST-01–12 — probabilistic security testing](../evaluation/probabilistic-security/README.md): Tiberius fixture replay, error/empty-slice controls, exact risk bounds, paired synthetic fairness. Hard authorization remains canonical here.

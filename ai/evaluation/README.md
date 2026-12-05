@@ -57,3 +57,7 @@ flowchart LR
 Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with independent fixture oracle: [SA-HARNESS-07](../agentic-systems/spring-harness/07-EVALUATOR-OPTIMIZER.md).
 
 [ACA-05 behavioral compatibility](../agentic-systems/clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md) applies the existing independent oracle and release-gate principles to interchangeable real Spring AI/LangChain4j adapters with scripted multimodal inputs, including valid-schema but semantically wrong output. No live model comparison.
+
+## PST-01–12 — Probabilistic security & bias testing
+
+[New extension](probabilistic-security/README.md): fixed-n exact binomial confidence, actual PUnit/Tiberius replay, independent business boundaries and paired fairness. Reuses AE datasets and release concepts; no live scanner in default CI.

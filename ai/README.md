@@ -9,6 +9,7 @@
 | AI-assisted / agentic development (P1) | Налична | [Instructions, skills, planning, tools, orchestration](agentic-development/README.md) · [Parallel agents and delivery AE-FLEET-01–09](agentic-development/fleet/README.md) |
 | AI-era software engineering (P1/P2) | Налична | [Decisions, refactoring, archaeology, organization, ROI](decision-engineering/README.md) · [Enterprise adoption, review, FinOps & routing (AE-SCALE-01–07)](decision-engineering/scale/README.md) |
 | AI-assisted code testing (P1) | Налична | [AI-generated tests, mutation, architecture checks](../spring/testing/ai-assisted-testing/README.md) |
+| Probabilistic security & bias testing (P1/P2) | Initial labs | [PST-01–12](evaluation/probabilistic-security/README.md) |
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |
 | AI-assisted Java review (P1) | Налична | [Modern Java 25 review contract](agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md) · [Agent-safe Java quality gates AE-GATE-01–08](agentic-development/quality-gates/README.md) |
