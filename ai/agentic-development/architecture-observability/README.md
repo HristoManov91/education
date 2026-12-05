@@ -21,10 +21,12 @@ P1/P2 · Victor Rentea — [Architecture Observability and Guardrails](https://w
 
 | Lab | Evidence |
 | --- | --- |
-| Runtime architecture + trace performance | [Java SDK tests](lab/otel/README.md), [normalized evidence gate (synthetic bundle); real HTTP/JDBC cardinality and forbidden dependency tests](lab/evidence.py) |
+| Runtime architecture + trace performance | [Java SDK tests](lab/otel/README.md), [normalized evidence gate + actual integration-test span export and PlantUML generation](lab/evidence.py) |
 | API compatibility | [real oasdiff runner](lab/api_check.py) and synthetic OpenAPI fixtures; AsyncAPI concept only |
 | Living database architecture | [real PostgreSQL schema snapshots + Flyway/Testcontainers upgrade](lab/db/README.md); Oracle manual only |
-| Human review report | [CLI](lab/evidence.py), [synthetic evidence bundle](lab/fixtures/evidence.json), [negative controls](lab/test_evidence.py) |
+| Human review report | [CLI](lab/evidence.py), [synthetic evidence bundle](lab/fixtures/evidence.json), [negative controls](lab/test_evidence.py), [real Git-object report](lab/git_report.py), [draw.io topology checker](lab/diagram_check.py) |
 | UI replay | [manual Playwright exercise](lab/PLAYWRIGHT.md), not browser CI |
 
 From module directory: `cd lab && python3 -m unittest -v`; `python3 evidence.py fixtures/evidence.json fixtures/policy.json`. Dedicated CI also invokes real pinned oasdiff, PostgreSQL and Java SDK tests. See [canonical specification](SPECIFICATION.md), [source map](SOURCES-AND-EVIDENCE.md) and [recall](NOTEBOOKLM.md). CI is authoritative for runtime pass. No production telemetry, external AI, actual author demo, Grafana deployment or enterprise approval automation.
+
+For a real Git comparison, use `python3 lab/git_report.py REPO BASE HEAD DECLARED_HEAD POLICY_PATH` after the reviewed policy exists in BASE; bootstrap separately. `POLICY_PATH` is a repository-relative path. [Git tests](lab/test_git_report.py) use disposable repositories; [draw.io tests](lab/test_diagram.py) check structural drift without moving human layout. The report does not publish to GitHub or prove semantic acceptance; external ownership enforcement remains mandatory.

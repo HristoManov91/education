@@ -189,11 +189,33 @@ class PostgresArchitectureIT {
                 .collect(Collectors.toSet());
     }
 
+    // Only controlled module names and real trace/span IDs; no request payloads or SQL parameters.
+    static void export(String file, List<SpanData> spans) throws java.io.IOException {
+        String head = System.getenv().getOrDefault("AOG_HEAD", "local");
+        if (!head.matches("[A-Za-z0-9_.-]+")) throw new IllegalArgumentException("Invalid evidence head");
+        var rows = new ArrayList<String>();
+        for (var span : spans) {
+            String name = span.getName();
+            if (!Set.of("order", "notification", "order-db").contains(name)) throw new IllegalArgumentException("Unexpected span");
+            String parent = span.getParentSpanContext().isValid() ? "\"" + span.getParentSpanId() + "\"" : "null";
+            rows.add(String.format("{\"id\":\"%s\",\"parent\":%s,\"trace\":\"%s\",\"module\":\"%s\",\"operation\":\"%s\"}",
+                    span.getSpanId(), parent, span.getTraceId(), name, name.equals("order-db") ? "sql" : name));
+        }
+        var dir = java.nio.file.Path.of("target", "aog-runtime");
+        java.nio.file.Files.createDirectories(dir);
+        java.nio.file.Files.writeString(dir.resolve(file), "{\"head\":\"" + head + "\",\"spans\":[" +
+                String.join(",", rows) + "],\"tests\":[],\"changed_paths\":[],\"deleted_tests\":[]}");
+    }
+
     @Test void actualHttpContextPropagationAndForbiddenJdbcDependency() throws Exception {
         var allowed = Set.of("order->notification");
-        assertEquals(allowed, edges(invokeNotification(false)));
-        var observed = edges(invokeNotification(true));
+        var good = invokeNotification(false);
+        var bad = invokeNotification(true);
+        assertEquals(allowed, edges(good));
+        var observed = edges(bad);
         assertEquals(Set.of("order->notification", "notification->order-db"), observed);
         assertFalse(allowed.containsAll(observed)); // negative control, actual executed network + DB
+        export("allowed.json", good);
+        export("forbidden.json", bad);
     }
 }

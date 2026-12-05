@@ -61,5 +61,12 @@ jobs:
           java-version: '25'
           cache: maven
           cache-dependency-path: ai/agentic-development/architecture-observability/lab/otel/pom.xml
-      - run: mvn -B verify -Ppostgres-integration
+      - run: AOG_HEAD="$(git rev-parse HEAD)" mvn -B verify -Ppostgres-integration
         working-directory: ai/agentic-development/architecture-observability/lab/otel
+      - run: python3 runtime_report.py "$(git rev-parse HEAD)"
+        working-directory: ai/agentic-development/architecture-observability/lab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aog-runtime-evidence
+          path: ai/agentic-development/architecture-observability/lab/otel/target/aog-runtime
+          if-no-files-found: error
