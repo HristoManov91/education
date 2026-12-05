@@ -1,0 +1,39 @@
+{
+  "bg.hristomanov.education.aig.DelegationServiceTest": [
+    "actorAndTenantCannotBeChosenByModel",
+    "cannotBroadenScopeOrAudience",
+    "exchangeSignedTokensPreservesSubjectActorAndShortestExpiry",
+    "forgedSubjectSignatureIsDenied",
+    "issuerDelegationEligibilityAndActorScopeRequired",
+    "originalSubjectTokenCannotBeUsedAtResource",
+    "resourceRechecksCurrentActorTenantScopeAndExpiry",
+    "wrongIssuerAudienceAndExpiredSubjectAreDenied"
+  ],
+  "bg.hristomanov.education.aig.RoutingPolicyTest": [
+    "approvedRouteReservesOnlyTenantBudget",
+    "classificationAndResidencyPrecedeRouting",
+    "concurrentAdmissionDoesNotOverspendLocalBudget",
+    "noNegativeCostCredit"
+  ],
+  "bg.hristomanov.education.aig.ToolEconomicsTest": [
+    "batchCannotSmuggleUnauthorizedItem",
+    "discoveryRespectsScopeAndDoesNotInventResults",
+    "emptyDuplicateAndOversizedBatchesDenied",
+    "exactSameResultsWith25Vs2ActualInvocations"
+  ],
+  "bg.hristomanov.education.aig.RegistryGateTest": [
+    "driftRevocationAndRevisionReuseDenied",
+    "exactApprovedRevisionIsBoundAndEligible",
+    "mutableTagAndUnknownDigestCannotBeApproved"
+  ],
+  "bg.hristomanov.education.aig.ActorPoolTest": [
+    "boundedQueueAndOneWorkerDoNotOversubscribe",
+    "checkpointRestoresLogicalActorAcrossWorkerReuse",
+    "invalidCheckpointDoesNotReleaseWorker",
+    "lostLeaseQuarantinedUntilConfirmedCleanup",
+    "staleEpochAndCrossTenantCannotWrite"
+  ],
+  "bg.hristomanov.education.aig.GovernanceTraceTest": [
+    "actualExportedPolicyDecisionAndRedaction"
+  ]
+}

@@ -1,0 +1,52 @@
+name: Agent Infrastructure — AIG-01–12
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/production-infrastructure/**'
+      - '.github/workflows/agent-infrastructure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy-and-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/agentic-systems/production-infrastructure/lab/pom.xml'
+      - run: mvn -B --no-transfer-progress -f ai/agentic-systems/production-infrastructure/lab/pom.xml clean verify
+      - run: python3 ai/agentic-systems/production-infrastructure/lab/verify_inventory.py
+      - run: python3 -m unittest discover -s ai/agentic-systems/production-infrastructure/lab/tls -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aig-test-evidence
+          path: 'ai/agentic-systems/production-infrastructure/lab/target/surefire-reports'
+          if-no-files-found: warn
+  kind-gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: helm/kind-action@v1.14.0
+        with:
+          cluster_name: education-aig
+          config: 'ai/agentic-systems/production-infrastructure/lab/cluster/kind.yaml'
+          wait: '0s'
+      - name: Actual CNI, HTTP and MCP enforcement
+        run: bash ai/agentic-systems/production-infrastructure/lab/cluster/smoke.sh
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl --context kind-education-aig get pods -A -o wide || true
+          kubectl --context kind-education-aig -n aig describe pods || true
+          kubectl --context kind-education-aig -n aig logs deployment/gateway --tail=100 || true

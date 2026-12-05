@@ -63,3 +63,5 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 [SA-HARNESS security audit](../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md) documents the November 2026 Spring AI fixes and resolved dependency guard; new 2.1 examples are isolated.
 
 [PST-01–12 — probabilistic security testing](../evaluation/probabilistic-security/README.md): Tiberius fixture replay, error/empty-slice controls, exact risk bounds, paired synthetic fairness. Hard authorization remains canonical here.
+
+[AIG-01–12 — Production agent infrastructure](../agentic-systems/production-infrastructure/README.md): workload identity, RFC 8693-inspired signed delegation, actual mTLS fixture, gateway MCP/HTTP policy and CNI path tests. Complements AS; actual SPIRE and Substrate manual.
