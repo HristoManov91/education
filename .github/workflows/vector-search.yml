@@ -46,8 +46,18 @@ jobs:
         run: |
           mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.hibernate.orm,org.springframework.ai -DoutputFile="$PWD/target/resolved.txt"
           cat target/resolved.txt
-          grep -E 'org.hibernate.orm:hibernate-core:jar:7\.4\.0:' target/resolved.txt
-          grep -E 'org.hibernate.orm:hibernate-vector:jar:7\.4\.0:' target/resolved.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path("target/resolved.txt").read_text()
+          versions={}
+          for artifact,version in re.findall(r"org\.hibernate\.orm:(hibernate-core|hibernate-vector):jar:([^:\s]+):",text):
+              versions[artifact]=version
+          assert set(versions)=={"hibernate-core","hibernate-vector"},versions
+          assert len(set(versions.values()))==1,versions
+          assert re.fullmatch(r"7\.4\.\d+\.Final",versions["hibernate-core"]),versions
+          print("VS_HIBERNATE_ALIGNMENT_PASS",versions)
+          PY
           grep -E 'org.springframework.ai:spring-ai-client-chat:jar:2\.0\.3:' target/resolved.txt
       - uses: actions/upload-artifact@v4
         if: always()

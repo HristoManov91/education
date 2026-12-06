@@ -39,4 +39,4 @@ flowchart LR
 | 5 — Evaluation | Actual OpenTelemetry SDK, real local Phoenix OTLP/REST evidence in CI, exact recall and violations |
 | 6 — Deployment | [Manual JVM/native experiment](EXPERIMENTS.md), existing GraalVM material reused |
 
-[Executable lab](lab/README.md) · [Independent contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java25, Boot 4.1.1, Hibernate 7.4.0, Spring AI 2.0.3, LC4j 1.22.0; isolated lab, no paid inference, real provider credentials, Oracle cloud, or external catalog. All vectors are synthetic; no measured embedding quality, production latency, native performance or real user booking. Runtime only from successful CI.
+[Executable lab](lab/README.md) · [Independent contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java25, Boot 4.1.1, Hibernate Boot-managed 7.4.x.Final, Spring AI 2.0.3, LC4j 1.22.0; isolated lab, no paid inference, real provider credentials, Oracle cloud, or external catalog. All vectors are synthetic; no measured embedding quality, production latency, native performance or real user booking. Runtime only from successful CI.
