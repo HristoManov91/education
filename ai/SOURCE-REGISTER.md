@@ -1,6 +1,6 @@
 # AI source register
 
-Дата на последна редакция: 2026-12-05. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
+Дата на последна редакция: 2026-12-06. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
 
 | ID | Източник | Evidence и статус | Основно място |
 | --- | --- | --- | --- |
@@ -31,6 +31,8 @@
 | AI-S21 | [Building, Shipping and Governing AI Agents on Kubernetes — Tom O'Rourke, Ep Heijting](https://www.youtube.com/watch?v=OCCOIgkCnjE) | Actual supplied SRT 1369 blocks through 51:32 inspected 2026-12-05; agentgateway v1.7.0 examples, Calico, SPIFFE, RFC 8693, kagent and Substrate sources checked. Independent synthetic and real local runtime tests; no original demo execution. | [AIG-01–12](agentic-systems/production-infrastructure/README.md), [source map](agentic-systems/production-infrastructure/SOURCES-AND-EVIDENCE.md) |
 
 | AI-S22 | [Choose your own adventure in agentic design patterns — Guillaume Laforge](https://www.youtube.com/watch?v=w2RTFWet_6c) | Supplied SRT 1138 blocks through 51:46.755 reopened 2026-12-05; tagged ADK 1.16.0 and LC4j 1.22.0 sources, original talk/Interactions docs; no original demo execution. | [ADP-01–06](agentic-systems/design-patterns-extension/README.md), [source map](agentic-systems/design-patterns-extension/SOURCES-AND-EVIDENCE.md) |
+
+| AI-S23 | [Expanding Vector Search Beyond Similarity — Alina Yurenko](https://www.youtube.com/watch?v=EnHPYkSAaCo) | Exact supplied SRT 820 blocks 00:00:03.274–31:01.040 reopened 2026-12-06; original Swiss Travel Advisor README/POM/repositories/tools/observability/compose and official pgvector/Oracle/PostGIS/Hibernate/Phoenix sources checked. Independent synthetic and real local runtime experiments; no original demo execution. | [VS-01–10](retrieval/vector-search/README.md), [source map](retrieval/vector-search/SOURCES-AND-EVIDENCE.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -69,3 +71,5 @@
 - 2026-12-05: AI-S21 — production agent infrastructure, gateway/CNI, delegated identity, economics, worker lease and governance.
 
 - 2026-12-05: AI-S22 — actual ADK/LC4j patterns, best-of-N, skills and interaction checkpoint.
+
+- 2026-12-06: AI-S23 — constrained vector/spatial retrieval, real PG ANN and Hibernate, CAS lifecycle, grounded tools and Phoenix; Oracle/manual.

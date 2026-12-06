@@ -191,3 +191,7 @@ Shared schema constraints, PG RLS, Oracle VPD manual; избери физиче�
 
 ## Phase X — deep nested SQL projections, storage layout and XID
 [VM-13 extension](docs/VM-13-NESTED-SQL-AND-IDENTITY.md) · [6 PG17 contracts](src/test/java/bg/hristomanov/education/sql/PostgresNestedReadAndIdentityIT.java) · [Oracle manual SQL](sql/oracle/vm116-nested-sql-identity.sql) · [Exercises](EXERCISES-NESTED-SQL-IDENTITY.md) · [NotebookLM](NOTEBOOKLM-NESTED-SQL-IDENTITY.md). Full tenant key, child-of-child aggregation, root paging, XID allocation/rollback, CLUSTER metadata; no new dependencies or jOOQ/Oracle runtime claim. CI pending.
+
+## Production vector retrieval extension
+
+[VS-01–10](../../ai/retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

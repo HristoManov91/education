@@ -1,0 +1,37 @@
+{
+  "surefire-reports": {
+    "bg.hristomanov.education.vectorsearch.VectorsTest": [
+      "canonicalHashHasUnambiguousFieldBoundaries",
+      "copyProtectsConfirmedVector",
+      "independentDistanceValues",
+      "invalidConfirmedCriteriaRejected",
+      "invalidVectorsFailClosed",
+      "recallPrecisionAndEmptyDenominator"
+    ],
+    "bg.hristomanov.education.vectorsearch.GroundedSearchTest": [
+      "emptyAndSeparateTurnsCannotReuseEvidence",
+      "failedRetryInvalidatesEarlierEvidence",
+      "noToolNoEvidenceAndUnknownOrDuplicateRejected"
+    ]
+  },
+  "failsafe-reports": {
+    "bg.hristomanov.education.vectorsearch.PostgresVectorIT": [
+      "actualBootContextRunsBoundRepository",
+      "actualLangChain4jToolResultCannotAuthorizeInventedCandidate",
+      "actualRetrieverSpansContainOnlyApprovedEvidenceAndExportToPhoenixWhenConfigured",
+      "actualSpringAiToolAndVerifiedIds",
+      "changedContentAndModelInvalidateAndRejectStalePublication",
+      "databaseConstraintRejectsInconsistentReadyMetadata",
+      "dynamicPriceDoesNotInvalidateEmbeddingButChangesEligibility",
+      "exactQueryUsesAllHardConstraintsBeforeRanking",
+      "geographyUnitsAxisAndInclusivePriceAndRadius",
+      "globalTopKThenFilteringLosesEligibleRows",
+      "missingLocationAndWrongModelAreExcluded",
+      "realDistanceOperatorsMatchIndependentMath",
+      "realHibernateVectorPersistLoadAndHqlCosine",
+      "realHnswIndexAndIterativeScanAgainstExactOracle",
+      "realIvfflatIndexAndProbeSettingsAgainstExactOracle",
+      "twoConcurrentWorkersOnlyOnePublishes"
+    ]
+  }
+}

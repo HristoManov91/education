@@ -1,0 +1,66 @@
+name: Vector Search — VS-01–10
+on:
+  pull_request:
+    paths:
+      - 'ai/retrieval/vector-search/**'
+      - '.github/workflows/vector-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-and-phoenix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ai/retrieval/vector-search/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/retrieval/vector-search/lab/pom.xml'
+      - name: Build actual PostgreSQL vector and PostGIS image
+        run: docker build -t education-vs-pg:dev .
+      - name: Start disposable Phoenix on loopback
+        run: |
+          docker run -d --name education-vs-phoenix -p 127.0.0.1:6006:6006 arizephoenix/phoenix:version-17.5.0
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:6006/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs education-vs-phoenix
+          exit 1
+      - name: Actual DB, ANN, Hibernate, framework and telemetry tests
+        env:
+          VS_PHOENIX_ENDPOINT: http://127.0.0.1:6006/v1/traces
+        run: mvn -B --no-transfer-progress -Ppostgres-integration clean verify
+      - run: python3 verify_inventory.py
+      - name: Verify actual persisted Phoenix trace
+        run: python3 verify_phoenix.py
+      - name: Dependency audit
+        run: |
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.hibernate.orm,org.springframework.ai -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          grep -E 'org.hibernate.orm:hibernate-core:jar:7\.4\.0:' target/resolved.txt
+          grep -E 'org.hibernate.orm:hibernate-vector:jar:7\.4\.0:' target/resolved.txt
+          grep -E 'org.springframework.ai:spring-ai-client-chat:jar:2\.0\.3:' target/resolved.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vs-evidence
+          path: |
+            ai/retrieval/vector-search/lab/target/surefire-reports
+            ai/retrieval/vector-search/lab/target/failsafe-reports
+            ai/retrieval/vector-search/lab/target/phoenix-trace-id.txt
+            ai/retrieval/vector-search/lab/target/resolved.txt
+          if-no-files-found: warn
+      - name: Phoenix diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs --tail 60 education-vs-phoenix || true
+          docker rm -f education-vs-phoenix || true
