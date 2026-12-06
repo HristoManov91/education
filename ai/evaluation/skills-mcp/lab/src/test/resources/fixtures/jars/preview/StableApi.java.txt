@@ -1,0 +1,5 @@
+package fixture.api;
+public class StableApi {
+    static { if (true) throw new IllegalStateException("MUST_NOT_INITIALIZE"); }
+    public String read() { return "fixture"; }
+}

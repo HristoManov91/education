@@ -324,3 +324,7 @@ pin source/version when practical
 [Java LSP](fleet/05-JAVA-LSP.md), [release preflight skill](fleet/07-RELEASE-SKILLS.md), [BootUI diagnostics](fleet/09-BOOTUI-DIAGNOSTICS.md): a tool supplies evidence, a skill describes procedure; neither grants authorization.
 
 [ADP-05 actual runtime Skills](../agentic-systems/design-patterns-extension/05.md) exercises the pinned LC4j classpath loader, activation and resource tools, scripted model context and path negative controls.
+
+## Skills and MCP evaluation extension
+
+[SME-01–07](../evaluation/skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.

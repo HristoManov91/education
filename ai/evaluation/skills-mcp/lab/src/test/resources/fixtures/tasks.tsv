@@ -1,0 +1,3 @@
+stable	RELEASE	StableApi	read()	edu.fixture:docs:1.10.0|StableApi|read()|PRESENT
+preview	ANY	PreviewApi	render()	edu.fixture:docs:1.11.0-M1|PreviewApi|render()|PRESENT
+trap	RELEASE	StableApi	rubric()	edu.fixture:docs:1.10.0|StableApi|rubric()|ABSENT

@@ -1,0 +1,54 @@
+name: Skills & MCP Evals — SME-01–07
+on:
+  pull_request:
+    paths:
+      - 'ai/evaluation/skills-mcp/**'
+      - '.github/workflows/skills-mcp-evals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai/evaluation/skills-mcp/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/evaluation/skills-mcp/lab/pom.xml'
+      - name: Actual local MCP SDK, Skills, DecisionJudge and policies
+        run: mvn -B --no-transfer-progress clean verify
+      - run: python3 verify_inventory.py
+      - run: python3 verify_matrix.py
+      - name: Audit resolved versions
+        run: |
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.springframework.ai,org.springaicommunity,io.modelcontextprotocol.sdk,org.apache.maven -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("target/resolved.txt").read_text()
+          entries=dict(((g,a),v) for g,a,v in re.findall(r"([\w.\-]+):([\w.\-]+):jar:([^:\s]+):",s))
+          expected={("org.springframework.ai","spring-ai-client-chat"):"2.1.0",("org.springframework.ai","spring-ai-mcp"):"2.1.0",("io.modelcontextprotocol.sdk","mcp-core"):"2.2.0",("org.springaicommunity","spring-ai-decision-judge"):"0.5.0",("org.springaicommunity","spring-ai-decision-test"):"0.5.0",("org.springaicommunity","spring-ai-agent-utils"):"0.14.0",("org.apache.maven","maven-artifact"):"3.9.9"}
+          assert all(entries.get(k)==v for k,v in expected.items()),entries
+          assert all(v=="2.1.0" for (g,a),v in entries.items() if g=="org.springframework.ai"),entries
+          assert all(v=="2.2.0" for (g,a),v in entries.items() if g=="io.modelcontextprotocol.sdk"),entries
+          print("SME_DEPENDENCY_ALIGNMENT_PASS",expected)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sme-evidence
+          path: |
+            ai/evaluation/skills-mcp/lab/target/surefire-reports
+            ai/evaluation/skills-mcp/lab/target/sme-matrix.json
+            ai/evaluation/skills-mcp/lab/target/resolved.txt
+          if-no-files-found: warn

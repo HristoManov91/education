@@ -54,3 +54,7 @@ mvn -B --no-transfer-progress -f ai/agentic-systems/spring-harness/preview-lab/p
 The local snapshot is installed from this checkout; its transitive dependencies are excluded from harness. Maven may download dependencies; Docker pulls a PostgreSQL image. No external inference, keys, Codex, external skills or provider calls. Opt-in live evaluation module is only compiled in [CI](../../../.github/workflows/spring-ai-harness.yml). Named evidence in [core](lab/inventory-unit.json), [PG](lab/inventory-postgres.json), [community](community-lab/inventory.json), [preview](preview-lab/inventory.json).
 
 **What is not executed:** original demo repo unavailable, real LLM accuracy/performance, vector database integration, Oracle session dialect, SkillsJars packaged activation, actual TaskTool backend, AutoDream scheduled consolidation, MCP/A2A/ACP live transport, preview durable checkpoints. These are source-guided/manual study or architectural boundaries, not claims of passing integration tests.
+
+## Skills and MCP evaluation extension
+
+[SME-01–07](../../evaluation/skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.

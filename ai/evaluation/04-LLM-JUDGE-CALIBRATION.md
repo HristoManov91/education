@@ -27,3 +27,7 @@ Decision: judge for subjective tone/helpfulness/semantic faithfulness; not for a
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Zheng et al. — Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Dokimos Spring AI integration](https://dokimos.dev/integrations/spring-ai/) · [Evidence map](SOURCES-AND-EVIDENCE.md)
 
 [ADP-04](../agentic-systems/design-patterns-extension/04.md): best-of-N with two orderings and independent hard facts. Reversal is a specific negative control, not full judge calibration.
+
+## Skills and MCP evaluation extension
+
+[SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.

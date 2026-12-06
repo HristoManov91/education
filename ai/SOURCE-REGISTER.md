@@ -34,6 +34,8 @@
 
 | AI-S23 | [Expanding Vector Search Beyond Similarity — Alina Yurenko](https://www.youtube.com/watch?v=EnHPYkSAaCo) | Exact supplied SRT 820 blocks 00:00:03.274–31:01.040 reopened 2026-12-06; original Swiss Travel Advisor README/POM/repositories/tools/observability/compose and official pgvector/Oracle/PostGIS/Hibernate/Phoenix sources checked. Independent synthetic and real local runtime experiments; no original demo execution. | [VS-01–10](retrieval/vector-search/README.md), [source map](retrieval/vector-search/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S24 | [Exquisite Evals for Skills & MCPs — Christian Tzolov, James Ward](https://www.youtube.com/watch?v=mebPFAKSpzw) | Actual SRT 876 blocks 00:00:03.274–32:13.960 reopened 2026-12-06; original Exquisite Evals README/tasks/arms/judges/runner/freshness/results, tagged Spring AI, MCP SDK and Decision Extensions checked. Independent synthetic and real local runtime experiments; no original paid execution. | [SME-01–07](evaluation/skills-mcp/README.md), [source map](evaluation/skills-mcp/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -73,3 +75,5 @@
 - 2026-12-05: AI-S22 — actual ADK/LC4j patterns, best-of-N, skills and interaction checkpoint.
 
 - 2026-12-06: AI-S23 — constrained vector/spatial retrieval, real PG ANN and Hibernate, CAS lifecycle, grounded tools and Phoenix; Oracle/manual.
+
+- 2026-12-06: AI-S24 — skills/MCP matrix, versioned references, DecisionJudge, budget and paired gate, local transcript replay.

@@ -11,6 +11,7 @@
 | AI-assisted code testing (P1) | Налична | [AI-generated tests, mutation, architecture checks](../spring/testing/ai-assisted-testing/README.md) |
 | Probabilistic security & bias testing (P1/P2) | Initial labs | [PST-01–12](evaluation/probabilistic-security/README.md) |
 | Vector search & grounded retrieval (P1) | Actual PG vector/spatial and Java labs; Oracle manual | [VS-01–10](retrieval/vector-search/README.md) |
+| Skills and MCP evaluation (P1/P2) | Actual local SDK, Skills and DecisionJudge lab | [SME-01–07](evaluation/skills-mcp/README.md) |
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |
 | ACP & Koog coding agents (P1/P2) | Initial labs | [BBA-01–12](agentic-development/build-the-builder/README.md) |

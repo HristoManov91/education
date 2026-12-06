@@ -1,0 +1,4 @@
+package fixture.api;
+public class PreviewApi {
+    public String render() { return "fixture"; }
+}
