@@ -103,7 +103,8 @@ class McpMatrixTest {
         @Override public ChatResponse call(Prompt p){
             if(rounds.size()>=6)throw new IllegalStateException("Model round ceiling");
             int hold=budget.reserve(Phase.AGENT,30);int n=rounds.size()+1;
-            var callbacks=((ToolCallingChatOptions)p.getOptions()).getToolCallbacks();
+            List<ToolCallback> callbacks=p.getOptions() instanceof ToolCallingChatOptions options&&options.getToolCallbacks()!=null
+                ? options.getToolCallbacks():List.of();
             var names=callbacks.stream().map(t->t.getToolDefinition().name()).sorted().toList();
             for(var m:p.getInstructions())if(m instanceof ToolResponseMessage tm)for(var r:tm.getResponses()){
                 var item=new Observed(r.id(),r.name(),r.responseData());
@@ -112,7 +113,9 @@ class McpMatrixTest {
             AssistantMessage answer;
             var looked=seen.values().stream().filter(o->o.name().equals("lookup_api")).findFirst();
             if(looked.isPresent()){
-                String value=mcpText(looked.get().result());answer=new AssistantMessage(value.isBlank()?"UNKNOWN":value);
+                String value=mcpText(looked.get().result());
+                assertFalse(value.isBlank(),"Actual MCP callback payload could not be decoded: "+looked.get().result());
+                answer=new AssistantMessage(value);
             }else{
                 var skill=callbacks.stream().filter(t->t.getToolDefinition().description().contains("docs-procedure")).findFirst();
                 boolean activated=seen.values().stream().anyMatch(o->o.result().contains("PROCEDURE_V1"));
@@ -159,7 +162,7 @@ class McpMatrixTest {
             else if(!offered.isEmpty())builder.defaultAdvisors(ToolCallingAdvisor.builder().toolCallingManager(manager).build());
             try{
                 answer=builder.build().prompt(task.prompt()).advisors(a->a.param("sme-session",task.id()+"-"+arm+"-"+trial)).call().content();
-            }catch(RuntimeException ex){error=true;answer="ERROR";}
+            }catch(RuntimeException ex){throw new IllegalStateException("Fixture run failed for "+task.id()+"/"+arm,ex);}
         }
         assertEquals(model.rounds.size(),model.budget.attempts());
         assertTrue(model.budget.knownTotal().isPresent());
@@ -199,7 +202,7 @@ class McpMatrixTest {
     @Test void actualTranscriptRoundTripReplayRejectsMissingOrDuplicatedEvidence()throws Exception{
         var task=tasks().getFirst();Run run;
         try(var c=open()){run=run(c,task,Arm.MCP,1);}
-        assertEquals(Outcome.PASS,grade(task,run).outcome());
+        assertEquals(Outcome.PASS,grade(task,run).outcome(),run.toString());
         var mapper=JsonMapper.builder().build();Path path=temp.resolve("run.json");mapper.writeValue(path.toFile(),run);
         Run loaded=mapper.readValue(path.toFile(),Run.class);
         assertEquals(run,loaded);assertEquals(Outcome.PASS,grade(task,loaded).outcome());
