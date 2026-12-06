@@ -56,5 +56,9 @@ class ExperimentTest {
         var key=new Key("stable",1,Arm.MCP);
         var run=new Run(key,ReferenceVersions.FROZEN_SNAPSHOT,task.expected(),List.of(new ModelRound(1,List.of("lookup_api"),10,2)),List.of(),List.of(),1,false);
         assertEquals(Outcome.FAIL,grade(task,run).outcome());assertTrue(grade(task,run).exact());assertFalse(grade(task,run).evidence());
+        assertEquals("fixture",mcpText("[{\"text\":\"fixture\"}]"));
+        assertEquals("",mcpText("[{\"text\":\"fixture\",\"data\":\"extra\"}]"));
+        assertEquals("",mcpText("[{\"text\":\"one\"},{\"text\":\"two\"}]"));
+        assertEquals("",mcpText("[{\"text\":123}]"));
     }
 }

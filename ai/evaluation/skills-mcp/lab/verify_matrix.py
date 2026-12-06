@@ -18,7 +18,7 @@ for r in rows:
     if a in {"MCP","MCP_DISCOVERY","SKILL_MCP"}:
         assert len(lookup)==len(seen)==1 and lookup[0]["success"]
         assert lookup[0]["result"]==seen[0]["result"]
-        assert json.loads(lookup[0]["result"])[0]["text"]==r["answer"]
+        assert json.loads(lookup[0]["result"])==[{"text":r["answer"]}]
     else:
         assert r["answer"]=="UNKNOWN" and not lookup
     if a=="MCP_DISCOVERY":

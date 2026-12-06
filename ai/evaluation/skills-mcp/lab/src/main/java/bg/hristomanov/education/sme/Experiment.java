@@ -70,7 +70,8 @@ public final class Experiment {
     public static String mcpText(String json){
         try{
             var node=tools.jackson.databind.json.JsonMapper.builder().build().readTree(json);
-            if(!node.isArray()||node.size()!=1||!node.get(0).path("type").asText().equals("text")||!node.get(0).path("text").isTextual())return "";
+            // Pinned Spring AI bridge emits [{ "text": "..." }] for this fixture; unlike raw MCP wire content.
+            if(!node.isArray()||node.size()!=1||!node.get(0).isObject()||node.get(0).size()!=1||!node.get(0).path("text").isTextual())return "";
             return node.get(0).path("text").asText();
         }catch(RuntimeException e){return "";}
     }
