@@ -30,3 +30,7 @@ flowchart LR
 
 
 Actual Spring AI 2.1 DecisionDocumentFilter/Reranker, unavailable/refused screen behavior: [SA-HARNESS-04](../agentic-systems/spring-harness/04-MODULAR-RAG.md).
+
+## Production vector retrieval extension
+
+[VS-01–10](../retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

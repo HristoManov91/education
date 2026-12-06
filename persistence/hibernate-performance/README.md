@@ -265,3 +265,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## AJ2 — performance regression practices
 
 [VM-21 performance workflow](VM-21-SQL-OBSERVABILITY.md) · [VM-12 declared fetch policy](docs/VM-12-FETCH-NPLUS1.md) · [VM-05/06/15 doWork boundary](docs/VM-05-06-15-TRANSACTION-BOUNDARIES.md) · [VM-14 ROWID/ctid notes](docs/VM-14-DYNAMIC-UPDATE.md) · [Exercises](EXERCISES-ORM-PERFORMANCE.md) · [NotebookLM](NOTEBOOKLM-ORM-PERFORMANCE.md). Two shared methods added (four intended executions), guards 17 H2/18 PG performance methods. Existing query/transaction/plan/pool evidence reused; no commercial optimizer dependency or runtime, no Oracle runtime or benchmark.
+
+## Production vector retrieval extension
+
+[VS-01–10](../../ai/retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

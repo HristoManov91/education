@@ -174,3 +174,7 @@ python3 scripts/measure_startup.py --runs 10 -- \
 - [Project Leyden lab](../performance-evolution/README.md), [JVM in Containers](../performance-evolution/JVM-IN-CONTAINERS.md), [Benchmark Correctness](../performance-evolution/BENCHMARK-CORRECTNESS.md), [Brewlet WebAssembly case](../../../docs/case-studies/006-brewlet-java-oci-runtime.md).
 
 **Версия и source discipline:** изводите за сценичните демонстрации идват от SRT; синтаксисът/версиите на инструментите и production ограниченията са сверени с официална документация. **Не представяме** conference numbers, future GC roadmap или AI-agent обещания за наш лично измерен резултат.
+
+## Production vector retrieval extension
+
+[VS-01–10](../../../ai/retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

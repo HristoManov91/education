@@ -27,3 +27,7 @@ Decision: evaluate retrieval and generation separately for RAG; avoid using judg
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Spring AI evaluation](https://docs.spring.io/spring-ai/reference/api/testing.html) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Dokimos — official docs](https://dokimos.dev/) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+
+## Production vector retrieval extension
+
+[VS-01–10](../retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

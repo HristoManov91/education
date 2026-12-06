@@ -822,3 +822,7 @@ mvn -pl spring/ai/semantic-caching -am test
 ## Security update — 2026-12-04
 
 [CVE-2026-59417](https://spring.io/security/cve-2026-59417/) описва cross-user semantic cache poisoning. Spring AI 2.0.3 и 2.1.0 поправят проблема. За actual Redis semantic-cache integration конфигурирай **trusted SemanticCacheScopeResolver**, който извежда scope от authenticated server-side principal, tenant и authorization context, не от model/user-supplied strings. Не reuse-вай резултат при unavailable/ambiguous scope; включи policy/version и relevant permissions в cache partition. Изтрий/изолирай старите unscoped entries при migration; провери cross-user/cross-tenant negative controls с реален cache. Този pure Java lab няма Spring AI dependency и не доказва поправката в Redis runtime. Виж [SA-HARNESS-00](../../../ai/agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md) и [официалния GA release](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/).
+
+## Production vector retrieval extension
+
+[VS-01–10](../../../ai/retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.

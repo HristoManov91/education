@@ -10,6 +10,7 @@
 | AI-era software engineering (P1/P2) | Налична | [Decisions, refactoring, archaeology, organization, ROI](decision-engineering/README.md) · [Enterprise adoption, review, FinOps & routing (AE-SCALE-01–07)](decision-engineering/scale/README.md) |
 | AI-assisted code testing (P1) | Налична | [AI-generated tests, mutation, architecture checks](../spring/testing/ai-assisted-testing/README.md) |
 | Probabilistic security & bias testing (P1/P2) | Initial labs | [PST-01–12](evaluation/probabilistic-security/README.md) |
+| Vector search & grounded retrieval (P1) | Actual PG vector/spatial and Java labs; Oracle manual | [VS-01–10](retrieval/vector-search/README.md) |
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |
 | ACP & Koog coding agents (P1/P2) | Initial labs | [BBA-01–12](agentic-development/build-the-builder/README.md) |
@@ -19,7 +20,7 @@
 | Agentic patterns runtime extension (P1/P2) | Actual SDK labs | [ADP-01–06](agentic-systems/design-patterns-extension/README.md) |
 | Production agent infrastructure (P1/P2) | [AIG labs](agentic-systems/production-infrastructure/README.md) | [AIG-01–12](agentic-systems/production-infrastructure/README.md) |
 | AI security, data and governance (P1/P2) | Начален curriculum; production integration остава | [AI Security (AS-01–13)](security/README.md) · [Secure agent sandboxes (AS-SBX-01–07)](security/sandbox/README.md), [offline lab](security/lab/README.md), [Threat modeling](../spring/security/threat-modeling/README.md), [AI governance](decision-engineering/07-AI-FINOPS-GOVERNANCE.md) |
-| LLM fundamentals, structured outputs, embeddings/RAG (full architecture), deep model evaluation and production agent integrations (P1/P2) | Backlog, не е готов курс | Добавяме по доказани източници и практически нужди, не по hype |
+| LLM fundamentals, structured outputs, RAG (full architecture beyond VS-01–10), deep model evaluation and production agent integrations (P1/P2) | Backlog, не е готов курс | Добавяме по доказани източници и практически нужди, не по hype |
 
 **Статус на материала ≠ усвоено знание.** Личната диагностика остава в [learning](../docs/learning/README.md).
 
