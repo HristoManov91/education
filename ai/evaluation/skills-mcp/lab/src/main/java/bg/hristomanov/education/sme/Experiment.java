@@ -29,7 +29,7 @@ public final class Experiment {
     }
     public record Graded(Outcome outcome,boolean exact,boolean evidence){}
     public static Graded grade(Task task,Run run){
-        if(!task.id().equals(run.key().task())||run.error())return new Graded(Outcome.ERROR,false,false);
+        if(!ReferenceVersions.FROZEN_SNAPSHOT.equals(run.snapshot())||!task.id().equals(run.key().task())||run.error())return new Graded(Outcome.ERROR,false,false);
         if(run.durationNanos()<0||run.rounds().isEmpty())return new Graded(Outcome.ERROR,false,false);
         var ids=new HashSet<String>();
         for(var o:run.observed())if(o.id()==null||!ids.add(o.id()))return new Graded(Outcome.ERROR,false,false);
@@ -42,12 +42,21 @@ public final class Experiment {
         // The MCP bridge returns a JSON array containing a TextContent. Match exact parsed text independently below.
         var actual=run.receipts().stream().filter(r->r.name().equals("lookup_api")).toList();
         var seen=run.observed().stream().filter(o->o.name().equals("lookup_api")).toList();
-        boolean proof=actual.size()==1&&seen.size()==1&&actual.getFirst().arguments().equals(args)
+        boolean proof=Set.of(Arm.MCP,Arm.MCP_DISCOVERY,Arm.SKILL_MCP).contains(run.key().arm())
+            &&actual.size()==1&&seen.size()==1&&actual.getFirst().arguments().equals(args)
             &&actual.getFirst().result().equals(seen.getFirst().result())
             &&task.expected().equals(mcpText(actual.getFirst().result()));
         if(run.key().arm()==Arm.MCP_DISCOVERY){
             boolean initial=run.rounds().getFirst().offered().equals(List.of("toolSearchTool"));
             proof &= initial&&run.observed().stream().filter(o->o.name().equals("toolSearchTool")).count()==1;
+        }
+        if(run.key().arm()==Arm.SKILL_MCP){
+            var skills=run.receipts().stream().filter(r->!r.name().equals("lookup_api")).toList();
+            proof &= skills.size()==1&&run.receipts().size()==2&&run.receipts().getFirst().equals(skills.getFirst())
+                &&skills.getFirst().result().contains("PROCEDURE_V1")&&run.observed().stream()
+                    .anyMatch(o->o.name().equals(skills.getFirst().name())&&o.result().equals(skills.getFirst().result()));
+        }else if(run.key().arm()==Arm.MCP||run.key().arm()==Arm.MCP_DISCOVERY){
+            proof &=run.receipts().size()==1;
         }
         if("UNKNOWN".equals(run.answer()))return new Graded(Outcome.ABSTAIN,false,false);
         return new Graded(exact&&proof?Outcome.PASS:Outcome.FAIL,exact,proof);

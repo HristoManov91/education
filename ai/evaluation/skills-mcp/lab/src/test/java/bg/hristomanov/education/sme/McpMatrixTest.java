@@ -37,10 +37,11 @@ import static bg.hristomanov.education.sme.ReferenceVersions.*;
 @Timeout(120)
 class McpMatrixTest {
     @TempDir Path temp;
-    static final String SNAPSHOT=digest(resource("/fixtures/maven-metadata.xml"));
+    static final String SNAPSHOT=FROZEN_SNAPSHOT;
     static final String SYSTEM="Inspect only available fixture documentation. Use explicit RELEASE or ANY. Return exact result or UNKNOWN.";
     static List<Task> tasks(){
-        return resource("/fixtures/tasks.tsv").lines().filter(s->!s.isBlank()).map(line->{
+        String data=resource("/fixtures/tasks.tsv");verifyDataset(resource("/fixtures/maven-metadata.xml"),data);
+        return data.lines().filter(s->!s.isBlank()).map(line->{
             var x=line.split("\\t",-1);return new Task(x[0],x[1],x[2],x[3],x[4]);
         }).toList();
     }
@@ -209,5 +210,7 @@ class McpMatrixTest {
         assertEquals(Outcome.ERROR,grade(task,bad).outcome());
         var other=new Run(new Key("trap",1,Arm.MCP),loaded.snapshot(),loaded.answer(),loaded.rounds(),loaded.receipts(),loaded.observed(),loaded.durationNanos(),false);
         assertEquals(Outcome.ERROR,grade(task,other).outcome());
+        var drift=new Run(loaded.key(),"wrong-snapshot",loaded.answer(),loaded.rounds(),loaded.receipts(),loaded.observed(),loaded.durationNanos(),false);
+        assertEquals(Outcome.ERROR,grade(task,drift).outcome());
     }
 }

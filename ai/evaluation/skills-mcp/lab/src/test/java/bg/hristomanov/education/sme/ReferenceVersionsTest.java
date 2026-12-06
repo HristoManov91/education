@@ -24,7 +24,9 @@ class ReferenceVersionsTest {
         assertThrows(IllegalArgumentException.class,()->latest(List.of(),Channel.ANY));
     }
     @Test void independentSnapshotDriftFailsBeforeComparison(){
-        String frozen=digest(XML);verifyFrozen(frozen,"1.10.0","1.11.0-M1",XML);
+        String frozen=FROZEN_METADATA;verifyFrozen(frozen,"1.10.0","1.11.0-M1",XML);
+        String tasks=resource("/fixtures/tasks.tsv");verifyDataset(XML,tasks);
+        assertThrows(IllegalStateException.class,()->verifyDataset(XML,tasks.replace("ABSENT","PRESENT")));
         String changed=XML.replace("</versions>","<version>1.12.0</version></versions>");
         assertThrows(IllegalStateException.class,()->verifyFrozen(frozen,"1.10.0","1.11.0-M1",changed));
         assertThrows(IllegalStateException.class,()->verifyFrozen(frozen,"1.2.0","1.11.0-M1",XML));

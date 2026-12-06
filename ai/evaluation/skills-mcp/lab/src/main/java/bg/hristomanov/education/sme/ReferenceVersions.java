@@ -10,6 +10,14 @@ import org.xml.sax.InputSource;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 
 public final class ReferenceVersions {
+    public static final String FROZEN_METADATA="41103d5910a745769d3aac3664eda523b55b1234396902bbc46ac62bc4dc5ef9";
+    public static final String FROZEN_TASKS="6508e60ac068746164fdf5857b59ad866dbdd2c5b3a231800efd2137333f75b3";
+    public static final String FROZEN_SNAPSHOT="9e677567ac7d3dbe55cece1072f20d195df810e1db9bcfd790b8cd18c196035e";
+    public static void verifyDataset(String metadata,String tasks){
+        verifyFrozen(FROZEN_METADATA,"1.10.0","1.11.0-M1",metadata);
+        if(!digest(tasks).equals(FROZEN_TASKS)||!digest(metadata+tasks).equals(FROZEN_SNAPSHOT))
+            throw new IllegalStateException("Task references changed");
+    }
     public enum Channel { RELEASE, ANY }
     private static final String RELEASE="[0-9]+(?:\\.[0-9]+)+(?:[.-](?i:final|ga|release))?";
     private static final String PREVIEW="[0-9]+(?:\\.[0-9]+)+[.-](?i:alpha|beta|milestone|m|rc|cr|snapshot|preview)(?:[.-]?[0-9]+)?";

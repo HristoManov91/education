@@ -6,7 +6,7 @@ arms={"BASE","SKILL","MCP","MCP_DISCOVERY","SKILL_MCP"}
 expected={(t,i,a) for t in ("stable","preview","trap") for i in (1,2) for a in arms}
 observed=[(r["key"]["task"],r["key"]["trial"],r["key"]["arm"]) for r in rows]
 assert len(observed)==len(expected) and set(observed)==expected,observed
-assert len({r["snapshot"] for r in rows})==1
+assert {r["snapshot"] for r in rows}=={"9e677567ac7d3dbe55cece1072f20d195df810e1db9bcfd790b8cd18c196035e"}
 for r in rows:
     a=r["key"]["arm"]
     assert not r["error"] and r["rounds"]

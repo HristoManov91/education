@@ -10,8 +10,8 @@ import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 
 /** Read-only synthetic catalog. Stdout reserved for SDK protocol; no external access. */
 public final class FixtureMcpServer {
-    private static JsonSchema schema(Map<String,Object> fields,List<String> required){
-        return JsonSchema.builder().type("object").properties(fields).required(required).additionalProperties(false).build();
+    private static Map<String,Object> schema(Map<String,Object> fields,List<String> required){
+        return Map.of("type","object","properties",fields,"required",required,"additionalProperties",false);
     }
     private static CallToolResult answer(String value){
         return CallToolResult.builder().addTextContent(value).build();
