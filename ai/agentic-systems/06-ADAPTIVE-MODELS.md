@@ -20,3 +20,7 @@ Do not retry uncertain side effects; use actual trusted model eligibility, priva
 Decision: adaptive escalation only when evidence shows cost/quality improvement. Alternative one adequate model + deterministic check. Benefit avoid needless expensive requests; cost routing/eval/latency. Proof synthetic boundary tests, no model comparison. [Workshop dynamic selection](https://quarkus.io/quarkus-workshop-langchain4j/section-2/step-07/).
 
 [ADP-04 best-of-N](design-patterns-extension/04.md) adds fixed quote accounting and consistent judge selection across presentation order, with independent facts and bounded fallback. Not a real quality/cost benchmark.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/04.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

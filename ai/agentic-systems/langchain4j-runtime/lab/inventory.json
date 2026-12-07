@@ -1,0 +1,47 @@
+{
+  ".": {
+    "bg.hristomanov.education.lar.WorkflowRuntimeTest": [
+      "actualAsyncLeavesOverlapInsideSequenceAndConsumerWaits",
+      "actualConditionalSelectsExclusiveTrustedRouteAndMissingRouteAbstains",
+      "actualDynamicChatModelSupplierReadsTrustedRiskAndSelectsAllowlistedModel",
+      "actualFailedParallelCannotReachVerifiedJoin",
+      "actualFallbackResultIsExplicitUnknownNotSuccess",
+      "actualLoopExhaustionCannotBecomeVerifiedSuccess",
+      "actualLoopStopsEarlyOnlyOnVerifiedCandidate",
+      "actualOptionalSkipsOnlyMissingInputInThisContract",
+      "actualParallelBuilderJoinsOnlyAfterBothWorkersOverlap",
+      "actualRequiredMissingInputPropagatesWithoutModelCall",
+      "actualRetryRepairsKnownMissingFixtureInputOnce",
+      "actualTypedDeclarativeSequenceUsesTypedInputsAndOutputs"
+    ],
+    "bg.hristomanov.education.lar.AdvancedPlannerTest": [
+      "actualBlackboardChoosesApprovedProducerBeforeConflictingWriter",
+      "actualBlackboardQuiescenceAndInvocationCapAreDistinct",
+      "actualP2PActivatesByAvailableInputsAndCompletesQuote",
+      "actualP2PQuiescenceWithoutInputIsNotVerifiedGoal",
+      "actualP2PSingleReadyCycleStopsAtConfiguredCap",
+      "actualSupervisorDelegatesThreeApprovedReadsThenDone",
+      "actualSupervisorEarlyDoneCannotForgeExecutionEvidence",
+      "actualSupervisorInvocationCapReturnsIncompleteEvidence",
+      "actualSupervisorUnknownAgentAndWrongProductRejected"
+    ],
+    "bg.hristomanov.education.lar.DeliberationRuntimeTest": [
+      "actualBDIInvocationBudgetAndUnsatisfiedIntentionFail",
+      "actualBDIPreemptsAtStepBoundaryAndResumesWithoutRepeatingCompletedRead",
+      "actualDebateBoundAndLastRoundContextAndJudge",
+      "actualDebateConvergenceStillInvokesJudgeAndWrongResultRejected",
+      "actualVotingMajorityAndCustomVetoUseRealPlanner",
+      "actualWrongUnanimityDoesNotSatisfyIndependentQuoteOracle"
+    ],
+    "bg.hristomanov.education.lar.RecoverabilityTest": [
+      "actualRejectedApprovalAfterRestartNeverPublishesProposal",
+      "actualSuspendedScopeSurvivesFreshJvmAndCompletedStepsAreNotRepeated",
+      "checkpointKeysDoNotCollideAndUnknownKeyDoesNotLoad"
+    ],
+    "bg.hristomanov.education.lar.CapstoneTest": [
+      "actualCapstoneExhaustedReviewNeverPublishesVerifiedProposal",
+      "actualInheritedFailureListenerRecordsFailureWithoutSuccess",
+      "actualNestedWorkflowMonitorAndHtmlArtifactReflectVerifiedExecution"
+    ]
+  }
+}

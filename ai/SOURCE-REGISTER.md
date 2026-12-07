@@ -36,6 +36,8 @@
 
 | AI-S24 | [Exquisite Evals for Skills & MCPs — Christian Tzolov, James Ward](https://www.youtube.com/watch?v=mebPFAKSpzw) | Actual SRT 876 blocks 00:00:03.274–32:13.960 reopened 2026-12-06; original Exquisite Evals README/tasks/arms/judges/runner/freshness/results, tagged Spring AI, MCP SDK and Decision Extensions checked. Independent synthetic and real local runtime experiments; no original paid execution. | [SME-01–07](evaluation/skills-mcp/README.md), [source map](evaluation/skills-mcp/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S25 | [From AI to Agent — Loïc Magnette](https://www.youtube.com/watch?v=IXcQYp51PLM) | Exact SRT 3255 cues 00:00:03.274–02:23:50.560 reopened 2026-12-07; earlier sample README/POM, tagged LC4j 1.22.0 tutorial/planner/scope/monitor APIs and tests inspected; no original demo execution. | [LAR-01–11](agentic-systems/langchain4j-runtime/README.md), [source map](agentic-systems/langchain4j-runtime/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -77,3 +79,5 @@
 - 2026-12-06: AI-S23 — constrained vector/spatial retrieval, real PG ANN and Hibernate, CAS lifecycle, grounded tools and Phoenix; Oracle/manual.
 
 - 2026-12-06: AI-S24 — skills/MCP matrix, versioned references, DecisionJudge, budget and paired gate, local transcript replay.
+
+- 2026-12-07: AI-S25 — actual LC4j runtime patterns, typed keys, dynamic model routing, local file suspension/restart, HTML monitor.
