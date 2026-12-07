@@ -52,6 +52,8 @@
 
 | AI-S34 | [MCP 2.0 Stateless, New Auth CIMD, and Exciting Extensions — James Ward](https://www.youtube.com/watch?v=fShgG3jtkXQ) | Supplied SRT (1,150 cues), original mcp2 repo/slides, dated MCP and extension specs and Java SDK reviewed 2026-12-07. Actual SDK/Spring and limited Tasks/Skills/Apps fixtures; no live AS/cloud/Oracle. CI pending. | [AA-12–16](agentic-systems/12-MCP-MODERN.md), [AS-14](security/14-MCP-CIMD.md), [source map](agentic-systems/lab/modern-mcp/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S35 | [Measuring the Unmeasurable: Evaluating Generative AI in Practice — Erin Pacquetet](https://www.youtube.com/watch?v=Qdn-I3q50Ww) | Exact SRT 89470 chars, 1228 cues 00:00:01.964–40:32.753 reopened 2026-12-07; original metric references, pinned BERTScore implementation and DistilBERT artifact checked. Synthetic product rubric and actual local metrics; no live judge or insurer benchmark; CI pending. | [AE-11](evaluation/11-TEXT-SIMILARITY-METRICS.md), [AE-12](evaluation/12-PRODUCT-QUALITY-RUBRICS.md), [source map](evaluation/PRODUCT-EVAL-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -109,3 +111,5 @@
 - 2026-12-07: AI-S33 — vector math, ID-based exact Java/SIMD, local Word2Vec, KD/LSH/toy graph, actual Elasticsearch and Weaviate with local non-person image embeddings.
 
 - 2026-12-07: AI-S34 — modern MCP extends existing canonical topics; new MRTR, CIMD, Apps, Tasks concepts; isolated SDK, PG, SkillsJars and browser evidence.
+
+- 2026-12-07: AI-S35 — text similarity vs truth, product quality rubric, scenario and judge calibration extension; existing Evaluation and ReleaseGate retained.

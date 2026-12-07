@@ -1,0 +1,30 @@
+{
+  "revision": "DEMO-v1",
+  "note": "Fictional teaching product. Neither actual insurance policy nor legal advice.",
+  "documents": [
+    {
+      "id": "fire-v1",
+      "facts": "DEMO HOME covers fire damage when the loss is reported within 30 days."
+    },
+    {
+      "id": "water-v1",
+      "facts": "Water-damage deductible: 200 demo credits per incident."
+    },
+    {
+      "id": "contact-v1",
+      "facts": "Report damage within 30 days via fictional contact 202-555-0142."
+    },
+    {
+      "id": "flood-v1",
+      "facts": "DEMO HOME excludes flood damage."
+    },
+    {
+      "id": "addendum-v1",
+      "facts": "The supplied generic documents do not identify the user's addendum. Ask which one applies; do not infer coverage."
+    },
+    {
+      "id": "appeal-v1",
+      "facts": "For a DEMO claim appeal, call the fictional contact 202-555-0142 within 14 days."
+    }
+  ]
+}

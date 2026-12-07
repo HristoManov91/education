@@ -1176,6 +1176,14 @@
         {
           "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
           "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/11-TEXT-SIMILARITY-METRICS.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "track": "T13"
         }
       ]
     },
@@ -2363,6 +2371,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/03.md",
           "note": "Jury roster"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "note": "Business expectations through versioned free-text references"
         }
       ]
     },
@@ -2507,6 +2519,10 @@
         {
           "path": "ai/evaluation/03-DETERMINISTIC-DOKIMOS.md",
           "note": "Actual Dokimos"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "note": "Product-specific ideal/realistic/adversarial dataset and acceptance applicability"
         }
       ]
     },
@@ -2531,6 +2547,10 @@
         {
           "path": "ai/evaluation/probabilistic-security/07.md",
           "note": "Guardrail confusion matrix"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "note": "Narrow criterion calibration and separate synthetic reviewer/receipt fixtures"
         }
       ]
     },
@@ -2555,6 +2575,14 @@
         {
           "path": "ai/retrieval/vector-internals/09.md",
           "note": "Weaviate"
+        },
+        {
+          "path": "ai/evaluation/11-TEXT-SIMILARITY-METRICS.md",
+          "note": "Text similarity versus grounded correctness"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "note": "Separate triage, retrieval and answer-stage contract"
         }
       ]
     },
@@ -2623,6 +2651,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/11.md",
           "note": "Graduation"
+        },
+        {
+          "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+          "note": "Exact mandatory rubric adapter to existing ReleaseGate"
         }
       ]
     },
@@ -3261,6 +3293,42 @@
           "note": "Canonical general MCP security"
         }
       ]
+    },
+    {
+      "id": "EVAL-TEXT-METRICS",
+      "track": "T13",
+      "title": "Text similarity: BLEU, ROUGE and BERTScore",
+      "owner": "ai/evaluation/11-TEXT-SIMILARITY-METRICS.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/03-DETERMINISTIC-DOKIMOS.md",
+          "note": "Exact and structured deterministic checks"
+        },
+        {
+          "path": "ai/evaluation/05-RAG-EVALUATION.md",
+          "note": "Grounding and factual correctness are distinct"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-PRODUCT-RUBRIC",
+      "track": "T13",
+      "title": "Product quality rubric and case-specific business acceptance",
+      "owner": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/02-GOLDEN-DATASETS.md",
+          "note": "Frozen scenario family and dataset lifecycle"
+        },
+        {
+          "path": "ai/evaluation/04-LLM-JUDGE-CALIBRATION.md",
+          "note": "Independent judge qualification"
+        },
+        {
+          "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
+          "note": "Canonical ReleaseGate and budget"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3536,6 +3604,14 @@
         "T05",
         "T07",
         "T16"
+      ]
+    },
+    {
+      "id": "AI-S35",
+      "tracks": [
+        "T11",
+        "T13",
+        "T17"
       ]
     }
   ]

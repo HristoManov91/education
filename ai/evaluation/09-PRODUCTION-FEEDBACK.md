@@ -27,3 +27,5 @@ Decision: continuous production sampling for real use, not full indiscriminate c
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Langfuse evaluation](https://langfuse.com/docs/evaluation/overview) · [OpenTelemetry documentation](https://opentelemetry.io/docs/) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+[AE-12 product acceptance](12-PRODUCT-QUALITY-RUBRICS.md) treats guidelines, dataset and human calibration as living artifacts across the product lifetime. Separate operational SLOs from output-quality measures; update reviewed cases with new risks, do not overwrite historical baseline or assume a high score establishes latency/cost.
+

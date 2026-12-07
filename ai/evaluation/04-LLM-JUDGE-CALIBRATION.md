@@ -33,3 +33,7 @@ Decision: judge for subjective tone/helpfulness/semantic faithfulness; not for a
 [SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
 
 [ACT-04 — evidence collection](../agentic-development/agent-control-theory/04.md) · [ACT-03 — actual named Jury and exact roster](../agentic-development/agent-control-theory/03.md) · [Concept EVAL-JUDGE](../curriculum/CONCEPT-INDEX.md#eval-judge).
+## AI-S35 — narrow product criteria
+
+[AE-12](12-PRODUCT-QUALITY-RUBRICS.md) extends the common calibration contract with independently authored reviewer labels and separate scripted receipts for contradiction-free, completeness and tone; adjudication disagreement, unknown results and undefined negative denominator are explicit. Narrow criterion prompts are not proof of judge accuracy. Existing opt-in live experiment compiles separate positive/negative controls for each, without running a provider in CI. The synthetic report deliberately contains unreliable judgments and cannot certify a model.
+

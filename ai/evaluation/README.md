@@ -38,6 +38,8 @@ flowchart LR
 | AE-08 | [Security & red teaming](08-SECURITY-RED-TEAMING.md) | Deny unauthorized mutation; security worksheet |
 | AE-09 | [Observability & feedback](09-PRODUCTION-FEEDBACK.md) | Triage → dataset; past-session regression |
 | AE-10 | [Continuous eval & cost](10-CONTINUOUS-EVAL.md) | Slice release gate, trials, budget; manual/live policy |
+| AE-11 | [Text similarity metrics](11-TEXT-SIMILARITY-METRICS.md) | Actual BLEU, ROUGE, pinned local BERTScore |
+| AE-12 | [Product quality rubrics](12-PRODUCT-QUALITY-RUBRICS.md) | Actual Dokimos triage, exact rubric/ReleaseGate, synthetic calibration |
 
 ## README → code
 
@@ -73,3 +75,7 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 ## Agent Control Theory extension
 
 [ACT-01–12](../agentic-development/agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.
+## AI-S35 — product evaluation extension
+
+[AE-11](11-TEXT-SIMILARITY-METRICS.md) and [AE-12](12-PRODUCT-QUALITY-RUBRICS.md) extend the same module; [evidence](PRODUCT-EVAL-EVIDENCE.md) and [contracts](PRODUCT-EVAL-SPECIFICATION.md). Original conference assistant remains intact. New fictional DEMO product separates triage, retrieval, answer quality and business acceptance. No duplicate gate or judge theory. Actual text metric inference is local; semantic judge traces are synthetic, specialized live tests opt-in/compile-only.
+

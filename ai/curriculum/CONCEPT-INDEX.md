@@ -482,6 +482,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spec-driven-development/09.md](../../ai/agentic-development/spec-driven-development/09.md) — Use-case acceptance
 - [architecture-observability/09.md](../../ai/agentic-development/architecture-observability/09.md) — Architecture traceability
 - [agent-control-theory/03.md](../../ai/agentic-development/agent-control-theory/03.md) — Jury roster
+- [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Business expectations through versioned free-text references
 
 ## T12 — Harness Engineering
 
@@ -557,6 +558,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [evaluation/02-GOLDEN-DATASETS.md](../../ai/evaluation/02-GOLDEN-DATASETS.md) — Frozen split
 - [evaluation/03-DETERMINISTIC-DOKIMOS.md](../../ai/evaluation/03-DETERMINISTIC-DOKIMOS.md) — Actual Dokimos
+- [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Product-specific ideal/realistic/adversarial dataset and acceptance applicability
 
 ### EVAL-JUDGE
 
@@ -568,6 +570,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agent-control-theory/04.md](../../ai/agentic-development/agent-control-theory/04.md) — Evidence packets
 - [agent-control-theory/03.md](../../ai/agentic-development/agent-control-theory/03.md) — Actual named jury
 - [probabilistic-security/07.md](../../ai/evaluation/probabilistic-security/07.md) — Guardrail confusion matrix
+- [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Narrow criterion calibration and separate synthetic reviewer/receipt fixtures
 
 ### EVAL-RETRIEVAL
 
@@ -579,6 +582,8 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [vector-internals/06.md](../../ai/retrieval/vector-internals/06.md) — Toy graph
 - [vector-internals/08.md](../../ai/retrieval/vector-internals/08.md) — ES scores
 - [vector-internals/09.md](../../ai/retrieval/vector-internals/09.md) — Weaviate
+- [evaluation/11-TEXT-SIMILARITY-METRICS.md](../../ai/evaluation/11-TEXT-SIMILARITY-METRICS.md) — Text similarity versus grounded correctness
+- [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Separate triage, retrieval and answer-stage contract
 
 ### EVAL-TRAJECTORY
 
@@ -611,6 +616,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [skills-mcp/06.md](../../ai/evaluation/skills-mcp/06.md) — Hill climbing
 - [agent-control-theory/10.md](../../ai/agentic-development/agent-control-theory/10.md) — One-factor experiment
 - [agent-control-theory/11.md](../../ai/agentic-development/agent-control-theory/11.md) — Graduation
+- [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Exact mandatory rubric adapter to existing ReleaseGate
 
 ### EVAL-SKILLS
 
@@ -621,6 +627,25 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [skills-mcp/02.md](../../ai/evaluation/skills-mcp/02.md) — Version references
 - [skills-mcp/05.md](../../ai/evaluation/skills-mcp/05.md) — Accounting
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Separate wire and packaged resource evidence
+
+### EVAL-TEXT-METRICS
+
+**Text similarity: BLEU, ROUGE and BERTScore**
+
+Основен материал: [evaluation/11-TEXT-SIMILARITY-METRICS.md](../../ai/evaluation/11-TEXT-SIMILARITY-METRICS.md).
+
+- [evaluation/03-DETERMINISTIC-DOKIMOS.md](../../ai/evaluation/03-DETERMINISTIC-DOKIMOS.md) — Exact and structured deterministic checks
+- [evaluation/05-RAG-EVALUATION.md](../../ai/evaluation/05-RAG-EVALUATION.md) — Grounding and factual correctness are distinct
+
+### EVAL-PRODUCT-RUBRIC
+
+**Product quality rubric and case-specific business acceptance**
+
+Основен материал: [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md).
+
+- [evaluation/02-GOLDEN-DATASETS.md](../../ai/evaluation/02-GOLDEN-DATASETS.md) — Frozen scenario family and dataset lifecycle
+- [evaluation/04-LLM-JUDGE-CALIBRATION.md](../../ai/evaluation/04-LLM-JUDGE-CALIBRATION.md) — Independent judge qualification
+- [evaluation/10-CONTINUOUS-EVAL.md](../../ai/evaluation/10-CONTINUOUS-EVAL.md) — Canonical ReleaseGate and budget
 
 ## T14 — Agent Control Theory & Optimization
 

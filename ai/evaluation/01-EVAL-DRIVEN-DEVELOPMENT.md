@@ -24,3 +24,7 @@ Decision: EDD при probabilistic behavior и model/prompt/tool changes; не �
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+## AI-S35 — product acceptance
+
+[AE-12](12-PRODUCT-QUALITY-RUBRICS.md) adds the product-team guideline ↔ expected-answer dataset loop and four quality pillars: correctness, relevance, completeness, safety. Separate output quality from operational latency, cost and stability. Versioned examples expose conflicting requirements before tuning. Source and extension are distinguished in [AI-S35 evidence](PRODUCT-EVAL-EVIDENCE.md).
+

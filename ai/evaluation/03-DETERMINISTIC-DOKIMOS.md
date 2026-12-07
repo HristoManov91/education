@@ -23,3 +23,5 @@ Decision: deterministic first for known facts/structured fields/side effects, us
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Dokimos — official docs](https://dokimos.dev/) · [Dokimos setup](https://dokimos.dev/getting-started/installation/) · [Dokimos Spring AI integration](https://dokimos.dev/integrations/spring-ai/) · [Spring AI evaluation](https://docs.spring.io/spring-ai/reference/api/testing.html) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+[AE-12 triage lab](12-PRODUCT-QUALITY-RUBRICS.md) reuses the actual Dokimos exact-match evaluator for strict typed boolean labels. Malformed strings/null are explicit incorrect outputs, not coerced or omitted. Report false acceptance and false rejection separately; [AE-11](11-TEXT-SIMILARITY-METRICS.md) adds actual lexical/contextual metrics for free-text diagnostics.
+
