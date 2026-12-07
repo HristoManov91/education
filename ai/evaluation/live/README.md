@@ -25,3 +25,5 @@ Use when you need subjective/semantic evaluation and have accepted data/cost con
 [Spring AI 2.0.x OpenAI options](https://docs.spring.io/spring-ai/docs/2.0.x/api/org/springframework/ai/openai/OpenAiChatOptions.html) · [Dokimos experiment API](https://dokimos.dev/getting-started/evaluation/) · [Evidence map](../SOURCES-AND-EVIDENCE.md).
 
 Version audit: [SA-HARNESS-00](../../agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md).
+
+AI-S35 adds specializedRubricsOnFrozenSyntheticAnswers to the same opt-in LiveJudgeTest: contradiction, completeness, tone, one positive and one negative control each. Same 12-call cap per test instance and explicit environment checks; running both tests can use up to 24 calls total, budget accordingly. Default CI still test-compiles only, does not call a model. These tiny frozen pairs are smoke tests, not representative calibration or production certification.

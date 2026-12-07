@@ -18,7 +18,7 @@
 | Vector search & grounded retrieval (P1) | Actual PG vector/spatial and Java labs; Oracle manual | [VS-01–10](retrieval/vector-search/README.md) |
 | Vector database internals (P1) | Exact Java/SIMD, KD/LSH/toy graph, local Word2Vec and image model, actual ES/Weaviate | [VDB-01–11](retrieval/vector-internals/README.md) |
 | Skills and MCP evaluation (P1/P2) | Actual local SDK, Skills and DecisionJudge lab | [SME-01–07](evaluation/skills-mcp/README.md) |
-| AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
+| AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–12)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |
 | ACP & Koog coding agents (P1/P2) | Initial labs | [BBA-01–12](agentic-development/build-the-builder/README.md) |
 | Coding-agent outer harness (P1) | Independent ordered Java sensors, bounded repair and component-consumption proof | [CAH-01–08](agentic-development/coding-harness/README.md) |
@@ -58,3 +58,5 @@
 - [AI Security — source map](security/SOURCES-AND-EVIDENCE.md).
 
 Modern MCP: [AA-12–16](agentic-systems/12-MCP-MODERN.md) extend existing agentic-system topics; [AS-14](security/14-MCP-CIMD.md) adds CIMD. No separate duplicate MCP module.
+
+[Product evaluation — AI-S35](evaluation/12-PRODUCT-QUALITY-RUBRICS.md) extends the existing AI Evaluation module, including [actual text metrics](evaluation/11-TEXT-SIMILARITY-METRICS.md).

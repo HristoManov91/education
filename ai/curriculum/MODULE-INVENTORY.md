@@ -25,7 +25,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-systems/spring-harness](../../ai/agentic-systems/spring-harness/README.md) | [T08](LEARNING-ROADMAP.md#t08) | 15 |
 | [decision-engineering](../../ai/decision-engineering/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 7 |
 | [decision-engineering/scale](../../ai/decision-engineering/scale/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 7 |
-| [evaluation](../../ai/evaluation/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 10 |
+| [evaluation](../../ai/evaluation/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
 | [evaluation/probabilistic-security](../../ai/evaluation/probabilistic-security/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
 | [evaluation/skills-mcp](../../ai/evaluation/skills-mcp/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 7 |
 | [retrieval/natural-language-query](../../ai/retrieval/natural-language-query/README.md) | [T04](LEARNING-ROADMAP.md#t04) | 9 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
 
-Total: 29 modules; 285 indexed lessons.
+Total: 29 modules; 287 indexed lessons.
 
 ## agentic-development
 
@@ -360,6 +360,8 @@ Total: 29 modules; 285 indexed lessons.
 | [08-SECURITY-RED-TEAMING.md](../../ai/evaluation/08-SECURITY-RED-TEAMING.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [09-PRODUCTION-FEEDBACK.md](../../ai/evaluation/09-PRODUCTION-FEEDBACK.md) | [T17](LEARNING-ROADMAP.md#t17) |
 | [10-CONTINUOUS-EVAL.md](../../ai/evaluation/10-CONTINUOUS-EVAL.md) | [T13](LEARNING-ROADMAP.md#t13) |
+| [11-TEXT-SIMILARITY-METRICS.md](../../ai/evaluation/11-TEXT-SIMILARITY-METRICS.md) | [T13](LEARNING-ROADMAP.md#t13) |
+| [12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) | [T13](LEARNING-ROADMAP.md#t13) |
 
 ## evaluation/probabilistic-security
 
@@ -506,3 +508,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S32 | [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S33 | [T03](LEARNING-ROADMAP.md#t03), [T04](LEARNING-ROADMAP.md#t04), [T18](LEARNING-ROADMAP.md#t18) |
 | AI-S34 | [T05](LEARNING-ROADMAP.md#t05), [T07](LEARNING-ROADMAP.md#t07), [T16](LEARNING-ROADMAP.md#t16) |
+| AI-S35 | [T11](LEARNING-ROADMAP.md#t11), [T13](LEARNING-ROADMAP.md#t13), [T17](LEARNING-ROADMAP.md#t17) |

@@ -142,7 +142,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Testing & Eval-Driven Development** — Independent tests, dataset, judge, statistical and continuous evaluation.
 
-Начало: [TEST-TDD](CONCEPT-INDEX.md#test-tdd) · [TEST-LAYERS](CONCEPT-INDEX.md#test-layers) · [EVAL-DATASETS](CONCEPT-INDEX.md#eval-datasets) · [EVAL-JUDGE](CONCEPT-INDEX.md#eval-judge) · [EVAL-RETRIEVAL](CONCEPT-INDEX.md#eval-retrieval) · [EVAL-TRAJECTORY](CONCEPT-INDEX.md#eval-trajectory) · [EVAL-STATISTICS](CONCEPT-INDEX.md#eval-statistics) · [EVAL-RELEASE](CONCEPT-INDEX.md#eval-release) · [EVAL-SKILLS](CONCEPT-INDEX.md#eval-skills).
+Начало: [TEST-TDD](CONCEPT-INDEX.md#test-tdd) · [TEST-LAYERS](CONCEPT-INDEX.md#test-layers) · [EVAL-DATASETS](CONCEPT-INDEX.md#eval-datasets) · [EVAL-JUDGE](CONCEPT-INDEX.md#eval-judge) · [EVAL-RETRIEVAL](CONCEPT-INDEX.md#eval-retrieval) · [EVAL-TRAJECTORY](CONCEPT-INDEX.md#eval-trajectory) · [EVAL-STATISTICS](CONCEPT-INDEX.md#eval-statistics) · [EVAL-RELEASE](CONCEPT-INDEX.md#eval-release) · [EVAL-SKILLS](CONCEPT-INDEX.md#eval-skills) · [EVAL-TEXT-METRICS](CONCEPT-INDEX.md#eval-text-metrics) · [EVAL-PRODUCT-RUBRIC](CONCEPT-INDEX.md#eval-product-rubric).
 
 Основни модули:
 - [evaluation](../../ai/evaluation/README.md)
