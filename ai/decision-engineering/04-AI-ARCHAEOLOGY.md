@@ -33,3 +33,7 @@ Decision contract: за критична слабо разбрана логик�
 ## Оригинални източници
 
 [Лекция](https://www.youtube.com/watch?v=2pSyF44THEc) · [Patterns of Legacy Displacement](https://martinfowler.com/articles/patterns-legacy-displacement/) · [OWASP prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [EventStorming](../../spring/architecture/strategic-ddd/04-EVENTSTORMING-WORKSHOP.md).
+
+## Spec-driven delivery extension
+
+[SDD-01–12](../agentic-development/spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.

@@ -1,0 +1,57 @@
+name: Spec-Driven Development — SDD-01–12
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/spec-driven-development/**'
+      - '.github/workflows/spec-driven-development.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spec-and-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ai/agentic-development/spec-driven-development/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/agentic-development/spec-driven-development/lab/pom.xml'
+      - name: Specification lint and negative sensor controls
+        run: |
+          python3 -m unittest discover -s sensors -p 'test_*.py' -v
+          python3 sensors/trace.py lint
+          python3 sensors/trace.py snapshot "$RUNNER_TEMP/sdd-snapshot.json"
+      - name: Actual database-first generation, Boot HTTP, PG and Hibernate tests
+        run: mvn -B --no-transfer-progress clean verify
+      - name: Independent compiled mutation and traceability report
+        run: |
+          python3 sensors/mutation.py
+          python3 sensors/trace.py verify "$RUNNER_TEMP/sdd-snapshot.json"
+          test -s target/generated-sources/jooq/bg/hristomanov/education/sdd/generated/Tables.java
+      - name: Resolved dependency audit
+        run: |
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.jooq,org.hibernate.orm -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          grep -E 'org.jooq:jooq:jar:3\.21\.10:' target/resolved.txt
+          grep -E 'org.hibernate.orm:hibernate-core:jar:7\.[^:]+:' target/resolved.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdd-evidence
+          path: |
+            ai/agentic-development/spec-driven-development/lab/target/surefire-reports
+            ai/agentic-development/spec-driven-development/lab/target/failsafe-reports
+            ai/agentic-development/spec-driven-development/lab/target/test-mapping.json
+            ai/agentic-development/spec-driven-development/lab/target/spec-coverage.json
+            ai/agentic-development/spec-driven-development/lab/target/resolved.txt
+            ai/agentic-development/spec-driven-development/lab/target/generated-sources/jooq
+            ${{ runner.temp }}/sdd-snapshot.json
+          if-no-files-found: warn

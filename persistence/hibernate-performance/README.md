@@ -269,3 +269,7 @@ Testcontainers ITs (`*IT.java`) **не са част от default Surefire**; Fa
 ## Production vector retrieval extension
 
 [VS-01–10](../../ai/retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.
+
+## Spec-driven delivery extension
+
+[SDD-01–12](../../ai/agentic-development/spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.

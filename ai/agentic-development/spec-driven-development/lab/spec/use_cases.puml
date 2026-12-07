@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+actor Guest
+rectangle "Hotel fixture" {
+  usecase "UC-001 Search available rooms" as U1
+  usecase "UC-002 Reserve a room" as U2
+  usecase "UC-003 Cancel own booking" as U3
+}
+Guest --> U1
+Guest --> U2
+Guest --> U3
+@enduml

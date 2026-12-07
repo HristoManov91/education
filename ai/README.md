@@ -15,6 +15,7 @@
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |
 | ACP & Koog coding agents (P1/P2) | Initial labs | [BBA-01–12](agentic-development/build-the-builder/README.md) |
+| Spec-driven development & AI Unified Process (P1) | Actual spec traceability, API/PG/jOOQ and lifecycle labs | [SDD-01–12](agentic-development/spec-driven-development/README.md) |
 | AI-assisted Java review (P1) | Налична | [Modern Java 25 review contract](agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md) · [Agent-safe Java quality gates AE-GATE-01–08](agentic-development/quality-gates/README.md) |
 | Agent engineering fundamentals (P1) | Entry course | [AFP-01–08 — first principles](agentic-systems/first-principles/README.md) |
 | AI application engineering (P1/P2) | Начален agentic curriculum; live integration остава | [Enterprise agentic systems (AA-01–11)](agentic-systems/README.md) · [Spring AI harness (SA-HARNESS-00–14)](agentic-systems/spring-harness/README.md) · [Governed workflows (AGW-01–09)](agentic-systems/governed-workflows/README.md) · [Clean AI architecture (ACA-01–08)](agentic-systems/clean-architecture/README.md) · [Semantic caching](../spring/ai/semantic-caching/README.md), [secured MCP](../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) |

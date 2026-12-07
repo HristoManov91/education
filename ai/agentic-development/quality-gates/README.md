@@ -37,3 +37,7 @@ python3 ai/agentic-development/quality-gates/analyzer-lab/verify_gates.py
 - [Loom](../../../java/concurrency/project-loom/README.md), [JFR](../../../java/jvm/jfr-troubleshooting/README.md), [eval-driven development](../../evaluation/README.md), [budget admission](../../decision-engineering/scale/05-BUDGET-ENFORCEMENT.md).
 
 Status is verified by PR CI, not a claim that agents become more correct. No global analyzer rollout, no production security/compatibility certification, no provider benchmark. Oracle/PG date persistence comparison is conceptual; no new DB date lab. Java source/bytecode compatibility demonstration is narrow, not a japicmp/Revapi run.
+
+## Spec-driven delivery extension
+
+[SDD-01–12](../spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.
