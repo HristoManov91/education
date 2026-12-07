@@ -29,3 +29,7 @@ flowchart LR
 ```
 
 Five practical labs: [governed workflow and external docs](lab/README.md), [OpenRewrite and build policies](rewrite-lab/README.md), [RTK context](context-lab/README.md), [outside-in event contract and Compose](event-lab/README.md), and [actual Scorecard](scorecard-lab/README.md). [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java25, real isolated tools; no paid AI, Codex or original bank deployment. Only synthetic data and separate temporary workspaces. No real external integrations, credentials, actual human acceptance, Oracle/Kafka/CDC/SQL Server/OpenShift runtime or Mac/Rosetta proof. CI artifact evidence only; not production compliance certification.
+
+## Coding-agent outer harness extension
+
+[CAH-01–08](../coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.

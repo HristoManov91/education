@@ -1,0 +1,35 @@
+name: Coding Agent Harness — CAH-01–08
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/coding-harness/**'
+      - '.github/workflows/coding-agent-harness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-sensors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-development/coding-harness/lab/pom.xml
+      - name: Acquire pinned JUnit Platform and ArchUnit jars
+        run: |
+          cd ai/agentic-development/coding-harness/lab
+          mvn -B --no-transfer-progress dependency:copy-dependencies -DincludeScope=test -DoutputDirectory="$PWD/target/dependencies"
+      - name: Independent compilation, focused sensors, full suite, repair and ablation
+        run: python3 ai/agentic-development/coding-harness/lab/run_harness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cah-executable-evidence
+          path: ai/agentic-development/coding-harness/lab/target/evidence
+          if-no-files-found: warn

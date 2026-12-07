@@ -30,3 +30,7 @@ P1/P2 · Victor Rentea — [Architecture Observability and Guardrails](https://w
 From module directory: `cd lab && python3 -m unittest -v`; `python3 evidence.py fixtures/evidence.json fixtures/policy.json`. Dedicated CI also invokes real pinned oasdiff, PostgreSQL and Java SDK tests. See [canonical specification](SPECIFICATION.md), [source map](SOURCES-AND-EVIDENCE.md) and [recall](NOTEBOOKLM.md). CI is authoritative for runtime pass. No production telemetry, external AI, actual author demo, Grafana deployment or enterprise approval automation.
 
 For a real Git comparison, use `python3 lab/git_report.py REPO BASE HEAD DECLARED_HEAD POLICY_PATH` after the reviewed policy exists in BASE; bootstrap separately. `POLICY_PATH` is a repository-relative path. [Git tests](lab/test_git_report.py) use disposable repositories; [draw.io tests](lab/test_diagram.py) check structural drift without moving human layout. The report does not publish to GitHub or prove semantic acceptance; external ownership enforcement remains mandatory.
+
+## Coding-agent outer harness extension
+
+[CAH-01–08](../coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.
