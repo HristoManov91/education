@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic report</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<h1>Synthetic report</h1>
+<table><tbody id="rows"><tr><td>Zulu</td></tr><tr><td>Alpha</td></tr></tbody></table>
+<button id="sort">Sort</button><button id="refresh">Refresh</button><button id="denied">Unapproved action</button>
+<output id="result"></output>
+<script>
+document.querySelector('#sort').onclick=()=>{const t=document.querySelector('#rows');[...t.children].sort((a,b)=>a.textContent.localeCompare(b.textContent)).forEach(x=>t.append(x));};
+const send=(name,id)=>parent.postMessage({jsonrpc:'2.0',id,method:'tools/call',params:{name,arguments:{}}},'*');
+document.querySelector('#refresh').onclick=()=>send('report',1);
+document.querySelector('#denied').onclick=()=>send('write_private',2);
+window.addEventListener('message',e=>{if(e.source!==parent)return;document.querySelector('#result').textContent=e.data.result?.text??e.data.error?.message??'';});
+</script></html>
