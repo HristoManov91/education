@@ -1,0 +1,28 @@
+name: AI Curriculum — canonical concept map
+on:
+  pull_request:
+    paths:
+      - 'ai/**'
+      - '.github/workflows/ai-curriculum.yml'
+      - 'spring/ai/**'
+      - 'spring/testing/ai-assisted-testing/**'
+      - 'java/jvm/**'
+      - 'java/algorithms/**'
+      - 'docs/**'
+      - 'system-design/**'
+      - 'design-patterns/**'
+      - 'spring/security/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curriculum-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 ai/curriculum/verify.py
+          python3 -m unittest discover -s ai/curriculum -p 'test_*.py' -v

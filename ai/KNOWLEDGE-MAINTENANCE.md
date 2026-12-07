@@ -1,5 +1,11 @@
 # Поддържане на AI знанията
 
+## Канонично ownership и intake
+
+Преди нова тема отвори [Concept Index](curriculum/CONCEPT-INDEX.md), намери ID на концепцията, прочети actual owner и релевантните extensions. Запиши входящия източник → concept ID → delta: NEW / EXTEND / REFERENCE / VERSIONED_IMPLEMENTATION / OUT_OF_SCOPE. Нов AI-S ID не означава нов модул. NEW module е оправдан само от отделен engineering проблем или значима самостоятелна лаборатория; общата теория се разширява в owner, а специфичният казус/SDK остава extension. При conflict или version change запази старото evidence и обясни разликата. Не изтривай доказателства или tests заради сходни заглавия. Кратък contextual recap е допустим; не копирай обща теория като нов курс.
+
+В същия PR актуализирай `ai/curriculum/catalog.json` (source IDs, module/lesson paths, concepts and owner/extension links), изпълни `python3 ai/curriculum/verify.py --write` и `python3 ai/curriculum/verify.py`. [Curriculum](curriculum/README.md) е навигационен слой; [Source Register](SOURCE-REGISTER.md) остава provenance. Проверката на картата не доказва семантична недублираност — human review остава задължителен.
+
 ## Входяща лекция / статия / release
 
 1. Запиши оригиналния URL, автор, дата (ако е известна), дата на проверка и вид evidence: оригинален текст, предоставен transcript, документация, експеримент или само публично резюме. Ако няма transcript, не измисляй timestamps или твърдения от видеото.
