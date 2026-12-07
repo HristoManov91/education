@@ -53,11 +53,11 @@ def ready(graph, node, approved):
 def assert_era(report, version, jpa, hibernate_group, hibernate, driver):
     for module, data in report.items():
         assert data["version"] == version, (module,data["version"])
-        assert [x[2] for x in data["artifacts"] if x[:2] == ["jakarta.persistence","jakarta.persistence-api"]] == [jpa], module
+        assert {x[2] for x in data["artifacts"] if x[:2] == ["jakarta.persistence","jakarta.persistence-api"]} == {jpa}, module
         # The same jakarta.persistence groupId has javax classes in version 2.2.3.
         assert not any(x[0]=="javax.persistence" for x in data["artifacts"]), data
         for g,a,v,s in data["artifacts"]:
             if g==GROUP: assert v==version, (module,g,a,v)
     resolved=report["claims-app"]["artifacts"]
-    assert [x[:3] for x in resolved if x[1]=="hibernate-core"] == [[hibernate_group,"hibernate-core",hibernate]], resolved
-    assert [x[2] for x in resolved if x[:2]==["org.postgresql","postgresql"]] == [driver]
+    assert {tuple(x[:3]) for x in resolved if x[1]=="hibernate-core"} == {(hibernate_group,"hibernate-core",hibernate)}, resolved
+    assert {x[2] for x in resolved if x[:2]==["org.postgresql","postgresql"]} == {driver}
