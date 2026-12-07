@@ -107,7 +107,7 @@ class SpringMigrationTest {
             var unauth=Wire.modern(url,"server/discover",Map.of(),null,false);
             assertEquals(401,unauth.status());assertTrue(unauth.headers().firstValue("WWW-Authenticate").orElse("").contains("resource_metadata="));
             var meta=Wire.HTTP.send(HttpRequest.newBuilder(URI.create(url.replace("/mcp","/.well-known/oauth-protected-resource/mcp"))).GET().build(),HttpResponse.BodyHandlers.ofString());
-            assertEquals(200,meta.status());
+            assertEquals(200,meta.statusCode());
             Map<?,?> doc=McpJsonDefaults.getMapper().readValue(meta.body(),Map.class);
             assertEquals(RESOURCE,doc.get("resource"));assertEquals(List.of(ISSUER),doc.get("authorization_servers"));
             assertEquals("alice",Wire.modern(url,"tools/call",Wire.call("whoami",Map.of()),good(),false).text());

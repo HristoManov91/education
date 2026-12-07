@@ -113,7 +113,7 @@ jobs:
             ai/agentic-systems/lab/modern-mcp/skills-provider/target/education-report-skills-1.0.0.jar
           if-no-files-found: warn
   policy-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
