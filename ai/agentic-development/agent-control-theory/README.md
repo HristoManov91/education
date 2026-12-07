@@ -32,3 +32,7 @@ flowchart TD
 ```
 
 [Seven lab directions](lab/README.md) · [Executable contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java 25 runner (Java 21 source); independently pinned released Agent Judge 0.17.0, Workflow 0.14.0, Journal 1.9.0, Experiment 0.9.0. Real library tests in isolated Maven modules, local lock ordering and contention controls, Journal persisted/reloaded tool events, Python trajectory/paired experiment gate and two-repository Git binding. Agent Client 0.90.0, Agent Bench 1.0.0 and upstream PetClinic replay are source-study/manual only; local mock invocation uses real Experiment AgentInvoker API, not actual provider CLI. BSL 1.1 terms are version-specific; education/nonproduction only. No paid inference, Codex, external agent, original benchmark replication, production deployment, real DB or automatic acceptance. CI authoritative for execution.
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

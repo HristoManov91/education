@@ -23,3 +23,7 @@ Checklist: refactor ≠ policy change; baseline; независими assertions
 ## Оригинални източници
 
 [Лекция](https://www.youtube.com/watch?v=2pSyF44THEc) · [Executive brief](https://www.equalexperts.com/blog/ai/ai-in-the-sdlc/) · [DORA metrics](https://dora.dev/guides/dora-metrics/).
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

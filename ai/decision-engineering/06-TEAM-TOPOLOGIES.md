@@ -35,3 +35,7 @@ Decision contract: за споделен повтаряем capability и док
 ## AE-SCALE-01/03/04/07 — AI adoption at scale
 
 [Enterprise adoption](scale/01-ENTERPRISE-ADOPTION.md), [review capacity](scale/03-REVIEW-CAPACITY.md), [cross-team contribution governance](scale/04-CONTRIBUTION-GOVERNANCE.md) и [community/metrics pilot](scale/07-COMMUNITIES-METRICS.md) — разказът на Back Market е author-reported evidence, не универсален ROI.
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

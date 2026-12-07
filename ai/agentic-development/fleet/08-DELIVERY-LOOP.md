@@ -17,3 +17,7 @@ For persistent coordinator, PostgreSQL and Oracle can use transactional lease/un
 ## AS-SBX-07 — Safe artifact handoff
 
 [Factory workflow with trusted admission and receipt guards](../../security/sandbox/07-FACTORY-HANDOFF.md) composes existing scheduler contracts with runtime boundary and exact artifact identity. No second scheduler or automatic remote dispatch.
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

@@ -123,3 +123,7 @@ Test suite = **fast & trustworthy feedback**, не процент coverage. Ос
 ## Coding-agent outer harness extension
 
 [CAH-01–08](../../../ai/agentic-development/coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../../../ai/agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

@@ -83,3 +83,7 @@ INSTANCE.setCurrentTenant(tenant);
 | Communication | точно назовани semantics, не само имена на патерни |
 
 **Команди:** `mvn -pl design-patterns/advanced test`; `mvn -pl design-patterns/mastery-lab test`; или `mvn -f design-patterns/pom.xml test` (JDK 25).
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../ai/agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.
