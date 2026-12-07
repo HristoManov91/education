@@ -15,7 +15,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.web.bind.annotation.*;
 import org.junit.jupiter.api.Test;
 import java.net.URI;
 import java.net.http.*;
@@ -28,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SpringMigrationTest {
     static final String ISSUER="https://issuer.example.test";
+    // Trusted canonical resource identifier, independent of the test listener/Host header.
     static final String RESOURCE="https://reports.example.test/mcp";
     static final KeyPair KEYS=keys();
     static KeyPair keys(){try{var k=KeyPairGenerator.getInstance("RSA");k.initialize(2048);return k.generateKeyPair();}catch(Exception e){throw new IllegalStateException(e);}}
@@ -47,22 +47,21 @@ class SpringMigrationTest {
                 .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a->a.requestMatchers("/.well-known/oauth-protected-resource/mcp").permitAll()
                     .anyRequest().hasAuthority("SCOPE_reports.read"))
-                .oauth2ResourceServer(o->o.jwt(j->{}).authenticationEntryPoint((req,res,ex)->{
+                .oauth2ResourceServer(o->o.jwt(j->{})
+                    .protectedResourceMetadata(m->m.protectedResourceMetadataCustomizer(metadata->metadata
+                        .resource(RESOURCE).authorizationServer(ISSUER).scope("reports.read")
+                        .tlsClientCertificateBoundAccessTokens(false)))
+                    .authenticationEntryPoint((req,res,ex)->{
                     res.setStatus(401);
                     res.setHeader("WWW-Authenticate","Bearer resource_metadata=\"http://127.0.0.1:"+req.getLocalPort()+"/.well-known/oauth-protected-resource/mcp\", scope=\"reports.read\"");
                 })).build();
         }
-        @Bean Metadata metadata(){return new Metadata();}
     }
     public static class ReportTools {
         @McpTool(name="whoami",description="Returns the verified fixture principal")
         public String whoami(){return SecurityContextHolder.getContext().getAuthentication().getName();}
         @McpTool(name="add",description="Adds two integers")
         public int add(int a,int b){return Math.addExact(a,b);}
-    }
-    @RestController public static class Metadata {
-        @GetMapping("/.well-known/oauth-protected-resource/mcp")
-        public Map<String,Object> metadata(){return Map.of("resource",RESOURCE,"authorization_servers",List.of(ISSUER),"scopes_supported",List.of("reports.read"));}
     }
     static ConfigurableApplicationContext start(String protocol){
         return new SpringApplicationBuilder(Config.class).run("--server.port=0","--server.address=127.0.0.1",
@@ -105,13 +104,22 @@ class SpringMigrationTest {
         try(var c=start("MODERN")){
             String url=endpoint(c);long exp=Instant.now().plusSeconds(120).getEpochSecond();
             var unauth=Wire.modern(url,"server/discover",Map.of(),null,false);
-            assertEquals(401,unauth.status());assertTrue(unauth.headers().firstValue("WWW-Authenticate").orElse("").contains("resource_metadata="));
-            var meta=Wire.HTTP.send(HttpRequest.newBuilder(URI.create(url.replace("/mcp","/.well-known/oauth-protected-resource/mcp"))).GET().build(),HttpResponse.BodyHandlers.ofString());
+            assertEquals(401,unauth.status());
+            String metadataUrl=url.replace("/mcp","/.well-known/oauth-protected-resource/mcp");
+            assertTrue(unauth.headers().firstValue("WWW-Authenticate").orElse("").contains("resource_metadata=\""+metadataUrl+"\""));
+            var meta=Wire.HTTP.send(HttpRequest.newBuilder(URI.create(metadataUrl)).GET().build(),HttpResponse.BodyHandlers.ofString());
             assertEquals(200,meta.statusCode());
             Map<?,?> doc=McpJsonDefaults.getMapper().readValue(meta.body(),Map.class);
             assertEquals(RESOURCE,doc.get("resource"));assertEquals(List.of(ISSUER),doc.get("authorization_servers"));
-            assertEquals("alice",Wire.modern(url,"tools/call",Wire.call("whoami",Map.of()),good(),false).text());
+            assertEquals(List.of("reports.read"),doc.get("scopes_supported"));
+            assertEquals(Boolean.FALSE,doc.get("tls_client_certificate_bound_access_tokens"));
+            // Mint from the discovered resource/issuer only after comparing to trusted config.
+            String discovered=token((String)((List<?>)doc.get("authorization_servers")).getFirst(),
+                (String)doc.get("resource"),"reports.read",exp,KEYS);
+            var accepted=Wire.modern(url,"tools/call",Wire.call("whoami",Map.of()),discovered,false);
+            assertEquals(200,accepted.status());assertEquals("alice",accepted.text());
             for(String bad:List.of(token(ISSUER,"https://other.example.test/mcp","reports.read",exp,KEYS),
+                token(ISSUER,url,"reports.read",exp,KEYS),
                 token("https://wrong.example.test",RESOURCE,"reports.read",exp,KEYS),
                 token(ISSUER,RESOURCE,"reports.read",Instant.now().minusSeconds(300).getEpochSecond(),KEYS),
                 token(ISSUER,RESOURCE,"reports.read",exp,keys()))){
