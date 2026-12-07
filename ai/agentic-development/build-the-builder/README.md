@@ -30,3 +30,7 @@ P1/P2 · [Vadim Briliantov — Build the Builder](https://www.youtube.com/watch?
 Java 25 separate reactor, no provider calls: `cd lab && mvn -B verify`. Run independent wire suite from lab/acp after `mvn -B dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`: `python3 -m unittest -v wire_test.py`. CI checks named JUnit inventory and wire tests. No real IDE or external agents, no production sandbox or certification. [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
 [ADP-06](../../agentic-systems/design-patterns-extension/06.md) compares monolithic tool loop with specialized agent hierarchy and separates remote interaction state from local checkpoint. Reuses this ACP/Koog lab.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.

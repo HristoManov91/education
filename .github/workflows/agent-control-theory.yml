@@ -1,0 +1,68 @@
+name: Agent Control Theory — ACT-01–12
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/agent-control-theory/**'
+      - '.github/workflows/agent-control-theory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [judge, workflow, experiment]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-development/agent-control-theory/lab/${{ matrix.module }}/pom.xml
+      - name: Actual released SDK and independent controls
+        working-directory: ai/agentic-development/agent-control-theory/lab/${{ matrix.module }}
+        run: mvn -B --no-transfer-progress test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act-${{ matrix.module }}-evidence
+          path: ai/agentic-development/agent-control-theory/lab/${{ matrix.module }}/target/surefire-reports
+          if-no-files-found: warn
+  journal-and-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-development/agent-control-theory/lab/journal/pom.xml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual Journal round trip and independent trajectory / experiment controls
+        working-directory: ai/agentic-development/agent-control-theory/lab
+        run: |
+          mvn -B --no-transfer-progress -f journal/pom.xml test
+          python -m unittest discover -s analysis -v
+          python analysis/control.py --journal journal/target/act-evidence/events.tsv --out target/control-evidence.json
+          python -m unittest discover -s steward -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act-journal-control-evidence
+          path: |
+            ai/agentic-development/agent-control-theory/lab/journal/target/surefire-reports
+            ai/agentic-development/agent-control-theory/lab/journal/target/act-evidence
+            ai/agentic-development/agent-control-theory/lab/target/control-evidence.json
+          if-no-files-found: warn

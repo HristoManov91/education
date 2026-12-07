@@ -69,3 +69,7 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 ## Natural language query extension
 
 [NLQ-01–09](../retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../agentic-development/agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.

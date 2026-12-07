@@ -18,6 +18,7 @@
 | ACP & Koog coding agents (P1/P2) | Initial labs | [BBA-01–12](agentic-development/build-the-builder/README.md) |
 | Coding-agent outer harness (P1) | Independent ordered Java sensors, bounded repair and component-consumption proof | [CAH-01–08](agentic-development/coding-harness/README.md) |
 | Living architecture & dark software factories (P1) | Real Groma scan, exact Git diff, independent PG incident recovery | [DSF-01–08](agentic-development/living-architecture/README.md) |
+| Agent Control Theory (P1) | Real isolated Judge/Workflow/Journal/Experiment SDKs, empirical trajectories and steward scope | [ACT-01–12](agentic-development/agent-control-theory/README.md) |
 | Regulated AI engineering & production harness (P1/P2) | Actual workflow, rewrite, context, Compose and scorecard | [RHE-01–09](agentic-development/regulated-harness/README.md) |
 | Spec-driven development & AI Unified Process (P1) | Actual spec traceability, API/PG/jOOQ and lifecycle labs | [SDD-01–12](agentic-development/spec-driven-development/README.md) |
 | AI-assisted Java review (P1) | Налична | [Modern Java 25 review contract](agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md) · [Agent-safe Java quality gates AE-GATE-01–08](agentic-development/quality-gates/README.md) |
