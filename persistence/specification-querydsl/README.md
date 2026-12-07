@@ -721,3 +721,7 @@ named reusable predicates
 ## Advanced Spring Data query composition (VM-13/16/17/18)
 
 [Advanced Spring Data queries](../hibernate-performance/docs/VM-13-17-18-ADVANCED-SPRING-DATA-QUERIES.md) complements this module's Specification/QueryDSL implementation with a separate scoped H2/PG fixture: mandatory tenant AND optional OR, projected fluent Slice, QBE defaults and matchingAny negative example, DTO SQL shape and transaction-owned streaming. No duplicate QueryDSL implementation.
+
+## Natural language query extension
+
+[NLQ-01–09](../../ai/retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.

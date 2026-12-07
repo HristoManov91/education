@@ -65,3 +65,7 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 ## Skills and MCP evaluation extension
 
 [SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
+
+## Natural language query extension
+
+[NLQ-01–09](../retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.

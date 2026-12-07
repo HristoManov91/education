@@ -1,0 +1,57 @@
+name: Natural Language Query — NLQ-01–09
+on:
+  pull_request:
+    paths:
+      - 'ai/retrieval/natural-language-query/**'
+      - '.github/workflows/natural-language-query.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extraction-and-persistence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai/retrieval/natural-language-query/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/retrieval/natural-language-query/lab/pom.xml'
+      - name: Actual Spring AI, PG, Specification and QueryDSL
+        run: mvn -B --no-transfer-progress clean verify
+      - run: python3 verify_inventory.py
+      - run: python3 verify_matrix.py
+      - name: Generated metamodel and resolved dependencies
+        run: |
+          test -s target/generated-sources/annotations/bg/hristomanov/education/nlq/QCustomer.java
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.springframework.ai,com.querydsl,org.hibernate.orm -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("target/resolved.txt").read_text()
+          found=re.findall(r"(org\.springframework\.ai|com\.querydsl|org\.hibernate\.orm):([^:]+):jar:(?:jakarta:)?([^:\s]+):",s)
+          assert ("org.springframework.ai","spring-ai-client-chat","2.1.0") in found,found
+          assert ("com.querydsl","querydsl-jpa","5.1.0") in found,found
+          assert any(g=="org.hibernate.orm" and a=="hibernate-core" and v.startswith("7.") for g,a,v in found),found
+          assert all(v=="2.1.0" for g,a,v in found if g=="org.springframework.ai"),found
+          assert all(v=="5.1.0" for g,a,v in found if g=="com.querydsl"),found
+          print("NLQ_DEPENDENCY_ALIGNMENT_PASS",found)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nlq-evidence
+          path: |
+            ai/retrieval/natural-language-query/lab/target/surefire-reports
+            ai/retrieval/natural-language-query/lab/target/failsafe-reports
+            ai/retrieval/natural-language-query/lab/target/nlq-matrix.json
+            ai/retrieval/natural-language-query/lab/target/resolved.txt
+          if-no-files-found: warn

@@ -14,3 +14,7 @@ Strict schema + domain validation: за machine-consumed outputs; за своб�
 [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java): malformedModelArgumentsRejected, htmlTextEscapesMarkup, foreign authorization. HTML escaping test е чиста функция; не доказва CSP или browser network suppression. Strict JSON parser integration и actual browser tests остават production follow-up. [Spring AI structured output](https://docs.spring.io/spring-ai/reference/api/structured-output.html).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## Natural language query extension
+
+[NLQ-01–09](../retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.

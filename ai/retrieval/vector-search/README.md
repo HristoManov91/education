@@ -40,3 +40,7 @@ flowchart LR
 | 6 — Deployment | [Manual JVM/native experiment](EXPERIMENTS.md), existing GraalVM material reused |
 
 [Executable lab](lab/README.md) · [Independent contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java25, Boot 4.1.1, Hibernate Boot-managed 7.4.x.Final, Spring AI 2.0.3, LC4j 1.22.0; isolated lab, no paid inference, real provider credentials, Oracle cloud, or external catalog. All vectors are synthetic; no measured embedding quality, production latency, native performance or real user booking. Runtime only from successful CI.
+
+## Natural language query extension
+
+[NLQ-01–09](../natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.

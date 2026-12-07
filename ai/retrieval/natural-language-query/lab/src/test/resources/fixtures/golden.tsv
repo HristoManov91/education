@@ -1,0 +1,10 @@
+C01	customers in Berlin	1,3	FLAT,EXTENDED,STRUCTURED,HYBRID
+C02	revenue at least 15000 cents	2,3,5	FLAT,EXTENDED,STRUCTURED,HYBRID
+C03	last order last quarter	1,2	FLAT,EXTENDED,STRUCTURED,HYBRID
+C04	not in Berlin	2,4,8	EXTENDED,STRUCTURED,HYBRID
+C05	Berlin or Munich	1,2,3,8	STRUCTURED,HYBRID
+C06	revenue between 10000 and 15000 cents	1,3,8	STRUCTURED,HYBRID
+C07	Berlin and revenue at least 15000 cents, or Hamburg	3,4	STRUCTURED,HYBRID
+C08	last order missing	5	STRUCTURED,HYBRID
+C09	company contains literal percent	1	STRUCTURED,HYBRID
+C10	customers in Tokyo		FLAT,EXTENDED,STRUCTURED,HYBRID
