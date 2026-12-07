@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_SDD" targetNamespace="urn:education:sdd">
+  <bpmn:process id="BP-001" isExecutable="false">
+    <bpmn:startEvent id="start"/>
+    <bpmn:task id="search" name="UC-001"/>
+    <bpmn:exclusiveGateway id="available" name="Any available room?"/>
+    <bpmn:task id="book" name="UC-002"/>
+    <bpmn:task id="cancel" name="UC-003"/>
+    <bpmn:task id="search_again" name="UC-001"/>
+    <bpmn:endEvent id="complete"/>
+    <bpmn:endEvent id="unavailable"/>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="search"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="search" targetRef="available"/>
+    <bpmn:sequenceFlow id="f3" name="yes" sourceRef="available" targetRef="book"/>
+    <bpmn:sequenceFlow id="f4" sourceRef="book" targetRef="cancel"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="cancel" targetRef="search_again"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="search_again" targetRef="complete"/>
+    <bpmn:sequenceFlow id="f7" name="no" sourceRef="available" targetRef="unavailable"/>
+  </bpmn:process>
+</bpmn:definitions>

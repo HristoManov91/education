@@ -782,3 +782,7 @@ Complexity има цена:
 ## BBA-01–12 — Build the Builder
 
 [ACP, Koog & IDE Intelligence](build-the-builder/README.md): actual STDIO Java SDK, independent protocol subset, typed Koog graph, local delegate repair, workspace and manual IDE/debugger. Reuses fleet and security labs.
+
+## Spec-driven delivery extension
+
+[SDD-01–12](spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.

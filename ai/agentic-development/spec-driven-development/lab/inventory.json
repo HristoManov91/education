@@ -1,0 +1,50 @@
+{
+  "surefire-reports": {
+    "bg.hristomanov.education.sdd.TraceabilitySensorTest": [
+      "actualCompiledAnnotationsExportExactUseCaseAndJourneyMappings"
+    ],
+    "bg.hristomanov.education.sdd.ArchitectureTest": [
+      "actualArchitectureRulesProtectDomainAndApplication",
+      "realArchUnitRejectsForbiddenDomainDependency"
+    ],
+    "bg.hristomanov.education.sdd.LegacyParityTest": [
+      "approvedChangeIsExplicitAndUnknownLegacyHoldBlocksCutover",
+      "independentlyCharacterizesTouchingBoundaryAndUnexplainedHold",
+      "observedParityAcrossFiniteDateAndStatusMatrix"
+    ],
+    "bg.hristomanov.education.sdd.StayPolicyTest": [
+      "strictDateAndGuestBoundary"
+    ]
+  },
+  "failsafe-reports": {
+    "bg.hristomanov.education.sdd.UC001SearchIT": [
+      "invalidDatesAndGuestsAreRejectedWithoutWrite",
+      "noAvailabilityReturnsEmptyAndSearchIsReadOnly",
+      "scopedOrderedAvailabilityAndCheckoutBoundary",
+      "unknownAndMissingIdentityCannotReadRooms"
+    ],
+    "bg.hristomanov.education.sdd.UC002BookIT": [
+      "createsOwnedBookingAndAllowsAdjacentStay",
+      "foreignOrMissingRoomNotDisclosed",
+      "invalidStayCannotCreateBooking",
+      "missingIdentityCannotReserve",
+      "overlapAndCapacityRejectWithoutExtraRow",
+      "twoConcurrentHttpReservationsOnlyOneCommits"
+    ],
+    "bg.hristomanov.education.sdd.UC003CancelIT": [
+      "foreignOwnerTenantAndMissingIdLeaveBookingUntouched",
+      "missingIdentityCannotCancel",
+      "ownerCancellationReopensRoom",
+      "repeatCancellationIsIdempotent"
+    ],
+    "bg.hristomanov.education.sdd.TC001ReservationJourneyIT": [
+      "actualSearchBookCancelSearchJourney"
+    ],
+    "bg.hristomanov.education.sdd.TC002UnavailableJourneyIT": [
+      "actualUnavailablePathDoesNotReserve"
+    ],
+    "bg.hristomanov.education.sdd.PersistenceParityIT": [
+      "generatedJooqTablesAndActualHibernateHqlAgreeWithIndependentOracle"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "useCases": [
+    "UC-001",
+    "UC-002",
+    "UC-003"
+  ],
+  "testCases": [
+    "TC-001",
+    "TC-002"
+  ],
+  "scope": "GREENFIELD",
+  "acceptance": null
+}

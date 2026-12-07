@@ -59,3 +59,7 @@ Expected (не измерен production резултат): 11 passed cases; neg
 - [Christian Heitzmann — оригинално видео](https://www.youtube.com/watch?v=A8TBUalnfdc), SRT 45–47 min.
 - [JDK 25 Java language specification](https://docs.oracle.com/javase/specs/jls/se25/html/), [Java 25 javac](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html).
 - [Existing AI decision engineering](../../ai/decision-engineering/README.md).
+
+## Spec-driven delivery extension
+
+[SDD-01–12](../../ai/agentic-development/spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.
