@@ -5,6 +5,7 @@ import org.springframework.http.*;
 import bg.hristomanov.education.sdd.application.Reservations;
 import static bg.hristomanov.education.sdd.domain.StayPolicy.*;
 import java.util.List;
+import tools.jackson.databind.JsonNode;
 
 @RestController
 public final class ReservationApi {
@@ -24,10 +25,13 @@ public final class ReservationApi {
             @RequestParam(required=false) String checkIn,@RequestParam(required=false) String checkOut,@RequestParam(defaultValue="0") int guests){
         return service.search(actor(identity),checkIn,checkOut,guests);
     }
-    public record BookRequest(String roomId,String checkIn,String checkOut,int guests){}
     @PostMapping("/bookings")
-    public ResponseEntity<Booking> reserve(@RequestHeader(value="X-Fixture-Actor",required=false) String identity,@RequestBody BookRequest request){
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.reserve(actor(identity),request.roomId(),request.checkIn(),request.checkOut(),request.guests()));
+    public ResponseEntity<Booking> reserve(@RequestHeader(value="X-Fixture-Actor",required=false) String identity,@RequestBody JsonNode request){
+        Actor who=actor(identity);
+        if(request==null||!request.isObject()||!request.path("roomId").isTextual()||!request.path("checkIn").isTextual()
+            ||!request.path("checkOut").isTextual()||!request.path("guests").isIntegralNumber()||!request.path("guests").canConvertToInt())
+            throw new Violation(Failure.INVALID);
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.reserve(who,request.path("roomId").asText(),request.path("checkIn").asText(),request.path("checkOut").asText(),request.path("guests").asInt()));
     }
     @PostMapping("/bookings/{id}/cancel")
     public Booking cancel(@RequestHeader(value="X-Fixture-Actor",required=false) String identity,@PathVariable long id){

@@ -28,7 +28,8 @@ def authorize(approval, snapshot, paths, attempt):
 
 def acceptance_ok(acceptance,snapshot,scope):
     # Trusted fixture record only, no signature or actual human authentication.
-    return (isinstance(acceptance,dict)
+    return (isinstance(snapshot,str) and re.fullmatch(r"[a-f0-9]{64}",snapshot) is not None
+            and isinstance(acceptance,dict)
             and acceptance.get("snapshot")==snapshot
             and acceptance.get("reviewer")=="fixture-business-owner"
             and acceptance.get("decision")=="ACCEPT"

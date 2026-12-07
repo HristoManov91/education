@@ -118,10 +118,14 @@ def parse_spec(root):
     plan=json.loads((spec/"release-plan.json").read_text())
     need(set(unique(plan["useCases"],"planned UC"))=={u for u,c in ucs.items() if c["status"]!="Obsolete"},"release UC scope mismatch")
     need(set(unique(plan["testCases"],"planned TC"))=={t for t,c in tcs.items() if c["status"]!="Obsolete"},"release TC scope mismatch")
+    need(set(plan)=={"useCases","testCases","scope"},"invalid release plan fields")
     questions=(spec/"open_questions.md").read_text()
+    headings=re.findall(r"^## (OQ-\d{3}): .+$",questions,re.M)
+    unique(headings,"open question");need(len(headings)==len(re.findall(r"^## .+$",questions,re.M)),"malformed open question")
     blocks=[]
     for section in re.split(r"^## OQ-\d{3}: .+$",questions,flags=re.M)[1:]:
         scope=metadata(section,"Scope");state=metadata(section,"State")
+        need(state in {"Blocking","Resolved","Deferred"},"invalid open question state")
         if state=="Blocking":blocks.append(scope)
     need(plan["scope"] not in blocks and not set(plan["useCases"])&set(blocks) and not set(plan["testCases"])&set(blocks),"blocking open question in release scope")
     return ucs,tcs,plan
@@ -152,7 +156,7 @@ def actual_reports(root):
         need({k:sorted(v) for k,v in observed.items()}==expected,f"inventory mismatch {folder}")
     return passed
 
-def coverage(ucs,tcs,plan,mappings,passed,digest):
+def coverage(ucs,tcs,plan,mappings,passed,digest,acceptance=None):
     scenarios=set();rules=set();journeys=set();seen=set()
     for m in mappings:
         key=(m["className"],m["method"])
@@ -179,15 +183,18 @@ def coverage(ucs,tcs,plan,mappings,passed,digest):
     need(journeys==set(plan["testCases"]),"journey coverage missing")
     need(all(ucs[u]["status"] in {"Approved","Implemented","Tested","Done"} for u in plan["useCases"]),"unapproved UC")
     need(all(tcs[t]["status"] in {"Approved","Automated"} for t in plan["testCases"]),"unapproved TC")
+    accepted=acceptance_ok(acceptance,digest,plan["useCases"])
     if any(ucs[u]["status"]=="Done" for u in plan["useCases"]):
-        need(acceptance_ok(plan["acceptance"],digest,plan["useCases"]),"Done without independent snapshot acceptance")
+        need(accepted,"Done without independent snapshot acceptance")
+    if acceptance is not None:need(accepted,"invalid external acceptance record")
     return {"snapshot":digest,"scenarioCoverage":[len(scenarios),len(want_s)],"ruleCoverage":[len(rules),len(want_r)],
             "journeyCoverage":[len(journeys),len(plan["testCases"])],"executedTests":len(passed),"recommendation":"Tested / Automated",
-            "businessAcceptance":"NOT PERFORMED"}
+            "businessAcceptance":"FIXTURE RECORD VALIDATED; NO REAL HUMAN ACCEPTANCE" if accepted else "NOT PERFORMED"}
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("command",choices=["lint","snapshot","verify"]);parser.add_argument("evidence",nargs="?")
+    parser.add_argument("--acceptance",type=Path,help="external independently reviewed fixture record; never included in snapshot")
     args=parser.parse_args()
     u,t,p=parse_spec(ROOT)
     if args.command=="lint":print("SDD_SPEC_LINT_PASS",len(u),len(t));return
@@ -196,7 +203,8 @@ def main():
     if args.command=="snapshot":path.write_text(json.dumps(snap,indent=2));print("SDD_SNAPSHOT",snap["digest"]);return
     need(json.loads(path.read_text())==snap,"source/spec/test snapshot drift")
     mappings=json.loads((ROOT/"target/test-mapping.json").read_text())
-    result=coverage(u,t,p,mappings,actual_reports(ROOT),snap["digest"])
+    acceptance=json.loads(args.acceptance.read_text()) if args.acceptance else None
+    result=coverage(u,t,p,mappings,actual_reports(ROOT),snap["digest"],acceptance)
     (ROOT/"target/spec-coverage.json").write_text(json.dumps(result,indent=2))
     print("SDD_TRACE_COVERAGE_PASS",json.dumps(result,sort_keys=True))
 if __name__=="__main__":main()

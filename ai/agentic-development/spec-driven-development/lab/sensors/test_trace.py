@@ -50,10 +50,13 @@ class SensorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"duplicate mapping"):coverage(u,t,p,m+[m[0]],passed,"fixture")
     def test_done_requires_independent_matching_snapshot(self):
         u,t,p,m,passed=self.mapping();u["UC-001"]["status"]="Done"
-        with self.assertRaisesRegex(ValueError,"Done without"):coverage(u,t,p,m,passed,"old")
-        p["acceptance"]={"snapshot":"other","reviewer":"fixture-business-owner","decision":"ACCEPT","scope":sorted(p["useCases"])}
-        with self.assertRaisesRegex(ValueError,"Done without"):coverage(u,t,p,m,passed,"old")
-        p["acceptance"]["snapshot"]="old";self.assertTrue(acceptance_ok(p["acceptance"],"old",p["useCases"]))
+        digest="a"*64
+        with self.assertRaisesRegex(ValueError,"Done without"):coverage(u,t,p,m,passed,digest)
+        acceptance={"snapshot":"b"*64,"reviewer":"fixture-business-owner","decision":"ACCEPT","scope":sorted(p["useCases"])}
+        with self.assertRaisesRegex(ValueError,"Done without"):coverage(u,t,p,m,passed,digest,acceptance)
+        acceptance["snapshot"]=digest
+        self.assertTrue(acceptance_ok(acceptance,digest,p["useCases"]))
+        self.assertIn("FIXTURE RECORD VALIDATED",coverage(u,t,p,m,passed,digest,acceptance)["businessAcceptance"])
     def test_protected_scope_snapshot_and_bounded_fix_rounds(self):
         sha="a"*64;path="src/main/java/Allowed.java";a=TaskApproval(sha,(path,))
         self.assertEqual("ELIGIBLE_FOR_INDEPENDENT_REVIEW",authorize(a,sha,[path],2))
