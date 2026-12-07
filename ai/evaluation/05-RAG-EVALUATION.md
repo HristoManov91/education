@@ -33,3 +33,5 @@ Decision: evaluate retrieval and generation separately for RAG; avoid using judg
 [VS-01–10](../retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.
 
 [VDB-06 — graph/ANN internals](../retrieval/vector-internals/06.md) · [Concept EVAL-RETRIEVAL](../curriculum/CONCEPT-INDEX.md#eval-retrieval).
+[AE-12](12-PRODUCT-QUALITY-RUBRICS.md) separates input triage from the Q&A RAG answer stage and tests refusal/route/evidence independently. [AE-11](11-TEXT-SIMILARITY-METRICS.md) adds lexical and contextual metrics; high overlap with reference is not evidence that claims are grounded or factually correct. No new retrieval database lab: existing VS/VDB remain canonical.
+

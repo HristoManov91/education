@@ -34,3 +34,7 @@ Decision: continuous eval when model/prompt/data evolves; don't run costly live 
 [SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
 
 [ACT-10 — one-factor experiments and public AgentInvoker](../agentic-development/agent-control-theory/10.md) · [SME-06 — bounded hill climbing](skills-mcp/06.md) · [Concept EVAL-RELEASE](../curriculum/CONCEPT-INDEX.md#eval-release).
+## Product rubric adapter
+
+[AE-12](12-PRODUCT-QUALITY-RUBRICS.md) specializes the existing ReleaseGate with a reviewed exact criterion roster per case. For this fixture the quality score is binary mandatory acceptance; secondary tone/length/follow-up remain diagnostics. This is a declared product policy, not a general requirement that every soft score be 1. Missing or unknown required evidence blocks independently of averages. Calibration report is a separate evaluator qualification concern, not proof of release readiness from a synthetic replay.
+

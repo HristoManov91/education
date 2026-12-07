@@ -27,3 +27,7 @@ Reviewed 2026-11-25. Original [Urs Peter — Eval Driven Development](https://ww
 ## Boundaries
 
 The speaker's survey percentages, claims about Gartner predictions and particular model scores are not universal metrics; we do not reproduce unverified statistics. Demo failures are speaker observations. Our dataset, clocks, labels, rules, traces, calibration numbers, diagrams and code are authored synthetic exercises. No live LLM measurements or production deployment claimed. Default harness tests captured traces and deterministic tool behavior, not language-model understanding; known structured claim IDs are not natural-language entailment. Dokimos deterministic experiment actual dependency; opt-in Spring AI/Dokimos judge code needs Java25/Maven and explicitly supplied credentials/model. No live execution in standard CI; separate compile-only workflow validates live API wiring without external LLM requests. Evaluation status belongs to PR/CI, not fabricated. Future sources extend these canonical chapters; note versions, evidence and new tests.
+## AI-S35
+
+[Product evaluation source/evidence map](PRODUCT-EVAL-EVIDENCE.md) records exact lecture and independent references for the two new canonical chapters and local metric/rubric labs. It supplements (does not replace) the original Urs Peter evidence.
+

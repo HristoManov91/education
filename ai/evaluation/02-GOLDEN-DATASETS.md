@@ -27,3 +27,7 @@ Decision: use small diverse curated seed then expand failures; avoid giant unrev
 ## Оригинални източници
 
 [Urs Peter — Eval Driven Development](https://www.youtube.com/watch?v=4qeUklTLyTs) · [Dokimos datasets](https://dokimos.dev/evaluation/datasets/) · [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Evidence map](SOURCES-AND-EVIDENCE.md)
+## AI-S35 — input scenario coverage and business contract
+
+Include ideal (clean), realistic (typos/partial context/ambiguity) and adversarial inputs in each reviewed split where appropriate. A reference answer is a worked specification, not the only permitted wording. Record mandatory/secondary applicability and approved evidence per case; resolve conflicting guidelines with product owner. [AE-12](12-PRODUCT-QUALITY-RUBRICS.md) provides the fictional policy, separate 12-case dataset and replays, with no family leakage. The public holdout is instructional rather than hidden.
+
