@@ -8,10 +8,13 @@ def churn(repo,head,days=14):
     if len(head)!=40 or git(repo,"rev-parse","--verify",head+"^{commit}").decode().strip()!=head:
         raise ValueError("exact commit required")
     if days<=0: raise ValueError("positive window required")
+    history=[line.split() for line in git(repo,"rev-list","--reverse","--topo-order","--parents",head).decode().splitlines()]
+    # Topology is a prerequisite: sibling commits in a DAG have no single
+    # chronological order. Reject merges before interpreting any timestamps.
+    if any(len(entry)>2 for entry in history):
+        raise ValueError("nonlinear history")
     last={}; events=[]; previous_time=None
-    for line in git(repo,"rev-list","--reverse","--topo-order","--parents",head).decode().splitlines():
-        sha,*parents=line.split()
-        if len(parents)>1: raise ValueError("nonlinear history")
+    for sha,*parents in history:
         ts=int(git(repo,"show","-s","--format=%ct",sha))
         if previous_time is not None and ts<previous_time: raise ValueError("time-reversed history")
         previous_time=ts
