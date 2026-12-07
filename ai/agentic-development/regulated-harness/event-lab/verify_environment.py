@@ -7,9 +7,9 @@ OUT=BASE.parent/"environment-evidence";OUT.mkdir(parents=True,exist_ok=True)
 def require(ok,msg):
     if not ok:raise AssertionError(msg)
 def run(cmd,name,env=None,timeout=120,expected=None):
-    p=subprocess.run(cmd,cwd=BASE,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
-    (OUT/(name+".log")).write_text(p.stdout)
-    if expected is not None:require((p.returncode==0)==expected,p.stdout[-10000:])
+    p=subprocess.run(cmd,cwd=BASE,env=env,text=True,capture_output=True,timeout=timeout)
+    (OUT/(name+".log")).write_text(p.stdout+"\n--- STDERR ---\n"+p.stderr)
+    if expected is not None:require((p.returncode==0)==expected,(p.stdout+p.stderr)[-10000:])
     return p
 def verify_reports(folder,cls,expected):
     p=BASE/"target"/folder/("TEST-bg.hristomanov.education.rhe."+cls+".xml")
@@ -30,6 +30,7 @@ try:
     port=compose("healthy","port","port","db","5432",expected=True).stdout.strip()
     require(re.fullmatch(r"127\.0\.0\.1:\d+",port),port)
     cid=compose("healthy","healthy-id","ps","-q","db",expected=True).stdout.strip()
+    require(re.fullmatch(r"[a-f0-9]{64}",cid),"invalid container ID: "+cid)
     health=run(["docker","inspect","--format","{{.State.Health.Status}}",cid],"healthy-status",expected=True)
     require(health.stdout.strip()=="healthy",health.stdout)
     compose("healthy","schema-ready","exec","-T","db","psql","-U","rhe","-d","rhe","-v","ON_ERROR_STOP=1","-c","SELECT count(*) FROM rhe_inbox",expected=True)
@@ -42,7 +43,7 @@ try:
     compose("healthy","healthy-down","down","-v",expected=True)
     compose("negative","negative-up","up","-d","--wait","--wait-timeout","20",expected=False,timeout=120)
     cid=compose("negative","negative-id","ps","-a","-q","unhealthy",expected=True).stdout.strip()
-    require(bool(cid),"negative container missing")
+    require(re.fullmatch(r"[a-f0-9]{64}",cid),"negative container missing or invalid ID")
     detail=run(["docker","inspect","--format","{{json .State.Health}}",cid],"negative-health",expected=True)
     parsed=json.loads(detail.stdout)
     require(parsed["Status"]=="unhealthy" and any("RHE_INTENTIONAL_HEALTH_FAILURE" in x["Output"] for x in parsed["Log"]),detail.stdout)

@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as d:
         if kind!="bare":
             require(review["passed"],data)
             # This pinned scanner recognizes pytest but not unittest in CI; execute actual tests independently.
-            require(not testing["passed"] and testing["score"]>0,testing)
+            require(0<testing["score"]<testing["max_points"] and testing["evidence"]=="Tests found but not confirmed in CI",testing)
             unit=run([sys.executable,"-m","unittest","discover","-s","tests","-v"],r)
             require(unit.returncode==0 and "Ran 1 test" in unit.stderr,unit.stderr)
             good=run([sys.executable,"guard.py"],r);require(good.returncode==0,good.stderr)
@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as d:
         else:require(not review["passed"],review)
         (OUT/(kind+".json")).write_text(json.dumps(data,indent=2))
         rows.append({"fixture":kind,"score":data["overall_score"],"grade":data["grade"],"checks":data["total_checks"],
-                     "staticReviewPass":review["passed"],"staticTestPass":testing["passed"],"localGate":gate,
+                     "staticReviewPass":review["passed"],"staticTestPass":testing["passed"],"staticTestCredit":[testing["score"],testing["max_points"]],"localGate":gate,
                      "remoteBranchProtection":"UNKNOWN"})
         print("RHE_SCORECARD_CASE",json.dumps(rows[-1]),flush=True)
     require(rows[1]["score"]>rows[0]["score"],"configuration not recognized")

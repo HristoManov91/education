@@ -52,9 +52,10 @@ jobs:
       - name: Acquire pinned RTK OSS release and verify integrity
         run: |
           mkdir -p "$RUNNER_TEMP/rhe-rtk"
-          curl --fail --location --retry 2 --max-time 90 --output "$RUNNER_TEMP/rhe-rtk/checksums.txt" https://github.com/rtk-ai/rtk/releases/download/v1.3.0/checksums.txt
-          curl --fail --location --retry 2 --max-time 90 --output "$RUNNER_TEMP/rhe-rtk/rtk-oss-x86_64-unknown-linux-gnu.tar.gz" https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-x86_64-unknown-linux-gnu.tar.gz
-          python3 ai/agentic-development/regulated-harness/context-lab/verify_release.py "$RUNNER_TEMP/rhe-rtk"
+          curl --fail --location --retry 2 --max-time 90 --output "$RUNNER_TEMP/rhe-rtk/rtk-oss-1.3.0-1.x86_64.rpm" https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-1.3.0-1.x86_64.rpm
+          python3 -m venv "$RUNNER_TEMP/rhe-rpm-venv"
+          "$RUNNER_TEMP/rhe-rpm-venv/bin/python" -m pip install --only-binary=:all: rpmfile==2.2.1 zstandard==0.25.0
+          "$RUNNER_TEMP/rhe-rpm-venv/bin/python" ai/agentic-development/regulated-harness/context-lab/verify_release.py "$RUNNER_TEMP/rhe-rtk"
       - name: Actual RTK against Git and Maven fixtures
         run: python3 ai/agentic-development/regulated-harness/context-lab/verify_context.py "$RUNNER_TEMP/rhe-rtk/rtk"
       - uses: actions/upload-artifact@v4

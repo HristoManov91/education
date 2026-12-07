@@ -1,18 +1,18 @@
-"""Verify downloaded pinned official RTK OSS assets before use; no network or installation."""
+"""Verify the exact official RTK OSS RPM before extracting its one executable.
+
+No package install or RPM scriptlet execution. Run in isolated runner workspace.
+"""
 from pathlib import Path
-import hashlib, re, sys, tarfile
-LIST_SHA="d64c824f3afc7d0bcf357dab5dfb55703ec6a53b4b556358d96cea0044504e8d"
-ASSET="rtk-oss-x86_64-unknown-linux-gnu.tar.gz"
-folder=Path(sys.argv[1]).resolve();checks=(folder/"checksums.txt").read_bytes()
-assert hashlib.sha256(checks).hexdigest()==LIST_SHA,"unexpected official checksum list"
-rows=[line.strip().split() for line in checks.decode().splitlines()]
-expected=[x[0] for x in rows if len(x)==2 and x[1].lstrip("*")==ASSET and re.fullmatch(r"[a-f0-9]{64}",x[0])]
-assert len(expected)==1,"missing archive digest"
-archive=folder/ASSET
-assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected[0],"archive digest mismatch"
-with tarfile.open(archive,mode="r:gz") as t:
-    matches=[m for m in t.getmembers() if m.isfile() and Path(m.name).name=="rtk"]
-    assert len(matches)==1 and matches[0].size<30*1024*1024,"unexpected archive"
-    binary=t.extractfile(matches[0]).read()
+import hashlib, sys, rpmfile
+ASSET="rtk-oss-1.3.0-1.x86_64.rpm"
+EXPECTED="c6c5f0e26c01dd8fa4c7cb679e915cf6b4930a6fb279226fb7b1ef393e112e0c"
+folder=Path(sys.argv[1]).resolve();archive=folder/ASSET
+assert hashlib.sha256(archive.read_bytes()).hexdigest()==EXPECTED,"official RPM checksum mismatch"
+with rpmfile.open(str(archive)) as rpm:
+    members=[m for m in rpm.getmembers() if m.name.lstrip("./")== "usr/bin/rtk"]
+    assert len(members)==1 and members[0].size<30*1024*1024,"unexpected RPM member"
+    stream=rpm.extractfile(members[0])
+    binary=stream.read()
+    assert binary.startswith(b"\x7fELF") and len(binary)==members[0].size,"invalid binary"
 path=folder/"rtk";path.write_bytes(binary);path.chmod(0o700)
-print("RHE_RTK_PIN_VERIFIED",expected[0])
+print("RHE_RTK_PIN_VERIFIED",EXPECTED)
