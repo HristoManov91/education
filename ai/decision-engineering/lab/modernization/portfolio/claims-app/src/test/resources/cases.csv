@@ -1,0 +1,8 @@
+cents,partner,decision
+0,false,AUTO
+9999,false,AUTO
+10000,false,AUTO
+10001,false,REVIEW
+10001,true,AUTO
+999999,false,REVIEW
+999999,true,AUTO
