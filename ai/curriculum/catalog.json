@@ -1,0 +1,3358 @@
+{
+  "schema": 1,
+  "baseline": "156ccb327500cf608fca8eb9820724e24b417bf2",
+  "tracks": [
+    {
+      "id": "T01",
+      "title": "AI & LLM Fundamentals",
+      "status": "partial",
+      "prerequisites": [],
+      "description": "Capability continuum; missing systematic tokenization, attention, inference and sampling."
+    },
+    {
+      "id": "T02",
+      "title": "Prompt & Context Engineering",
+      "status": "existing",
+      "prerequisites": [
+        "T01"
+      ],
+      "description": "Instruction hierarchy, context locality, sessions and memory."
+    },
+    {
+      "id": "T03",
+      "title": "Embeddings & Vector Databases",
+      "status": "existing",
+      "prerequisites": [
+        "T01"
+      ],
+      "description": "Math, model compatibility, exact/ANN search and actual engines."
+    },
+    {
+      "id": "T04",
+      "title": "RAG & Knowledge Retrieval",
+      "status": "partial",
+      "prerequisites": [
+        "T02",
+        "T03"
+      ],
+      "description": "Grounded retrieval, hybrid rank fusion, NLQ; end-to-end ingestion/chunking course missing."
+    },
+    {
+      "id": "T05",
+      "title": "Tool Calling, Skills, MCP, ACP & A2A",
+      "status": "existing",
+      "prerequisites": [
+        "T02"
+      ],
+      "description": "Capabilities, protocols, permissions and lifecycle."
+    },
+    {
+      "id": "T06",
+      "title": "AI Agents & Design Patterns",
+      "status": "existing",
+      "prerequisites": [
+        "T01",
+        "T05"
+      ],
+      "description": "Agent choice, planning, GOAP, debate, BDI."
+    },
+    {
+      "id": "T07",
+      "title": "Agent Orchestration & Workflows",
+      "status": "existing",
+      "prerequisites": [
+        "T06"
+      ],
+      "description": "Known paths, state, parallelism and durable execution."
+    },
+    {
+      "id": "T08",
+      "title": "Spring AI",
+      "status": "existing",
+      "prerequisites": [
+        "T02",
+        "T05",
+        "T07"
+      ],
+      "description": "Version-specific ChatClient, advisors, tools and sessions."
+    },
+    {
+      "id": "T09",
+      "title": "LangChain4j",
+      "status": "existing",
+      "prerequisites": [
+        "T05",
+        "T07"
+      ],
+      "description": "Typed AI services, agentic scope and runtime patterns."
+    },
+    {
+      "id": "T10",
+      "title": "AI-assisted Software Development",
+      "status": "existing",
+      "prerequisites": [
+        "T02",
+        "T05"
+      ],
+      "description": "Project setup, coding agents, handoff, fleet and IDE."
+    },
+    {
+      "id": "T11",
+      "title": "Spec-Driven Development",
+      "status": "existing",
+      "prerequisites": [
+        "T10"
+      ],
+      "description": "Intent, requirements, traceability and acceptance."
+    },
+    {
+      "id": "T12",
+      "title": "Harness Engineering",
+      "status": "existing",
+      "prerequisites": [
+        "T10",
+        "T11"
+      ],
+      "description": "Independent sensors, bounded repair and protected evidence."
+    },
+    {
+      "id": "T13",
+      "title": "Testing & Eval-Driven Development",
+      "status": "existing",
+      "prerequisites": [
+        "T01"
+      ],
+      "description": "Independent tests, dataset, judge, statistical and continuous evaluation."
+    },
+    {
+      "id": "T14",
+      "title": "Agent Control Theory & Optimization",
+      "status": "existing",
+      "prerequisites": [
+        "T07",
+        "T12",
+        "T13"
+      ],
+      "description": "Feedback, verdict, journal, interventions and graduation."
+    },
+    {
+      "id": "T15",
+      "title": "AI Architecture & System Design",
+      "status": "existing",
+      "prerequisites": [
+        "T07",
+        "T11",
+        "T12"
+      ],
+      "description": "Ports, modular boundaries, living architecture, drift."
+    },
+    {
+      "id": "T16",
+      "title": "Security & Governance",
+      "status": "existing",
+      "prerequisites": [
+        "T05",
+        "T07"
+      ],
+      "description": "Trust, authorization, injection, isolation and protected promotion."
+    },
+    {
+      "id": "T17",
+      "title": "Observability & Production Infrastructure",
+      "status": "existing",
+      "prerequisites": [
+        "T15",
+        "T16"
+      ],
+      "description": "Telemetry, operational recovery, deployment and gateways."
+    },
+    {
+      "id": "T18",
+      "title": "Performance & Cost Optimization",
+      "status": "existing",
+      "prerequisites": [
+        "T13"
+      ],
+      "description": "Profiling, cost accounting, routing, caching."
+    },
+    {
+      "id": "T19",
+      "title": "Engineering Practices & Team Organization",
+      "status": "existing",
+      "prerequisites": [
+        "T10",
+        "T13"
+      ],
+      "description": "XP, ownership, reviews, flow, adoption."
+    }
+  ],
+  "modules": [
+    {
+      "path": "ai/agentic-development/README.md",
+      "primary": "T10",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/HANDOFF-AND-RESUME.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/HANDS-ON.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/INSTRUCTION-LAYERS.md",
+          "track": "T02"
+        },
+        {
+          "path": "ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/PLANNING-AGENTS-ORCHESTRATION.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/PROJECT-SETUP-GUIDE.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/SKILLS-TOOLS-AND-MCP.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/VENDOR-MAPPING.md",
+          "track": "T10"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/agent-control-theory/README.md",
+      "primary": "T14",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/01.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/02.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/03.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/04.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/05.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/06.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/07.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/08.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/09.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/10.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/11.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/12.md",
+          "track": "T14"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/architecture-observability/README.md",
+      "primary": "T15",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/architecture-observability/01.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/02.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/03.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/04.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/05.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/06.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/07.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/08.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/09.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/10.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/11.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/12.md",
+          "track": "T12"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/build-the-builder/README.md",
+      "primary": "T05",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/build-the-builder/01.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/02.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/03.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/04.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/05.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/06.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/07.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/08.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/09.md",
+          "track": "T02"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/10.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/11.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/12.md",
+          "track": "T16"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/coding-harness/README.md",
+      "primary": "T12",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/coding-harness/01.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/02.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/03.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/04.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/05.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/06.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/07.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/08.md",
+          "track": "T12"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/extreme-programming/README.md",
+      "primary": "T19",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/extreme-programming/01.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/02.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/03.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/04.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/05.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/06.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/07.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/08.md",
+          "track": "T19"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/fleet/README.md",
+      "primary": "T10",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/fleet/01-CASE-STUDY.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/fleet/02-TASK-DAG.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-development/fleet/03-WORKTREE-ISOLATION.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/fleet/04-RUBBER-DUCKING.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/fleet/05-JAVA-LSP.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/fleet/06-CACHE-ECONOMICS.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-development/fleet/07-RELEASE-SKILLS.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/fleet/08-DELIVERY-LOOP.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/fleet/09-BOOTUI-DIAGNOSTICS.md",
+          "track": "T17"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/living-architecture/README.md",
+      "primary": "T15",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/living-architecture/01.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/02.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/03.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/04.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/05.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/06.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/07.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/08.md",
+          "track": "T15"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/quality-gates/README.md",
+      "primary": "T12",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/quality-gates/01-GUARDRAIL-MATURITY.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/02-STRICT-DATES.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/03-TEST-INVENTORY.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/04-COMPILER-STATIC-ANALYSIS.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/06-FORMATTING-DUPLICATION.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/08-EXPERIMENTS-EVIDENCE.md",
+          "track": "T12"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/regulated-harness/README.md",
+      "primary": "T12",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/regulated-harness/01.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/02.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/03.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/04.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/05.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/06.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/07.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/08.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/09.md",
+          "track": "T12"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-development/spec-driven-development/README.md",
+      "primary": "T11",
+      "chapters": [
+        {
+          "path": "ai/agentic-development/spec-driven-development/01.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/02.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/03.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/04.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/05.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/06.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/07.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/08.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/09.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/10.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/11.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/12.md",
+          "track": "T11"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/README.md",
+      "primary": "T06",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/01-AI-SERVICES.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/02-WORKFLOW-PATTERNS.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/03-PLANNER-SUPERVISOR.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/04-GOAP-P2P-BLACKBOARD.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/05-VOTING-DEBATE-BDI.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/06-ADAPTIVE-MODELS.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-systems/07-DECISION-MODELS.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/09-RELIABILITY-OBSERVABILITY.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/10-MCP-A2A.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/11-INTEGRATED-LABS.md",
+          "track": "T06"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/clean-architecture/README.md",
+      "primary": "T15",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/clean-architecture/01-ARCHITECTURE-EROSION.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/02-USE-CASES.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/03-MODULE-BOUNDARIES.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/04-AI-PORTS-ADAPTERS.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md",
+          "track": "T12"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/08-ARCHITECTURE-AWARE-AGENTS.md",
+          "track": "T15"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/design-patterns-extension/README.md",
+      "primary": "T06",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/01.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/02.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/03.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/04.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/05.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/06.md",
+          "track": "T10"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/first-principles/README.md",
+      "primary": "T06",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/first-principles/01.md",
+          "track": "T01"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/02.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/03.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/04.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/05.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/06.md",
+          "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/07.md",
+          "track": "T02"
+        },
+        {
+          "path": "ai/agentic-systems/first-principles/08.md",
+          "track": "T13"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/governed-workflows/README.md",
+      "primary": "T07",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/governed-workflows/01-CONTEXT-GRAPHS.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/02-NEGATIVE-TRANSFER.md",
+          "track": "T02"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/03-TRAJECTORY-MINING.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/04-DETERMINISTIC-RETRIEVAL.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/05-NEO4J-CYPHER.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/06-WORKFLOW-COMPILER.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/07-DRIFT-GOVERNANCE.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/09-INTEGRATED-LAB.md",
+          "track": "T07"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/langchain4j-runtime/README.md",
+      "primary": "T09",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/01.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/02.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/03.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/04.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/05.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/06.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/07.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/08.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/09.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/10.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/11.md",
+          "track": "T09"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/production-infrastructure/README.md",
+      "primary": "T17",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/production-infrastructure/01.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/02.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/03.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/04.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/05.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/06.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/07.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/08.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/09.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/10.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/11.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/12.md",
+          "track": "T16"
+        }
+      ]
+    },
+    {
+      "path": "ai/agentic-systems/spring-harness/README.md",
+      "primary": "T08",
+      "chapters": [
+        {
+          "path": "ai/agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/01-CHATCLIENT-CONTEXT.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/02-RECURSIVE-ADVISORS.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/03-SESSION-COMPACTION-RECALL.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/04-MODULAR-RAG.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/05-TOOL-LOOP-LIMITS.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/07-EVALUATOR-OPTIMIZER.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/08-OBSERVABILITY-ARGUMENT-AUGMENTATION.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/09-RUNTIME-SKILLS.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/10-TODO-ASK-USER.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/11-SUBAGENTS.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/12-LONGTERM-MEMORY.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md",
+          "track": "T08"
+        }
+      ]
+    },
+    {
+      "path": "ai/decision-engineering/README.md",
+      "primary": "T19",
+      "chapters": [
+        {
+          "path": "ai/decision-engineering/01-DECISION-HYPOTHESES.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/02-REVERSIBLE-DECISIONS.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/decision-engineering/03-AI-REFACTORING.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/decision-engineering/04-AI-ARCHAEOLOGY.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/decision-engineering/05-AI-DISCOVERY.md",
+          "track": "T11"
+        },
+        {
+          "path": "ai/decision-engineering/06-TEAM-TOPOLOGIES.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/07-AI-FINOPS-GOVERNANCE.md",
+          "track": "T18"
+        }
+      ]
+    },
+    {
+      "path": "ai/decision-engineering/scale/README.md",
+      "primary": "T19",
+      "chapters": [
+        {
+          "path": "ai/decision-engineering/scale/01-ENTERPRISE-ADOPTION.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/scale/02-FAILURE-PATTERNS.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/scale/03-REVIEW-CAPACITY.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/decision-engineering/scale/05-BUDGET-ENFORCEMENT.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/decision-engineering/scale/06-MODEL-ROUTING.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md",
+          "track": "T19"
+        }
+      ]
+    },
+    {
+      "path": "ai/evaluation/README.md",
+      "primary": "T13",
+      "chapters": [
+        {
+          "path": "ai/evaluation/01-EVAL-DRIVEN-DEVELOPMENT.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/02-GOLDEN-DATASETS.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/03-DETERMINISTIC-DOKIMOS.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/04-LLM-JUDGE-CALIBRATION.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/05-RAG-EVALUATION.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/06-TOOL-TRAJECTORY.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/07-MULTI-TURN.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/08-SECURITY-RED-TEAMING.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/09-PRODUCTION-FEEDBACK.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
+          "track": "T13"
+        }
+      ]
+    },
+    {
+      "path": "ai/evaluation/probabilistic-security/README.md",
+      "primary": "T13",
+      "chapters": [
+        {
+          "path": "ai/evaluation/probabilistic-security/01.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/02.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/03.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/04.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/05.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/06.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/07.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/08.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/09.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/10.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/11.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/12.md",
+          "track": "T16"
+        }
+      ]
+    },
+    {
+      "path": "ai/evaluation/skills-mcp/README.md",
+      "primary": "T13",
+      "chapters": [
+        {
+          "path": "ai/evaluation/skills-mcp/01.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/02.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/03.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/04.md",
+          "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/05.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/06.md",
+          "track": "T14"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/07.md",
+          "track": "T13"
+        }
+      ]
+    },
+    {
+      "path": "ai/retrieval/natural-language-query/README.md",
+      "primary": "T04",
+      "chapters": [
+        {
+          "path": "ai/retrieval/natural-language-query/01.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/02.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/03.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/04.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/05.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/06.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/07.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/08.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/09.md",
+          "track": "T13"
+        }
+      ]
+    },
+    {
+      "path": "ai/retrieval/vector-internals/README.md",
+      "primary": "T03",
+      "chapters": [
+        {
+          "path": "ai/retrieval/vector-internals/01.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/02.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/03.md",
+          "track": "T18"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/04.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/05.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/06.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/07.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/10.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/11.md",
+          "track": "T03"
+        }
+      ]
+    },
+    {
+      "path": "ai/retrieval/vector-search/README.md",
+      "primary": "T03",
+      "chapters": [
+        {
+          "path": "ai/retrieval/vector-search/01.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/02.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/03.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/04.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/05.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/06.md",
+          "track": "T03"
+        },
+        {
+          "path": "ai/retrieval/vector-search/07.md",
+          "track": "T08"
+        },
+        {
+          "path": "ai/retrieval/vector-search/08.md",
+          "track": "T04"
+        },
+        {
+          "path": "ai/retrieval/vector-search/09.md",
+          "track": "T17"
+        },
+        {
+          "path": "ai/retrieval/vector-search/10.md",
+          "track": "T17"
+        }
+      ]
+    },
+    {
+      "path": "ai/security/README.md",
+      "primary": "T16",
+      "chapters": [
+        {
+          "path": "ai/security/01-THREAT-MODELING.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/02-PROMPT-INJECTION.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/03-MEMORY-INTEGRITY.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/04-RAG-SECURITY.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/05-TOOL-AUTHORIZATION.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/06-STRUCTURED-OUTPUT.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/07-GUARDRAILS-APPROVAL.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/08-SECURE-ORCHESTRATION.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/11-SANDBOXING.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/12-SECURITY-TESTING.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/13-OWASP-PRODUCTION.md",
+          "track": "T16"
+        }
+      ]
+    },
+    {
+      "path": "ai/security/sandbox/README.md",
+      "primary": "T16",
+      "chapters": [
+        {
+          "path": "ai/security/sandbox/01-TRUST-BOUNDARIES.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/02-CREDENTIAL-BROKER.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/03-RUNTIME-POLICIES.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/04-REPRODUCIBLE-KITS.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/05-MCP-CAPABILITIES.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/06-LOCAL-CLOUD-LIFECYCLE.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/sandbox/07-FACTORY-HANDOFF.md",
+          "track": "T16"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "LLM-CAPABILITIES",
+      "track": "T01",
+      "title": "LLM capability continuum",
+      "owner": "ai/agentic-systems/first-principles/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/01-AI-SERVICES.md",
+          "note": "AI service example"
+        }
+      ]
+    },
+    {
+      "id": "LLM-FOUNDATIONS",
+      "track": "T01",
+      "title": "Tokenization, attention, sampling, inference",
+      "owner": null,
+      "extensions": []
+    },
+    {
+      "id": "CONTEXT-INSTRUCTIONS",
+      "track": "T02",
+      "title": "Instruction layers, precedence and source of truth",
+      "owner": "ai/agentic-development/INSTRUCTION-LAYERS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/PROJECT-SETUP-GUIDE.md",
+          "note": "Project setup"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/03.md",
+          "note": "External documentation"
+        },
+        {
+          "path": "docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md",
+          "note": "AI-ready docs"
+        }
+      ]
+    },
+    {
+      "id": "CONTEXT-MEMORY",
+      "track": "T02",
+      "title": "Session memory, compaction and recall",
+      "owner": "ai/agentic-systems/spring-harness/03-SESSION-COMPACTION-RECALL.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/07.md",
+          "note": "Preferences and isolation"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/12-LONGTERM-MEMORY.md",
+          "note": "Long-term memory"
+        },
+        {
+          "path": "ai/security/03-MEMORY-INTEGRITY.md",
+          "note": "Poisoning"
+        }
+      ]
+    },
+    {
+      "id": "CONTEXT-QUALITY",
+      "track": "T02",
+      "title": "Context locality, freshness and negative transfer",
+      "owner": "ai/agentic-systems/governed-workflows/02-NEGATIVE-TRANSFER.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/regulated-harness/06.md",
+          "note": "RTK and context economy"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/05.md",
+          "note": "Fresh repair context"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-CONTEXT",
+      "track": "T02",
+      "title": "Prompt and structured context contracts",
+      "owner": "ai/agentic-systems/spring-harness/01-CHATCLIENT-CONTEXT.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/02.md",
+          "note": "Structured intent"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-MATH",
+      "track": "T03",
+      "title": "Vector math, metrics, normalization and numerical precision",
+      "owner": "ai/retrieval/vector-internals/01.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/01.md",
+          "note": "Production compatibility contract"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/02.md",
+          "note": "Java store"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "note": "Elasticsearch score precision"
+        }
+      ]
+    },
+    {
+      "id": "EMBEDDING-LIFECYCLE",
+      "track": "T03",
+      "title": "Model compatibility, revision and backfill",
+      "owner": "ai/retrieval/vector-search/02.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-internals/04.md",
+          "note": "Local Word2Vec"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "note": "Image encoder identity"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/10.md",
+          "note": "CLIP conceptual"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-EXACT",
+      "track": "T03",
+      "title": "Exact top-K and vector storage",
+      "owner": "ai/retrieval/vector-internals/02.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-internals/03.md",
+          "note": "SIMD consumer"
+        },
+        {
+          "path": "ai/retrieval/vector-search/04.md",
+          "note": "Real SQL ranking"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-ANN",
+      "track": "T03",
+      "title": "ANN graph internals and search algorithms",
+      "owner": "ai/retrieval/vector-internals/06.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-internals/05.md",
+          "note": "KD-tree and LSH"
+        },
+        {
+          "path": "ai/retrieval/vector-search/06.md",
+          "note": "Filtered PG ANN and IVF"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/07.md",
+          "note": "Oracle and PG index syntax"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "note": "ES HNSW configured"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "note": "Weaviate HNSW configured"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-ENGINES",
+      "track": "T03",
+      "title": "Vector database selection and SQL dialects",
+      "owner": "ai/retrieval/vector-internals/11.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/03.md",
+          "note": "Oracle manual"
+        },
+        {
+          "path": "ai/retrieval/vector-search/04.md",
+          "note": "Real pgvector"
+        },
+        {
+          "path": "ai/retrieval/vector-search/05.md",
+          "note": "Spatial differences"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/07.md",
+          "note": "Oracle 19c and newer"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-MODELS",
+      "track": "T03",
+      "title": "Word, image and multimodal embedding spaces",
+      "owner": "ai/retrieval/vector-internals/04.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "note": "Actual MobileNet"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/10.md",
+          "note": "CLIP conceptual and manual"
+        }
+      ]
+    },
+    {
+      "id": "RAG-PIPELINE",
+      "track": "T04",
+      "title": "Modular RAG and grounded retrieval",
+      "owner": "ai/agentic-systems/spring-harness/04-MODULAR-RAG.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/08.md",
+          "note": "Authorization and grounding"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "note": "Synthetic FAQ retrieval"
+        },
+        {
+          "path": "ai/evaluation/05-RAG-EVALUATION.md",
+          "note": "Retrieval vs generation eval"
+        }
+      ]
+    },
+    {
+      "id": "RAG-INGESTION",
+      "track": "T04",
+      "title": "Full ingestion, chunking and end-to-end reranking",
+      "owner": null,
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/02.md",
+          "note": "Existing lifecycle"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/04-MODULAR-RAG.md",
+          "note": "Existing filter and reranker components"
+        }
+      ]
+    },
+    {
+      "id": "RAG-FUSION",
+      "track": "T04",
+      "title": "Hybrid retrieval and reciprocal rank fusion",
+      "owner": "java/algorithms/04-searching-sorting/HYBRID-RANK-FUSION.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/06.md",
+          "note": "Constrained search differs from fusion"
+        }
+      ]
+    },
+    {
+      "id": "RAG-GRAPH",
+      "track": "T04",
+      "title": "Context graphs and deterministic retrieval",
+      "owner": "ai/agentic-systems/governed-workflows/01-CONTEXT-GRAPHS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/governed-workflows/04-DETERMINISTIC-RETRIEVAL.md",
+          "note": "DecisionModel"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/05-NEO4J-CYPHER.md",
+          "note": "Real graph and SQL comparisons"
+        }
+      ]
+    },
+    {
+      "id": "NLQ-FILTER",
+      "track": "T04",
+      "title": "Natural-language queries and typed filter DSL",
+      "owner": "ai/retrieval/natural-language-query/04.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/natural-language-query/01.md",
+          "note": "Architecture"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/05.md",
+          "note": "Dates"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/06.md",
+          "note": "Specification and QueryDSL"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/07.md",
+          "note": "Oracle and PG semantics"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/08.md",
+          "note": "Authorization"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-LOOP",
+      "track": "T05",
+      "title": "Tool calling and application-owned loop",
+      "owner": "ai/agentic-systems/first-principles/04.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/spring-harness/05-TOOL-LOOP-LIMITS.md",
+          "note": "Actual manager/advisor API"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md",
+          "note": "Discovery"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/02.md",
+          "note": "Flat and extended calls"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-STRUCTURED",
+      "track": "T05",
+      "title": "Structured output and intent validation",
+      "owner": "ai/agentic-systems/first-principles/02.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/natural-language-query/03.md",
+          "note": "Hybrid extraction"
+        },
+        {
+          "path": "ai/security/06-STRUCTURED-OUTPUT.md",
+          "note": "Security"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/01-CHATCLIENT-CONTEXT.md",
+          "note": "Actual schema API"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-SKILLS",
+      "track": "T05",
+      "title": "Skills versus tools and MCP",
+      "owner": "ai/agentic-development/SKILLS-TOOLS-AND-MCP.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/spring-harness/09-RUNTIME-SKILLS.md",
+          "note": "SkillsTool"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/05.md",
+          "note": "LC4j skills"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md",
+          "note": "Verified manifest"
+        },
+        {
+          "path": "ai/agentic-development/fleet/07-RELEASE-SKILLS.md",
+          "note": "Release skill"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-PROTOCOLS",
+      "track": "T05",
+      "title": "MCP, ACP and A2A boundaries",
+      "owner": "ai/agentic-systems/10-MCP-A2A.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/build-the-builder/05.md",
+          "note": "ACP lifecycle"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/06.md",
+          "note": "Actual SDK"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/07.md",
+          "note": "TCK and wire proof"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/07.md",
+          "note": "Agent Client"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Trust"
+        }
+      ]
+    },
+    {
+      "id": "AGENT-CHOICE",
+      "track": "T06",
+      "title": "Choosing agent versus fixed program",
+      "owner": "ai/agentic-systems/design-patterns-extension/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/01.md",
+          "note": "Capability continuum"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/05.md",
+          "note": "Least intelligence"
+        }
+      ]
+    },
+    {
+      "id": "AGENT-PLANNER",
+      "track": "T06",
+      "title": "Planner, supervisor and bounded delegation",
+      "owner": "ai/agentic-systems/03-PLANNER-SUPERVISOR.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/05.md",
+          "note": "Actual supervisor"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/11-SUBAGENTS.md",
+          "note": "Child context"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/09.md",
+          "note": "Coding agent isolation"
+        }
+      ]
+    },
+    {
+      "id": "AGENT-GOAP",
+      "track": "T06",
+      "title": "GOAP, P2P and Blackboard",
+      "owner": "ai/agentic-systems/04-GOAP-P2P-BLACKBOARD.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/03.md",
+          "note": "Actual GOAP"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/06.md",
+          "note": "Actual P2P"
+        }
+      ]
+    },
+    {
+      "id": "AGENT-DEBATE",
+      "track": "T06",
+      "title": "Voting, debate and BDI",
+      "owner": "ai/agentic-systems/05-VOTING-DEBATE-BDI.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/07.md",
+          "note": "Voting"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/08.md",
+          "note": "BDI"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/04.md",
+          "note": "Best-of-N"
+        },
+        {
+          "path": "ai/agentic-development/fleet/04-RUBBER-DUCKING.md",
+          "note": "Independent critics"
+        }
+      ]
+    },
+    {
+      "id": "AGENT-DECISION",
+      "track": "T06",
+      "title": "Decision models and validated routing",
+      "owner": "ai/agentic-systems/07-DECISION-MODELS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/06.md",
+          "note": "Evaluated planning"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/04-DETERMINISTIC-RETRIEVAL.md",
+          "note": "DecisionModel"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-PATTERNS",
+      "track": "T07",
+      "title": "Sequence, parallel, conditional and bounded loop",
+      "owner": "ai/agentic-systems/02-WORKFLOW-PATTERNS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/02.md",
+          "note": "ADK"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/02.md",
+          "note": "LC4j"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/03.md",
+          "note": "Koog"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/06.md",
+          "note": "Workflow local H2"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-DURABLE",
+      "track": "T07",
+      "title": "Durable approval, idempotency and recovery",
+      "owner": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/03.md",
+          "note": "Requirements state"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md",
+          "note": "Tool replay"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/09.md",
+          "note": "Scope recovery"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/06.md",
+          "note": "Workflow reopen"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-COMPILED",
+      "track": "T07",
+      "title": "Exploration to deterministic executable procedure",
+      "owner": "ai/agentic-systems/governed-workflows/06-WORKFLOW-COMPILER.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/governed-workflows/03-TRAJECTORY-MINING.md",
+          "note": "Discovery"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/07-DRIFT-GOVERNANCE.md",
+          "note": "Capability drift"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-FLEET",
+      "track": "T07",
+      "title": "Task DAG, leases and parallel integration",
+      "owner": "ai/agentic-development/fleet/02-TASK-DAG.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/fleet/03-WORKTREE-ISOLATION.md",
+          "note": "Real Git"
+        },
+        {
+          "path": "ai/agentic-development/fleet/08-DELIVERY-LOOP.md",
+          "note": "Reconciliation"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/08.md",
+          "note": "ACP orchestration"
+        }
+      ]
+    },
+    {
+      "id": "SA-RUNTIME",
+      "track": "T08",
+      "title": "Spring AI runtime, advisors and version boundaries",
+      "owner": "ai/agentic-systems/spring-harness/README.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/spring-harness/00-DEPENDENCY-SECURITY.md",
+          "note": "Dependencies"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/02-RECURSIVE-ADVISORS.md",
+          "note": "Recursion"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/08-OBSERVABILITY-ARGUMENT-AUGMENTATION.md",
+          "note": "Telemetry"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md",
+          "note": "Experimental API"
+        }
+      ]
+    },
+    {
+      "id": "SA-EVALUATOR",
+      "track": "T08",
+      "title": "Spring AI evaluator–optimizer",
+      "owner": "ai/agentic-systems/spring-harness/07-EVALUATOR-OPTIMIZER.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/skills-mcp/04.md",
+          "note": "Decision Extensions"
+        },
+        {
+          "path": "ai/evaluation/live/README.md",
+          "note": "Opt-in live"
+        }
+      ]
+    },
+    {
+      "id": "LC4J-RUNTIME",
+      "track": "T09",
+      "title": "LangChain4j typed services and AgenticScope",
+      "owner": "ai/agentic-systems/langchain4j-runtime/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/01-AI-SERVICES.md",
+          "note": "Foundations"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/03.md",
+          "note": "Async and error recovery"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/04.md",
+          "note": "Model selection"
+        }
+      ]
+    },
+    {
+      "id": "LC4J-MONITOR",
+      "track": "T09",
+      "title": "LangChain4j pattern composition and monitor",
+      "owner": "ai/agentic-systems/langchain4j-runtime/11.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/10.md",
+          "note": "Actual listeners and reports"
+        },
+        {
+          "path": "ai/agentic-systems/design-patterns-extension/06.md",
+          "note": "Interaction boundaries"
+        }
+      ]
+    },
+    {
+      "id": "DEV-PROJECT",
+      "track": "T10",
+      "title": "Coding-agent project architecture",
+      "owner": "ai/agentic-development/README.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/PROJECT-SETUP-GUIDE.md",
+          "note": "Setup"
+        },
+        {
+          "path": "ai/agentic-development/VENDOR-MAPPING.md",
+          "note": "Adapters"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/01.md",
+          "note": "Custom agent"
+        }
+      ]
+    },
+    {
+      "id": "DEV-HANDOFF",
+      "track": "T10",
+      "title": "Handoff, checkpoint and resume",
+      "owner": "ai/agentic-development/HANDOFF-AND-RESUME.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/fleet/08-DELIVERY-LOOP.md",
+          "note": "Reconciliation"
+        },
+        {
+          "path": "ai/security/sandbox/07-FACTORY-HANDOFF.md",
+          "note": "Trusted receipts"
+        }
+      ]
+    },
+    {
+      "id": "DEV-REFACTOR",
+      "track": "T10",
+      "title": "AI refactoring and legacy archaeology",
+      "owner": "ai/decision-engineering/03-AI-REFACTORING.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/04-AI-ARCHAEOLOGY.md",
+          "note": "Legacy discovery"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/05.md",
+          "note": "OpenRewrite"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/03.md",
+          "note": "Git churn"
+        },
+        {
+          "path": "design-patterns/REFACTORING-KATAS.md",
+          "note": "Katas"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/10.md",
+          "note": "IDE intelligence"
+        }
+      ]
+    },
+    {
+      "id": "DEV-REVIEW",
+      "track": "T10",
+      "title": "Modern Java review contract",
+      "owner": "ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/fleet/05-JAVA-LSP.md",
+          "note": "LSP proof"
+        },
+        {
+          "path": "docs/case-studies/005-hardwood-ai-parquet-engineering.md",
+          "note": "Case study"
+        }
+      ]
+    },
+    {
+      "id": "SPEC-INTENT",
+      "track": "T11",
+      "title": "Spec-first, spec-anchored and AIUP",
+      "owner": "ai/agentic-development/spec-driven-development/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/spec-driven-development/02.md",
+          "note": "Iterative AIUP"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/02.md",
+          "note": "Requirements grilling"
+        },
+        {
+          "path": "docs/documentation-engineering/02-SPECIFICATION-FIRST.md",
+          "note": "Docs contract"
+        }
+      ]
+    },
+    {
+      "id": "SPEC-REQUIREMENTS",
+      "track": "T11",
+      "title": "Requirements, EARS and normative rules",
+      "owner": "ai/agentic-development/spec-driven-development/03.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/02.md",
+          "note": "EARS and RFC2119"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/04.md",
+          "note": "Use cases"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/05.md",
+          "note": "Domain/process"
+        },
+        {
+          "path": "ai/decision-engineering/05-AI-DISCOVERY.md",
+          "note": "EventStorming"
+        }
+      ]
+    },
+    {
+      "id": "SPEC-TRACE",
+      "track": "T11",
+      "title": "Traceability and independent acceptance",
+      "owner": "ai/agentic-development/spec-driven-development/07.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/spec-driven-development/08.md",
+          "note": "Status gates"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/09.md",
+          "note": "Use-case acceptance"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/09.md",
+          "note": "Architecture traceability"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/03.md",
+          "note": "Jury roster"
+        }
+      ]
+    },
+    {
+      "id": "HARNESS-CORE",
+      "track": "T12",
+      "title": "Inner/outer coding harness and independent verification",
+      "owner": "ai/agentic-development/coding-harness/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/coding-harness/02.md",
+          "note": "Sensor types"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/03.md",
+          "note": "Ordered sensor bank"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/01.md",
+          "note": "Regulated delivery"
+        }
+      ]
+    },
+    {
+      "id": "HARNESS-SENSORS",
+      "track": "T12",
+      "title": "Compiler, analyzer, architecture and test inventory",
+      "owner": "ai/agentic-development/quality-gates/README.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/quality-gates/03-TEST-INVENTORY.md",
+          "note": "Exact inventory"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/04-COMPILER-STATIC-ANALYSIS.md",
+          "note": "Compiler/analyzers"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md",
+          "note": "Dependencies"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/06-FORMATTING-DUPLICATION.md",
+          "note": "Style"
+        },
+        {
+          "path": "ai/agentic-development/coding-harness/03.md",
+          "note": "Integrated bank"
+        }
+      ]
+    },
+    {
+      "id": "HARNESS-PROTECT",
+      "track": "T12",
+      "title": "Protected tests, policy and gate evidence",
+      "owner": "ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/coding-harness/07.md",
+          "note": "Bytecode and path admission"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md",
+          "note": "Git proof"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/12.md",
+          "note": "Architecture CI"
+        }
+      ]
+    },
+    {
+      "id": "HARNESS-REPAIR",
+      "track": "T12",
+      "title": "Bounded repair, fresh context and ablation",
+      "owner": "ai/agentic-development/coding-harness/05.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/coding-harness/06.md",
+          "note": "No-op ablation"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/09.md",
+          "note": "Scorecard"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/08-EXPERIMENTS-EVIDENCE.md",
+          "note": "Experiments"
+        }
+      ]
+    },
+    {
+      "id": "TEST-TDD",
+      "track": "T13",
+      "title": "Behavior-first RED–GREEN–REFACTOR",
+      "owner": "ai/agentic-development/extreme-programming/02.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/coding-harness/04.md",
+          "note": "BDD library invariants"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/07.md",
+          "note": "Outside-in TDD"
+        },
+        {
+          "path": "spring/testing/ai-assisted-testing/03-AI-GUARDRAILS.md",
+          "note": "Test-quality gates"
+        }
+      ]
+    },
+    {
+      "id": "TEST-LAYERS",
+      "track": "T13",
+      "title": "Java/Spring test layers and mutation",
+      "owner": "spring/testing/ai-assisted-testing/01-TEST-SELECTION.md",
+      "extensions": [
+        {
+          "path": "spring/testing/ai-assisted-testing/02-CONTEXT-CACHING-CI.md",
+          "note": "Context caching"
+        },
+        {
+          "path": "spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md",
+          "note": "PIT"
+        },
+        {
+          "path": "spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md",
+          "note": "ArchUnit/Taikai"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-DATASETS",
+      "track": "T13",
+      "title": "Eval-driven development and independent datasets",
+      "owner": "ai/evaluation/01-EVAL-DRIVEN-DEVELOPMENT.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/02-GOLDEN-DATASETS.md",
+          "note": "Frozen split"
+        },
+        {
+          "path": "ai/evaluation/03-DETERMINISTIC-DOKIMOS.md",
+          "note": "Actual Dokimos"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-JUDGE",
+      "track": "T13",
+      "title": "Judge calibration, independent labels and uncertainty",
+      "owner": "ai/evaluation/04-LLM-JUDGE-CALIBRATION.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/skills-mcp/04.md",
+          "note": "DecisionJudge statuses"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/04.md",
+          "note": "Evidence packets"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/03.md",
+          "note": "Actual named jury"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/07.md",
+          "note": "Guardrail confusion matrix"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-RETRIEVAL",
+      "track": "T13",
+      "title": "Recall, precision and faithfulness",
+      "owner": "ai/evaluation/05-RAG-EVALUATION.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/06.md",
+          "note": "Filtered ANN"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/06.md",
+          "note": "Toy graph"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "note": "ES scores"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "note": "Weaviate"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-TRAJECTORY",
+      "track": "T13",
+      "title": "Tool trajectories and multi-turn evaluation",
+      "owner": "ai/evaluation/06-TOOL-TRAJECTORY.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/07-MULTI-TURN.md",
+          "note": "State"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/07.md",
+          "note": "Replay"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/08.md",
+          "note": "Persisted ledger"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-STATISTICS",
+      "track": "T13",
+      "title": "Probabilistic evaluation, confidence and fairness",
+      "owner": "ai/evaluation/probabilistic-security/02.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/probabilistic-security/01.md",
+          "note": "Deterministic vs probabilistic"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/03.md",
+          "note": "PUnit"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/10.md",
+          "note": "Paired fairness"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/05.md",
+          "note": "Scan–fixture–validate"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-RELEASE",
+      "track": "T13",
+      "title": "Continuous evaluation, paired regression and budget",
+      "owner": "ai/evaluation/10-CONTINUOUS-EVAL.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/skills-mcp/01.md",
+          "note": "Task–arm matrix"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/06.md",
+          "note": "Hill climbing"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/10.md",
+          "note": "One-factor experiment"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/11.md",
+          "note": "Graduation"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-SKILLS",
+      "track": "T13",
+      "title": "Skills and MCP evaluation implementation",
+      "owner": "ai/evaluation/skills-mcp/03.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/skills-mcp/02.md",
+          "note": "Version references"
+        },
+        {
+          "path": "ai/evaluation/skills-mcp/05.md",
+          "note": "Accounting"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL-LOOP",
+      "track": "T14",
+      "title": "Agent Control Theory feedback",
+      "owner": "ai/agentic-development/agent-control-theory/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/05.md",
+          "note": "Least intelligence"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/06.md",
+          "note": "Workflow"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/12.md",
+          "note": "Steward binding"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL-JURY",
+      "track": "T14",
+      "title": "Jury, verdict and exact mandatory roster",
+      "owner": "ai/agentic-development/agent-control-theory/03.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/skills-mcp/04.md",
+          "note": "Different SDK statuses"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/02.md",
+          "note": "Normative criterion"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL-JOURNAL",
+      "track": "T14",
+      "title": "Execution journal and Markov diagnostics",
+      "owner": "ai/agentic-development/agent-control-theory/08.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/09.md",
+          "note": "Empirical transitions"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/03-TRAJECTORY-MINING.md",
+          "note": "Procedure mining"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL-GRADUATION",
+      "track": "T14",
+      "title": "Controlled interventions and graduation",
+      "owner": "ai/agentic-development/agent-control-theory/11.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/10.md",
+          "note": "One-factor costs"
+        },
+        {
+          "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
+          "note": "Common gate"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/12.md",
+          "note": "Steward"
+        }
+      ]
+    },
+    {
+      "id": "ARCH-CLEAN",
+      "track": "T15",
+      "title": "Clean architecture, ports and adapters",
+      "owner": "ai/agentic-systems/clean-architecture/README.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/clean-architecture/03-MODULE-BOUNDARIES.md",
+          "note": "ArchUnit"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/04-AI-PORTS-ADAPTERS.md",
+          "note": "Spring/LC4j"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md",
+          "note": "Semantics"
+        },
+        {
+          "path": "system-design/03-STYLES-BOUNDARIES.md",
+          "note": "General architecture"
+        }
+      ]
+    },
+    {
+      "id": "ARCH-LIVING",
+      "track": "T15",
+      "title": "Living architecture, C4 and drift",
+      "owner": "ai/agentic-development/architecture-observability/04.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/architecture-observability/06.md",
+          "note": "C4 tools"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/04.md",
+          "note": "Scanning"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/05.md",
+          "note": "Groma"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/06.md",
+          "note": "Git delta"
+        },
+        {
+          "path": "system-design/06-C4-ADR-REVIEWS.md",
+          "note": "General ADR"
+        }
+      ]
+    },
+    {
+      "id": "ARCH-CONTRACT",
+      "track": "T15",
+      "title": "API, schema and domain compatibility",
+      "owner": "ai/agentic-development/architecture-observability/03.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/architecture-observability/05.md",
+          "note": "Schema drift"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/10.md",
+          "note": "jOOQ/Hibernate"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/04.md",
+          "note": "Regulated policies"
+        }
+      ]
+    },
+    {
+      "id": "ARCH-DECISION",
+      "track": "T15",
+      "title": "Reversible architecture and ADRs",
+      "owner": "ai/decision-engineering/02-REVERSIBLE-DECISIONS.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/01-DECISION-HYPOTHESES.md",
+          "note": "Hypotheses"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/03.md",
+          "note": "Incremental architecture"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/10.md",
+          "note": "Metrics"
+        }
+      ]
+    },
+    {
+      "id": "SEC-THREATS",
+      "track": "T16",
+      "title": "Threat modeling and prompt injection",
+      "owner": "ai/security/01-THREAT-MODELING.md",
+      "extensions": [
+        {
+          "path": "ai/security/02-PROMPT-INJECTION.md",
+          "note": "Injection"
+        },
+        {
+          "path": "ai/security/04-RAG-SECURITY.md",
+          "note": "Poisoning"
+        },
+        {
+          "path": "ai/security/13-OWASP-PRODUCTION.md",
+          "note": "Versioned checklist"
+        }
+      ]
+    },
+    {
+      "id": "SEC-AUTH",
+      "track": "T16",
+      "title": "Tool authorization and human approval",
+      "owner": "ai/security/05-TOOL-AUTHORIZATION.md",
+      "extensions": [
+        {
+          "path": "ai/security/07-GUARDRAILS-APPROVAL.md",
+          "note": "Approval"
+        },
+        {
+          "path": "ai/security/08-SECURE-ORCHESTRATION.md",
+          "note": "Trust"
+        },
+        {
+          "path": "ai/retrieval/natural-language-query/08.md",
+          "note": "Query budget"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/08.md",
+          "note": "Delegation"
+        }
+      ]
+    },
+    {
+      "id": "SEC-MCP",
+      "track": "T16",
+      "title": "MCP and skills supply chain",
+      "owner": "ai/security/09-MCP-SECURITY.md",
+      "extensions": [
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "note": "Provenance"
+        },
+        {
+          "path": "ai/security/sandbox/05-MCP-CAPABILITIES.md",
+          "note": "Capability gateway"
+        },
+        {
+          "path": "spring/security/bootiful-security/OAUTH2-BFF-MCP.md",
+          "note": "OAuth2"
+        }
+      ]
+    },
+    {
+      "id": "SEC-ISOLATION",
+      "track": "T16",
+      "title": "Isolation, credentials and execution policy",
+      "owner": "ai/security/sandbox/01-TRUST-BOUNDARIES.md",
+      "extensions": [
+        {
+          "path": "ai/security/sandbox/02-CREDENTIAL-BROKER.md",
+          "note": "Credentials"
+        },
+        {
+          "path": "ai/security/sandbox/03-RUNTIME-POLICIES.md",
+          "note": "Docker"
+        },
+        {
+          "path": "ai/security/sandbox/04-REPRODUCIBLE-KITS.md",
+          "note": "Digest"
+        },
+        {
+          "path": "ai/security/sandbox/06-LOCAL-CLOUD-LIFECYCLE.md",
+          "note": "Manual lifecycle"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/09.md",
+          "note": "Egress"
+        }
+      ]
+    },
+    {
+      "id": "SEC-TESTING",
+      "track": "T16",
+      "title": "Security evaluation and red teaming",
+      "owner": "ai/security/12-SECURITY-TESTING.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/08-SECURITY-RED-TEAMING.md",
+          "note": "Replay"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/04.md",
+          "note": "Tiberius"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/06.md",
+          "note": "Probes"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/09.md",
+          "note": "Multi-turn"
+        },
+        {
+          "path": "ai/evaluation/probabilistic-security/11.md",
+          "note": "Leakage"
+        }
+      ]
+    },
+    {
+      "id": "SEC-GOVERNANCE",
+      "track": "T16",
+      "title": "Regulated promotion and contribution governance",
+      "owner": "ai/agentic-development/regulated-harness/01.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md",
+          "note": "Cross-team rules"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/06.md",
+          "note": "Registry"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/12.md",
+          "note": "Checklist"
+        }
+      ]
+    },
+    {
+      "id": "OBS-TRACING",
+      "track": "T17",
+      "title": "Telemetry, tracing and production feedback",
+      "owner": "ai/agentic-systems/09-RELIABILITY-OBSERVABILITY.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/09-PRODUCTION-FEEDBACK.md",
+          "note": "Incident to dataset"
+        },
+        {
+          "path": "ai/retrieval/vector-search/09.md",
+          "note": "Phoenix"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/07.md",
+          "note": "Sequence"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/11.md",
+          "note": "OTel"
+        }
+      ]
+    },
+    {
+      "id": "OBS-INFRA",
+      "track": "T17",
+      "title": "Kubernetes, gateways and workload identity",
+      "owner": "ai/agentic-systems/production-infrastructure/README.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/production-infrastructure/02.md",
+          "note": "Gateways"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/05.md",
+          "note": "kagent"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/07.md",
+          "note": "SPIFFE"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/10.md",
+          "note": "Workers"
+        },
+        {
+          "path": "ai/retrieval/vector-search/10.md",
+          "note": "Native deployment manual"
+        }
+      ]
+    },
+    {
+      "id": "OBS-RECOVERY",
+      "track": "T17",
+      "title": "Operational ownership and incident recovery",
+      "owner": "ai/agentic-development/living-architecture/02.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/living-architecture/01.md",
+          "note": "Human ownership"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/08.md",
+          "note": "Runtime fitness"
+        },
+        {
+          "path": "ai/agentic-development/fleet/09-BOOTUI-DIAGNOSTICS.md",
+          "note": "BootUI"
+        },
+        {
+          "path": "system-design/05-FAILURE-AND-OPERATIONS.md",
+          "note": "General operations"
+        }
+      ]
+    },
+    {
+      "id": "PERF-SIMD",
+      "track": "T18",
+      "title": "SIMD and honest performance measurement",
+      "owner": "java/jvm/vector-api/README.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-internals/03.md",
+          "note": "SIMD consumer"
+        },
+        {
+          "path": "java/jvm/performance-evolution/ELASTICSEARCH-SIMD-CASE-STUDY.md",
+          "note": "Elastic quantization"
+        }
+      ]
+    },
+    {
+      "id": "PERF-COST",
+      "track": "T18",
+      "title": "FinOps and cost per verified success",
+      "owner": "ai/decision-engineering/07-AI-FINOPS-GOVERNANCE.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/scale/05-BUDGET-ENFORCEMENT.md",
+          "note": "Atomic budget"
+        },
+        {
+          "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
+          "note": "Cost per verified result"
+        },
+        {
+          "path": "ai/agentic-development/agent-control-theory/10.md",
+          "note": "Known/unknown"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/03.md",
+          "note": "Token economics"
+        }
+      ]
+    },
+    {
+      "id": "PERF-ROUTING",
+      "track": "T18",
+      "title": "Model routing and budgeted retries",
+      "owner": "ai/decision-engineering/scale/06-MODEL-ROUTING.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/06-ADAPTIVE-MODELS.md",
+          "note": "Adaptive models"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/04.md",
+          "note": "Residency"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/04.md",
+          "note": "Dynamic selection"
+        }
+      ]
+    },
+    {
+      "id": "PERF-CACHE",
+      "track": "T18",
+      "title": "Token and semantic cache economics",
+      "owner": "ai/agentic-development/fleet/06-CACHE-ECONOMICS.md",
+      "extensions": [
+        {
+          "path": "spring/ai/semantic-caching/README.md",
+          "note": "Semantic cache"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/06.md",
+          "note": "RTK"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-XP",
+      "track": "T19",
+      "title": "XP and sustainable engineering",
+      "owner": "ai/agentic-development/extreme-programming/01.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/extreme-programming/04.md",
+          "note": "YAGNI"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/08.md",
+          "note": "Small releases"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-OWNERSHIP",
+      "track": "T19",
+      "title": "Pairing, collective ownership and bus factor",
+      "owner": "ai/agentic-development/extreme-programming/06.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/extreme-programming/05.md",
+          "note": "Teach-back"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/01.md",
+          "note": "Human ownership"
+        },
+        {
+          "path": "ai/agentic-development/living-architecture/07.md",
+          "note": "Visibility"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-FLOW",
+      "track": "T19",
+      "title": "Review capacity, small PR and semantic integration",
+      "owner": "ai/decision-engineering/scale/03-REVIEW-CAPACITY.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/extreme-programming/07.md",
+          "note": "Actual semantic merge"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/08.md",
+          "note": "Actual revert"
+        },
+        {
+          "path": "ai/agentic-development/fleet/08-DELIVERY-LOOP.md",
+          "note": "Integration"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-ADOPTION",
+      "track": "T19",
+      "title": "Team Topologies, enterprise adoption and pilot metrics",
+      "owner": "ai/decision-engineering/06-TEAM-TOPOLOGIES.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/scale/01-ENTERPRISE-ADOPTION.md",
+          "note": "Case study"
+        },
+        {
+          "path": "ai/decision-engineering/scale/02-FAILURE-PATTERNS.md",
+          "note": "Failure patterns"
+        },
+        {
+          "path": "ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md",
+          "note": "Pilot"
+        },
+        {
+          "path": "ai/decision-engineering/01-DECISION-HYPOTHESES.md",
+          "note": "Outcomes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "AI-S01",
+      "tracks": [
+        "T10",
+        "T11",
+        "T15",
+        "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S02",
+      "tracks": [
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S03",
+      "tracks": [
+        "T10",
+        "T12"
+      ]
+    },
+    {
+      "id": "AI-S04",
+      "tracks": [
+        "T10",
+        "T12",
+        "T13"
+      ]
+    },
+    {
+      "id": "AI-S05",
+      "tracks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "AI-S06",
+      "tracks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "AI-S07",
+      "tracks": [
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S08",
+      "tracks": [
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S09",
+      "tracks": [
+        "T10",
+        "T12",
+        "T16",
+        "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S10",
+      "tracks": [
+        "T12",
+        "T13"
+      ]
+    },
+    {
+      "id": "AI-S11",
+      "tracks": [
+        "T07",
+        "T10",
+        "T12",
+        "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S12",
+      "tracks": [
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "id": "AI-S13",
+      "tracks": [
+        "T06",
+        "T07",
+        "T09"
+      ]
+    },
+    {
+      "id": "AI-S14",
+      "tracks": [
+        "T02",
+        "T05",
+        "T08",
+        "T13"
+      ]
+    },
+    {
+      "id": "AI-S15",
+      "tracks": [
+        "T04",
+        "T07",
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S16",
+      "tracks": [
+        "T15",
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S17",
+      "tracks": [
+        "T12",
+        "T15",
+        "T17"
+      ]
+    },
+    {
+      "id": "AI-S18",
+      "tracks": [
+        "T13",
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S19",
+      "tracks": [
+        "T05",
+        "T07",
+        "T10"
+      ]
+    },
+    {
+      "id": "AI-S20",
+      "tracks": [
+        "T01",
+        "T02",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "AI-S21",
+      "tracks": [
+        "T16",
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S22",
+      "tracks": [
+        "T05",
+        "T06",
+        "T07",
+        "T09"
+      ]
+    },
+    {
+      "id": "AI-S23",
+      "tracks": [
+        "T03",
+        "T04",
+        "T08",
+        "T17"
+      ]
+    },
+    {
+      "id": "AI-S24",
+      "tracks": [
+        "T05",
+        "T13",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S25",
+      "tracks": [
+        "T06",
+        "T07",
+        "T09"
+      ]
+    },
+    {
+      "id": "AI-S26",
+      "tracks": [
+        "T10",
+        "T11",
+        "T12",
+        "T15"
+      ]
+    },
+    {
+      "id": "AI-S27",
+      "tracks": [
+        "T04",
+        "T05",
+        "T08",
+        "T16"
+      ]
+    },
+    {
+      "id": "AI-S28",
+      "tracks": [
+        "T10",
+        "T11",
+        "T12",
+        "T16",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S29",
+      "tracks": [
+        "T12",
+        "T13",
+        "T15"
+      ]
+    },
+    {
+      "id": "AI-S30",
+      "tracks": [
+        "T15",
+        "T17",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S31",
+      "tracks": [
+        "T07",
+        "T11",
+        "T13",
+        "T14",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S32",
+      "tracks": [
+        "T12",
+        "T13",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S33",
+      "tracks": [
+        "T03",
+        "T04",
+        "T18"
+      ]
+    }
+  ]
+}
