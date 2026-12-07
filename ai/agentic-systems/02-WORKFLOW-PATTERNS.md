@@ -22,3 +22,17 @@ Decision: workflow if order/branch invariant known; parallel only independent re
 ## LangChain4j advanced runtime extension
 
 [LAR-01–11](langchain4j-runtime/02.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
+
+## Framework-neutral ownership and implementation choices
+
+Typed records validate shape, not truth. The application owns the graph edges, bounded attempts, independent completion criteria and published state. A completed loop with a bad candidate is not success. A runtime that cancels, persists or joins steps does not automatically make business effects idempotent. Durable human decisions and transactional effect recovery belong to [AA-08](08-DURABLE-WORKFLOWS.md).
+
+| Implementation | Distinct evidence |
+| --- | --- |
+| [ADP-02](design-patterns-extension/02.md) | Actual Google ADK hierarchy, stateDelta and loop cap |
+| [LAR-02](langchain4j-runtime/02.md) | Actual LC4j parallel/conditional/loop builders and exact join |
+| [BBA-03](../agentic-development/build-the-builder/03.md) | Koog typed graph with bounded repair and verified candidate |
+| [ACT-06](../agentic-development/agent-control-theory/06.md) | Typed durable Workflow with local H2 reopen; version-specific supported subset |
+| [AGW-06](governed-workflows/06-WORKFLOW-COMPILER.md) | Compile reviewed graph into deterministic Java procedure |
+
+Use the smallest ordinary Java solution that preserves the required invariant. Read one relevant runtime extension after this shared theory, not all implementations as mandatory repeats.
