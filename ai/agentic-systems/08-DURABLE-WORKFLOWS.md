@@ -48,6 +48,10 @@ public Outcome approve(Identity actor, String id, Approval approval) {
 ### PostgreSQL vs Oracle
 PG17 test uses bigint, boolean, varchar and composite PK. Oracle19c has NUMBER(19,0) + explicit Java long bound, NUMBER(1) CHECK(0,1) for SQL boolean, VARCHAR2; Oracle23ai+ SQL BOOLEAN support is version-specific. SELECT FOR UPDATE and transactions exist on both, lock timeout/deadlock/error codes and DDL semantics differ; Oracle DDL implicit commit. Use Flyway/Liquibase per engine, same business invariants, separate real tests; no Oracle runtime claim. Need durable relay/idempotent consumer and external payment idempotency/reconciliation; local unique effect != exactly once external side effect. See [Outbox](../../spring/messaging/outbox-inbox/README.md), [Saga](../../spring/messaging/saga/README.md), [Idempotency](../../spring/reliability/idempotency/README.md).
 
+### Separate recoverability contracts
+
+[AS-07](../security/07-GUARDRAILS-APPROVAL.md) owns authenticated consent: exact pending payload, approver, current grant and validity. AA-08 owns durable local business state and transactional effects. [SA-HARNESS-13](spring-harness/13-DURABLE-CONFIRMATION.md) reuses the actual AA-08 schema and service; [LAR-09](langchain4j-runtime/09.md) adds two-process serialized agentic scope recovery; [ACT-06](../agentic-development/agent-control-theory/06.md) adds an actual typed local H2 workflow. Session restore, scope restore, workflow reopen and business commit are different proofs. A successful framework resume cannot establish exactly-once external effects. For a database-backed invariant reuse an independent engine-specific transaction test.
+
 Decision: persist when human wait or restart matters, not every stateless read. Gain resume, audit and dedup; cost schema, migrations, retention, recovery. Alternative synchronous deterministic service when no wait. No external model or Kafka dependency in this lab.
 
 

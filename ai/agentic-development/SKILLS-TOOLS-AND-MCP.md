@@ -194,7 +194,7 @@ need deterministic operation
 → run script
 ```
 
-Това позволява голяма библиотека от skills без огромен always-on context.
+Това позволява голяма библиотека от skills без огромен always-on context. Lazy disclosure to a model is distinct from lazy disk loading; a runtime can preload resource files and disclose only selected content later. Skill activation does not confer tool permission. See [SA-HARNESS-09](../agentic-systems/spring-harness/09-RUNTIME-SKILLS.md) for actual Spring community SkillsTool, [ADP-05](../agentic-systems/design-patterns-extension/05.md) for actual LC4j catalog/resource activation, and [AGW-08](../agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) for reviewed manifest and provenance. Their API and packaging limits are implementation-specific.
 
 ---
 

@@ -1625,17 +1625,9 @@
     {
       "id": "VECTOR-ANN",
       "track": "T03",
-      "title": "ANN graph internals and search algorithms",
+      "title": "HNSW graph internals and approximate nearest-neighbor search",
       "owner": "ai/retrieval/vector-internals/06.md",
       "extensions": [
-        {
-          "path": "ai/retrieval/vector-internals/05.md",
-          "note": "KD-tree and LSH"
-        },
-        {
-          "path": "ai/retrieval/vector-search/06.md",
-          "note": "Filtered PG ANN and IVF"
-        },
         {
           "path": "ai/retrieval/vector-internals/07.md",
           "note": "Oracle and PG index syntax"
@@ -1647,6 +1639,50 @@
         {
           "path": "ai/retrieval/vector-internals/09.md",
           "note": "Weaviate HNSW configured"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-INDEX-FAMILIES",
+      "track": "T03",
+      "title": "KD-tree, R-tree, Annoy, LSH, IVF and ScaNN",
+      "owner": "ai/retrieval/vector-internals/05.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/06.md",
+          "note": "Actual IVFFlat and pgvector probe limits"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/06.md",
+          "note": "HNSW graph alternative"
+        }
+      ]
+    },
+    {
+      "id": "VECTOR-FILTERED-ANN",
+      "track": "T03",
+      "title": "Constrained top-K, pre/post-filtering and ANN result coverage",
+      "owner": "ai/retrieval/vector-search/06.md",
+      "extensions": [
+        {
+          "path": "ai/retrieval/vector-search/04.md",
+          "note": "PostgreSQL pgvector query/index"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/07.md",
+          "note": "PG/Oracle index and query syntax"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/08.md",
+          "note": "Actual Elasticsearch tenant filter"
+        },
+        {
+          "path": "ai/retrieval/vector-internals/09.md",
+          "note": "Actual Weaviate filter"
+        },
+        {
+          "path": "ai/evaluation/05-RAG-EVALUATION.md",
+          "note": "Canonical recall and hard-filter metrics"
         }
       ]
     },
@@ -1849,7 +1885,7 @@
     {
       "id": "TOOLS-PROTOCOLS",
       "track": "T05",
-      "title": "MCP, ACP and A2A boundaries",
+      "title": "Protocol selection: MCP vs ACP vs A2A",
       "owner": "ai/agentic-systems/10-MCP-A2A.md",
       "extensions": [
         {
@@ -1857,20 +1893,32 @@
           "note": "ACP lifecycle"
         },
         {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Trust"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-ACP",
+      "track": "T05",
+      "title": "Agent Client Protocol: session, permissions, updates, cancellation",
+      "owner": "ai/agentic-development/build-the-builder/05.md",
+      "extensions": [
+        {
           "path": "ai/agentic-development/build-the-builder/06.md",
-          "note": "Actual SDK"
+          "note": "Actual ACP SDK"
         },
         {
           "path": "ai/agentic-development/build-the-builder/07.md",
           "note": "TCK and wire proof"
         },
         {
-          "path": "ai/agentic-development/agent-control-theory/07.md",
-          "note": "Agent Client"
+          "path": "ai/agentic-development/build-the-builder/08.md",
+          "note": "Multi-agent ACP orchestration"
         },
         {
-          "path": "ai/security/09-MCP-SECURITY.md",
-          "note": "Trust"
+          "path": "ai/agentic-development/agent-control-theory/07.md",
+          "note": "Agent Client portability; source study"
         }
       ]
     },
@@ -1993,7 +2041,7 @@
     {
       "id": "FLOW-DURABLE",
       "track": "T07",
-      "title": "Durable approval, idempotency and recovery",
+      "title": "Durable business approval, local effects, idempotency and recovery",
       "owner": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
       "extensions": [
         {
@@ -2325,7 +2373,7 @@
     {
       "id": "HARNESS-PROTECT",
       "track": "T12",
-      "title": "Protected tests, policy and gate evidence",
+      "title": "Protected tests, migrations, independent policy and exact-candidate evidence",
       "owner": "ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md",
       "extensions": [
         {
@@ -2737,13 +2785,9 @@
     {
       "id": "SEC-AUTH",
       "track": "T16",
-      "title": "Tool authorization and human approval",
+      "title": "Tool authorization and trusted actor/resource scope",
       "owner": "ai/security/05-TOOL-AUTHORIZATION.md",
       "extensions": [
-        {
-          "path": "ai/security/07-GUARDRAILS-APPROVAL.md",
-          "note": "Approval"
-        },
         {
           "path": "ai/security/08-SECURE-ORCHESTRATION.md",
           "note": "Trust"
@@ -2755,6 +2799,30 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/08.md",
           "note": "Delegation"
+        }
+      ]
+    },
+    {
+      "id": "SEC-CONSENT",
+      "track": "T16",
+      "title": "Human confirmation, exact pending operation and re-authorization",
+      "owner": "ai/security/07-GUARDRAILS-APPROVAL.md",
+      "extensions": [
+        {
+          "path": "ai/security/05-TOOL-AUTHORIZATION.md",
+          "note": "Authorization precedes consent"
+        },
+        {
+          "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+          "note": "Durable domain approval and actual PG transaction"
+        },
+        {
+          "path": "ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md",
+          "note": "Actual Spring AI pending call and replay"
+        },
+        {
+          "path": "ai/agentic-systems/langchain4j-runtime/09.md",
+          "note": "Persisted framework scope; not business commit"
         }
       ]
     },
@@ -3025,7 +3093,7 @@
     {
       "id": "TEAM-OWNERSHIP",
       "track": "T19",
-      "title": "Pairing, collective ownership and bus factor",
+      "title": "Product, technical and operational ownership; pairing and bus factor",
       "owner": "ai/agentic-development/extreme-programming/06.md",
       "extensions": [
         {
