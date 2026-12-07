@@ -28,3 +28,7 @@ Decision: continuous eval when model/prompt/data evolves; don't run costly live 
 ## AFP-08: task-level acceptance rate
 
 [Acceptance rate and observability](../agentic-systems/first-principles/08.md) defines a unique eligible task cohort and first-attempt acceptance, reporting rework, rejected, abandoned, unknown and hard violations separately. Acceptance is not correctness; no model token invoice or measured production effect in the synthetic lab.
+
+## Skills and MCP evaluation extension
+
+[SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.

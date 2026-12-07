@@ -1,0 +1,36 @@
+{
+  ".": {
+    "bg.hristomanov.education.sme.ReferenceVersionsTest": [
+      "actualIndependentFixtureJarSignaturesRejectInventedApiWithoutInitializing",
+      "actualMavenOrderingSeparatesGaFromPreview",
+      "independentSnapshotDriftFailsBeforeComparison",
+      "unknownQualifierAndMissingReleaseDoNotBecomeLatest",
+      "xmlWithExternalEntityAndDuplicatesRejected"
+    ],
+    "bg.hristomanov.education.sme.ExperimentTest": [
+      "boundedHillClimbKeepsIncumbentAndStops",
+      "cheaperWrongAnswerIsRejected",
+      "completePairedHoldoutAndMinimumImprovementCanPass",
+      "ledgerReservesBeforeAgentNestedToolAndJudgeAndCountsEachOnce",
+      "missingDuplicateAndReferenceDriftRejected",
+      "transcriptExactAnswerWithoutActualEvidenceFails",
+      "unknownUsageErrorAndHardViolationNeverPromote",
+      "unresolvedUsageBlocksFurtherAdmissionAndPromotion"
+    ],
+    "bg.hristomanov.education.sme.JudgeTest": [
+      "actualChatClientStructuredJudgeCannotOverrideHardOracle",
+      "actualFailFastSkipsModelAndNotApplicableIsNotPass",
+      "actualInconclusiveAndRefusalAreNotMandatoryPass",
+      "actualLocalCheckVetoesPositiveSemanticAnswers",
+      "actualProbabilityBoundaryFailsBelowThreshold",
+      "actualTypedJudgeBatchesQuestionsAndLocalCriterionPasses",
+      "malformedOrMissingChatVerdictDoesNotPass"
+    ],
+    "bg.hristomanov.education.sme.McpMatrixTest": [
+      "actualFilteredListingReducesBytesWithoutLosingRequestedSymbol",
+      "actualFiveArmMatrixAndTwoTrialsWithIndependentExpectedAnswers",
+      "actualSdkStdioInitializeListLookupAndRejectBadArguments",
+      "actualTranscriptRoundTripReplayRejectsMissingOrDuplicatedEvidence"
+    ]
+  }
+}

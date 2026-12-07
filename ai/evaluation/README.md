@@ -61,3 +61,7 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 ## PST-01–12 — Probabilistic security & bias testing
 
 [New extension](probabilistic-security/README.md): fixed-n exact binomial confidence, actual PUnit/Tiberius replay, independent business boundaries and paired fairness. Reuses AE datasets and release concepts; no live scanner in default CI.
+
+## Skills and MCP evaluation extension
+
+[SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
