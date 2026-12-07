@@ -27,7 +27,9 @@ def run():
     }
     try:
         for i,doc in documents.items():api(f"/{name}/_doc/{i}",doc,method="PUT")
-        api(f"/{name}/_refresh",{},method="POST")
+        # Elasticsearch Refresh API accepts no request body.
+        refreshed=api(f"/{name}/_refresh",method="POST")
+        assert refreshed["_shards"]["failed"]==0,refreshed
         api(f"/{name}/_doc/bad",{"tenant":"a","embedding":[1,2]},method="PUT",expected=(400,))
         allowed={i:d for i,d in documents.items() if d["tenant"]=="a"}
         q=[1,0,0];k=3
