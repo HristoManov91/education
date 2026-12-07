@@ -4,7 +4,6 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.*;
-import org.springframework.ai.model.tool.ToolContext;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import static org.junit.jupiter.api.Assertions.*;
 import static bg.hristomanov.education.nlq.Extractor.*;
