@@ -64,3 +64,7 @@ Elastic разработва native C++ SIMD kernels, извиквани от Ja
 5. [Lucene VectorizationProvider.java](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/internal/vectorization/VectorizationProvider.java).
 6. [JEP 454 — FFM API, final in JDK 22](https://openjdk.org/jeps/454).
 7. [JEP 537 — Vector API, twelfth incubator](https://openjdk.org/jeps/537).
+
+## Vector database internals extension
+
+[VDB-01–11](../../../ai/retrieval/vector-internals/README.md) — exact Java store consumes canonical SIMD, KD/LSH/toy graph with recall, local Word2Vec and real Elasticsearch/Weaviate with image features. Existing PG/Oracle/production and SIMD benchmarking contracts remain canonical.

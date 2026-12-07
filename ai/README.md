@@ -12,6 +12,7 @@
 | Probabilistic security & bias testing (P1/P2) | Initial labs | [PST-01–12](evaluation/probabilistic-security/README.md) |
 | Natural language query engineering (P1) | Actual Spring AI extraction, typed filters, PG Specification/QueryDSL | [NLQ-01–09](retrieval/natural-language-query/README.md) |
 | Vector search & grounded retrieval (P1) | Actual PG vector/spatial and Java labs; Oracle manual | [VS-01–10](retrieval/vector-search/README.md) |
+| Vector database internals (P1) | Exact Java/SIMD, KD/LSH/toy graph, local Word2Vec and image model, actual ES/Weaviate | [VDB-01–11](retrieval/vector-internals/README.md) |
 | Skills and MCP evaluation (P1/P2) | Actual local SDK, Skills and DecisionJudge lab | [SME-01–07](evaluation/skills-mcp/README.md) |
 | AI application evaluation (P1) | Наличен начален curriculum | [Eval-driven development (AE-01–10)](evaluation/README.md), [offline lab](evaluation/lab/README.md), [opt-in live](evaluation/live/README.md) |
 | Architecture observability (P1/P2) | Initial lab and source map | [AOG-01–12](agentic-development/architecture-observability/README.md) |

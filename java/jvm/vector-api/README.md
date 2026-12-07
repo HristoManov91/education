@@ -95,3 +95,7 @@ java --add-modules jdk.incubator.vector \
 5. [Lucene VectorUtil implementation and documented FMA configuration](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/util/VectorUtil.java).
 6. [OpenJDK JMH](https://github.com/openjdk/jmh).
 7. [Elastic — simdvec implementation](https://www.elastic.co/search-labs/blog/elasticsearch-vector-search-simdvec-engine).
+
+## Vector database internals extension
+
+[VDB-01–11](../../../ai/retrieval/vector-internals/README.md) — exact Java store consumes canonical SIMD, KD/LSH/toy graph with recall, local Word2Vec and real Elasticsearch/Weaviate with image features. Existing PG/Oracle/production and SIMD benchmarking contracts remain canonical.
