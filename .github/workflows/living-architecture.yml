@@ -1,0 +1,77 @@
+name: Living Architecture — DSF-01–08
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/living-architecture/**'
+      - '.github/workflows/living-architecture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  groma-real-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned YAML parser and verify released binary
+        run: |
+          python -m pip install PyYAML==6.0.2
+          curl --retry 3 -fL https://github.com/MrLesk/groma.md/releases/download/v0.8.0/groma-bun-linux-x64-baseline -o "$RUNNER_TEMP/dsf-groma"
+          echo "c40675ccd7c41372fbef98fbb1d708ff7089e8ea8602ad56618061f2b2a85808  $RUNNER_TEMP/dsf-groma" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/dsf-groma"
+      - name: Independent Git coverage negative controls and actual scan / export
+        working-directory: ai/agentic-development/living-architecture/lab
+        run: |
+          python -m unittest -v test_map_delta.py
+          python run_map.py --groma "$RUNNER_TEMP/dsf-groma" --out target/map-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsf-map-evidence
+          path: ai/agentic-development/living-architecture/lab/target/map-evidence
+          if-no-files-found: warn
+  postgres-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17.9
+        env:
+          POSTGRES_DB: dsf_lab
+          POSTGRES_USER: dsf_admin
+          POSTGRES_PASSWORD: dsf_admin_local
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U dsf_admin -d dsf_lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'psycopg[binary]==3.2.9'
+      - name: Real bound SQL, denied mutation, HTTP incident and data-safe recovery
+        working-directory: ai/agentic-development/living-architecture/lab
+        env:
+          PGPORT: '55432'
+        run: python recovery.py --out target/recovery-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsf-recovery-evidence
+          path: ai/agentic-development/living-architecture/lab/target/recovery-evidence
+          if-no-files-found: warn
