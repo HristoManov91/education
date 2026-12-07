@@ -5,9 +5,12 @@ expected={"test_questions_and_scope_block_research","test_independent_approval_a
 "test_prototype_missing_or_wrong_evidence_cannot_promote","test_sync_both_resources_and_exact_replay",
 "test_partial_sync_recovers_without_repeating_story_write","test_lost_response_after_commit_uses_same_operation",
 "test_external_conflict_after_story_write_not_done","test_replay_key_collision_and_wrong_body_rejected",
-"test_changed_adr_or_candidate_prevents_sync"}
+"test_changed_adr_or_candidate_prevents_sync",
+"test_attempt_replay_gap_and_exhaustion_rejected","test_failed_attempt_consumes_budget_and_revokes_admission",
+"test_sync_requires_actual_admission_even_with_matching_evidence","test_sync_revalidates_baseline_empty_and_protected_diff",
+"test_sync_rejects_dirty_and_non_descendant"}
 suite=unittest.defaultTestLoader.loadTestsFromTestCase(WorkflowTest)
 assert {x._testMethodName for x in suite}==expected
 r=unittest.TextTestRunner(verbosity=2).run(suite)
 assert r.wasSuccessful() and r.testsRun==len(expected) and not r.skipped
-print("RHE_WORKFLOW_12_NAMED_TESTS_PASS")
+print("RHE_WORKFLOW_17_NAMED_TESTS_PASS")

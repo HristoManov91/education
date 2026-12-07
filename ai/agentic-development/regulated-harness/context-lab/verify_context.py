@@ -9,14 +9,20 @@ def run(cmd,cwd,env,timeout=180):
     return p.returncode,p.stdout
 def good(cmd,cwd,env):
     code,data=run(cmd,cwd,env);require(code==0,data.decode(errors="replace"));return data
+def select_output(raw_code,raw,compact_code,compact,marker=None):
+    """A filtered presentation must never obscure a failing diagnostic."""
+    require(raw_code==compact_code,"exit drift")
+    if marker:require(marker in raw,"missing raw diagnostic")
+    fallback=raw_code!=0 and (marker is None or marker not in compact)
+    return (raw if fallback else compact),fallback
+
 def compare(name,plain,wrapped,cwd,env,expected_failure=False,marker=None):
     raw_code,raw=run(plain,cwd,env);compact_code,compact=run(wrapped,cwd,env)
     (OUT/(name+"-raw.log")).write_bytes(raw);(OUT/(name+"-rtk.log")).write_bytes(compact)
     require((raw_code!=0)==expected_failure,f"unexpected raw exit {name}: {raw_code}")
     require(raw_code==compact_code,f"exit drift {name}: {raw_code} {compact_code}")
     if marker:require(marker in raw,f"missing raw diagnostic {name}")
-    fallback=expected_failure and (marker is None or marker not in compact)
-    presented=raw if fallback else compact
+    presented,fallback=select_output(raw_code,raw,compact_code,compact,marker)
     if marker and expected_failure:require(marker in presented,"diagnostic lost")
     (OUT/(name+"-presented.log")).write_bytes(presented)
     row={"name":name,"rawBytes":len(raw),"filteredBytes":len(compact),"presentedBytes":len(presented),"exit":raw_code,
@@ -46,6 +52,28 @@ with tempfile.TemporaryDirectory() as tmp:
     old=source.read_text();require('return id + ":" + opened;' in old,"missing fixture")
     source.write_text(old.replace('return id + ":" + opened;','return "wrong";'))
     rows.append(compare("maven-failure",["mvn",*args],[rtk,"mvn",*args],p,env,True,b"exactLabelContract"))
+    # Controlled negative test: remove a diagnostic from a COPY of the actual
+    # failed command's captured filtered output. Do not claim RTK lost it.
+    marker=b"exactLabelContract";raw=(OUT/"maven-failure-raw.log").read_bytes()
+    compact=(OUT/"maven-failure-rtk.log").read_bytes()
+    omitted=compact.replace(marker,b"[omitted by negative-control fixture]")
+    require(marker in raw and marker not in omitted,"invalid omission fixture")
+    failed_exit=rows[-1]["exit"];require(failed_exit!=0,"expected failed command")
+    presented,fallback=select_output(failed_exit,raw,failed_exit,omitted,marker)
+    require(fallback and presented==raw and marker in presented,"raw fallback not enforced")
+    require(select_output(failed_exit,raw,failed_exit,compact,marker)==
+            ((compact,False) if marker in compact else (raw,True)),"normal presentation drift")
+    try:
+        select_output(failed_exit,raw,0,omitted,marker)
+    except AssertionError as exc:
+        require(str(exc)=="exit drift","wrong exit-mismatch rejection")
+    else:
+        raise AssertionError("exit mismatch accepted")
+    (OUT/"diagnostic-omission-fixture.log").write_bytes(omitted)
+    (OUT/"diagnostic-fallback-presented.log").write_bytes(presented)
+    negative={"syntheticOmission":True,"fallback":fallback,"rawExact":presented==raw,
+              "markerRestored":marker in presented,"exitMismatchRejected":True}
+    print("RHE_RTK_DIAGNOSTIC_NEGATIVE_PASS",json.dumps(negative),flush=True)
     require(any(r["filteredBytes"]<r["rawBytes"] for r in rows),"no observed compact output")
     evidence={"goal":"account lifecycle","scope":["account","investment"],"invariants":["idempotency","scope","rollback"]}
     context=json.dumps(evidence,sort_keys=True)
@@ -53,5 +81,5 @@ with tempfile.TemporaryDirectory() as tmp:
     focused=[{"task":"independent acceptance review","scope":"event contract"},{"result":"findings","evidence":"contract/negative-control"}]
     counts={"roleRelayBytes":len(json.dumps(relay).encode()),"focusedBytes":len(json.dumps(focused).encode())}
     require(counts["roleRelayBytes"]>counts["focusedBytes"],"fixture accounting")
-    (OUT/"summary.json").write_text(json.dumps({"rtkVersion":version.strip(),"cases":rows,"syntheticHandoff":counts},indent=2))
+    (OUT/"summary.json").write_text(json.dumps({"rtkVersion":version.strip(),"cases":rows,"diagnosticNegativeControl":negative,"syntheticHandoff":counts},indent=2))
     print("RHE_CONTEXT_PASS",json.dumps(counts),flush=True)

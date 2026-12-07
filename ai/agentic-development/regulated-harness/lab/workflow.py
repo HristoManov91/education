@@ -88,13 +88,50 @@ def current(plan,client,names=None):
         if names is not None and name not in names:continue
         d=client.read(name)
         require(d.etag==etag and d.fingerprint==fingerprint,f"stale {name}")
-def candidate(repo,client,plan,approval,attempt):
-    authorization(plan,approval);require(type(attempt) is int and 1<=attempt<=plan.attempts<=2,"attempt budget")
-    current(plan,client)
+class AttemptLedger:
+    """Trusted sequential runner state, one ledger per workflow lifetime.
+
+    A validly authorized attempt is consumed before candidate validation, including
+    failed validation. Starting a new attempt revokes the previous admission.
+    This in-memory teaching ledger is neither durable nor a distributed lock.
+    """
+    def __init__(self):
+        self._used={}
+        self._admitted={}
+
+    def consume(self,plan,attempt):
+        key=plan.fingerprint
+        require(type(attempt) is int and type(plan.attempts) is int
+                and 1<=attempt<=plan.attempts<=2,"attempt budget")
+        require(attempt==self._used.get(key,0)+1,"attempt replay or gap")
+        self._used[key]=attempt
+        self._admitted.pop(key,None)
+
+    def admit(self,plan,attempt,sha):
+        key=plan.fingerprint
+        require(self._used.get(key)==attempt and key not in self._admitted,
+                "attempt is not pending admission")
+        self._admitted[key]=sha
+
+    def require_admitted(self,plan,sha):
+        require(self._admitted.get(plan.fingerprint)==sha,"candidate not admitted")
+
+def checked_candidate(repo,plan):
+    """One invariant check used both when admitting and before external effects."""
     require(clean(repo),"dirty candidate")
-    sha=head(repo);require(sha!=plan.base,"no implementation")
+    sha=head(repo)
+    require(sha!=plan.base,"no implementation")
     paths=changed(repo,plan.base,sha)
-    require(paths and paths<=set(plan.allowed),"out-of-scope change")
+    require(bool(paths),"empty candidate diff")
+    require(paths<=set(plan.allowed),"out-of-scope change")
+    return sha
+
+def candidate(repo,client,plan,approval,ledger,attempt):
+    authorization(plan,approval)
+    ledger.consume(plan,attempt)
+    current(plan,client)
+    sha=checked_candidate(repo,plan)
+    ledger.admit(plan,attempt,sha)
     return sha
 
 @dataclass(frozen=True)
@@ -107,22 +144,29 @@ class Evidence:
     negative_control:bool
     track:str
 REQUIRED_TESTS=("contract","duplicate","rollback","scope")
-def promotion(plan,approval,sha,evidence):
+def promotion(plan,approval,sha,evidence,ledger):
     authorization(plan,approval)
+    ledger.require_admitted(plan,sha)
     require(evidence.plan==plan.fingerprint and evidence.candidate==sha,"stale evidence")
     require(evidence.reviewer=="fixture-reviewer" and evidence.reviewer!=plan.builder,"nonindependent evidence")
     require(evidence.passed is True and evidence.negative_control is True and evidence.track=="PRODUCTION","prototype or failing evidence")
     require(evidence.tests==REQUIRED_TESTS,"missing acceptance evidence")
     return "ELIGIBLE_FOR_SYNC"
 
-def sync(repo,client,plan,approval,sha,evidence):
-    """Retry same operation after lost reply; partial state is explicit, never atomic."""
-    promotion(plan,approval,sha,evidence)
-    require(clean(repo) and head(repo)==sha and changed(repo,plan.base,sha)<=set(plan.allowed),"candidate changed")
+def sync(repo,client,plan,approval,sha,evidence,ledger):
+    """Retry an admitted operation; recheck Git invariants before any external write."""
+    authorization(plan,approval)
+    require(head(repo)==sha,"candidate changed")
+    require(checked_candidate(repo,plan)==sha,"candidate changed")
+    promotion(plan,approval,sha,evidence,ledger)
+    # STORY/DIAGRAM use the original ETags and exact idempotency keys below.
+    # Requiring their original revisions here would break valid partial-sync replay.
     try:
         current(plan,client,{"ADR"})
     except ValueError:
         return "CONFLICT"
+    except Unavailable:
+        return "PARTIAL_OR_UNKNOWN"
     baseline={name:etag for name,etag,_ in plan.docs}
     operation=digest({"plan":plan.fingerprint,"sha":sha})
     expected={name:{"candidate":sha,"plan":plan.fingerprint,"operation":operation,"resource":name,"status":"VERIFIED_CANDIDATE"} for name in ("STORY","DIAGRAM")}
