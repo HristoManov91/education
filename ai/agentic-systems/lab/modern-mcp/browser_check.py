@@ -1,6 +1,6 @@
 """Local sandbox/bridge demonstration, not an official MCP Apps host implementation."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 html=Path("src/test/resources/report.html").read_text()
 with sync_playwright() as p:
@@ -23,9 +23,9 @@ with sync_playwright() as p:
     frame.locator("#sort").click()
     assert frame.locator("#rows td").all_text_contents()==["Alpha","Zulu"]
     frame.locator("#refresh").click()
-    assert frame.locator("#result").inner_text()=="report ready"
+    expect(frame.locator("#result")).to_have_text("report ready")
     frame.locator("#denied").click()
-    assert frame.locator("#result").inner_text()=="denied"
+    expect(frame.locator("#result")).to_have_text("denied")
     assert page.evaluate("window.accepted")==1
     assert frame.locator("body").evaluate("()=>{try{parent.document.getElementById('secret');return false}catch(e){return e.name==='SecurityError'}}")
     assert frame.locator("body").evaluate("async()=>{try{await fetch('https://example.invalid/');return false}catch(e){return true}}")

@@ -51,46 +51,49 @@ class ExtensionTest(unittest.TestCase):
         self.assertEqual("task",first["resultType"])
         self.assertEqual(ident,self.create(operation)["taskId"])
         self.a.shutdown();self.a.server_close();self.servers.remove(self.a)
-        self.assertEqual("working",self.call(self.b,"tasks/get",{"taskId":ident})["task"]["status"])
+        self.assertEqual("working",self.call(self.b,"tasks/get",{"taskId":ident})["status"])
         self.call(self.b,"tasks/get",{"taskId":ident},actor="bob",ok=False)
         self.store.transition("alice",ident,"worker")
-        self.assertEqual("input_required",self.call(self.b,"tasks/get",{"taskId":ident})["task"]["status"])
+        self.assertEqual("input_required",self.call(self.b,"tasks/get",{"taskId":ident})["status"])
         self.call(self.b,"tasks/update",{"taskId":ident,"inputResponses":{"confirm":{"action":"accept","content":{"approved":True}}}})
-        task=self.call(self.b,"tasks/get",{"taskId":ident})["task"]
+        task=self.call(self.b,"tasks/get",{"taskId":ident})
         self.assertEqual("completed",task["status"]);self.assertFalse(task["result"]["isError"])
         self.call(self.b,"tasks/update",{"taskId":ident,"inputResponses":{}},ok=False)
     def test_declined_is_completed_and_worker_failure_is_failed(self):
         a=self.create()["taskId"];self.store.transition("alice",a,"worker")
         self.call(self.b,"tasks/update",{"taskId":a,"inputResponses":{"confirm":{"action":"decline"}}})
-        task=self.call(self.b,"tasks/get",{"taskId":a})["task"]
+        task=self.call(self.b,"tasks/get",{"taskId":a})
         self.assertEqual("completed",task["status"]);self.assertTrue(task["result"]["isError"])
         b=self.create()["taskId"];self.store.transition("alice",b,"fail")
-        self.assertEqual("failed",self.call(self.b,"tasks/get",{"taskId":b})["task"]["status"])
+        failed=self.call(self.b,"tasks/get",{"taskId":b})
+        self.assertEqual("failed",failed["status"]);self.assertEqual(-32603,failed["error"]["code"])
     def test_cancel_race_and_capability(self):
-        self.call(self.a,"tools/call",{"name":"make_report","arguments":{"operation":"not-negotiated"}},ext=False,ok=False)
+        self.assertEqual(-32021,self.call(self.a,"tools/call",{"name":"make_report","arguments":{"operation":"not-negotiated"}},ext=False,ok=False)["code"])
         ident=self.create()["taskId"];self.store.transition("alice",ident,"worker")
         def update():
             try: self.store.transition("alice",ident,"update",{"confirm":{"action":"accept","content":{"approved":True}}})
             except ValueError: pass
         with ThreadPoolExecutor(2) as pool:
             one=pool.submit(update);two=pool.submit(self.store.transition,"alice",ident,"cancel");one.result();two.result()
-        task=self.call(self.b,"tasks/get",{"taskId":ident})["task"]
+        task=self.call(self.b,"tasks/get",{"taskId":ident})
         self.assertIn(task["status"],["completed","cancelled"])
         self.call(self.b,"tasks/cancel",{"taskId":ident})
-        self.assertEqual(task["status"],self.call(self.b,"tasks/get",{"taskId":ident})["task"]["status"])
+        self.assertEqual(task["status"],self.call(self.b,"tasks/get",{"taskId":ident})["status"])
     def test_skill_wire_and_manifest(self):
         self.call(self.a,"skills/list",ext=False,ok=False)
         listed=self.call(self.a,"skills/list")["skills"][0]
         self.assertEqual(self.catalog.frontmatter,listed["frontmatter"])
-        skill=self.call(self.b,"skills/get",{"uri":listed["uri"]})
+        skill=self.call(self.b,"skills/get",{"uri":listed["uri"]})["skill"]
+        self.assertEqual(listed,skill)
         for entry in skill["resources"]:
             data=self.call(self.a,"resources/read",{"uri":entry["uri"]})["contents"][0]["text"].encode()
             fm=listed["frontmatter"] if entry["uri"].endswith("/SKILL.md") else None
-            self.catalog.verify(entry,entry,data,fm)
+            approved=next(x for x in listed["resources"] if x["uri"]==entry["uri"])
+            self.catalog.verify(approved,entry,data,fm)
             with self.assertRaises(ValueError): self.catalog.verify(entry,entry,data+b"changed",fm)
             if fm:
                 with self.assertRaises(ValueError): self.catalog.verify(entry,entry,data,{**fm,"name":"different"})
-        self.call(self.a,"resources/read",{"uri":listed["uri"]+"/unapproved.md"},ok=False)
+        self.call(self.a,"resources/read",{"uri":self.catalog.root+"/unapproved.md"},ok=False)
         self.call(self.a,"skills/get",{"uri":"skill://unapproved"},ok=False)
 
 if __name__=="__main__":unittest.main()

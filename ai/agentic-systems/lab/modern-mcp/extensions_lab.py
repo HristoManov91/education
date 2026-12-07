@@ -51,7 +51,7 @@ class TaskStore:
                 "message":"Confirm the synthetic report","requestedSchema":{"type":"object","properties":{
                     "approved":{"type":"boolean"}},"required":["approved"]}}}}
         if result is not None:
-            task["result"]=result
+            task["error" if status=="failed" else "result"]=result
         return task
 
     def get(self, actor, ident):
@@ -75,7 +75,7 @@ class TaskStore:
                         or responses == {"confirm":{"action":"decline"}},"invalid response")
                 new="completed"
                 accepted=responses["confirm"]["action"]=="accept"
-                result={"content":[{"type":"text","text":"report ready" if accepted else "report declined"}],
+                result={"resultType":"complete","content":[{"type":"text","text":"report ready" if accepted else "report declined"}],
                         "isError":not accepted}
             elif action=="cancel":
                 if status in {"completed","failed","cancelled"}:
@@ -84,6 +84,7 @@ class TaskStore:
             elif action=="fail":
                 require(status=="working","not working")
                 new="failed"
+                result={"code":-32603,"message":"synthetic worker failure"}
             else:
                 raise ValueError("invalid action")
             return self._view(c.execute("""update education_mcp_task set status=%s,updated=now(),result=%s::jsonb
@@ -92,15 +93,16 @@ class TaskStore:
 
 class SkillCatalog:
     def __init__(self, jar):
-        self.uri="skill://education/report-review"
+        self.root="skill://education/report-review"
+        self.uri=self.root+"/SKILL.md"
         with zipfile.ZipFile(jar) as z:
             names=[n for n in z.namelist() if n.startswith("META-INF/skills/") and n.endswith("/report-review/SKILL.md")]
             require(len(names)==1,"one expected skill root")
             root=names[0].removesuffix("SKILL.md")
-            self.files={self.uri+"/"+n[len(root):]:z.read(n) for n in z.namelist()
+            self.files={self.root+"/"+n[len(root):]:z.read(n) for n in z.namelist()
                         if n.startswith(root) and not n.endswith("/")}
-        require(set(self.files)=={self.uri+"/SKILL.md",self.uri+"/references/criteria.md"},"unexpected jar entries")
-        self.frontmatter=self.parse(self.files[self.uri+"/SKILL.md"])
+        require(set(self.files)=={self.uri,self.root+"/references/criteria.md"},"unexpected jar entries")
+        self.frontmatter=self.parse(self.files[self.uri])
     @staticmethod
     def parse(data):
         text=data.decode("utf-8")
@@ -126,13 +128,16 @@ class SkillCatalog:
 def check_extracted(jar, extracted, source):
     catalog=SkillCatalog(jar)
     for uri,content in catalog.files.items():
-        relative=uri.removeprefix(catalog.uri+"/")
+        relative=uri.removeprefix(catalog.root+"/")
         original=Path(source)/relative
         require(original.read_bytes()==content,"packaging mismatch")
         matches=[p for p in Path(extracted).rglob(Path(relative).name)
                  if p.is_file() and p.as_posix().endswith("report-review/"+relative)]
         require(len(matches)==1 and matches[0].read_bytes()==content,"extraction mismatch")
     return catalog
+
+class MissingCapability(ValueError):
+    pass
 
 def handler(store,catalog):
     class Handler(BaseHTTPRequestHandler):
@@ -152,12 +157,14 @@ def handler(store,catalog):
                     require(self.headers.get("Mcp-Name")==p.get("taskId"),"name mismatch")
                 capabilities=meta.get("io.modelcontextprotocol/clientCapabilities",{}).get("extensions",{})
                 if method=="server/discover":
-                    result={"protocolVersion":REV,"capabilities":{"extensions":{TASKS:{},SKILLS:{}}}}
+                    result={"protocolVersion":REV,"capabilities":{"tools":{},"resources":{},"extensions":{TASKS:{},SKILLS:{}}}, "serverInfo":{"name":"education","version":"1"},"ttlMs":0,"cacheScope":"private"}
                 elif method=="tools/call":
-                    require(self.headers.get("Mcp-Name")==p.get("name")=="make_report" and TASKS in capabilities,"not negotiated")
+                    require(self.headers.get("Mcp-Name")==p.get("name")=="make_report","name mismatch")
+                    if TASKS not in capabilities:
+                        raise MissingCapability()
                     result={"resultType":"task",**store.create(actor,p["arguments"]["operation"])}
                 elif method=="tasks/get":
-                    result={"task":store.get(actor,p["taskId"])}
+                    result=store.get(actor,p["taskId"])
                 elif method=="tasks/update":
                     store.transition(actor,p["taskId"],"update",p["inputResponses"])
                     result={}
@@ -166,17 +173,20 @@ def handler(store,catalog):
                     result={}
                 elif method=="skills/list":
                     require(SKILLS in capabilities,"not negotiated")
-                    result={"skills":[{"uri":catalog.uri,"frontmatter":catalog.frontmatter}]}
+                    result={"skills":[catalog.get(catalog.uri)],"ttlMs":0,"cacheScope":"private"}
                 elif method=="skills/get":
                     require(SKILLS in capabilities,"not negotiated")
-                    result=catalog.get(p["uri"])
+                    result={"skill":catalog.get(p["uri"]),"ttlMs":0,"cacheScope":"private"}
                 elif method=="resources/read":
                     require(self.headers.get("Mcp-Name")==p.get("uri"),"name mismatch")
-                    result={"contents":[{"uri":p["uri"],"mimeType":"text/markdown","text":catalog.read(p["uri"])}]}
+                    result={"contents":[{"uri":p["uri"],"mimeType":"text/markdown","text":catalog.read(p["uri"])}],"ttlMs":0,"cacheScope":"private"}
                 else:
                     raise ValueError("unsupported method")
                 response={"jsonrpc":"2.0","id":req["id"],"result":{"resultType":"complete",**result}}
                 status=200
+            except MissingCapability:
+                response={"jsonrpc":"2.0","id":req["id"],"error":{"code":-32021,"message":"Missing required client capability","data":{"requiredCapabilities":{"extensions":{TASKS:{}}}}}}
+                status=400
             except (ValueError,KeyError,TypeError) as e:
                 response={"jsonrpc":"2.0","id":locals().get("req",{}).get("id"),"error":{"code":-32602,"message":str(e)}}
                 status=400
