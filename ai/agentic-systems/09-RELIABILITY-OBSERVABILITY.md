@@ -14,3 +14,7 @@ P1 · [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://ww
 [RemoteBoundary.read](lab/src/main/java/bg/hristomanov/education/agentic/RemoteBoundary.java) returns explicit fallback indicator + attempt/outcome trace for known transient read. Authorization exceptions propagate immediately; no retry of uncertain write. [4 tests](lab/src/test/java/bg/hristomanov/education/agentic/RemoteBoundaryTest.java) include route checks. Tiny deterministic retry loop no actual timeout/backoff/circuit breaker/telemetry export; use canonical [fault tolerance](../../spring/reliability/fault-tolerance/README.md), [OTel runtime](../../spring/observability/otel-agent-demo/README.md), [security](../security/README.md), [AI evaluation](../evaluation/README.md). Application should enforce max rounds/tool calls and cost, preserve cancellation status and reconciliation.
 
 Decision: add observability and fault policy proportionate to effect risk; don't log customer prompt or secrets by default. Benefit diagnose actual execution, cost storage/latency/privacy. Alternative simple structured logs and manual review for low-volume service. Proof existing real infrastructure tests plus narrow local policy. No actual Langfuse/SmallRye benchmark or AI cost invoice.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/10.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

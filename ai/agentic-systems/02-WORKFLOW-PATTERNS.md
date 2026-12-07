@@ -18,3 +18,7 @@ Bad: let every worker modify a shared mutable map, then use partial result after
 Decision: workflow if order/branch invariant known; parallel only independent read/computation or well-designed idempotent effects. Gain predictable orchestration, cost synchronization and lost flexibility. Alternative normal Java methods. Proof: concurrent latch, negative conflict, failure/limit. [Workshop step 2](https://quarkus.io/quarkus-workshop-langchain4j/section-2/step-02/).
 
 [ADP-02 actual ADK hierarchy and bounded loop](design-patterns-extension/02.md) and [ADP-04 actual LC4j parallel mapper](design-patterns-extension/04.md) extend the runnable framework evidence.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/02.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

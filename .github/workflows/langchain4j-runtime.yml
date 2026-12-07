@@ -1,0 +1,53 @@
+name: LangChain4j Runtime — LAR-01–11
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/langchain4j-runtime/**'
+      - '.github/workflows/langchain4j-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/langchain4j-runtime/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'ai/agentic-systems/langchain4j-runtime/lab/pom.xml'
+      - name: Actual runtime patterns, recoverability and monitor tests
+        run: mvn -B --no-transfer-progress clean verify
+      - run: python3 verify_inventory.py
+      - name: Confirm runtime HTML artifact
+        run: test -s target/lar-report.html
+      - name: Audit resolved versions
+        run: |
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=dev.langchain4j -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("target/resolved.txt").read_text()
+          entries=dict(re.findall(r"dev\.langchain4j:([^:]+):jar:([^:\s]+):",s))
+          expected={"langchain4j":"1.22.0","langchain4j-core":"1.22.0","langchain4j-agentic":"1.22.0-beta32","langchain4j-agentic-patterns":"1.22.0-beta32"}
+          assert all(entries.get(k)==v for k,v in expected.items()),entries
+          print("LAR_DEPENDENCY_ALIGNMENT_PASS",expected)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lar-runtime-evidence
+          path: |
+            ai/agentic-systems/langchain4j-runtime/lab/target/surefire-reports
+            ai/agentic-systems/langchain4j-runtime/lab/target/lar-report.html
+            ai/agentic-systems/langchain4j-runtime/lab/target/resolved.txt
+          if-no-files-found: warn

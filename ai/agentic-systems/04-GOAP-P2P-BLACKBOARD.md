@@ -25,3 +25,7 @@ Decision: GOAP for alternate routes with explicit preconditions and costs; not a
 For an already known, approved graph rather than runtime exploration, see [AGW-06 graph-to-Java compiler](governed-workflows/06-WORKFLOW-COMPILER.md). Actual dependency topology and drift evidence are separate from goal search.
 
 [ADP-03 actual framework GOAP](design-patterns-extension/03.md) adds LC4j 1.22.0-beta32 and ADK 1.16.0 runtime proof, DFS/A* and missing-output guard. Distinct from this restricted uniform-cost engine.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/06.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

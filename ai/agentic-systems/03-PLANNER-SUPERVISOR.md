@@ -11,3 +11,7 @@ Bad: allow arbitrary tool names/arguments from supervisor, allow self-declared c
 Decision: dynamic planner only when route depends on uncertain evidence. Benefit flexibility/composability; cost model calls, risk and reproducibility. Alternative deterministic conditional or goal planner. Proof: real SPI + scripted model, invalid plan negatives; no live LLM supervisor.
 
 [AGW-06](governed-workflows/06-WORKFLOW-COMPILER.md): once a known workflow is independently validated, compile a versioned graph to fixed Java calls; no model-owned control flow or automatic permission escalation.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/05.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

@@ -52,3 +52,7 @@ Decision: persist when human wait or restart matters, not every stateless read. 
 
 
 Native Spring AI 2.1 confirmation integration reuses this actual ApprovalWorkflow and canonical schema: [SA-HARNESS-13](spring-harness/13-DURABLE-CONFIRMATION.md).
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](langchain4j-runtime/09.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.

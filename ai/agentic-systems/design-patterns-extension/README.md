@@ -18,3 +18,7 @@ P1/P2 · [Guillaume Laforge — Choose your own adventure in agentic design patt
 - [Core policies](lab/core/README.md) — independent best-of-N hard validation, bidirectional judge and budget, local interaction lifecycle/checkpoint policy.
 
 Compare synthetic quote paths: product→price/stock→quote vs prefilled price→stock→quote; verify exact value and skip unnecessary producer. No real provider model/image, no live Deep Research or Gemini Interactions call, no actual DB or cloud. ADK and LC4j isolated Maven modules to avoid cross-framework transitive clashes. Java25, LC4j core 1.22.0 and experimental modules 1.22.0-beta32, ADK 1.16.0. Run `cd lab && mvn -B verify && python3 verify_inventory.py`. [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Runtime claims require named CI results.
+
+## LangChain4j advanced runtime extension
+
+[LAR-01–11](../langchain4j-runtime/README.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
