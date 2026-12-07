@@ -23,5 +23,5 @@ def wait_ready(port,path,seconds=180):
     end=time.monotonic()+seconds
     while time.monotonic()<end:
         try:return request(port,path)
-        except (URLError,TimeoutError,AssertionError):time.sleep(2)
+        except (URLError,TimeoutError,ConnectionError,AssertionError):time.sleep(2)
     raise RuntimeError(f"service not ready on {port}")
