@@ -1,0 +1,20 @@
+# Sources and evidence
+
+Primary: [Alex Gavrilescu, Devoxx talk](https://www.youtube.com/watch?v=jhvT8hVYSvQ), exact user-supplied English auto-generated SRT reopened 2026-12-07, 68,332 characters / 966 cues, 00:00:04.000–00:44:52.136. Transcript transcription errors normalized only for recognized names. No slides/video visuals, original hackathon DB, Keycloak execution or paid demonstration reproduced. All reported incidents, counts and timings belong to the author.
+
+| Range | Extracted subject |
+| --- | --- |
+| 01:24–11:10 | Throughput vs ownership, production failure and unauthorized-risk mutation, missing operational practice |
+| 09:19–18:35 | Copied buttons/auth, excessive or irrelevant tests, conflicting skills, complexity, failed iterations and vertical slices |
+| 18:38–26:47 | C4, scanner plugins, raw Keycloak scan, curation and stable identities |
+| 27:00–34:29 | Six-agent demo, Backlog work source, file watch, map diffs and public action |
+| 34:35–38:18 | OKF, local workflows, limits of review, human expertise |
+| 39:06–44:52 | Future architecture lint, historical replay, ad-hoc flows and multi-repo questions |
+
+Version checks (2026-12-07):
+- [Groma v0.8.0 release](https://github.com/MrLesk/groma.md/releases/tag/v0.8.0), [tagged README](https://github.com/MrLesk/groma.md/blob/v0.8.0/README.md), [Java scanner implementation package](https://github.com/MrLesk/groma.md/blob/v0.8.0/plugins/scanners/java/package.json) and [scanner docs](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/scanners/java/index.md), [published scanner 0.2.3](https://www.npmjs.com/package/@groma/scanner-java/v/0.2.3). Release API records Linux x64 baseline SHA-256 c40675ccd7c41372fbef98fbb1d708ff7089e8ea8602ad56618061f2b2a85808; source package.json at the tag says 0.7.8, so use the named release asset and its digest, not a guessed npm CLI release/version string. Scanner pinned separately.
+- [Tagged CLI](https://github.com/MrLesk/groma.md/blob/v0.8.0/src/cli.ts), [configuration](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/config.md), [setup](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/scanners/setup.md), [architecture profile](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/component-markdown.md), [findings](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/architecture-findings.md), [web export](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/viewers/web/index.md), [Backlog task links](https://github.com/MrLesk/groma.md/blob/v0.8.0/docs/agent-instructions/backlog.md). The later release may add behavior not present in the talk. Source docs inspected; execution only when CI proves it.
+- [Backlog.md](https://github.com/MrLesk/Backlog.md), [C4](https://c4model.com/), [OKF v0.2 specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md). C4, Backlog and OKF follow-up references, not claims of tested integration. Groma's OKF application profile is distinct from general OKF.
+- [PostgreSQL 17 limits](https://www.postgresql.org/docs/17/limits.html), [Oracle ORA-01795](https://docs.oracle.com/en/error-help/db/ora-01795/), [Oracle 19c error reference](https://docs.oracle.com/en/database/oracle/oracle-database/19/errmg/ORA-01500.html), [Oracle 26ai expression lists](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Expression-Lists.html). Do not attribute engine/limit to the talk. PG actual fixture uses a deliberately small application budget; Oracle no runtime execution.
+
+Engineering extension: source fixture (Spring Boot 3.5.0 API dependency, Java 17), pinned Groma binary/scanner, two genuine Git revisions, YAML parsed by PyYAML 6.0.2, independent exact-commit coverage report and negative controls. PostgreSQL 17 service, psycopg 3.2.9, synthetic HTTP and distinct read-only login. These are lab choices, not "latest" recommendations. See contracts and CI artifacts; scanner installation requires network, local scan after installation no AI. No benchmark or complete source/runtime/security coverage.

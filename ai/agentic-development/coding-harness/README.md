@@ -35,3 +35,7 @@ flowchart TD
 [Executable lab](lab/README.md) · [Independent contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java25, JUnit Platform 1.11.4/Jupiter 5.11.4, ArchUnit 1.5.1. Separate library/demo JARs, deterministic Python sensor orchestrator, actual bytecode audit and runtime no-op ablation. Eight workflow cases; 11 named full-suite probes, three ablation probes reused from full suite, one separate weak oracle. CI must demonstrate execution; no merge until green and owner approval.
 
 No paid AI, Codex, actual vendor agent, benchmark replication, browser/UI, Spring/DB runtime, Oracle runtime, durable budget, hostile-code sandbox or automatic release. Actual synthetic fixture state is sequential and local; PostgreSQL/Oracle production differences linked to existing labs. Green means a candidate is eligible for independent human review, not accepted or deployed.
+
+## Living architecture and human operational ownership
+
+[DSF-01–08](../living-architecture/README.md) — real scanner and curated Markdown, exact Git source-to-map review, duplicate logic findings and synthetic PG incident recovery. Existing architecture, protected evidence and approval contracts remain canonical.

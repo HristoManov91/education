@@ -34,3 +34,7 @@ For a real Git comparison, use `python3 lab/git_report.py REPO BASE HEAD DECLARE
 ## Coding-agent outer harness extension
 
 [CAH-01–08](../coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.
+
+## Living architecture and human operational ownership
+
+[DSF-01–08](../living-architecture/README.md) — real scanner and curated Markdown, exact Git source-to-map review, duplicate logic findings and synthetic PG incident recovery. Existing architecture, protected evidence and approval contracts remain canonical.
