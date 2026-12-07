@@ -70,6 +70,10 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(r["candidate"]["cost_per_verified_success"])
         self.assertIn("zero verified successes",r["reasons"])
 
+    def test_frozen_oracle_cannot_be_intervention(self):
+        with self.assertRaisesRegex(ValueError,"frozen evaluation"):
+            experiment(self.config,{**self.config,"oracle":"weakened"},self.roster,self.base,self.base,1)
+
     def test_budget_and_roster_and_one_factor(self):
         self.assertIn("budget exceeded",experiment(self.config,self.new,self.roster,self.base,self.base,.5)["reasons"])
         with self.assertRaisesRegex(ValueError,"one intervention"):

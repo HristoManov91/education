@@ -1,3 +1,3 @@
-# Actual Workflow 1.0.0 local durable runtime
+# Actual Workflow 0.14.0 local durable runtime
 
 `mvn -B test`. Real Workflows typed API and local JDBC/H2 store. Two ordinary concrete steps: compute deterministic evidence, then configurable review decision. Admit one run, resume, close/reopen, resume again and assert no committed step re-execution. A conflicting admission idempotency key must refuse. Separate deployment and store with changed policy produces different deterministic decision. No actual model, native Verdict routing, Spring DI, external effect or crash mid-call. SUCCEEDED means workflow finished, not that subject passed review. Exact result and independent gate are still required.

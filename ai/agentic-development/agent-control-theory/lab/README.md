@@ -6,7 +6,7 @@ Use Java 25 (sources Java 21), Maven and Python 3.12. All Maven modules have ind
 | --- | --- |
 | 1 — Requirements & judges | [Real Judge/Jury 0.17](judge/README.md); synthetic independent facts and strict named roster; Python calibration |
 | 2 — Lock ordering | [JVM trace and controlled bounded contention](judge/src/test/java/edu/act/LockOrderTest.java); not a database |
-| 3 — AgentWorks runtime | [Workflow 1.0 H2](workflow/README.md), [Experiment 0.9 mock](experiment/README.md); Agent Client source-only |
+| 3 — AgentWorks runtime | [Workflow 0.14 H2](workflow/README.md), [Experiment 0.9 mock](experiment/README.md); Agent Client source-only |
 | 4 — Journal and Markov | [Journal 1.9](journal/README.md) → normalized TSV → [Python](analysis/control.py) |
 | 5 — Experiments | paired frozen roster and one-factor controls, synthetic costs |
 | 6 — Benchmark & graduation | strict cap and regression policy, actual Experiment mock; Agent Bench source-only |

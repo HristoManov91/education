@@ -79,6 +79,7 @@ def experiment(baseline_config,candidate_config,roster,baseline_rows,candidate_r
     require(set(baseline_config)==set(candidate_config),"configuration shape changed")
     changed=[k for k in baseline_config if baseline_config[k]!=candidate_config[k]]
     require(len(changed)==1,"one intervention factor required")
+    require(changed[0] in {"prompt","model","knowledge","tool","workflow","hook","harness"}, "frozen evaluation identity or unsupported intervention")
     def index(rows):
         result={}
         for r in rows:
