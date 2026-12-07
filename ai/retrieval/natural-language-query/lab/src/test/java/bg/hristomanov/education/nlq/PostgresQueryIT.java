@@ -160,7 +160,7 @@ class PostgresQueryIT {
         both(ALICE,one("REVENUE_CENTS","BETWEEN",List.of("10000","15000"),false),List.of(1L,3L,8L));
         both(ALICE,one("LAST_ORDER","PERIOD",List.of("YESTERDAY"),false),List.of(4L));
     }
-    @Test void actualReadOnlyDbRoleDeniesUpdateAndTransactionTimeoutCancels(){
+    @Test void actualReadOnlyDbRoleDeniesUpdateAndTransactionTimeoutCancels() throws SQLException {
         var ds=app.getBean(DataSource.class);
         try(var conn=ds.getConnection();var stmt=conn.createStatement()){
             try(var rs=stmt.executeQuery("select current_user")){assertTrue(rs.next());assertEquals("nlq_reader",rs.getString(1));}
