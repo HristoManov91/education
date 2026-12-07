@@ -60,3 +60,5 @@ Native Spring AI 2.1 confirmation integration reuses this actual ApprovalWorkflo
 ## LangChain4j advanced runtime extension
 
 [LAR-01–11](langchain4j-runtime/09.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
+
+[AA-15 MCP Tasks](15-MCP-TASKS.md) extends the wire lifecycle with persisted task status and PG row-lock tests. Task completion is not proof of business-effect idempotency; AA-08 remains canonical for the transaction/inbox/outbox contract.

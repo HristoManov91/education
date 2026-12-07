@@ -50,6 +50,8 @@
 | AI-S32 | [Is AI killing XP practices? Or are we letting it? — Nacho Cougil](https://www.youtube.com/watch?v=wrV4f83UMWI) | Exact SRT 99707 chars, 1441 cues 00:00:03.274–49:14.794 reopened 2026-12-07; seven practices and audit, original incident/report claims not independently reproduced. Actual synthetic Java/Git labs, CI pending. | [XP-01–08](agentic-development/extreme-programming/README.md), [source map](agentic-development/extreme-programming/SOURCES-AND-EVIDENCE.md) |
 | AI-S33 | [Making Sense of Vector Databases — Balkrishna Rawool](https://www.youtube.com/watch?v=knE4uy7IYXY) | Exact SRT 87464 chars, 1218 cues 00:00:01.964–47:45.057 reopened 2026-12-07; versioned Elastic/Weaviate, Gensim, Torchvision, Oracle and HNSW/CLIP follow-up; independent Java/algorithm/model/DB labs, CI pending. Original repo unconfirmed. | [VDB-01–11](retrieval/vector-internals/README.md), [source map](retrieval/vector-internals/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S34 | [MCP 2.0 Stateless, New Auth CIMD, and Exciting Extensions — James Ward](https://www.youtube.com/watch?v=fShgG3jtkXQ) | Supplied SRT (1,150 cues), original mcp2 repo/slides, dated MCP and extension specs and Java SDK reviewed 2026-12-07. Actual SDK/Spring and limited Tasks/Skills/Apps fixtures; no live AS/cloud/Oracle. CI pending. | [AA-12–16](agentic-systems/12-MCP-MODERN.md), [AS-14](security/14-MCP-CIMD.md), [source map](agentic-systems/lab/modern-mcp/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -105,3 +107,5 @@
 - 2026-12-07: AI-S31 — intent/evidence/control loop, exact mandatory jury, lock ordering, actual durable workflow, persisted Journal/Markov, paired experiments and steward scope.
 - 2026-12-07: AI-S32 — XP feedback, genuine RED/GREEN/refactor, file-touch churn, knowledge coverage, semantic merge and small release revert.
 - 2026-12-07: AI-S33 — vector math, ID-based exact Java/SIMD, local Word2Vec, KD/LSH/toy graph, actual Elasticsearch and Weaviate with local non-person image embeddings.
+
+- 2026-12-07: AI-S34 — modern MCP extends existing canonical topics; new MRTR, CIMD, Apps, Tasks concepts; isolated SDK, PG, SkillsJars and browser evidence.

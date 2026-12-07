@@ -328,3 +328,7 @@ pin source/version when practical
 ## Skills and MCP evaluation extension
 
 [SME-01–07](../evaluation/skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
+
+## Versioned transport and delivery extension
+
+[AA-16 Skills over MCP](../agentic-systems/16-MCP-SKILLS.md) extends this canonical skill definition with the beta transport manifest, full SKILL.md URI, origin-bound approval, and local SkillsJars build/extraction. Packaging and discovery do not grant execution permission.

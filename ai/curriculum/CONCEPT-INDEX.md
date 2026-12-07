@@ -200,6 +200,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spring-harness/05-TOOL-LOOP-LIMITS.md](../../ai/agentic-systems/spring-harness/05-TOOL-LOOP-LIMITS.md) — Actual manager/advisor API
 - [spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md](../../ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md) — Discovery
 - [natural-language-query/02.md](../../ai/retrieval/natural-language-query/02.md) — Flat and extended calls
+- [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Explicit MRTR continuation versus model/tool loop
 
 ### TOOLS-STRUCTURED
 
@@ -221,6 +222,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [design-patterns-extension/05.md](../../ai/agentic-systems/design-patterns-extension/05.md) — LC4j skills
 - [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Verified manifest
 - [fleet/07-RELEASE-SKILLS.md](../../ai/agentic-development/fleet/07-RELEASE-SKILLS.md) — Release skill
+- [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Beta Skills transport and local SkillsJars delivery
 
 ### TOOLS-PROTOCOLS
 
@@ -230,6 +232,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md) — ACP lifecycle
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Trust
+- [agentic-systems/12-MCP-MODERN.md](../../ai/agentic-systems/12-MCP-MODERN.md) — Dated modern protocol and actual isolated SDK/Spring migration
 
 ### TOOLS-ACP
 
@@ -241,6 +244,22 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/07.md](../../ai/agentic-development/build-the-builder/07.md) — TCK and wire proof
 - [build-the-builder/08.md](../../ai/agentic-development/build-the-builder/08.md) — Multi-agent ACP orchestration
 - [agent-control-theory/07.md](../../ai/agentic-development/agent-control-theory/07.md) — Agent Client portability; source study
+
+### TOOLS-MRTR
+
+**Multi Round-Trip Requests and signed continuation**
+
+Основен материал: [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md).
+
+- [security/07-GUARDRAILS-APPROVAL.md](../../ai/security/07-GUARDRAILS-APPROVAL.md) — Independent human approval and authorization
+
+### TOOLS-MCP-APPS
+
+**MCP Apps UI resources and host boundary**
+
+Основен материал: [agentic-systems/14-MCP-APPS.md](../../ai/agentic-systems/14-MCP-APPS.md).
+
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Host and tool security
 
 ## T06 — AI Agents & Design Patterns
 
@@ -315,6 +334,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spring-harness/13-DURABLE-CONFIRMATION.md](../../ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md) — Tool replay
 - [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Scope recovery
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Workflow reopen
+- [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md) — Task wire state, real PG persistence; business effect boundary
 
 ### FLOW-COMPILED
 
@@ -335,6 +355,14 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Reconciliation
 - [build-the-builder/08.md](../../ai/agentic-development/build-the-builder/08.md) — ACP orchestration
 
+### TOOLS-MCP-TASKS
+
+**MCP Tasks deferred wire lifecycle and persistent status**
+
+Основен материал: [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md).
+
+- [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Independent transactional business effects
+
 ## T08 — Spring AI
 
 ### SA-RUNTIME
@@ -347,6 +375,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spring-harness/02-RECURSIVE-ADVISORS.md](../../ai/agentic-systems/spring-harness/02-RECURSIVE-ADVISORS.md) — Recursion
 - [spring-harness/08-OBSERVABILITY-ARGUMENT-AUGMENTATION.md](../../ai/agentic-systems/spring-harness/08-OBSERVABILITY-ARGUMENT-AUGMENTATION.md) — Telemetry
 - [spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md](../../ai/agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md) — Experimental API
+- [agentic-systems/12-MCP-MODERN.md](../../ai/agentic-systems/12-MCP-MODERN.md) — Spring AI 2.1.0 MODERN vs STATELESS
 
 ### SA-EVALUATOR
 
@@ -591,6 +620,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [skills-mcp/02.md](../../ai/evaluation/skills-mcp/02.md) — Version references
 - [skills-mcp/05.md](../../ai/evaluation/skills-mcp/05.md) — Accounting
+- [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Separate wire and packaged resource evidence
 
 ## T14 — Agent Control Theory & Optimization
 
@@ -698,6 +728,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/08-SECURE-ORCHESTRATION.md](../../ai/security/08-SECURE-ORCHESTRATION.md) — Trust
 - [natural-language-query/08.md](../../ai/retrieval/natural-language-query/08.md) — Query budget
 - [production-infrastructure/08.md](../../ai/agentic-systems/production-infrastructure/08.md) — Delegation
+- [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — Signed JWT audience/issuer/resource contract
 
 ### SEC-CONSENT
 
@@ -709,6 +740,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Durable domain approval and actual PG transaction
 - [spring-harness/13-DURABLE-CONFIRMATION.md](../../ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md) — Actual Spring AI pending call and replay
 - [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Persisted framework scope; not business commit
+- [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Request-state integrity versus actual consent
 
 ### SEC-MCP
 
@@ -719,6 +751,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Provenance
 - [sandbox/05-MCP-CAPABILITIES.md](../../ai/security/sandbox/05-MCP-CAPABILITIES.md) — Capability gateway
 - [bootiful-security/OAUTH2-BFF-MCP.md](../../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) — OAuth2
+- [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — OAuth metadata identity and resource binding
 
 ### SEC-ISOLATION
 
@@ -753,6 +786,14 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [scale/04-CONTRIBUTION-GOVERNANCE.md](../../ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md) — Cross-team rules
 - [production-infrastructure/06.md](../../ai/agentic-systems/production-infrastructure/06.md) — Registry
 - [production-infrastructure/12.md](../../ai/agentic-systems/production-infrastructure/12.md) — Checklist
+
+### SEC-CIMD
+
+**CIMD OAuth client identity and issuer/resource binding**
+
+Основен материал: [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md).
+
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Canonical general MCP security
 
 ## T17 — Observability & Production Infrastructure
 

@@ -34,6 +34,7 @@ flowchart LR
 | AS-11 | [Secure Agentic Development & Sandboxing](11-SANDBOXING.md) · [AS-SBX-01–07 hands-on extension](sandbox/README.md) |
 | AS-12 | [Security Testing, Red Teaming & CI/CD](12-SECURITY-TESTING.md) |
 | AS-13 | [OWASP AI Security & Production Checklist](13-OWASP-PRODUCTION.md) |
+| AS-14 | [MCP CIMD and resource binding](14-MCP-CIMD.md) |
 
 ## README → code and evidence
 
@@ -65,3 +66,5 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 [PST-01–12 — probabilistic security testing](../evaluation/probabilistic-security/README.md): Tiberius fixture replay, error/empty-slice controls, exact risk bounds, paired synthetic fairness. Hard authorization remains canonical here.
 
 [AIG-01–12 — Production agent infrastructure](../agentic-systems/production-infrastructure/README.md): workload identity, RFC 8693-inspired signed delegation, actual mTLS fixture, gateway MCP/HTTP policy and CNI path tests. Complements AS; actual SPIRE and Substrate manual.
+
+[AS-14](14-MCP-CIMD.md) extends AS-09 with OAuth client identity; actual local signed JWT resource-server and separate CIMD policy fixture, no live authorization server.

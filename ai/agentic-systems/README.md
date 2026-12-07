@@ -1,4 +1,4 @@
-# AA-01–11 · Enterprise agentic application architecture
+# AA-01–16 · Enterprise agentic application architecture
 
 P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://www.youtube.com/watch?v=nEW0kosJjc8). Предоставен английски auto-generated SRT, 00:00:01–51:35, прегледан 2026-12-04. Учим **AI в продукта**, не coding-agent management; [AE-FLEET](../agentic-development/fleet/README.md) остава отделна тема. Няма универсална progression от AI service до autonomous supervisor.
 
@@ -21,6 +21,11 @@ P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of 
 | [AA-09](09-RELIABILITY-OBSERVABILITY.md) | Guardrails, retries, telemetry | bounded deterministic read and existing labs |
 | [AA-10](10-MCP-A2A.md) | Protocol versions, remote agents | normalized access tests; protocol exercise manual |
 | [AA-11](11-INTEGRATED-LABS.md) | LangChain4j, Spring AI, Quarkus | actual adapters, isolated Quarkus CDI |
+| [AA-12](12-MCP-MODERN.md) | Modern MCP, version/cache/replicas | actual SDK and Spring migration tests |
+| [AA-13](13-MCP-MRTR.md) | MRTR | actual SDK state and elicitation tests |
+| [AA-14](14-MCP-APPS.md) | UI resources and Apps boundary | SDK resource + local Chromium fixture |
+| [AA-15](15-MCP-TASKS.md) | Deferred Tasks | limited wire fixture and real PG |
+| [AA-16](16-MCP-SKILLS.md) | Skills transport and JAR delivery | limited wire + local Maven packaging/extraction |
 
 [Pattern catalog](PATTERN-CATALOG.md) · [Canonical contracts](SPECIFICATION.md) · [Source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
@@ -69,3 +74,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## LangChain4j advanced runtime extension
 
 [LAR-01–11](langchain4j-runtime/README.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
+
+## AI-S34 — modern MCP extension
+
+[Modern MCP lab](lab/modern-mcp/README.md) supplements AA-10 without changing AA-01–11 runtime pins or baseline evidence. Actual 2.2.0 SDK and Spring AI 2.1.0 are isolated. CIMD is [AS-14](../security/14-MCP-CIMD.md). Tasks/Skills are limited wire fixtures, Apps a local UI boundary; no full conformance claim.

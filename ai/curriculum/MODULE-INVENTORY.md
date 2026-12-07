@@ -15,7 +15,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-development/quality-gates](../../ai/agentic-development/quality-gates/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 8 |
 | [agentic-development/regulated-harness](../../ai/agentic-development/regulated-harness/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 9 |
 | [agentic-development/spec-driven-development](../../ai/agentic-development/spec-driven-development/README.md) | [T11](LEARNING-ROADMAP.md#t11) | 12 |
-| [agentic-systems](../../ai/agentic-systems/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 11 |
+| [agentic-systems](../../ai/agentic-systems/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 16 |
 | [agentic-systems/clean-architecture](../../ai/agentic-systems/clean-architecture/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 8 |
 | [agentic-systems/design-patterns-extension](../../ai/agentic-systems/design-patterns-extension/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 6 |
 | [agentic-systems/first-principles](../../ai/agentic-systems/first-principles/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 8 |
@@ -31,10 +31,10 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [retrieval/natural-language-query](../../ai/retrieval/natural-language-query/README.md) | [T04](LEARNING-ROADMAP.md#t04) | 9 |
 | [retrieval/vector-internals](../../ai/retrieval/vector-internals/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 11 |
 | [retrieval/vector-search](../../ai/retrieval/vector-search/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 10 |
-| [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 13 |
+| [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
 
-Total: 29 modules; 279 indexed lessons.
+Total: 29 modules; 285 indexed lessons.
 
 ## agentic-development
 
@@ -212,6 +212,11 @@ Total: 29 modules; 279 indexed lessons.
 | [09-RELIABILITY-OBSERVABILITY.md](../../ai/agentic-systems/09-RELIABILITY-OBSERVABILITY.md) | [T17](LEARNING-ROADMAP.md#t17) |
 | [10-MCP-A2A.md](../../ai/agentic-systems/10-MCP-A2A.md) | [T05](LEARNING-ROADMAP.md#t05) |
 | [11-INTEGRATED-LABS.md](../../ai/agentic-systems/11-INTEGRATED-LABS.md) | [T06](LEARNING-ROADMAP.md#t06) |
+| [12-MCP-MODERN.md](../../ai/agentic-systems/12-MCP-MODERN.md) | [T05](LEARNING-ROADMAP.md#t05) |
+| [13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) | [T05](LEARNING-ROADMAP.md#t05) |
+| [14-MCP-APPS.md](../../ai/agentic-systems/14-MCP-APPS.md) | [T05](LEARNING-ROADMAP.md#t05) |
+| [15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md) | [T07](LEARNING-ROADMAP.md#t07) |
+| [16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) | [T05](LEARNING-ROADMAP.md#t05) |
 
 ## agentic-systems/clean-architecture
 
@@ -447,6 +452,7 @@ Total: 29 modules; 279 indexed lessons.
 | [11-SANDBOXING.md](../../ai/security/11-SANDBOXING.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [12-SECURITY-TESTING.md](../../ai/security/12-SECURITY-TESTING.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [13-OWASP-PRODUCTION.md](../../ai/security/13-OWASP-PRODUCTION.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) | [T16](LEARNING-ROADMAP.md#t16) |
 
 ## security/sandbox
 
@@ -499,3 +505,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S31 | [T07](LEARNING-ROADMAP.md#t07), [T11](LEARNING-ROADMAP.md#t11), [T13](LEARNING-ROADMAP.md#t13), [T14](LEARNING-ROADMAP.md#t14), [T18](LEARNING-ROADMAP.md#t18) |
 | AI-S32 | [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S33 | [T03](LEARNING-ROADMAP.md#t03), [T04](LEARNING-ROADMAP.md#t04), [T18](LEARNING-ROADMAP.md#t18) |
+| AI-S34 | [T05](LEARNING-ROADMAP.md#t05), [T07](LEARNING-ROADMAP.md#t07), [T16](LEARNING-ROADMAP.md#t16) |

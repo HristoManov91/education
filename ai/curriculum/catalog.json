@@ -724,6 +724,26 @@
         {
           "path": "ai/agentic-systems/11-INTEGRATED-LABS.md",
           "track": "T06"
+        },
+        {
+          "path": "ai/agentic-systems/12-MCP-MODERN.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/13-MCP-MRTR.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/14-MCP-APPS.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/15-MCP-TASKS.md",
+          "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/16-MCP-SKILLS.md",
+          "track": "T05"
         }
       ]
     },
@@ -1440,6 +1460,10 @@
         {
           "path": "ai/security/13-OWASP-PRODUCTION.md",
           "track": "T16"
+        },
+        {
+          "path": "ai/security/14-MCP-CIMD.md",
+          "track": "T16"
         }
       ]
     },
@@ -1835,6 +1859,10 @@
         {
           "path": "ai/retrieval/natural-language-query/02.md",
           "note": "Flat and extended calls"
+        },
+        {
+          "path": "ai/agentic-systems/13-MCP-MRTR.md",
+          "note": "Explicit MRTR continuation versus model/tool loop"
         }
       ]
     },
@@ -1879,6 +1907,10 @@
         {
           "path": "ai/agentic-development/fleet/07-RELEASE-SKILLS.md",
           "note": "Release skill"
+        },
+        {
+          "path": "ai/agentic-systems/16-MCP-SKILLS.md",
+          "note": "Beta Skills transport and local SkillsJars delivery"
         }
       ]
     },
@@ -1895,6 +1927,10 @@
         {
           "path": "ai/security/09-MCP-SECURITY.md",
           "note": "Trust"
+        },
+        {
+          "path": "ai/agentic-systems/12-MCP-MODERN.md",
+          "note": "Dated modern protocol and actual isolated SDK/Spring migration"
         }
       ]
     },
@@ -2059,6 +2095,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/06.md",
           "note": "Workflow reopen"
+        },
+        {
+          "path": "ai/agentic-systems/15-MCP-TASKS.md",
+          "note": "Task wire state, real PG persistence; business effect boundary"
         }
       ]
     },
@@ -2119,6 +2159,10 @@
         {
           "path": "ai/agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md",
           "note": "Experimental API"
+        },
+        {
+          "path": "ai/agentic-systems/12-MCP-MODERN.md",
+          "note": "Spring AI 2.1.0 MODERN vs STATELESS"
         }
       ]
     },
@@ -2595,6 +2639,10 @@
         {
           "path": "ai/evaluation/skills-mcp/05.md",
           "note": "Accounting"
+        },
+        {
+          "path": "ai/agentic-systems/16-MCP-SKILLS.md",
+          "note": "Separate wire and packaged resource evidence"
         }
       ]
     },
@@ -2799,6 +2847,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/08.md",
           "note": "Delegation"
+        },
+        {
+          "path": "ai/security/14-MCP-CIMD.md",
+          "note": "Signed JWT audience/issuer/resource contract"
         }
       ]
     },
@@ -2823,6 +2875,10 @@
         {
           "path": "ai/agentic-systems/langchain4j-runtime/09.md",
           "note": "Persisted framework scope; not business commit"
+        },
+        {
+          "path": "ai/agentic-systems/13-MCP-MRTR.md",
+          "note": "Request-state integrity versus actual consent"
         }
       ]
     },
@@ -2843,6 +2899,10 @@
         {
           "path": "spring/security/bootiful-security/OAUTH2-BFF-MCP.md",
           "note": "OAuth2"
+        },
+        {
+          "path": "ai/security/14-MCP-CIMD.md",
+          "note": "OAuth metadata identity and resource binding"
         }
       ]
     },
@@ -3153,6 +3213,54 @@
           "note": "Outcomes"
         }
       ]
+    },
+    {
+      "id": "TOOLS-MRTR",
+      "track": "T05",
+      "title": "Multi Round-Trip Requests and signed continuation",
+      "owner": "ai/agentic-systems/13-MCP-MRTR.md",
+      "extensions": [
+        {
+          "path": "ai/security/07-GUARDRAILS-APPROVAL.md",
+          "note": "Independent human approval and authorization"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-MCP-APPS",
+      "track": "T05",
+      "title": "MCP Apps UI resources and host boundary",
+      "owner": "ai/agentic-systems/14-MCP-APPS.md",
+      "extensions": [
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Host and tool security"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-MCP-TASKS",
+      "track": "T07",
+      "title": "MCP Tasks deferred wire lifecycle and persistent status",
+      "owner": "ai/agentic-systems/15-MCP-TASKS.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+          "note": "Independent transactional business effects"
+        }
+      ]
+    },
+    {
+      "id": "SEC-CIMD",
+      "track": "T16",
+      "title": "CIMD OAuth client identity and issuer/resource binding",
+      "owner": "ai/security/14-MCP-CIMD.md",
+      "extensions": [
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Canonical general MCP security"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3420,6 +3528,14 @@
         "T03",
         "T04",
         "T18"
+      ]
+    },
+    {
+      "id": "AI-S34",
+      "tracks": [
+        "T05",
+        "T07",
+        "T16"
       ]
     }
   ]

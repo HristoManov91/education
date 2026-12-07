@@ -62,3 +62,7 @@ The local snapshot is installed from this checkout; its transitive dependencies 
 ## Agent Control Theory extension
 
 [ACT-01–12](../../agentic-development/agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.
+
+## Modern MCP GA migration
+
+[AA-12](../12-MCP-MODERN.md) and its isolated lab exercise Spring AI 2.1.0 MODERN vs legacy STATELESS and SDK 2.2.0; [AA-16](../16-MCP-SKILLS.md) adds local SkillsJars packaging. Earlier SA-HARNESS evidence totals and constraints remain scoped to those labs.
