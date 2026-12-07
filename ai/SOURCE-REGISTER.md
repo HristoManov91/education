@@ -1,6 +1,6 @@
 # AI source register
 
-Дата на последна редакция: 2026-12-06. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
+Дата на последна редакция: 2026-12-07. Регистърът е индекс на обработените знания, не копие на чуждо съдържание.
 
 | ID | Източник | Evidence и статус | Основно място |
 | --- | --- | --- | --- |
@@ -41,6 +41,8 @@
 | AI-S26 | [From Developer to Builder — Simon Martinelli](https://www.youtube.com/watch?v=z8lal-Yt_04) | Exact SRT 3394 cues 00:00:01.964–02:36:31.280 reopened 2026-12-07; HRS branches, current AIUP PetClinic POM/docs/hooks and marketplace workflow, official method references inspected. | [SDD-01–12](agentic-development/spec-driven-development/README.md), [source map](agentic-development/spec-driven-development/SOURCES-AND-EVIDENCE.md) |
 
 | AI-S27 | [From User Prompt to JPA Query — Sebastian Kuehnau](https://www.youtube.com/watch?v=-2vEfnB2mRw) | Exact SRT 61539 chars, 859 cues 00:00:03.274–39:06.800 reopened 2026-12-07; original README/POM/query set/benchmark/ADR, tagged Spring AI2.1 source checked; historical vs current hybrid distinguished. | [NLQ-01–09](retrieval/natural-language-query/README.md), [source map](retrieval/natural-language-query/SOURCES-AND-EVIDENCE.md) |
+
+| AI-S28 | [From vibe coding to harness engineering — Anyul Rivas](https://www.youtube.com/watch?v=zEUSFvDOiCo) | Exact SRT 60679 chars, 953 cues 00:00:03.274–40:36.682 reopened 2026-12-07; RTK OSS release, OpenRewrite pinned recipe sources, scorecard fork and Clean Code preprint abstract inspected. Bank case not replicated. | [RHE-01–09](agentic-development/regulated-harness/README.md), [source map](agentic-development/regulated-harness/SOURCES-AND-EVIDENCE.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -89,3 +91,5 @@
 - 2026-12-07: AI-S26 — durable business specs, executable traceability, real PostgreSQL database-first jOOQ, actual API/HQL tests, lifecycle and brownfield.
 
 - 2026-12-07: AI-S27 — typed filter DSL, trusted relative dates, actual four extraction arms and real PG Specification/QueryDSL, strict approval and read-only role.
+
+- 2026-12-07: AI-S28 — regulated workflow, local external-doc CAS, real OpenRewrite and RTK, outside-in PG/Compose and evidence-aware scorecard.

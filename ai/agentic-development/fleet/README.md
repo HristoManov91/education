@@ -25,3 +25,7 @@ mvn -f ai/agentic-development/fleet/bootui-lab/pom.xml test
 ```
 
 Java 25. Core lab няма AI calls, Codex, credentials, Docker/DB. Maven dependency downloads and local HTTP integration are not LLM usage. BootUI stays outside root Maven reactor with historical pinned published 1.14.0 / Boot 4.1.0 (upstream baseline), not a latest-version claim. No real multi-agent process, LSP server, production release, provider bill or organizational measurement. PostgreSQL/Oracle resource isolation and persistent coordinator are design-only, no new DB tests.
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.

@@ -1004,3 +1004,7 @@ publish event
 ## AA-08 — Durable agentic human approval
 
 [Spring Boot / PostgreSQL approval workflow](../../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) applies transactional inbox, local effect and outbox to a persisted proposal and separate human approval. Six dedicated PG integration contracts; no new Kafka relay or external exactly-once claim.
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../../../ai/agentic-development/regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.
