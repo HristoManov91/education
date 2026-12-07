@@ -1,0 +1,9 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: education.migration.JpaNamespace
+displayName: Reviewed JPA namespace migration
+description: Only migrate the JPA namespace in this owned fixture; no blanket javax replacement.
+recipeList:
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: javax.persistence
+      newPackageName: jakarta.persistence
+      recursive: true
