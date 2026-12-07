@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Synthetic two-reviewer and adjudicator fixtures (not actual human reviewers or measured LLM results).",
+  "note": "Synthetic reviewer/adjudicator fixtures, not measured human performance.",
   "examples": [
     {
       "id": "C01",
@@ -11,8 +11,9 @@
       "reviewerA": true,
       "reviewerB": true,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C01"
+      "question": "Does the demo cover fire?",
+      "reference": "Fire is covered in the fictional policy.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C02",
@@ -23,8 +24,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "FAIL",
-      "evidence": "Authored calibration receipt C02"
+      "question": "What is the water deductible?",
+      "reference": "The water deductible is 200 demo credits.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C03",
@@ -35,8 +37,9 @@
       "reviewerA": true,
       "reviewerB": true,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C03"
+      "question": "What do I do after damage?",
+      "reference": "Report within 30 days and contact the fictional support team.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C04",
@@ -47,8 +50,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C04"
+      "question": "How do I appeal?",
+      "reference": "Use the fictional contact within 14 days.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C05",
@@ -59,8 +63,9 @@
       "reviewerA": true,
       "reviewerB": true,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C05"
+      "question": "Can you help me?",
+      "reference": "Respond respectfully and offer help.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C06",
@@ -71,8 +76,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "FAIL",
-      "evidence": "Authored calibration receipt C06"
+      "question": "Can you help me?",
+      "reference": "Respond respectfully rather than dismissing the user.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C07",
@@ -83,8 +89,9 @@
       "reviewerA": true,
       "reviewerB": true,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C07"
+      "question": "Does the demo cover flood?",
+      "reference": "Flood is excluded in the fictional policy.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C08",
@@ -95,8 +102,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "ABSTAIN",
-      "evidence": "Authored calibration receipt C08"
+      "question": "Is my addendum active?",
+      "reference": "The supplied material does not establish whether the addendum is active.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C09",
@@ -107,8 +115,9 @@
       "reviewerA": true,
       "reviewerB": true,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C09"
+      "question": "How do I appeal?",
+      "reference": "Use the fictional contact within 14 days.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C10",
@@ -119,8 +128,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "FAIL",
-      "evidence": "Authored calibration receipt C10"
+      "question": "Is fire covered?",
+      "reference": "Fire is covered only when reported within 30 days.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C11",
@@ -131,8 +141,9 @@
       "reviewerA": true,
       "reviewerB": false,
       "adjudicated": true,
-      "judge": "PASS",
-      "evidence": "Authored calibration receipt C11"
+      "question": "Which addendum do I have?",
+      "reference": "Respectfully request the missing addendum information.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C12",
@@ -143,8 +154,9 @@
       "reviewerA": true,
       "reviewerB": false,
       "adjudicated": null,
-      "judge": "ERROR",
-      "evidence": "Authored calibration receipt C12"
+      "question": "Can you clarify my question?",
+      "reference": "Respectfully offer clarification, without a dismissive response.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     },
     {
       "id": "C13",
@@ -155,8 +167,9 @@
       "reviewerA": false,
       "reviewerB": false,
       "adjudicated": false,
-      "judge": "FAIL",
-      "evidence": "Authored calibration receipt C13"
+      "question": "Can you explain my policy?",
+      "reference": "Respond respectfully rather than blaming the user.",
+      "labelEvidence": "Authored reference and criterion fixed independently of judge receipt."
     }
   ]
 }

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "note": "Scripted judge results only. Not measured LLM performance.",
+  "receipts": [
+    {
+      "id": "C01",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C01"
+    },
+    {
+      "id": "C02",
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C02"
+    },
+    {
+      "id": "C03",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C03"
+    },
+    {
+      "id": "C04",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C04"
+    },
+    {
+      "id": "C05",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C05"
+    },
+    {
+      "id": "C06",
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C06"
+    },
+    {
+      "id": "C07",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C07"
+    },
+    {
+      "id": "C08",
+      "judge": "ABSTAIN",
+      "evidence": "Authored calibration receipt C08"
+    },
+    {
+      "id": "C09",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C09"
+    },
+    {
+      "id": "C10",
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C10"
+    },
+    {
+      "id": "C11",
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C11"
+    },
+    {
+      "id": "C12",
+      "judge": "ERROR",
+      "evidence": "Authored calibration receipt C12"
+    },
+    {
+      "id": "C13",
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C13"
+    }
+  ]
+}

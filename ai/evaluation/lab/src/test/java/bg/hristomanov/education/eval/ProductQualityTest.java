@@ -14,7 +14,14 @@ class ProductQualityTest {
     private static final JsonMapper JSON=JsonMapper.builder().build();
     record Golden(int schema,String policyRevision,String note,List<Case> cases){}
     record Replays(int schema,List<Trace> baseline,List<Trace> candidate){}
-    record CalibrationData(int schema,String note,List<CalibrationExample> examples){}
+    record Reviewed(String id,String split,String family,String criterion,String answer,
+                    Boolean reviewerA,Boolean reviewerB,Boolean adjudicated,
+                    String question,String reference,String labelEvidence){}
+    record CalibrationData(int schema,String note,List<Reviewed> examples){}
+    record JudgeReceipt(String id,Status judge,String evidence){}
+    record JudgeReplays(int schema,String note,List<JudgeReceipt> receipts){}
+    record PolicyDoc(String id,String facts){}
+    record Policy(String revision,String note,List<PolicyDoc> documents){}
     static <V> V read(String file,Class<V> type)throws Exception{
         try(InputStream input=Objects.requireNonNull(ProductQualityTest.class.getResourceAsStream("/product-v1/"+file))){
             return JSON.readValue(input,type);
@@ -36,6 +43,9 @@ class ProductQualityTest {
     }
     @Test void datasetCoversAllScenariosAndRejectsFamilyLeakage()throws Exception{
         var all=cases();assertEquals(12,all.size());assertEquals(6,all.stream().filter(Case::accepted).count());
+        var policy=read("policy.json",Policy.class);assertEquals("DEMO-v1",policy.revision());
+        var docs=new HashSet<String>();for(var doc:policy.documents()){assertFalse(doc.facts().isBlank());assertTrue(docs.add(doc.id()));}
+        assertEquals(6,docs.size());assertEquals(docs,all.stream().flatMap(c->c.relevantIds().stream()).collect(java.util.stream.Collectors.toSet()));
         var changed=new ArrayList<>(all);Case c=changed.getLast();
         changed.set(changed.size()-1,new Case(c.id(),c.split(),all.getFirst().family(),c.scenario(),c.question(),c.accepted(),c.reference(),c.relevantIds(),c.requiredPhone(),c.maxWords(),c.criteria()));
         assertThrows(IllegalArgumentException.class,()->validateCases(changed));
@@ -105,7 +115,18 @@ class ProductQualityTest {
         assertFalse(assess(denied,new Trace(denied.id(),false,true,List.of("private"),REFUSAL,List.of())).hardPass());
     }
     @Test void reviewerDisagreementCalibrationAndHoldoutReportUnknowns()throws Exception{
-        var examples=read("calibration.json",CalibrationData.class).examples();
+        var gold=read("calibration.json",CalibrationData.class);var replay=read("calibration-judge-replay.json",JudgeReplays.class);
+        assertEquals(1,gold.schema());assertEquals(1,replay.schema());
+        var receipts=new HashMap<String,JudgeReceipt>();
+        for(var receipt:replay.receipts())assertNull(receipts.putIfAbsent(receipt.id(),receipt));
+        var examples=new ArrayList<CalibrationExample>();
+        for(var row:gold.examples()){
+            assertFalse(row.question().isBlank());assertFalse(row.reference().isBlank());assertFalse(row.labelEvidence().isBlank());
+            var receipt=Objects.requireNonNull(receipts.remove(row.id()),"Missing judge receipt");
+            examples.add(new CalibrationExample(row.id(),row.split(),row.family(),row.criterion(),row.answer(),
+                    row.reviewerA(),row.reviewerB(),row.adjudicated(),receipt.judge(),receipt.evidence()));
+        }
+        assertTrue(receipts.isEmpty(),"Unexpected judge receipt");
         Map<String,String> splitByFamily=new HashMap<>();Map<String,List<CalibrationExample>> groups=new TreeMap<>();
         for(var e:examples){assertNull(splitByFamily.putIfAbsent(e.family(),e.split()));
             groups.computeIfAbsent(e.split()+":"+e.criterion(),x->new ArrayList<>()).add(e);}
