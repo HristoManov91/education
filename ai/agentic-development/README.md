@@ -802,3 +802,7 @@ Complexity има цена:
 ## Agent Control Theory extension
 
 [ACT-01–12](agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.
+
+## Extreme Programming in the AI era
+
+[XP-01–08](extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

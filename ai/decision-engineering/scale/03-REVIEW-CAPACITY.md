@@ -21,3 +21,7 @@ Bad: giant PR с mechanical refactor, business rule, dependency update и migrat
 
 ## Източници
 [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU); Google small CLs; [DORA metrics](https://dora.dev/guides/dora-metrics/).
+
+## Extreme Programming in the AI era
+
+[XP-01–08](../../agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.

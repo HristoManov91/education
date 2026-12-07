@@ -1,0 +1,42 @@
+name: Extreme Programming — XP-01–08
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/extreme-programming/**'
+      - '.github/workflows/extreme-programming.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  xp-independent-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-development/extreme-programming/lab/java/pom.xml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evolutionary design and independent Git knowledge/churn tests
+        working-directory: ai/agentic-development/extreme-programming/lab
+        run: |
+          mvn -B --no-transfer-progress -f java/pom.xml test
+          python -m unittest -v test_metrics.py
+      - name: Actual RED GREEN REFACTOR, semantic merge and release revert
+        working-directory: ai/agentic-development/extreme-programming/lab
+        run: python run_xp.py --out target/xp-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xp-evidence
+          path: |
+            ai/agentic-development/extreme-programming/lab/java/target/surefire-reports
+            ai/agentic-development/extreme-programming/lab/target/xp-evidence
+          if-no-files-found: warn
