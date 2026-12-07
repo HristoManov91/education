@@ -1,0 +1,43 @@
+{
+  "surefire-reports": {
+    "bg.hristomanov.education.nlq.FilterDslTest": [
+      "groupConditionAndValueBudgetsEnforced",
+      "invalidFieldOperatorArityAndEmptyLiteralRejectWholeProposal",
+      "leapDayAndStrictDateInput",
+      "previousQuarterAndYearAcrossJanuary",
+      "relativePeriodNormalizesToTypedHalfOpenDates",
+      "strictJsonRejectsUnknownDuplicateTrailingAndCoercedTypes",
+      "textAliasesEscapedLikeAndExplicitNull",
+      "trustedZoneAndDstDayLengths"
+    ],
+    "bg.hristomanov.education.nlq.ExtractorTest": [
+      "absentUsageIsNotReportedAsZero",
+      "actualFourArmsProduceSameNormalizedPlanWithOneRound",
+      "actualStructuredAndHybridHaveSameDslForMultipleValuesAndRange",
+      "actualToolContextCannotBeReplacedByArgument",
+      "extendedCannotSmuggleExtraRangeOrIncompleteTriple",
+      "hostileEmptyFilterIsRejectedForEveryArm",
+      "malformedOrUnknownFieldsAndCoercionCannotReachAcceptedTool",
+      "missingUnknownAndMultipleToolsAreRejectedBeforeExecution",
+      "structuredRefusalAndInvalidJsonFailClosed"
+    ],
+    "bg.hristomanov.education.nlq.SearchSessionTest": [
+      "crossActorAndCrossSessionPermitAndPageBudgetFailBeforeRead",
+      "emptyProposalCannotResetAndExplicitBrowseStillRequiresApproval",
+      "exactSetAndLeakageMetricsIncludeEmptyAndWrongResults",
+      "proposalDoesNotExecuteUntilExactReviewIsConfirmed",
+      "staleAsyncResultAndOldApprovalRejectedAfterNewRequest"
+    ]
+  },
+  "failsafe-reports": {
+    "bg.hristomanov.education.nlq.PostgresQueryIT": [
+      "actualExplicitBrowseAndKeysetPagesNeverExposeForeignOwnerOrTenant",
+      "actualFourArmMatrixUsesIndependentExpectedIdsAndTwoRealCompilers",
+      "actualInvalidModelAndUnapprovedRequestDoNotRunSelects",
+      "actualLikeEscapesLiteralWildcardsAndBoundHostileText",
+      "actualNullAndNegatedInExcludeUnknownValuesAndScopeIsMandatory",
+      "actualReadOnlyDbRoleDeniesUpdateAndTransactionTimeoutCancels",
+      "actualRelativeQuarterAndExclusiveDateEndAndNumberBounds"
+    ]
+  }
+}
