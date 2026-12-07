@@ -1,0 +1,6 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+<modelVersion>4.0.0</modelVersion><groupId>edu.mcp</groupId><artifactId>education-skill-consumer</artifactId><version>1.0.0</version>
+<properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+<build><plugins><plugin><groupId>com.skillsjars</groupId><artifactId>maven-plugin</artifactId><version>0.0.7</version>
+<dependencies><dependency><groupId>edu.mcp</groupId><artifactId>education-report-skills</artifactId><version>1.0.0</version></dependency></dependencies></plugin></plugins></build>
+</project>

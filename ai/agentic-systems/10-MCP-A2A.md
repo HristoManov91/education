@@ -22,3 +22,7 @@ Decision: MCP for approved capabilities, A2A when independent remote agents need
 | A2A | Independent remote agent interaction, tasks and artifacts | This chapter's A2A lifecycle and synthetic RemoteBoundary |
 
 These roles are distinct; a protocol implementation, task/session ID or discoverable capability is not trusted identity, authorization or durable business effect. MCP and A2A lifecycle/version claims here remain scoped to the already cited revisions. ACP versions and real STDIO evidence stay in BBA-05 rather than being copied here.
+
+## AI-S34 modern revision extension
+
+[AA-12](12-MCP-MODERN.md) owns dated wire, discover and migration details; [AA-13](13-MCP-MRTR.md), [AA-14](14-MCP-APPS.md), [AA-15](15-MCP-TASKS.md), [AA-16](16-MCP-SKILLS.md) cover distinct continuation/extensions. [AS-14](../security/14-MCP-CIMD.md) covers client metadata and resource binding. MCP/A2A/ACP conceptual comparison above remains canonical; separate Java modern and legacy paths tested by the new isolated lab.

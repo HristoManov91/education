@@ -65,7 +65,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Tool Calling, Skills, MCP, ACP & A2A** — Capabilities, protocols, permissions and lifecycle.
 
-Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp).
+Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp) · [TOOLS-MRTR](CONCEPT-INDEX.md#tools-mrtr) · [TOOLS-MCP-APPS](CONCEPT-INDEX.md#tools-mcp-apps).
 
 Основни модули:
 - [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md)
@@ -85,7 +85,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Agent Orchestration & Workflows** — Known paths, state, parallelism and durable execution.
 
-Начало: [FLOW-PATTERNS](CONCEPT-INDEX.md#flow-patterns) · [FLOW-DURABLE](CONCEPT-INDEX.md#flow-durable) · [FLOW-COMPILED](CONCEPT-INDEX.md#flow-compiled) · [FLOW-FLEET](CONCEPT-INDEX.md#flow-fleet).
+Начало: [FLOW-PATTERNS](CONCEPT-INDEX.md#flow-patterns) · [FLOW-DURABLE](CONCEPT-INDEX.md#flow-durable) · [FLOW-COMPILED](CONCEPT-INDEX.md#flow-compiled) · [FLOW-FLEET](CONCEPT-INDEX.md#flow-fleet) · [TOOLS-MCP-TASKS](CONCEPT-INDEX.md#tools-mcp-tasks).
 
 Основни модули:
 - [agentic-systems/governed-workflows](../../ai/agentic-systems/governed-workflows/README.md)
@@ -173,7 +173,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Security & Governance** — Trust, authorization, injection, isolation and protected promotion.
 
-Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance).
+Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance) · [SEC-CIMD](CONCEPT-INDEX.md#sec-cimd).
 
 Основни модули:
 - [security](../../ai/security/README.md)

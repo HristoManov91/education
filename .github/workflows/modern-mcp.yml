@@ -1,0 +1,140 @@
+name: Modern MCP — AI-S34
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/lab/modern-mcp/**'
+      - 'ai/agentic-systems/1*-MCP-*.md'
+      - 'ai/security/14-MCP-CIMD.md'
+      - '.github/workflows/modern-mcp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  java-wire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/modern-mcp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/lab/modern-mcp/pom.xml
+      - run: mvn -B --no-transfer-progress clean test
+      - name: Audit resolved versions and exact named evidence
+        run: |
+          mvn -B --no-transfer-progress dependency:list -DincludeGroupIds=org.springframework.ai,io.modelcontextprotocol.sdk -DoutputFile="$PWD/target/resolved.txt"
+          cat target/resolved.txt
+          python3 - <<'PY'
+          import re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          entries={(g,a):v for g,a,v in re.findall(r"([\w.\-]+):([\w.\-]+):jar:([^:\s]+):",Path("target/resolved.txt").read_text())}
+          assert entries.get(("io.modelcontextprotocol.sdk","mcp-core"))=="2.2.0",entries
+          assert entries.get(("org.springframework.ai","spring-ai-starter-mcp-server-webmvc"))=="2.1.0",entries
+          assert all(v=="2.2.0" for (g,a),v in entries.items() if g=="io.modelcontextprotocol.sdk"),entries
+          actual=set()
+          for p in Path("target/surefire-reports").glob("TEST-*.xml"):
+              for case in ET.parse(p).getroot().findall("testcase"):
+                  assert not any(case.find(tag) is not None for tag in ("failure","error","skipped")),case.attrib
+                  actual.add(case.attrib["name"])
+          expected={"actualModernClientAndPrivateCatalog","discoveryHeadersVersionAndLegacyNegative","explicitHandleAcrossInstancesAndOwnerCheck","actualMrtrAcrossInstancesTamperingExpiryAndReplay","sdkAutomaticElicitationAndTextFallbackUiResource","actualSpringModernAndLegacyStatelessSameAnnotatedTool","actualSignedJwtIssuerAudienceExpiryScopeAndMetadata"}
+          assert actual==expected,(actual,expected)
+          print("MCP34_JAVA_PASS",len(actual))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcp34-java
+          path: |
+            ai/agentic-systems/lab/modern-mcp/target/surefire-reports
+            ai/agentic-systems/lab/modern-mcp/target/resolved.txt
+          if-no-files-found: warn
+  tasks-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: education
+          POSTGRES_PASSWORD: education_fixture
+          POSTGRES_DB: education
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U education -d education"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/modern-mcp
+    env:
+      PG_DSN: postgresql://education:education_fixture@127.0.0.1:5432/education
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/lab/modern-mcp/skills-*/pom.xml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Package actual local SkillsJar and extract it
+        run: |
+          mvn -B --no-transfer-progress -f skills-provider/pom.xml clean install
+          mvn -B --no-transfer-progress -f skills-consumer/pom.xml com.skillsjars:maven-plugin:0.0.7:extract -Ddir="$PWD/target/extracted"
+          jar tf skills-provider/target/education-report-skills-1.0.0.jar
+      - name: Test wire state and manifest; record PostgreSQL version
+        run: |
+          export SKILL_JAR="$PWD/skills-provider/target/education-report-skills-1.0.0.jar"
+          export EXTRACTED="$PWD/target/extracted"
+          mkdir -p target
+          python -c 'import psycopg,os; print(psycopg.connect(os.environ["PG_DSN"]).execute("select version()").fetchone()[0])' | tee target/postgres-version.txt
+          set -o pipefail
+          python -m unittest -v test_extensions 2>&1 | tee target/extensions-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcp34-tasks-skills
+          path: |
+            ai/agentic-systems/lab/modern-mcp/target/*.txt
+            ai/agentic-systems/lab/modern-mcp/skills-provider/target/education-report-skills-1.0.0.jar
+          if-no-files-found: warn
+  policy-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/modern-mcp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          mkdir -p target
+          set -o pipefail
+          python -m unittest -v test_cimd_policy 2>&1 | tee target/cimd-tests.txt
+          python browser_check.py | tee target/browser-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcp34-policy-browser
+          path: ai/agentic-systems/lab/modern-mcp/target/*.txt
+          if-no-files-found: warn
