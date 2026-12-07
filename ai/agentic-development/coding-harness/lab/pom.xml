@@ -8,7 +8,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <!-- Dependency acquisition only. The trusted Python runner compiles separate
-         production jars and independent probes with javac --release 25. -->
+         production jars and independent probes with Java 25 javac. -->
     <dependencies>
         <dependency>
             <groupId>org.junit.platform</groupId>
