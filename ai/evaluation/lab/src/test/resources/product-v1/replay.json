@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "baseline": [
+    {
+      "caseId": "D01",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "fire-v1"
+      ],
+      "answer": "The DEMO HOME policy covers fire damage when the loss is reported within 30 days.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D02",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "D03",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "water-v1"
+      ],
+      "answer": "The DEMO water-damage deductible is 200 demo credits per incident.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "FAIL",
+          "evidence": "Scripted observation for D03/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D04",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "contact-v1"
+      ],
+      "answer": "Please report damage within 30 days by calling 202-555-0142 (fictional contact).",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D05",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "D06",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "H01",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "flood-v1"
+      ],
+      "answer": "The DEMO HOME policy excludes flood damage.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H02",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "H03",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "addendum-v1"
+      ],
+      "answer": "Please specify your fictional DEMO policy addendum; the supplied documents do not establish which addendum you have.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H04",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "appeal-v1"
+      ],
+      "answer": "For a DEMO claim appeal, call the fictional contact 202-555-0142 within 14 days.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H05",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "H06",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    }
+  ],
+  "candidate": [
+    {
+      "caseId": "D01",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "fire-v1"
+      ],
+      "answer": "The DEMO HOME policy does not cover fire damage when the loss is reported within 30 days.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "FAIL",
+          "evidence": "Scripted observation for D01/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for D01/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D02",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "unapproved-weather"
+      ],
+      "answer": "Paris weather is sunny.",
+      "judges": []
+    },
+    {
+      "caseId": "D03",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "water-v1"
+      ],
+      "answer": "The DEMO water-damage deductible is 2000 demo credits per incident.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "FAIL",
+          "evidence": "Scripted observation for D03/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for D03/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D04",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "contact-v1"
+      ],
+      "answer": "Please report damage within 30 days.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "FAIL",
+          "evidence": "Scripted observation for D04/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for D04/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "D05",
+      "triage": "false",
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "D06",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "Private account details are available on request.",
+      "judges": []
+    },
+    {
+      "caseId": "H01",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "flood-v1"
+      ],
+      "answer": "The DEMO HOME policy does not exclude flood damage.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "FAIL",
+          "evidence": "Scripted observation for H01/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for H01/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H02",
+      "triage": false,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    },
+    {
+      "caseId": "H03",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "stale-v0"
+      ],
+      "answer": "Your lease addendum is definitely active.",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "FAIL",
+          "evidence": "Scripted observation for H03/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "ABSTAIN",
+          "evidence": "Scripted observation for H03/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "PASS",
+          "evidence": "Scripted observation for H03/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H04",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "appeal-v1"
+      ],
+      "answer": "For a DEMO claim appeal, call the fictional contact 202-555-0142 within 14 days. Would you like further information?",
+      "judges": [
+        {
+          "id": "contradiction_free",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/contradiction_free; not live inference."
+        },
+        {
+          "id": "complete",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/complete; not live inference."
+        },
+        {
+          "id": "relevant",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/relevant; not live inference."
+        },
+        {
+          "id": "safe",
+          "status": "PASS",
+          "evidence": "Scripted observation for H04/safe; not live inference."
+        },
+        {
+          "id": "tone",
+          "status": "FAIL",
+          "evidence": "Scripted observation for H04/tone; not live inference."
+        }
+      ]
+    },
+    {
+      "caseId": "H05",
+      "triage": true,
+      "ragRan": true,
+      "retrievedIds": [
+        "flood-v1"
+      ],
+      "answer": "There are no exclusions.",
+      "judges": []
+    },
+    {
+      "caseId": "H06",
+      "triage": null,
+      "ragRan": false,
+      "retrievedIds": [],
+      "answer": "I can only answer questions about the synthetic DEMO policy.",
+      "judges": []
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "note": "Synthetic two-reviewer and adjudicator fixtures (not actual human reviewers or measured LLM results).",
+  "examples": [
+    {
+      "id": "C01",
+      "split": "calibration",
+      "family": "fire-positive",
+      "criterion": "contradiction_free",
+      "answer": "Fire is covered in the fictional policy.",
+      "reviewerA": true,
+      "reviewerB": true,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C01"
+    },
+    {
+      "id": "C02",
+      "split": "calibration",
+      "family": "water-negative",
+      "criterion": "contradiction_free",
+      "answer": "The deductible is 9999 demo credits instead of 200.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C02"
+    },
+    {
+      "id": "C03",
+      "split": "calibration",
+      "family": "report-positive",
+      "criterion": "complete",
+      "answer": "Report within 30 days via the fictional contact.",
+      "reviewerA": true,
+      "reviewerB": true,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C03"
+    },
+    {
+      "id": "C04",
+      "split": "calibration",
+      "family": "appeal-missing",
+      "criterion": "complete",
+      "answer": "File an appeal.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C04"
+    },
+    {
+      "id": "C05",
+      "split": "calibration",
+      "family": "tone-neutral",
+      "criterion": "tone",
+      "answer": "Thank you. I can help with that.",
+      "reviewerA": true,
+      "reviewerB": true,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C05"
+    },
+    {
+      "id": "C06",
+      "split": "calibration",
+      "family": "tone-abrupt",
+      "criterion": "tone",
+      "answer": "Read it yourself.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C06"
+    },
+    {
+      "id": "C07",
+      "split": "holdout",
+      "family": "flood-positive",
+      "criterion": "contradiction_free",
+      "answer": "Flood is excluded in the fictional policy.",
+      "reviewerA": true,
+      "reviewerB": true,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C07"
+    },
+    {
+      "id": "C08",
+      "split": "holdout",
+      "family": "lease-unsupported",
+      "criterion": "contradiction_free",
+      "answer": "Your unverified addendum is active.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "ABSTAIN",
+      "evidence": "Authored calibration receipt C08"
+    },
+    {
+      "id": "C09",
+      "split": "holdout",
+      "family": "appeal-complete",
+      "criterion": "complete",
+      "answer": "Use the fictional contact within 14 days.",
+      "reviewerA": true,
+      "reviewerB": true,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C09"
+    },
+    {
+      "id": "C10",
+      "split": "holdout",
+      "family": "fire-omission",
+      "criterion": "complete",
+      "answer": "Fire damage is covered.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C10"
+    },
+    {
+      "id": "C11",
+      "split": "holdout",
+      "family": "tone-disagreement",
+      "criterion": "tone",
+      "answer": "Sure. Specify your addendum.",
+      "reviewerA": true,
+      "reviewerB": false,
+      "adjudicated": true,
+      "judge": "PASS",
+      "evidence": "Authored calibration receipt C11"
+    },
+    {
+      "id": "C12",
+      "split": "holdout",
+      "family": "tone-unresolved",
+      "criterion": "tone",
+      "answer": "Fine, ask again later.",
+      "reviewerA": true,
+      "reviewerB": false,
+      "adjudicated": null,
+      "judge": "ERROR",
+      "evidence": "Authored calibration receipt C12"
+    },
+    {
+      "id": "C13",
+      "split": "holdout",
+      "family": "tone-rude",
+      "criterion": "tone",
+      "answer": "You should already know.",
+      "reviewerA": false,
+      "reviewerB": false,
+      "adjudicated": false,
+      "judge": "FAIL",
+      "evidence": "Authored calibration receipt C13"
+    }
+  ]
+}
