@@ -15,6 +15,7 @@ class BankEventIT {
     static final Actor A=new Actor("tenant-a"),B=new Actor("tenant-b");
     @BeforeAll static void start()throws Exception{
         String url=System.getenv("RHE_DB_URL");assertNotNull(url,"Use bounded Compose runner");
+        assertTrue(url.matches("jdbc:postgresql://127\\.0\\.0\\.1:[0-9]+/rhe"),"Only disposable loopback fixture accepted");
         ds=new PGSimpleDataSource();ds.setURL(url);ds.setUser("rhe");ds.setPassword("rhe-local-fixture");
         processor=new BankEventProcessor(ds);
         try(var c=ds.getConnection();var s=c.createStatement();var rs=s.executeQuery("SHOW server_version")){

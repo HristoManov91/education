@@ -55,12 +55,18 @@ with tempfile.TemporaryDirectory() as d:
         testing=check(data,"testing.test_suite_exists")
         gate=None
         if kind!="bare":
-            require(review["passed"] and testing["passed"],data)
+            require(review["passed"],data)
+            # This pinned scanner recognizes pytest but not unittest in CI; execute actual tests independently.
+            require(not testing["passed"] and testing["score"]>0,testing)
+            unit=run([sys.executable,"-m","unittest","discover","-s","tests","-v"],r)
+            require(unit.returncode==0 and "Ran 1 test" in unit.stderr,unit.stderr)
             good=run([sys.executable,"guard.py"],r);require(good.returncode==0,good.stderr)
             # Actual independent behavioral negative control. No GitHub branch protection claim.
             write(r,"account.py","def valid(amount):\n    return amount >= 0\n")
             result=run([sys.executable,"guard.py"],r)
-            gate={"baselineExit":good.returncode,"mutantExit":result.returncode,
+            unit_mutant=run([sys.executable,"-m","unittest","discover","-s","tests","-v"],r)
+            require(unit_mutant.returncode==0 and "Ran 1 test" in unit_mutant.stderr,unit_mutant.stderr)
+            gate={"baselineExit":good.returncode,"mutantExit":result.returncode,"actualUnitTestPassed":True,
                   "blocksViolation":result.returncode!=0 and "RHE_ZERO_MUST_BE_REJECTED" in result.stderr}
             require(gate["blocksViolation"]==(kind=="verified"),gate)
             git(r,"restore","account.py")
