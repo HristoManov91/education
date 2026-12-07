@@ -41,3 +41,7 @@ Six practical directions: [spec repository](lab/spec/README.md), executable sens
 ## Coding-agent outer harness extension
 
 [CAH-01–08](../coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.

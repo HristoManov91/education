@@ -39,3 +39,7 @@ No paid AI, Codex, actual vendor agent, benchmark replication, browser/UI, Sprin
 ## Living architecture and human operational ownership
 
 [DSF-01–08](../living-architecture/README.md) — real scanner and curated Markdown, exact Git source-to-map review, duplicate logic findings and synthetic PG incident recovery. Existing architecture, protected evidence and approval contracts remain canonical.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.

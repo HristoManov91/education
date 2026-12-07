@@ -1,0 +1,3 @@
+# Two real Git repositories
+
+`python3 -m unittest discover -s steward -v` from lab. Tests create disposable target and steward repos. Trusted caller provides exact approved steward revision, target identity, base/head. Policy stored in approved steward Git blob, not dirty worktree/latest head. Reject stale or nonancestor target base, wrong repo identity, invalid refs, extra/deleted/renamed paths, empty change and malformed policy. Diff disables rename inference so source and destination both checked. Scope is an educational exact-path allowlist (no shell command or write capability); no remote authentication, cryptographic trust service, automatic Git push, cross-repo atomic promotion or production sandbox. Actual target/steward commit pinning only.

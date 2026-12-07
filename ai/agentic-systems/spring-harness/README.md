@@ -58,3 +58,7 @@ The local snapshot is installed from this checkout; its transitive dependencies 
 ## Skills and MCP evaluation extension
 
 [SME-01–07](../../evaluation/skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../../agentic-development/agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.

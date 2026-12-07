@@ -1,0 +1,3 @@
+# Judge 0.17 + actual lock order
+
+`mvn -B test` from this directory. No model. Uses real Agent Judge, Juries and Verdict; mandatory gate is our own independent roster predicate on per-seat judgments. Test fixture facts BUILD/EFFECT are synthetic, LOCK-01 derives from actual acquired ReentrantLocks. Use actual Java trace and bounded two-thread barrier fixture. Both opposite-first locks held, both second attempts fail while first locks are held; barrier prevents releasing a lock early. Not a real hanging deadlock or DB concurrency. Distinguish FAIL from ERROR/ABSTAIN and NOT_APPLICABLE; no exclusion for mandatory roster.

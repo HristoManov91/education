@@ -28,3 +28,7 @@ flowchart TD
 ```
 
 [Practical labs](lab/README.md) · [Executable contracts](SPECIFICATION.md) · [Source evidence](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Real Groma release binary v0.8.0 and Java scanner 0.2.3, isolated Maven/Spring source fixture, real Git snapshots and offline-independent report, actual PostgreSQL 17 membership queries, synthetic local HTTP incident and restricted role. No paid AI, Codex, actual Keycloak scan, original hackathon reconstruction, browser automation, production credentials or external release. Oracle comparison manual only. Backlog integration and interactive browser exercise manual. CI evidence is authoritative; acceptance and production adoption require human review.
+
+## Agent Control Theory extension
+
+[ACT-01–12](../agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.
