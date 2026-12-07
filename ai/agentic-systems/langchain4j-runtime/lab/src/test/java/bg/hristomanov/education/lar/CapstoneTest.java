@@ -37,7 +37,13 @@ class CapstoneTest {
             .subAgents(new Price(receipts),new Stock(receipts)).executor(pool).outputKey("quote").output(Fixture::verified).build();
         var loop=AgenticServices.loopBuilder().name("boundedReview").subAgents(new ReviewCandidate(reviews,improves))
             .maxIterations(3).exitCondition(s->QUOTE.equals(s.readState("candidate",""))).outputKey("candidate").build();
-        return AgenticServices.sequenceBuilder().name("quoteCapstone").subAgents(parallel,loop,new Publish(published))
+        // 1.22.0: direct non-AI children do not inherit listeners from setParent.
+        // Register on the leaf explicitly; retain the independent publication counter.
+        var publisher=new Publish(published);
+        var leaf=AgenticServices.nonAiAgentBuilder(scope->publisher.publish(scope.readState("quote",""),scope.readState("candidate","")))
+            .name("publishVerified").inputKeys(String.class,"quote",String.class,"candidate").outputType(String.class)
+            .outputKey("proposal").listener(monitor).listener(listener).build();
+        return AgenticServices.sequenceBuilder().name("quoteCapstone").subAgents(parallel,loop,leaf)
             .outputKey("proposal").listener(monitor).listener(listener).build();
     }
     static AgentListener observe(List<String> events){
@@ -57,6 +63,10 @@ class CapstoneTest {
             assertEquals(1,monitor.successfulExecutions().size());
             var exec=monitor.successfulExecutions().getFirst();assertTrue(exec.done());assertFalse(exec.hasError());
             var root=exec.topLevelInvocations();assertEquals(3,root.nestedInvocations().size());assertEquals(QUOTE,root.output());
+            assertEquals(List.of("catalogReads","boundedReview","publishVerified"),root.nestedInvocations().stream().map(n->n.agent().name()).toList());
+            assertEquals(2,root.nestedInvocations().get(0).nestedInvocations().size());
+            assertEquals(2,root.nestedInvocations().get(1).nestedInvocations().size());
+            assertEquals(QUOTE,root.nestedInvocations().get(2).output());
             assertTrue(root.duration().toNanos()>=0);
             Path report=Path.of("target","lar-report.html");Files.createDirectories(report.getParent());HtmlReportGenerator.generateReport(monitor,report);
             String html=Files.readString(report);assertTrue(html.toLowerCase(Locale.ROOT).contains("<html"));assertTrue(html.contains("catalogReads")&&html.contains("boundedReview")&&html.contains("publishVerified"));
