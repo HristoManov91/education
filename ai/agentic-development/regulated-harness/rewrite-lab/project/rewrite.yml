@@ -1,0 +1,12 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: education.rhe.RegulatedFixtureStyle
+displayName: Regulated fixture idioms
+description: Small explicitly reviewed educational changes only.
+recipeList:
+  - org.openrewrite.java.ShortenFullyQualifiedTypeReferences
+  - org.openrewrite.java.testing.mockito.RemoveTimesZeroAndOne
+  - org.openrewrite.java.testing.assertj.JUnitAssertNotEqualsToAssertThat
+  - org.openrewrite.java.testing.testcontainers.GetHostMigration
+  - org.openrewrite.maven.ChangePropertyValue:
+      key: fixture.documentation.phase
+      newValue: reviewed

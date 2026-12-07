@@ -44,3 +44,7 @@ AI може да редактира граматика, превежда, отк
 ## Оригинални източници
 - [Christian Heitzmann — Devoxx 2026](https://www.youtube.com/watch?v=A8TBUalnfdc), SRT 39–50 min.
 - [GitLab documentation style guide](https://docs.gitlab.com/development/documentation/styleguide/), [existing AI review contract](../../ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md), [AI knowledge maintenance](../../ai/KNOWLEDGE-MAINTENANCE.md).
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../../ai/agentic-development/regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.

@@ -33,3 +33,7 @@ flowchart LR
 ```
 
 Six practical directions: [spec repository](lab/spec/README.md), executable sensors, real Spring Boot/PG/Flyway/jOOQ and Hibernate parity, independent acceptance/mutation, brownfield and governed SDD. [Executable lab](lab/README.md) · [Canonical contracts](SPECIFICATION.md) · [Source map](SOURCES-AND-EVIDENCE.md) · [Methods](METHODS.md) · [NotebookLM](NOTEBOOKLM.md). Java25, Boot 4.2.0, jOOQ 3.21.10, dev.sivalabs codegen 1.0.0, PostgreSQL17, ArchUnit 1.5.1; Hibernate Boot-managed. No paid inference, agent installation, real user booking, UI/browser test or original application execution. Oracle manual-only; statuses remain Approved and test evidence recommends Tested, not human acceptance. Runtime claims only from CI.
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.

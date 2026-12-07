@@ -24,3 +24,7 @@ Java 25 / JUnit, existing Maven reactor, no LLM, HTTP, paid tokens, Docker or da
 - [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU), SRT; [AI source register](../../SOURCE-REGISTER.md).
 - [Google small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), [GitHub CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
 - [OpenCode instructions](https://opencode.ai/docs/instructions/), [skills](https://opencode.ai/docs/skills/), [OpenRouter routing](https://openrouter.ai/docs/guides/routing/provider-selection), [FinOps Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/), [DORA](https://dora.dev/guides/dora-metrics/). Проверени на 2026-12-03. Vendor конфигурациите трябва да се потвърдят отново при внедряване.
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../../agentic-development/regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.

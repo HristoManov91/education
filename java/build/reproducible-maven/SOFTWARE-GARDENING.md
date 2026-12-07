@@ -90,3 +90,7 @@ mvn -pl spring/security/threat-modeling test
 **Практически упражнения:** (1) Избери зависимост в текущ POM и намери кой я управлява в effective POM; (2) предложи безопасен minor PR и изискваните тестове; (3) как ще реагираш при urgent CVE, ако cooldown още не е изтекъл? (4) когато нов Spring Boot major променя SecurityFilterChain, кои отрицателни тестове са задължителни? (5) как ще докажеш, че продукционният image е нов, а не стар mutable tag?
 
 **Изход:** не чакаме „голямо обновяване“. Поддържаме малки промени с proof, отделяме normal version updates от security urgency, не пренасяме blindly лекционен advice за auto-merge/cooldowns върху всяка система.
+
+## Regulated engineering harness extension
+
+[RHE-01–09](../../../ai/agentic-development/regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.
