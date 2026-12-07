@@ -114,7 +114,8 @@ class AttemptLedger:
         self._admitted[key]=sha
 
     def require_admitted(self,plan,sha):
-        require(self._admitted.get(plan.fingerprint)==sha,"candidate not admitted")
+        require(plan.fingerprint in self._admitted and self._admitted[plan.fingerprint]==sha,
+                "candidate not admitted")
 
 def checked_candidate(repo,plan):
     """One invariant check used both when admitting and before external effects."""

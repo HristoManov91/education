@@ -123,6 +123,8 @@ class WorkflowTest(unittest.TestCase):
         p=self.plan();a=approve(p,"fixture-reviewer");self.commit(PATH,"candidate")
         sha=head(self.repo);e=self.evidence_for(p,sha)
         with self.assertRaisesRegex(ValueError,"not admitted"):
+            promotion(p,a,None,self.evidence_for(p,None),self.ledger)
+        with self.assertRaisesRegex(ValueError,"not admitted"):
             promotion(p,a,sha,e,self.ledger)
         with self.assertRaisesRegex(ValueError,"not admitted"):
             sync(self.repo,self.client,p,a,sha,e,self.ledger)
