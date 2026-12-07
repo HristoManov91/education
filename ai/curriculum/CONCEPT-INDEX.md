@@ -90,15 +90,34 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### VECTOR-ANN
 
-**ANN graph internals and search algorithms**
+**HNSW graph internals and approximate nearest-neighbor search**
 
 Основен материал: [vector-internals/06.md](../../ai/retrieval/vector-internals/06.md).
 
-- [vector-internals/05.md](../../ai/retrieval/vector-internals/05.md) — KD-tree and LSH
-- [vector-search/06.md](../../ai/retrieval/vector-search/06.md) — Filtered PG ANN and IVF
 - [vector-internals/07.md](../../ai/retrieval/vector-internals/07.md) — Oracle and PG index syntax
 - [vector-internals/08.md](../../ai/retrieval/vector-internals/08.md) — ES HNSW configured
 - [vector-internals/09.md](../../ai/retrieval/vector-internals/09.md) — Weaviate HNSW configured
+
+### VECTOR-INDEX-FAMILIES
+
+**KD-tree, R-tree, Annoy, LSH, IVF and ScaNN**
+
+Основен материал: [vector-internals/05.md](../../ai/retrieval/vector-internals/05.md).
+
+- [vector-search/06.md](../../ai/retrieval/vector-search/06.md) — Actual IVFFlat and pgvector probe limits
+- [vector-internals/06.md](../../ai/retrieval/vector-internals/06.md) — HNSW graph alternative
+
+### VECTOR-FILTERED-ANN
+
+**Constrained top-K, pre/post-filtering and ANN result coverage**
+
+Основен материал: [vector-search/06.md](../../ai/retrieval/vector-search/06.md).
+
+- [vector-search/04.md](../../ai/retrieval/vector-search/04.md) — PostgreSQL pgvector query/index
+- [vector-internals/07.md](../../ai/retrieval/vector-internals/07.md) — PG/Oracle index and query syntax
+- [vector-internals/08.md](../../ai/retrieval/vector-internals/08.md) — Actual Elasticsearch tenant filter
+- [vector-internals/09.md](../../ai/retrieval/vector-internals/09.md) — Actual Weaviate filter
+- [evaluation/05-RAG-EVALUATION.md](../../ai/evaluation/05-RAG-EVALUATION.md) — Canonical recall and hard-filter metrics
 
 ### VECTOR-ENGINES
 
@@ -205,15 +224,23 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### TOOLS-PROTOCOLS
 
-**MCP, ACP and A2A boundaries**
+**Protocol selection: MCP vs ACP vs A2A**
 
 Основен материал: [agentic-systems/10-MCP-A2A.md](../../ai/agentic-systems/10-MCP-A2A.md).
 
 - [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md) — ACP lifecycle
-- [build-the-builder/06.md](../../ai/agentic-development/build-the-builder/06.md) — Actual SDK
-- [build-the-builder/07.md](../../ai/agentic-development/build-the-builder/07.md) — TCK and wire proof
-- [agent-control-theory/07.md](../../ai/agentic-development/agent-control-theory/07.md) — Agent Client
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Trust
+
+### TOOLS-ACP
+
+**Agent Client Protocol: session, permissions, updates, cancellation**
+
+Основен материал: [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md).
+
+- [build-the-builder/06.md](../../ai/agentic-development/build-the-builder/06.md) — Actual ACP SDK
+- [build-the-builder/07.md](../../ai/agentic-development/build-the-builder/07.md) — TCK and wire proof
+- [build-the-builder/08.md](../../ai/agentic-development/build-the-builder/08.md) — Multi-agent ACP orchestration
+- [agent-control-theory/07.md](../../ai/agentic-development/agent-control-theory/07.md) — Agent Client portability; source study
 
 ## T06 — AI Agents & Design Patterns
 
@@ -280,7 +307,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### FLOW-DURABLE
 
-**Durable approval, idempotency and recovery**
+**Durable business approval, local effects, idempotency and recovery**
 
 Основен материал: [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md).
 
@@ -453,7 +480,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### HARNESS-PROTECT
 
-**Protected tests, policy and gate evidence**
+**Protected tests, migrations, independent policy and exact-candidate evidence**
 
 Основен материал: [quality-gates/07-GUARD-THE-GUARDRAILS.md](../../ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md).
 
@@ -664,14 +691,24 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### SEC-AUTH
 
-**Tool authorization and human approval**
+**Tool authorization and trusted actor/resource scope**
 
 Основен материал: [security/05-TOOL-AUTHORIZATION.md](../../ai/security/05-TOOL-AUTHORIZATION.md).
 
-- [security/07-GUARDRAILS-APPROVAL.md](../../ai/security/07-GUARDRAILS-APPROVAL.md) — Approval
 - [security/08-SECURE-ORCHESTRATION.md](../../ai/security/08-SECURE-ORCHESTRATION.md) — Trust
 - [natural-language-query/08.md](../../ai/retrieval/natural-language-query/08.md) — Query budget
 - [production-infrastructure/08.md](../../ai/agentic-systems/production-infrastructure/08.md) — Delegation
+
+### SEC-CONSENT
+
+**Human confirmation, exact pending operation and re-authorization**
+
+Основен материал: [security/07-GUARDRAILS-APPROVAL.md](../../ai/security/07-GUARDRAILS-APPROVAL.md).
+
+- [security/05-TOOL-AUTHORIZATION.md](../../ai/security/05-TOOL-AUTHORIZATION.md) — Authorization precedes consent
+- [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Durable domain approval and actual PG transaction
+- [spring-harness/13-DURABLE-CONFIRMATION.md](../../ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md) — Actual Spring AI pending call and replay
+- [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Persisted framework scope; not business commit
 
 ### SEC-MCP
 
@@ -807,7 +844,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 ### TEAM-OWNERSHIP
 
-**Pairing, collective ownership and bus factor**
+**Product, technical and operational ownership; pairing and bus factor**
 
 Основен материал: [extreme-programming/06.md](../../ai/agentic-development/extreme-programming/06.md).
 

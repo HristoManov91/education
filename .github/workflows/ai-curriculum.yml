@@ -26,3 +26,10 @@ jobs:
       - run: |
           python3 ai/curriculum/verify.py
           python3 -m unittest discover -s ai/curriculum -p 'test_*.py' -v
+      - name: Corpus overlap diagnostic (not semantic equivalence)
+        run: python3 ai/curriculum/overlap_audit.py --out target/ai-overlap.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-overlap-diagnostic
+          path: target/ai-overlap.json
+          if-no-files-found: error
