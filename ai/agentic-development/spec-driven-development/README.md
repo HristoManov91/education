@@ -37,3 +37,7 @@ Six practical directions: [spec repository](lab/spec/README.md), executable sens
 ## Regulated engineering harness extension
 
 [RHE-01–09](../regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.
+
+## Coding-agent outer harness extension
+
+[CAH-01–08](../coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.

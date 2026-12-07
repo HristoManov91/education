@@ -119,3 +119,7 @@ Test suite = **fast & trustworthy feedback**, не процент coverage. Ос
 ## AE-SCALE-02 — Green test echo chamber
 
 [Failure patterns](../../../ai/decision-engineering/scale/02-FAILURE-PATTERNS.md) и [spec-first proof](../../../docs/documentation-engineering/02-SPECIFICATION-FIRST.md): separation of sessions не замества independent acceptance oracle; green tests не доказват intended policy.
+
+## Coding-agent outer harness extension
+
+[CAH-01–08](../../../ai/agentic-development/coding-harness/README.md) — independently ordered compile/focused/full gates, exact JUnit evidence, bounded repair and separate-JAR component audit plus no-op ablation. Existing analyzer, governance, architecture and mutation material remains canonical. No model or original benchmark execution.

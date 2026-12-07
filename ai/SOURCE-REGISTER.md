@@ -44,6 +44,8 @@
 
 | AI-S28 | [From vibe coding to harness engineering — Anyul Rivas](https://www.youtube.com/watch?v=zEUSFvDOiCo) | Exact SRT 60679 chars, 953 cues 00:00:03.274–40:36.682 reopened 2026-12-07; RTK OSS release, OpenRewrite pinned recipe sources, scorecard fork and Clean Code preprint abstract inspected. Bank case not replicated. | [RHE-01–09](agentic-development/regulated-harness/README.md), [source map](agentic-development/regulated-harness/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S29 | [Harness Engineering: Building the System Around Your AI Coding Agent — JI Darwish](https://www.youtube.com/watch?v=6N6qFqn1_Uo) | Exact SRT 77059 chars, 1060 cues 00:00:03.274–39:53.480 reopened 2026-12-07; Böckeler article, Building to the Test full HTML/Appendix H, Terminal-Bench and pinned JUnit/ArchUnit docs checked. Original workshop unavailable; independent Java JAR ablation lab. | [CAH-01–08](agentic-development/coding-harness/README.md), [source map](agentic-development/coding-harness/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -93,3 +95,5 @@
 - 2026-12-07: AI-S27 — typed filter DSL, trusted relative dates, actual four extraction arms and real PG Specification/QueryDSL, strict approval and read-only role.
 
 - 2026-12-07: AI-S28 — regulated workflow, local external-doc CAS, real OpenRewrite and RTK, outside-in PG/Compose and evidence-aware scorecard.
+
+- 2026-12-07: AI-S29 — independent outer sensor bank, ordered verification, fresh bounded repair, weak oracle, actual library-consumption audit and no-op ablation.
