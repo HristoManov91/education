@@ -44,3 +44,7 @@ flowchart LR
 ## Natural language query extension
 
 [NLQ-01–09](../natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.
+
+## Vector database internals extension
+
+[VDB-01–11](../vector-internals/README.md) — exact Java store consumes canonical SIMD, KD/LSH/toy graph with recall, local Word2Vec and real Elasticsearch/Weaviate with image features. Existing PG/Oracle/production and SIMD benchmarking contracts remain canonical.

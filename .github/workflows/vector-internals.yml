@@ -1,0 +1,112 @@
+name: Vector Database Internals — VDB-01–11
+on:
+  pull_request:
+    paths:
+      - 'ai/retrieval/vector-internals/**'
+      - '.github/workflows/vector-internals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  java-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: |
+            java/jvm/vector-api/pom.xml
+            ai/retrieval/vector-internals/lab/java/pom.xml
+      - name: Reuse canonical SIMD library and execute independent consumer
+        run: |
+          mvn -B --no-transfer-progress -f java/jvm/vector-api/pom.xml install
+          mvn -B --no-transfer-progress -f ai/retrieval/vector-internals/lab/java/pom.xml test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vdb-java-evidence
+          path: ai/retrieval/vector-internals/lab/java/target/surefire-reports
+          if-no-files-found: warn
+  algorithms-and-word2vec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai/retrieval/vector-internals/lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m unittest -v test_algorithms.py
+          python algorithms.py --out target/algorithms.json
+      - run: python -m pip install numpy==1.26.4 scipy==1.12.0 gensim==4.3.3
+      - run: PYTHONHASHSEED=0 python word_embeddings.py --out target/word2vec.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vdb-algorithm-evidence
+          path: ai/retrieval/vector-internals/lab/target/*.json
+          if-no-files-found: warn
+  elastic-retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Actual disposable Elasticsearch
+        run: |
+          sudo sysctl -w vm.max_map_count=262144
+          docker run -d --name vdb-es -p 127.0.0.1:19200:9200 -e discovery.type=single-node -e xpack.security.enabled=false -e 'ES_JAVA_OPTS=-Xms512m -Xmx512m' docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+          python ai/retrieval/vector-internals/lab/elastic.py --out ai/retrieval/vector-internals/lab/target/elastic.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vdb-elastic-evidence
+          path: ai/retrieval/vector-internals/lab/target/elastic.json
+          if-no-files-found: warn
+      - if: always()
+        run: |
+          docker logs --tail 60 vdb-es || true
+          docker rm -f vdb-es || true
+  weaviate-local-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pinned CPU model runtime
+        run: |
+          python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install Pillow==11.3.0
+      - name: Actual Weaviate plus pretrained local image features
+        run: |
+          docker run -d --name vdb-weaviate -p 127.0.0.1:18080:8080 -e AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true -e DISABLE_TELEMETRY=true -e DEFAULT_VECTORIZER_MODULE=none -e PERSISTENCE_DATA_PATH=/var/lib/weaviate -e CLUSTER_HOSTNAME=vdb-node cr.weaviate.io/semitechnologies/weaviate:1.41.0 --host 0.0.0.0 --port 8080 --scheme http
+          python ai/retrieval/vector-internals/lab/weaviate_images.py --out ai/retrieval/vector-internals/lab/target/image-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vdb-image-evidence
+          path: ai/retrieval/vector-internals/lab/target/image-evidence
+          if-no-files-found: warn
+      - if: always()
+        run: |
+          docker logs --tail 60 vdb-weaviate || true
+          docker rm -f vdb-weaviate || true
