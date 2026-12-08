@@ -1,0 +1,29 @@
+{
+  "note": "Authored bounded four-digit demonstration contract, not original corporate COBOL or claims-app policy.",
+  "cases": [
+    {
+      "input": "0000",
+      "decision": "AUTO"
+    },
+    {
+      "input": "0001",
+      "decision": "AUTO"
+    },
+    {
+      "input": "0999",
+      "decision": "AUTO"
+    },
+    {
+      "input": "1000",
+      "decision": "AUTO"
+    },
+    {
+      "input": "1001",
+      "decision": "REVIEW"
+    },
+    {
+      "input": "9999",
+      "decision": "REVIEW"
+    }
+  ]
+}
