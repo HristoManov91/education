@@ -19,6 +19,7 @@
 | AI-DE-05 | [AI-assisted discovery & EventStorming](05-AI-DISCOVERY.md) | P2 · workshop / evidence cards |
 | AI-DE-06 | [Team Topologies & bottlenecks](06-TEAM-TOPOLOGIES.md) | P2 · flow mapping / adoption experiment |
 | AI-DE-07 | [AI FinOps, ROI & governance](07-AI-FINOPS-GOVERNANCE.md) | P2 · worked cost case, quality gate |
+| AI-DE-08 | [AI-assisted migration engineering](08-AI-MIGRATION-ENGINEERING.md) | P1 · dependency-first Maven portfolio, actual Java 8/21 HTTP/PG and COBOL lab |
 
 Глави 01/02/05/06/07 са архитектурни/организационни бележки с възпроизводими упражнения, не отделни runnable Java labs. 03 и 04 споделят [Java 25/JUnit claims lab](lab/README.md). Не използваме live LLM; проверяваме механичните и бизнес гаранциите, не способностите на конкретен модел.
 
@@ -43,3 +44,7 @@
 ## Оригинални източници
 
 [Лекцията](https://www.youtube.com/watch?v=2pSyF44THEc) · [Executive brief](https://www.equalexperts.com/blog/ai/ai-in-the-sdlc/) · [White paper landing page](https://campaign.equalexperts.com/ai-in-the-sdlc-transformation). Подробни timestamps, ограничения и допълнителни първични източници в [SOURCES-AND-EVIDENCE](SOURCES-AND-EVIDENCE.md).
+## AI-S36 — dependency-first modernization
+
+[AI-DE-08](08-AI-MIGRATION-ENGINEERING.md) extends AI-DE-03/04 with the seven Smals cases, migration sidetrack, isolated [Maven portfolio](lab/modernization/README.md), scoped OpenRewrite, old/new Boot and Hibernate runtime, real PG17 parity, rollback/data-read probe and bounded COBOL/Java and CSV checks. [Source map](MODERNIZATION-EVIDENCE.md) · [contracts](MODERNIZATION-SPECIFICATION.md) · [NotebookLM](MODERNIZATION-NOTEBOOKLM.md). No duplicate refactoring module or real corporate migration claim.
+

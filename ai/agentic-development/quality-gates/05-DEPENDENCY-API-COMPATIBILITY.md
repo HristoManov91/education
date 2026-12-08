@@ -20,3 +20,5 @@ Keeping signature while returning a different business value is binary-compatibl
 Кога: library/public API, legacy platform migration risk, agent suggesting dependency/framework changes. Кога НЕ: don't ban approved modernization forever. Gain: fewer unplanned compatibility breaks; cost: maintenance of rules and intentional migration exceptions. Alternative: small explicitly approved version change plus contract tests. Proof: real Java linkage/recompile negative + existing SEC evidence, not comprehensive binary/API compatibility.
 
 [JLS 25 binary compatibility](https://docs.oracle.com/javase/specs/jls/se25/html/jls-13.html); [Maven Enforcer](https://maven.apache.org/enforcer/enforcer-rules/requireProperty.html); [Maven Central namespace](https://central.sonatype.org/register/namespace/).
+[AI-DE-08](../../decision-engineering/08-AI-MIGRATION-ENGINEERING.md) extends API compatibility to a real Maven artifact graph: legacy javax EntityManager consumer compiles against the old JPA library and fails against the migrated one. Versioned artifacts coexist; matching coordinates alone do not prove compatible types. The broader linkage proof above remains canonical.
+

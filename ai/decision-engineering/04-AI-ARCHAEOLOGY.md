@@ -37,3 +37,5 @@ Decision contract: за критична слабо разбрана логик�
 ## Spec-driven delivery extension
 
 [SDD-01–12](../agentic-development/spec-driven-development/README.md) — durable requirements/UC, executable traceability, actual API/PG and jOOQ generated schema, Hibernate parity, independent acceptance and brownfield governance. Existing material remains canonical for its own contracts. No automatic acceptance or live models.
+[AI-DE-08](08-AI-MIGRATION-ENGINEERING.md) adds indirect-first legacy tooling: source-located dependency inventory, explicit missing code and dynamic CALL blockers, a bounded executed COBOL-to-Java example and shared-library sidetrack. Expert-capture RAG remains a source-guided pattern, not an actual corporate replication.
+
