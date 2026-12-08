@@ -1096,6 +1096,10 @@
         {
           "path": "ai/decision-engineering/07-AI-FINOPS-GOVERNANCE.md",
           "track": "T18"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "track": "T10"
         }
       ]
     },
@@ -1919,6 +1923,10 @@
         {
           "path": "ai/agentic-systems/16-MCP-SKILLS.md",
           "note": "Beta Skills transport and local SkillsJars delivery"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Reusable migration skill with scoped evidence gates"
         }
       ]
     },
@@ -2259,6 +2267,10 @@
         {
           "path": "ai/security/sandbox/07-FACTORY-HANDOFF.md",
           "note": "Trusted receipts"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Migration progress and audit receipt templates"
         }
       ]
     },
@@ -2287,6 +2299,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/10.md",
           "note": "IDE intelligence"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Dependency-first multi-artifact migration and bounded legacy parity"
         }
       ]
     },
@@ -2375,6 +2391,10 @@
         {
           "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
           "note": "Business expectations through versioned free-text references"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Phased migration acceptance and independent frozen fixtures"
         }
       ]
     },
@@ -2423,6 +2443,10 @@
         {
           "path": "ai/agentic-development/coding-harness/03.md",
           "note": "Integrated bank"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Actual resolved Maven graph, namespace and runtime compatibility evidence"
         }
       ]
     },
@@ -3199,6 +3223,10 @@
         {
           "path": "ai/agentic-development/living-architecture/07.md",
           "note": "Visibility"
+        },
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Owner-controlled sidetrack, knowledge capture and review"
         }
       ]
     },
@@ -3327,6 +3355,34 @@
         {
           "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
           "note": "Canonical ReleaseGate and budget"
+        }
+      ]
+    },
+    {
+      "id": "DEV-MIGRATION-PORTFOLIO",
+      "track": "T10",
+      "title": "Dependency-first portfolio modernization and migration sidetrack",
+      "owner": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/04-AI-ARCHAEOLOGY.md",
+          "note": "Observed behavior and legacy source discovery"
+        },
+        {
+          "path": "ai/decision-engineering/02-REVERSIBLE-DECISIONS.md",
+          "note": "Rollback and irreversible effects"
+        },
+        {
+          "path": "ai/agentic-development/regulated-harness/05.md",
+          "note": "Deterministic OpenRewrite recipe discipline"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md",
+          "note": "Canonical API compatibility and dependency controls"
+        },
+        {
+          "path": "spring/boot4/01-MIGRATION-AND-COMPATIBILITY.md",
+          "note": "Separate Boot 3.5 → 4.x migration and historical bridge"
         }
       ]
     }
@@ -3612,6 +3668,15 @@
         "T11",
         "T13",
         "T17"
+      ]
+    },
+    {
+      "id": "AI-S36",
+      "tracks": [
+        "T10",
+        "T11",
+        "T12",
+        "T19"
       ]
     }
   ]

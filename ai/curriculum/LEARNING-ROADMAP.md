@@ -112,7 +112,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **AI-assisted Software Development** — Project setup, coding agents, handoff, fleet and IDE.
 
-Начало: [DEV-PROJECT](CONCEPT-INDEX.md#dev-project) · [DEV-HANDOFF](CONCEPT-INDEX.md#dev-handoff) · [DEV-REFACTOR](CONCEPT-INDEX.md#dev-refactor) · [DEV-REVIEW](CONCEPT-INDEX.md#dev-review).
+Начало: [DEV-PROJECT](CONCEPT-INDEX.md#dev-project) · [DEV-HANDOFF](CONCEPT-INDEX.md#dev-handoff) · [DEV-REFACTOR](CONCEPT-INDEX.md#dev-refactor) · [DEV-REVIEW](CONCEPT-INDEX.md#dev-review) · [DEV-MIGRATION-PORTFOLIO](CONCEPT-INDEX.md#dev-migration-portfolio).
 
 Основни модули:
 - [agentic-development](../../ai/agentic-development/README.md)

@@ -60,3 +60,5 @@
 Modern MCP: [AA-12–16](agentic-systems/12-MCP-MODERN.md) extend existing agentic-system topics; [AS-14](security/14-MCP-CIMD.md) adds CIMD. No separate duplicate MCP module.
 
 [Product evaluation — AI-S35](evaluation/12-PRODUCT-QUALITY-RUBRICS.md) extends the existing AI Evaluation module, including [actual text metrics](evaluation/11-TEXT-SIMILARITY-METRICS.md).
+
+[Dependency-first modernization — AI-S36](decision-engineering/08-AI-MIGRATION-ENGINEERING.md) extends AI-DE-03/04 with the shared-library sidetrack, version-pinned Java 8/21 migration and bounded legacy tooling.

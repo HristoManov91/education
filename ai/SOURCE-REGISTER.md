@@ -54,6 +54,8 @@
 
 | AI-S35 | [Measuring the Unmeasurable: Evaluating Generative AI in Practice — Erin Pacquetet](https://www.youtube.com/watch?v=Qdn-I3q50Ww) | Exact SRT 89470 chars, 1228 cues 00:00:01.964–40:32.753 reopened 2026-12-07; original metric references, pinned BERTScore implementation and DistilBERT artifact checked. Synthetic product rubric and actual local metrics; no live judge or insurer benchmark; CI pending. | [AE-11](evaluation/11-TEXT-SIMILARITY-METRICS.md), [AE-12](evaluation/12-PRODUCT-QUALITY-RUBRICS.md), [source map](evaluation/PRODUCT-EVAL-EVIDENCE.md) |
 
+| AI-S36 | [Modernizing legacy code with AI — Koen Vanderkimpen and Wim Lambrecht](https://www.youtube.com/watch?v=FvVe9J0Abjg) | Exact SRT 81672 chars, 1156 cues 00:00:03.274–50:36.015 reopened 2026-12-08; original 84-page Smals slides and tagged Boot BOMs reviewed. Real isolated JDK8/21 portfolio migration, focused OpenRewrite, PG and COBOL/parser fixtures; original corporate code and Oracle runtime unavailable; CI pending. | [AI-DE-08](decision-engineering/08-AI-MIGRATION-ENGINEERING.md), [source map](decision-engineering/MODERNIZATION-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -113,3 +115,5 @@
 - 2026-12-07: AI-S34 — modern MCP extends existing canonical topics; new MRTR, CIMD, Apps, Tasks concepts; isolated SDK, PG, SkillsJars and browser evidence.
 
 - 2026-12-07: AI-S35 — text similarity vs truth, product quality rubric, scenario and judge calibration extension; existing Evaluation and ReleaseGate retained.
+
+- 2026-12-08: AI-S36 — dependency-first modernization and sidetrack, actual Maven and runtime parity lab, bounded COBOL/Java and parser evidence, migration skill. Existing decision-engineering module retained.

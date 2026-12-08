@@ -27,3 +27,5 @@ Checklist: refactor ≠ policy change; baseline; независими assertions
 ## Extreme Programming in the AI era
 
 [XP-01–08](../agentic-development/extreme-programming/README.md) — independent RED/GREEN/refactor, evolutionary design, narrow Git churn, human knowledge transfer, actual semantic merge conflict and small reversible release. Existing testing, architecture and governance labs remain canonical.
+[AI-DE-08](08-AI-MIGRATION-ENGINEERING.md) extends refactoring discipline to a dependency-first multi-artifact migration. An unchanged business rule and API/DB parity remain separate from a framework upgrade; original observed-vs-approved policy distinction stays canonical here.
+

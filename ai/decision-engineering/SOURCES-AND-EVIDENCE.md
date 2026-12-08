@@ -27,3 +27,7 @@
 ## Claim → evidence
 
 Лекторите разказват enterprise consulting cases, не controlled trials. Не пренасяме наблюденията им като universal causal guarantees. Липсва доказан общ ROI или production data от застрахователя. Нашите PR timing, cost numbers, policy fixtures, ADR, thresholds и checklists са synthetic teaching adaptations. [Java lab](lab/README.md) доказва конкретно behavior parity и контрапример за intended policy; не доказва AI performance или production rollout. Няма известен оригинален code repo за тази лекция в предоставения transcript/проверените публични страници. Java/JUnit execution status се отчита в PR/CI, не се измисля.
+## AI-S36
+
+[Smals modernization source map](MODERNIZATION-EVIDENCE.md) records the exact lecture and slide evidence, independent version references and limits of the synthetic portfolio/COBOL labs.
+

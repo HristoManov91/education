@@ -27,3 +27,5 @@ Decision contract: използвай при висок uncertainty/impact; не
 ## Оригинални източници
 
 [Лекция](https://www.youtube.com/watch?v=2pSyF44THEc) · [Executive brief](https://www.equalexperts.com/blog/ai/ai-in-the-sdlc/) · [Patterns of Legacy Displacement](https://martinfowler.com/articles/patterns-legacy-displacement/) · [ADR и C4 в Education](../../system-design/06-C4-ADR-REVIEWS.md).
+[AI-DE-08](08-AI-MIGRATION-ENGINEERING.md) extends the rollback exercise with actual Git revert and runtime parity. A modern-write/legacy-read probe on a compatible schema is distinct from restoring production data or reversing destructive DDL.
+

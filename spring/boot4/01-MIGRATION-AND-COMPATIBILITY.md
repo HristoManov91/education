@@ -90,3 +90,7 @@
 ## Database schema compatibility during application rollout
 
 [VM-25/30 Flyway and schema lifecycle](../../persistence/hibernate-performance/docs/VM-25-30-SCHEMA-LIFECYCLE-VALIDATION.md) explains Boot database-initialization ordering and tests explicit Spring migration-before-Hibernate validation against PG17. Separate expand and contract releases; verify old/new mappings and actual invariants before retiring old writers. Oracle19c implicit-commit behavior is manual-only.
+## Historical Java 8 / Boot 2.7 → Java 21 / Boot 3.5 bridge (AI-S36)
+
+[AI-DE-08](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) adds an isolated actual JDK8/Boot2.7.18 → JDK21/Boot3.5.16 migration lab, Hibernate 5.6 → 6.6, actual Maven dependency graphs, focused JPA namespace recipe, real HTTP/JDBC/PG17 tests and rollback. Java SE javax.sql/crypto/xml remain. Old pins are historical teaching only, not a supported production recommendation. This chapter's Boot 3.5 → 4.x recommendations and evidence remain separate. Oracle-specific migrations require real engine tests; no Oracle runtime claimed.
+
