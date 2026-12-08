@@ -1,0 +1,75 @@
+name: Legacy API facade — AA-17–19
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/lab/legacy-mcp/**'
+      - 'ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md'
+      - 'ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md'
+      - 'ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md'
+      - '.github/workflows/ai-legacy-mcp-facade.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  legacy-facade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: education
+          POSTGRES_USER: education
+          POSTGRES_PASSWORD: education_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U education -d education"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/legacy-mcp
+    env:
+      LEGACY_DB_URL: jdbc:postgresql://127.0.0.1:5432/education
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -ntp clean test
+      - name: Require each independent named test
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected = {
+              'selectedNamesDoNotCallSoap', 'batchedZonesCallSoapExactlyOnce',
+              'schemaValidationAndSoapFaultDoNotInventValues', 'actualCuratedMcpListAndCall',
+              'invalidArgumentsAndUnpublishedMutationNeverDispatch',
+              'actualExperimentalDynamicToolsAreDiscoverableWithoutDispatch',
+              'exactAllowedQueryAndIndependentSyntaxAndPolicyDenials',
+              'largeSyntheticCorpusRetrievesExpectedCoordinateWithinBudget',
+              'unauthorizedAndMissingBirthNeverWriteAndExactReplayHasOneEffect',
+              'committedEffectWithLostReceiptReconcilesOnSameKey'
+          }
+          observed = {}
+          for file in Path('target/surefire-reports').glob('TEST-*.xml'):
+              for case in ET.parse(file).getroot().findall('testcase'):
+                  name = case.attrib['name']
+                  assert name not in observed, name
+                  observed[name] = len(case.findall('failure')+case.findall('error')+case.findall('skipped')) == 0
+          assert expected <= observed.keys(), expected - observed.keys()
+          assert all(observed.values()), observed
+          print('AI_S37_NAMED_CONTRACTS_PASS', len(expected))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-mcp-surefire
+          path: ai/agentic-systems/lab/legacy-mcp/target/surefire-reports
+          if-no-files-found: warn

@@ -1,0 +1,2 @@
+# List registered owners with their dog walking areas.
+query ListOwnerZones { owners { id zone } }

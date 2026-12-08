@@ -1,0 +1,2 @@
+# List registered owners by identifier and name.
+query ListOwners { owners { id name } }
