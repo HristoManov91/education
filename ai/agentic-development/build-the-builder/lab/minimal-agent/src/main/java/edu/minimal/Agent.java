@@ -96,6 +96,7 @@ public final class Agent {
             ObjectNode response;
             try{modelCalls++;response=model.generate(h,tools,Duration.ofNanos(remain));}
             catch(WireModel.WireFailure e){status="wire:"+e.getMessage();break;}
+            if(WireModel.remaining(end)==0){status="deadline";break;}
             if(!response.has("tool_calls")){status="final_unverified";answer=response.path("content").asText();break;}
             JsonNode calls=response.path("tool_calls");
             if(proposed+calls.size()>limits.calls()){status="call_budget";break;}

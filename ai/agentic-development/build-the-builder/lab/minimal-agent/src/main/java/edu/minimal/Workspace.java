@@ -68,7 +68,13 @@ public final class Workspace implements AutoCloseable {
                 return process(dir,"\"$JAVA_HOME/bin/java\" -cp . Main",limit);
             case "list":return process(dir,"/bin/ls -1",limit);
             case "read":return process(dir,"/bin/cat README.txt",limit);
-            case "inspect":return new Result("ok",0,semanticInspect(),"");
+            case "inspect":
+                // Fixed compiler-only analysis; bound the caller's wait independently.
+                FutureTask<String> inspection=new FutureTask<>(Workspace::semanticInspect);
+                Thread.ofVirtual().start(inspection);
+                try{return new Result("ok",0,inspection.get(Math.max(1,limit.toNanos()),TimeUnit.NANOSECONDS),"");}
+                catch(TimeoutException e){inspection.cancel(true);return new Result("timeout",-1,"","semantic inspection deadline");}
+                finally{if(!inspection.isDone())inspection.cancel(true);}
             default:throw new AssertionError("unreachable");
         }
     }

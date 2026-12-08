@@ -9,3 +9,5 @@ mvn -B -ntp -f ai/agentic-development/build-the-builder/lab/minimal-agent/pom.xm
 ```
 
 Linux Bash and JDK21 required; network only Maven dependency resolution and local fixture HTTP. CI also reuses [canonical Docker isolation runner](../../../../security/sandbox/docker-lab/README.md) in a separate job. The existing runner tests actual containers, not the original Docker SBX/microVM or a containment guarantee for this Java runtime. No live model, paid API, Codex or database. The separate opt-in mode permits only read-only fixture recipes, never arbitrary Bash or code. CI results determine execution status.
+
+The audit ledger keeps call IDs, recipe names, outcome and SHA-256 of structured result. It is an in-memory receipt list, not durable storage or full transcript retention. The semantic compiler probe bounds the caller's wait; interruption does not prove that every compiler thread stopped. Process descendant cleanup is best effort. No timing/throughput or inference-quality claims.
