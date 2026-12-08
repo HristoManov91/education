@@ -223,6 +223,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Verified manifest
 - [fleet/07-RELEASE-SKILLS.md](../../ai/agentic-development/fleet/07-RELEASE-SKILLS.md) — Release skill
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Beta Skills transport and local SkillsJars delivery
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Reusable migration skill with scoped evidence gates
 
 ### TOOLS-PROTOCOLS
 
@@ -427,6 +428,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Reconciliation
 - [sandbox/07-FACTORY-HANDOFF.md](../../ai/security/sandbox/07-FACTORY-HANDOFF.md) — Trusted receipts
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration progress and audit receipt templates
 
 ### DEV-REFACTOR
 
@@ -439,6 +441,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [extreme-programming/03.md](../../ai/agentic-development/extreme-programming/03.md) — Git churn
 - [design-patterns/REFACTORING-KATAS.md](../../design-patterns/REFACTORING-KATAS.md) — Katas
 - [build-the-builder/10.md](../../ai/agentic-development/build-the-builder/10.md) — IDE intelligence
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Dependency-first multi-artifact migration and bounded legacy parity
 
 ### DEV-REVIEW
 
@@ -448,6 +451,18 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [fleet/05-JAVA-LSP.md](../../ai/agentic-development/fleet/05-JAVA-LSP.md) — LSP proof
 - [case-studies/005-hardwood-ai-parquet-engineering.md](../../docs/case-studies/005-hardwood-ai-parquet-engineering.md) — Case study
+
+### DEV-MIGRATION-PORTFOLIO
+
+**Dependency-first portfolio modernization and migration sidetrack**
+
+Основен материал: [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md).
+
+- [decision-engineering/04-AI-ARCHAEOLOGY.md](../../ai/decision-engineering/04-AI-ARCHAEOLOGY.md) — Observed behavior and legacy source discovery
+- [decision-engineering/02-REVERSIBLE-DECISIONS.md](../../ai/decision-engineering/02-REVERSIBLE-DECISIONS.md) — Rollback and irreversible effects
+- [regulated-harness/05.md](../../ai/agentic-development/regulated-harness/05.md) — Deterministic OpenRewrite recipe discipline
+- [quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md](../../ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md) — Canonical API compatibility and dependency controls
+- [boot4/01-MIGRATION-AND-COMPATIBILITY.md](../../spring/boot4/01-MIGRATION-AND-COMPATIBILITY.md) — Separate Boot 3.5 → 4.x migration and historical bridge
 
 ## T11 — Spec-Driven Development
 
@@ -483,6 +498,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [architecture-observability/09.md](../../ai/agentic-development/architecture-observability/09.md) — Architecture traceability
 - [agent-control-theory/03.md](../../ai/agentic-development/agent-control-theory/03.md) — Jury roster
 - [evaluation/12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) — Business expectations through versioned free-text references
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Phased migration acceptance and independent frozen fixtures
 
 ## T12 — Harness Engineering
 
@@ -507,6 +523,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md](../../ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md) — Dependencies
 - [quality-gates/06-FORMATTING-DUPLICATION.md](../../ai/agentic-development/quality-gates/06-FORMATTING-DUPLICATION.md) — Style
 - [coding-harness/03.md](../../ai/agentic-development/coding-harness/03.md) — Integrated bank
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Actual resolved Maven graph, namespace and runtime compatibility evidence
 
 ### HARNESS-PROTECT
 
@@ -917,6 +934,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [extreme-programming/05.md](../../ai/agentic-development/extreme-programming/05.md) — Teach-back
 - [living-architecture/01.md](../../ai/agentic-development/living-architecture/01.md) — Human ownership
 - [living-architecture/07.md](../../ai/agentic-development/living-architecture/07.md) — Visibility
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Owner-controlled sidetrack, knowledge capture and review
 
 ### TEAM-FLOW
 
