@@ -14,3 +14,7 @@
 Сигурност: index се изгражда от tools, вече разрешени за authenticated principal; session ID от доверен сървър, не произволен model/client input. Re-authorize при изпълнение. Tool description може да съдържа injection; visibility не е permission. Cache/eviction се обвързват с актуална tool-policy версия.
 
 [Tool search reference](https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html), [AS-09 MCP Security](../../security/09-MCP-SECURITY.md).
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-19](../19-DYNAMIC-API-SCHEMA-DISCOVERY.md) specializes progressive discovery to GraphQL schema coordinates, introspection and AST admission. Visibility is not authorization.

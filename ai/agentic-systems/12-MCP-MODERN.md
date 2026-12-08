@@ -24,3 +24,7 @@ Stateless transport is not stateless business logic. A server may return an expl
 ## Evidence and exercise
 
 [ModernMcpTest](lab/modern-mcp/src/test/java/edu/mcp/ModernMcpTest.java) launches real SDK HTTP endpoints and client, verifies private cache isolation, wrong headers/version, missing auth, and A→B explicit handles with a shared in-memory store. [SpringMigrationTest](lab/modern-mcp/src/test/java/edu/mcp/SpringMigrationTest.java) runs separate Spring Boot contexts with the same annotated tool. The fixture is not a load-balancer, distributed cache, subscription bus or production conformance suite. Compare actual envelopes, then try changing the request's declared version without changing the route. CI is the authority for test status.
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-18](18-CURATED-GRAPHQL-MCP.md) uses released GATool 0.1.0 and legacy stateless MCP, not the modern July wire. Keep version pins separate.

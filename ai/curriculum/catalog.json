@@ -744,6 +744,18 @@
         {
           "path": "ai/agentic-systems/16-MCP-SKILLS.md",
           "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md",
+          "track": "T09"
+        },
+        {
+          "path": "ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md",
+          "track": "T05"
         }
       ]
     },
@@ -1947,6 +1959,10 @@
         {
           "path": "ai/agentic-systems/12-MCP-MODERN.md",
           "note": "Dated modern protocol and actual isolated SDK/Spring migration"
+        },
+        {
+          "path": "ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md",
+          "note": "Released GATool legacy stateless protocol and reviewed contracts"
         }
       ]
     },
@@ -3385,6 +3401,42 @@
           "note": "Separate Boot 3.5 → 4.x migration and historical bridge"
         }
       ]
+    },
+    {
+      "id": "LEGACY-API-FACADE",
+      "title": "Legacy API facade and GraphQL demand control",
+      "track": "T09",
+      "owner": "ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
+          "note": "Migration versus wrapping"
+        }
+      ]
+    },
+    {
+      "id": "GRAPHQL-CURATED-TOOLS",
+      "title": "Reviewed GraphQL operations as MCP tools",
+      "track": "T05",
+      "owner": "ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md",
+      "extensions": [
+        {
+          "path": "ai/security/05-TOOL-AUTHORIZATION.md",
+          "note": "Independent authorization"
+        }
+      ]
+    },
+    {
+      "id": "GRAPHQL-SCHEMA-DISCOVERY",
+      "title": "Bounded dynamic API schema discovery",
+      "track": "T05",
+      "owner": "ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md",
+          "note": "Canonical progressive disclosure"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3677,6 +3729,15 @@
         "T11",
         "T12",
         "T19"
+      ]
+    },
+    {
+      "id": "AI-S37",
+      "tracks": [
+        "T05",
+        "T09",
+        "T13",
+        "T14"
       ]
     }
   ]

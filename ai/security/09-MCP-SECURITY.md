@@ -38,3 +38,7 @@ Toxic flow (composition): read private data + external post. Allowlist of tools 
 Progressive discovery is not permission: [SA-HARNESS-06](../agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md); version-specific protocol comparison [SA-HARNESS-14](../agentic-systems/spring-harness/14-PROTOCOLS-AGENT-PREVIEW.md).
 
 [AS-14 MCP CIMD](14-MCP-CIMD.md) owns OAuth client-metadata identity and issuer/resource binding. [AA-13 MRTR](../agentic-systems/13-MCP-MRTR.md) and [AA-14 Apps](../agentic-systems/14-MCP-APPS.md) add specific continuation and UI bridge boundaries. Existing security rules continue to apply on every request.
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-18](../agentic-systems/18-CURATED-GRAPHQL-MCP.md) connects OAuth resource/audience, baseline/write scopes and downstream ownership; [AA-19](../agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md) covers schema disclosure and dynamic admission.

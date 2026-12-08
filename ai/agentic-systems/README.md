@@ -1,4 +1,4 @@
-# AA-01–16 · Enterprise agentic application architecture
+# AA-01–19 · Enterprise agentic application architecture
 
 P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://www.youtube.com/watch?v=nEW0kosJjc8). Предоставен английски auto-generated SRT, 00:00:01–51:35, прегледан 2026-12-04. Учим **AI в продукта**, не coding-agent management; [AE-FLEET](../agentic-development/fleet/README.md) остава отделна тема. Няма универсална progression от AI service до autonomous supervisor.
 
@@ -26,6 +26,9 @@ P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of 
 | [AA-14](14-MCP-APPS.md) | UI resources and Apps boundary | SDK resource + local Chromium fixture |
 | [AA-15](15-MCP-TASKS.md) | Deferred Tasks | limited wire fixture and real PG |
 | [AA-16](16-MCP-SKILLS.md) | Skills transport and JAR delivery | limited wire + local Maven packaging/extraction |
+| [AA-17](17-LEGACY-GRAPHQL-FACADE.md) | Legacy API facade and demand control | Spring GraphQL REST/SOAP fixture |
+| [AA-18](18-CURATED-GRAPHQL-MCP.md) | Reviewed GraphQL MCP tools | GATool legacy MCP and PG effect fixture |
+| [AA-19](19-DYNAMIC-API-SCHEMA-DISCOVERY.md) | Dynamic schema discovery | bounded AST and lexical fixture |
 
 [Pattern catalog](PATTERN-CATALOG.md) · [Canonical contracts](SPECIFICATION.md) · [Source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
@@ -78,3 +81,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## AI-S34 — modern MCP extension
 
 [Modern MCP lab](lab/modern-mcp/README.md) supplements AA-10 without changing AA-01–11 runtime pins or baseline evidence. Actual 2.2.0 SDK and Spring AI 2.1.0 are isolated. CIMD is [AS-14](../security/14-MCP-CIMD.md). Tasks/Skills are limited wire fixtures, Apps a local UI boundary; no full conformance claim.
+
+## AI-S37 — legacy API wrapping
+
+[Isolated legacy MCP facade lab](lab/legacy-mcp/README.md) extends AA-10/12 with a Spring GraphQL facade, GATool curated reads and dynamic admission concepts; reuses authorization and evaluation owners. No rewrite required, original systems not replayed.

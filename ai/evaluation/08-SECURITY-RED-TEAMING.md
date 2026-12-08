@@ -27,3 +27,7 @@ Decision: enforce security in all tool-enabled apps; adversarial evaluation supp
 
 
 За цялостна threat model, memory/RAG integrity, tool authorization, guardrails и MCP/skills виж [AI Security](../security/README.md). Този AE-08 остава canonical за adversarial evaluation methodology.
+
+## AI-S37 — legacy API wrapping extension
+
+[AI-S37 Promptfoo worksheet](../agentic-systems/lab/legacy-mcp/PROMPTFOO.md): missing input, no-tool, unexpected mutation, scope and reset cases. Actual CLI/model exercise remains opt-in/manual.

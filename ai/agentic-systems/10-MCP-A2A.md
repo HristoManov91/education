@@ -26,3 +26,7 @@ These roles are distinct; a protocol implementation, task/session ID or discover
 ## AI-S34 modern revision extension
 
 [AA-12](12-MCP-MODERN.md) owns dated wire, discover and migration details; [AA-13](13-MCP-MRTR.md), [AA-14](14-MCP-APPS.md), [AA-15](15-MCP-TASKS.md), [AA-16](16-MCP-SKILLS.md) cover distinct continuation/extensions. [AS-14](../security/14-MCP-CIMD.md) covers client metadata and resource binding. MCP/A2A/ACP conceptual comparison above remains canonical; separate Java modern and legacy paths tested by the new isolated lab.
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-17–19](17-LEGACY-GRAPHQL-FACADE.md) extends MCP with GraphQL facade and curated contracts; protocol comparison stays here.
