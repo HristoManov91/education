@@ -27,3 +27,7 @@ EDUCATION_HOST_ONLY=synthetic-fixture python3 ai/security/sandbox/docker-lab/ver
 ```
 
 Java 25 in existing AI Security reactor; 22 new named JUnit contracts. Docker runner uses only synthetic data and private local network, initial image pull and no provider credentials. Tests model host policies with fake transport, not a real credential vault/HTTPS proxy/MCP enforcement implementation. Container proof is actual OS/network behavior for specified fixtures, not a microVM escape test. sbx shell/kit build and cloud remain manual/unexecuted. No Codex, paid models, cloud provisioning, production access, database runtime or release. PostgreSQL/Oracle isolation applies as separate defense-in-depth and uses existing DB material.
+
+## AI-S38 — minimal local coding agent
+
+[BBA-13](../../agentic-development/build-the-builder/13.md) reuses the actual Docker fixture proof; a host process with a timeout, temporary directory or scrubbed environment is not a sandbox.

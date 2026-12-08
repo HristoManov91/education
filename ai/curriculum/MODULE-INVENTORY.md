@@ -7,7 +7,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-development](../../ai/agentic-development/README.md) | [T10](LEARNING-ROADMAP.md#t10) | 8 |
 | [agentic-development/agent-control-theory](../../ai/agentic-development/agent-control-theory/README.md) | [T14](LEARNING-ROADMAP.md#t14) | 12 |
 | [agentic-development/architecture-observability](../../ai/agentic-development/architecture-observability/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 12 |
-| [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md) | [T05](LEARNING-ROADMAP.md#t05) | 12 |
+| [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md) | [T05](LEARNING-ROADMAP.md#t05) | 14 |
 | [agentic-development/coding-harness](../../ai/agentic-development/coding-harness/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 8 |
 | [agentic-development/extreme-programming](../../ai/agentic-development/extreme-programming/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
 | [agentic-development/fleet](../../ai/agentic-development/fleet/README.md) | [T10](LEARNING-ROADMAP.md#t10) | 9 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
 
-Total: 29 modules; 291 indexed lessons.
+Total: 29 modules; 293 indexed lessons.
 
 ## agentic-development
 
@@ -99,6 +99,8 @@ Total: 29 modules; 291 indexed lessons.
 | [10.md](../../ai/agentic-development/build-the-builder/10.md) | [T10](LEARNING-ROADMAP.md#t10) |
 | [11.md](../../ai/agentic-development/build-the-builder/11.md) | [T05](LEARNING-ROADMAP.md#t05) |
 | [12.md](../../ai/agentic-development/build-the-builder/12.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [13.md](../../ai/agentic-development/build-the-builder/13.md) | [T10](LEARNING-ROADMAP.md#t10) |
+| [14.md](../../ai/agentic-development/build-the-builder/14.md) | [T01](LEARNING-ROADMAP.md#t01) |
 
 ## agentic-development/coding-harness
 
@@ -515,3 +517,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S35 | [T11](LEARNING-ROADMAP.md#t11), [T13](LEARNING-ROADMAP.md#t13), [T17](LEARNING-ROADMAP.md#t17) |
 | AI-S36 | [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S37 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15), [T16](LEARNING-ROADMAP.md#t16) |
+| AI-S38 | [T01](LEARNING-ROADMAP.md#t01), [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18) |

@@ -23,3 +23,7 @@ flowchart LR
 ## Natural language query extension
 
 [NLQ-01–09](../../retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.
+
+## AI-S38 — minimal local coding agent
+
+[BBA-14](../../agentic-development/build-the-builder/14.md) adds deterministic compaction of complete tool-call pairs and preserves trusted ledger outside model-visible history.

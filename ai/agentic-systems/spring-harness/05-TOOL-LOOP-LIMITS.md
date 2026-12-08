@@ -20,3 +20,7 @@ flowchart TD
 [ToolLoopTest](lab/src/test/java/bg/hristomanov/education/harness/ToolLoopTest.java) проверява реални manager/advisor API, response feedback, maxCallsPerTool(1) при два последователни calls, confirmation whole-reply pause. За потвърждение и replay виж [SA-HARNESS-13](13-DURABLE-CONFIRMATION.md). За domain authorization виж [AS-05](../../security/05-TOOL-AUTHORIZATION.md).
 
 [Tool calling reference](https://docs.spring.io/spring-ai/reference/api/tools.html).
+
+## AI-S38 — minimal local coding agent
+
+[BBA-13/14](../../agentic-development/build-the-builder/13.md) contrasts explicit framework-free OpenAI-compatible streaming loop and fixed command executor with the existing Spring manager.

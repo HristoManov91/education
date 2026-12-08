@@ -26,9 +26,9 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 ## T01
 
-**AI & LLM Fundamentals** — Capability continuum; missing systematic tokenization, attention, inference and sampling.
+**AI & LLM Fundamentals** — Capability continuum and local serving introduction; systematic tokenization, attention, inference and sampling remain incomplete.
 
-Начало: [LLM-CAPABILITIES](CONCEPT-INDEX.md#llm-capabilities) · [LLM-FOUNDATIONS](CONCEPT-INDEX.md#llm-foundations).
+Начало: [LLM-CAPABILITIES](CONCEPT-INDEX.md#llm-capabilities) · [LLM-FOUNDATIONS](CONCEPT-INDEX.md#llm-foundations) · [LLM-LOCAL-SERVING](CONCEPT-INDEX.md#llm-local-serving).
 
 Основни модули:
 - Използвай основните глави в Concept Index.
@@ -112,7 +112,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **AI-assisted Software Development** — Project setup, coding agents, handoff, fleet and IDE.
 
-Начало: [DEV-PROJECT](CONCEPT-INDEX.md#dev-project) · [DEV-HANDOFF](CONCEPT-INDEX.md#dev-handoff) · [DEV-REFACTOR](CONCEPT-INDEX.md#dev-refactor) · [DEV-REVIEW](CONCEPT-INDEX.md#dev-review) · [DEV-MIGRATION-PORTFOLIO](CONCEPT-INDEX.md#dev-migration-portfolio).
+Начало: [DEV-PROJECT](CONCEPT-INDEX.md#dev-project) · [DEV-HANDOFF](CONCEPT-INDEX.md#dev-handoff) · [DEV-REFACTOR](CONCEPT-INDEX.md#dev-refactor) · [DEV-REVIEW](CONCEPT-INDEX.md#dev-review) · [DEV-MIGRATION-PORTFOLIO](CONCEPT-INDEX.md#dev-migration-portfolio) · [DEV-MINIMAL-AGENT](CONCEPT-INDEX.md#dev-minimal-agent).
 
 Основни модули:
 - [agentic-development](../../ai/agentic-development/README.md)

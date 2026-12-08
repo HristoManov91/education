@@ -62,3 +62,5 @@ Modern MCP: [AA-12–16](agentic-systems/12-MCP-MODERN.md) extend existing agent
 [Product evaluation — AI-S35](evaluation/12-PRODUCT-QUALITY-RUBRICS.md) extends the existing AI Evaluation module, including [actual text metrics](evaluation/11-TEXT-SIMILARITY-METRICS.md).
 
 [Dependency-first modernization — AI-S36](decision-engineering/08-AI-MIGRATION-ENGINEERING.md) extends AI-DE-03/04 with the shared-library sidetrack, version-pinned Java 8/21 migration and bounded legacy tooling.
+
+AI-S38: [BBA-13/14](agentic-development/build-the-builder/13.md) — minimal coding-agent loop, local models, fixed Bash recipes and independent termination/acceptance.

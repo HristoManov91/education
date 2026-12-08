@@ -11,12 +11,21 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [first-principles/01.md](../../ai/agentic-systems/first-principles/01.md).
 
 - [agentic-systems/01-AI-SERVICES.md](../../ai/agentic-systems/01-AI-SERVICES.md) — AI service example
+- [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Local serving and model capability trade-offs
 
 ### LLM-FOUNDATIONS
 
 **Tokenization, attention, sampling, inference**
 
 **GAP — няма основен материал.**
+
+### LLM-LOCAL-SERVING
+
+**Local model serving and small-model constraints**
+
+Основен материал: [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md).
+
+- [scale/06-MODEL-ROUTING.md](../../ai/decision-engineering/scale/06-MODEL-ROUTING.md) — Capability and budget-aware routing
 
 ## T02 — Prompt & Context Engineering
 
@@ -201,6 +210,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md](../../ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md) — Discovery
 - [natural-language-query/02.md](../../ai/retrieval/natural-language-query/02.md) — Flat and extended calls
 - [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Explicit MRTR continuation versus model/tool loop
+- [build-the-builder/13.md](../../ai/agentic-development/build-the-builder/13.md) — Actual bounded Java SSE/tool implementation
 
 ### TOOLS-STRUCTURED
 
@@ -481,6 +491,15 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md](../../ai/agentic-development/quality-gates/05-DEPENDENCY-API-COMPATIBILITY.md) — Canonical API compatibility and dependency controls
 - [boot4/01-MIGRATION-AND-COMPATIBILITY.md](../../spring/boot4/01-MIGRATION-AND-COMPATIBILITY.md) — Separate Boot 3.5 → 4.x migration and historical bridge
 
+### DEV-MINIMAL-AGENT
+
+**Minimal coding-agent runtime and shell capability**
+
+Основен материал: [build-the-builder/13.md](../../ai/agentic-development/build-the-builder/13.md).
+
+- [first-principles/04.md](../../ai/agentic-systems/first-principles/04.md) — Canonical framework-neutral loop
+- [build-the-builder/04.md](../../ai/agentic-development/build-the-builder/04.md) — Workspace trust boundary
+
 ## T11 — Spec-Driven Development
 
 ### SPEC-INTENT
@@ -561,6 +580,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [coding-harness/06.md](../../ai/agentic-development/coding-harness/06.md) — No-op ablation
 - [regulated-harness/09.md](../../ai/agentic-development/regulated-harness/09.md) — Scorecard
 - [quality-gates/08-EXPERIMENTS-EVIDENCE.md](../../ai/agentic-development/quality-gates/08-EXPERIMENTS-EVIDENCE.md) — Experiments
+- [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Inactivity and repeat-without-progress guards
 
 ## T13 — Testing & Eval-Driven Development
 

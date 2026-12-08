@@ -7,7 +7,7 @@
       "title": "AI & LLM Fundamentals",
       "status": "partial",
       "prerequisites": [],
-      "description": "Capability continuum; missing systematic tokenization, attention, inference and sampling."
+      "description": "Capability continuum and local serving introduction; systematic tokenization, attention, inference and sampling remain incomplete."
     },
     {
       "id": "T02",
@@ -384,6 +384,14 @@
         {
           "path": "ai/agentic-development/build-the-builder/12.md",
           "track": "T16"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/13.md",
+          "track": "T10"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "track": "T01"
         }
       ]
     },
@@ -1536,6 +1544,10 @@
         {
           "path": "ai/agentic-systems/01-AI-SERVICES.md",
           "note": "AI service example"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "note": "Local serving and model capability trade-offs"
         }
       ]
     },
@@ -1887,6 +1899,10 @@
         {
           "path": "ai/agentic-systems/13-MCP-MRTR.md",
           "note": "Explicit MRTR continuation versus model/tool loop"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/13.md",
+          "note": "Actual bounded Java SSE/tool implementation"
         }
       ]
     },
@@ -2503,6 +2519,10 @@
         {
           "path": "ai/agentic-development/quality-gates/08-EXPERIMENTS-EVIDENCE.md",
           "note": "Experiments"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "note": "Inactivity and repeat-without-progress guards"
         }
       ]
     },
@@ -3437,6 +3457,34 @@
           "note": "Canonical progressive disclosure"
         }
       ]
+    },
+    {
+      "id": "DEV-MINIMAL-AGENT",
+      "track": "T10",
+      "title": "Minimal coding-agent runtime and shell capability",
+      "owner": "ai/agentic-development/build-the-builder/13.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/first-principles/04.md",
+          "note": "Canonical framework-neutral loop"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/04.md",
+          "note": "Workspace trust boundary"
+        }
+      ]
+    },
+    {
+      "id": "LLM-LOCAL-SERVING",
+      "track": "T01",
+      "title": "Local model serving and small-model constraints",
+      "owner": "ai/agentic-development/build-the-builder/14.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/scale/06-MODEL-ROUTING.md",
+          "note": "Capability and budget-aware routing"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3739,6 +3787,18 @@
         "T13",
         "T15",
         "T16"
+      ]
+    },
+    {
+      "id": "AI-S38",
+      "tracks": [
+        "T01",
+        "T02",
+        "T05",
+        "T10",
+        "T12",
+        "T16",
+        "T18"
       ]
     }
   ]
