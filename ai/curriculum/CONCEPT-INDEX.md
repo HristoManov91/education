@@ -234,6 +234,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md) — ACP lifecycle
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Trust
 - [agentic-systems/12-MCP-MODERN.md](../../ai/agentic-systems/12-MCP-MODERN.md) — Dated modern protocol and actual isolated SDK/Spring migration
+- [agentic-systems/18-CURATED-GRAPHQL-MCP.md](../../ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md) — Released GATool legacy stateless protocol and reviewed contracts
 
 ### TOOLS-ACP
 
@@ -261,6 +262,22 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/14-MCP-APPS.md](../../ai/agentic-systems/14-MCP-APPS.md).
 
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Host and tool security
+
+### GRAPHQL-CURATED-TOOLS
+
+**Reviewed GraphQL operations as MCP tools**
+
+Основен материал: [agentic-systems/18-CURATED-GRAPHQL-MCP.md](../../ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md).
+
+- [security/05-TOOL-AUTHORIZATION.md](../../ai/security/05-TOOL-AUTHORIZATION.md) — Independent authorization
+
+### GRAPHQL-SCHEMA-DISCOVERY
+
+**Bounded dynamic API schema discovery**
+
+Основен материал: [agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md](../../ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md).
+
+- [spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md](../../ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md) — Canonical progressive disclosure
 
 ## T06 — AI Agents & Design Patterns
 
@@ -748,6 +765,14 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [decision-engineering/01-DECISION-HYPOTHESES.md](../../ai/decision-engineering/01-DECISION-HYPOTHESES.md) — Hypotheses
 - [living-architecture/03.md](../../ai/agentic-development/living-architecture/03.md) — Incremental architecture
 - [architecture-observability/10.md](../../ai/agentic-development/architecture-observability/10.md) — Metrics
+
+### LEGACY-API-FACADE
+
+**Legacy API facade and GraphQL demand control**
+
+Основен материал: [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md).
+
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration versus wrapping
 
 ## T16 — Security & Governance
 

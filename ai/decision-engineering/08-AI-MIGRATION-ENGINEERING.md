@@ -68,3 +68,7 @@ The authors' SAS parser case (slide 23) exposes a false green: filename-specific
 ## Decision and practice
 
 Use dependency-first phases for shared-library/platform changes with verifiable contracts and a reversible migration boundary. Keep/refactor when existing capability serves the need. Prefer source discovery and extracted tooling if end-to-end equivalence isn't feasible. Large rewrites need business decisions, real integration/data environment and staged rollout. Cost: maintaining multiple versions, test environments and review; gain: bounded blast radius and evidence per wave. Explain why artifacts coexist but EntityManager types cannot mix; draw the dependency graph; identify a missing source and stop; compare actual reports; design Oracle-specific probes before claiming parity. [Evidence contracts](MODERNIZATION-SPECIFICATION.md).
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-17](../agentic-systems/17-LEGACY-GRAPHQL-FACADE.md) covers wrapping stable REST/SOAP services as a cheaper alternative to rewriting/migrating when only a new client surface is needed.

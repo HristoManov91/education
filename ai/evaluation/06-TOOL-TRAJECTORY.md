@@ -36,3 +36,7 @@ Decision: use trace eval for tool agents, not for pure chat without tools; hard 
 ## Skills and MCP evaluation extension
 
 [SME-01–07](skills-mcp/README.md) — controlled task/arm matrix, actual local SDK and Skills, version-aware reference checks, strict DecisionJudge outcomes and paired regression gate. Reuses this lesson's canonical principles; scripted inference only, Inspector manual.
+
+## AI-S37 — legacy API wrapping extension
+
+[AA-18](../agentic-systems/18-CURATED-GRAPHQL-MCP.md): the lecture's accidental writes contaminated later read tests. Read-only catalog/credential, exact arguments and independent state check, not just tool names or answer.

@@ -65,7 +65,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Tool Calling, Skills, MCP, ACP & A2A** — Capabilities, protocols, permissions and lifecycle.
 
-Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp) · [TOOLS-MRTR](CONCEPT-INDEX.md#tools-mrtr) · [TOOLS-MCP-APPS](CONCEPT-INDEX.md#tools-mcp-apps).
+Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp) · [TOOLS-MRTR](CONCEPT-INDEX.md#tools-mrtr) · [TOOLS-MCP-APPS](CONCEPT-INDEX.md#tools-mcp-apps) · [GRAPHQL-CURATED-TOOLS](CONCEPT-INDEX.md#graphql-curated-tools) · [GRAPHQL-SCHEMA-DISCOVERY](CONCEPT-INDEX.md#graphql-schema-discovery).
 
 Основни модули:
 - [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md)
@@ -162,7 +162,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **AI Architecture & System Design** — Ports, modular boundaries, living architecture, drift.
 
-Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision).
+Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision) · [LEGACY-API-FACADE](CONCEPT-INDEX.md#legacy-api-facade).
 
 Основни модули:
 - [agentic-development/architecture-observability](../../ai/agentic-development/architecture-observability/README.md)

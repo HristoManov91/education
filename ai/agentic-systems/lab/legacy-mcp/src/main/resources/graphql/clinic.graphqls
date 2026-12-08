@@ -1,0 +1,16 @@
+type Query {
+  "List the owners registered in the clinic."
+  owners: [Owner!]!
+  "Find a single registered owner by ID."
+  owner(id: ID!): Owner
+}
+type Owner {
+  id: ID!
+  name: String!
+  "Dog walking area from the legacy SOAP service."
+  zone: String
+}
+type Mutation {
+  "Synthetic write, deliberately not exposed in the curated catalog."
+  addPet(ownerId: ID!, name: String!, birthDate: String!): String!
+}

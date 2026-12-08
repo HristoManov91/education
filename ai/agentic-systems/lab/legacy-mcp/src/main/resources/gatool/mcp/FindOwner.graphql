@@ -1,0 +1,2 @@
+# Find an owner by required identifier.
+query FindOwner($id: ID!) { owner(id: $id) { id name } }

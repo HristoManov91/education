@@ -56,6 +56,8 @@
 
 | AI-S36 | [Modernizing legacy code with AI — Koen Vanderkimpen and Wim Lambrecht](https://www.youtube.com/watch?v=FvVe9J0Abjg) | Exact SRT 81672 chars, 1156 cues 00:00:03.274–50:36.015 reopened 2026-12-08; original 84-page Smals slides and tagged Boot BOMs reviewed. Real isolated JDK8/21 portfolio migration, focused OpenRewrite, PG and COBOL/parser fixtures; original corporate code and Oracle runtime unavailable; CI pending. | [AI-DE-08](decision-engineering/08-AI-MIGRATION-ENGINEERING.md), [source map](decision-engineering/MODERNIZATION-EVIDENCE.md) |
 
+| AI-S37 | [No Country For Old APIs — Wrapping legacy Java services as MCP tools without rewriting them](https://www.youtube.com/watch?v=a5cQAl0g2AM) | Exact SRT 54610 chars, 814 cues 00:00:03.274–44:31.560 reopened 2026-12-08; tagged GATool 0.1.0 README/POM and references inspected. Synthetic Spring GraphQL/REST/SOAP and curated MCP, bounded AST and PG effect lab; original API, Oracle, Keycloak and model/Promptfoo replay not claimed; CI pending. | [AA-17–19](agentic-systems/17-LEGACY-GRAPHQL-FACADE.md), [source map](agentic-systems/lab/legacy-mcp/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -117,3 +119,5 @@
 - 2026-12-07: AI-S35 — text similarity vs truth, product quality rubric, scenario and judge calibration extension; existing Evaluation and ReleaseGate retained.
 
 - 2026-12-08: AI-S36 — dependency-first modernization and sidetrack, actual Maven and runtime parity lab, bounded COBOL/Java and parser evidence, migration skill. Existing decision-engineering module retained.
+
+- 2026-12-08: AI-S37 — legacy API facade, curated GraphQL MCP contracts, dynamic schema discovery and independent effect checks; existing AA module retained.
