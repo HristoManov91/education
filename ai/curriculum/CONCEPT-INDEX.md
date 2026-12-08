@@ -425,14 +425,6 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [langchain4j-runtime/10.md](../../ai/agentic-systems/langchain4j-runtime/10.md) — Actual listeners and reports
 - [design-patterns-extension/06.md](../../ai/agentic-systems/design-patterns-extension/06.md) — Interaction boundaries
 
-### LEGACY-API-FACADE
-
-**Legacy API facade and GraphQL demand control**
-
-Основен материал: [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md).
-
-- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration versus wrapping
-
 ## T10 — AI-assisted Software Development
 
 ### DEV-PROJECT
@@ -773,6 +765,14 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [decision-engineering/01-DECISION-HYPOTHESES.md](../../ai/decision-engineering/01-DECISION-HYPOTHESES.md) — Hypotheses
 - [living-architecture/03.md](../../ai/agentic-development/living-architecture/03.md) — Incremental architecture
 - [architecture-observability/10.md](../../ai/agentic-development/architecture-observability/10.md) — Metrics
+
+### LEGACY-API-FACADE
+
+**Legacy API facade and GraphQL demand control**
+
+Основен материал: [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md).
+
+- [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration versus wrapping
 
 ## T16 — Security & Governance
 

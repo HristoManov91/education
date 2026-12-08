@@ -1,6 +1,6 @@
 # AI-S37 · Sources and evidence
 
-[No Country For Old APIs: Wrapping legacy Java services as MCP tools without rewriting them](https://www.youtube.com/watch?v=a5cQAl0g2AM), Željko Kozina (speaker name from conference metadata in earlier intake). Exact supplied English auto-generated SRT reopened 2026-12-08: 54,610 characters, 814 cues, 00:00:03.274–44:31.560. Captions misrecognize GraphQL, GATool, MCPJam, Promptfoo, Keycloak and SOAP/WSDL. Paraphrase, not full transcript.
+[No Country For Old APIs: Wrapping legacy Java services as MCP tools without rewriting them](https://www.youtube.com/watch?v=a5cQAl0g2AM), Željko Kozina, 7 October 2026 at [Devoxx Belgium](https://m.devoxx.com/events/dvbe26/talks/16426/no-country-for-old-apis-wrapping-legacy-java-services-as-mcp-tools-without-rewriting-them) (official schedule checked). Exact supplied English auto-generated SRT reopened 2026-12-08: 54,610 characters, 814 cues, 00:00:03.274–44:31.560. Captions misrecognize GraphQL, GATool, MCPJam, Promptfoo, Keycloak and SOAP/WSDL. Paraphrase, not full transcript.
 
 | SRT range | Source claims and demonstration | Placement |
 | --- | --- | --- |

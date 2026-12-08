@@ -747,7 +747,7 @@
         },
         {
           "path": "ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md",
-          "track": "T09"
+          "track": "T15"
         },
         {
           "path": "ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md",
@@ -3405,7 +3405,7 @@
     {
       "id": "LEGACY-API-FACADE",
       "title": "Legacy API facade and GraphQL demand control",
-      "track": "T09",
+      "track": "T15",
       "owner": "ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md",
       "extensions": [
         {
@@ -3735,9 +3735,10 @@
       "id": "AI-S37",
       "tracks": [
         "T05",
-        "T09",
+        "T08",
         "T13",
-        "T14"
+        "T15",
+        "T16"
       ]
     }
   ]

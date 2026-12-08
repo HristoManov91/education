@@ -65,7 +65,7 @@ class FacadeTest {
         }catch(Throwable e){close();throw e;}
     }
     static ConfigurableApplicationContext start(String root,boolean dynamic) {
-        var args=new ArrayList<>(List.of("--server.port=0","--server.address=127.0.0.1","--spring.main.banner-mode=off",
+        var args=new ArrayList<>(List.of("--server.port=0","--server.address=127.0.0.1","--spring.main.banner-mode=off","--spring.threads.virtual.enabled=true",
             "--fixture.legacy="+root,"--gatool.api.url="+root+"/proxy","--gatool.api.schema.location=classpath:graphql/clinic.graphqls",
             "--gatool.mcp.security.unsafe.allow-mcp-calls-without-authentication=true",
             "--spring.ai.mcp.server.protocol=STATELESS","--spring.ai.mcp.server.type=SYNC",
@@ -78,7 +78,7 @@ class FacadeTest {
     @BeforeEach void reset(){rest.set(0);soap.set(0);proxyCalls.set(0);fault.set(false);soapRequest.set("");proxyDocument.set("");}
     static void respond(HttpExchange x,int status,String type,String body)throws java.io.IOException{
         byte[] bytes=body.getBytes(StandardCharsets.UTF_8);x.getResponseHeaders().set("Content-Type",type);
-        x.sendResponseHeaders(status,bytes.length);try(x){x.getResponseBody().write(bytes);}
+        x.sendResponseHeaders(status,bytes.length);try(var out=x.getResponseBody()){out.write(bytes);}finally{x.close();}
     }
     static JsonNode post(String url,Map<String,Object> body,boolean mcp)throws Exception{
         var req=HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(20)).header("Content-Type","application/json")

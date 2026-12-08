@@ -103,7 +103,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **LangChain4j** — Typed AI services, agentic scope and runtime patterns.
 
-Начало: [LC4J-RUNTIME](CONCEPT-INDEX.md#lc4j-runtime) · [LC4J-MONITOR](CONCEPT-INDEX.md#lc4j-monitor) · [LEGACY-API-FACADE](CONCEPT-INDEX.md#legacy-api-facade).
+Начало: [LC4J-RUNTIME](CONCEPT-INDEX.md#lc4j-runtime) · [LC4J-MONITOR](CONCEPT-INDEX.md#lc4j-monitor).
 
 Основни модули:
 - [agentic-systems/langchain4j-runtime](../../ai/agentic-systems/langchain4j-runtime/README.md)
@@ -162,7 +162,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **AI Architecture & System Design** — Ports, modular boundaries, living architecture, drift.
 
-Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision).
+Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision) · [LEGACY-API-FACADE](CONCEPT-INDEX.md#legacy-api-facade).
 
 Основни модули:
 - [agentic-development/architecture-observability](../../ai/agentic-development/architecture-observability/README.md)
