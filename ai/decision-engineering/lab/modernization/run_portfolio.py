@@ -109,6 +109,17 @@ class Run:
         require(len(value)==7,"missing parity rows")
         shutil.copyfile(report,self.out/(name+"-parity.json"))
         return value
+    def coexistence_probe(self,name,jdk,mode,db):
+        output=self.mvn(name,jdk,"-pl","claims-app","-am","test",
+                        "-Dtest=CoexistenceProbe","-Dsurefire.failIfNoSpecifiedTests=false",
+                        "-Dmigration.probe="+mode,extra=db)
+        require("MIG36_COEXISTENCE_"+mode.upper() in output,"probe output absent")
+        src=self.work/"claims-app/target/surefire-reports/TEST-edu.migration.claims.CoexistenceProbe.xml"
+        rows=ET.parse(src).getroot().findall("testcase")
+        require(len(rows)==1 and rows[0].attrib["name"]=="newWriterAndOldReader"
+                and not any(rows[0].find(t) is not None for t in ("failure","error","skipped")),"probe test missing or failed")
+        shutil.copyfile(src,self.out/(name+".xml"))
+
     def tree(self,name,jdk,version,jpa,hg,hv,driver):
         self.mvn(name,jdk,"org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree",
                  "-DoutputType=json","-DoutputFile=target/dependency-tree.json")
@@ -192,6 +203,8 @@ class Run:
         require(target==baseline,"normalized HTTP + SQL parity differs")
         current=self.tree("modern-tree",self.j21,NEW,"3.1.0","org.hibernate.orm","6.6.53.Final","42.7.11")
         require({m:r["requires"] for m,r in current.items()}==graph,"dependency topology changed")
+        coexistence=self.db("coexistence")
+        self.coexistence_probe("modern-writer",self.j21,"write",coexistence)
         self.rewrite("namespace-second-apply","run")
         require(snapshot(self.work)==migrated,"recipe is not idempotent")
         self.rewrite("namespace-clean-dry-run","dryRun","-Drewrite.failOnDryRunResults=true")
@@ -204,10 +217,11 @@ class Run:
         require(snapshot(self.work)==initial,"revert did not restore exact source")
         restored=self.suite("rollback",self.j8)
         require(restored==baseline,"rollback behavior differs")
+        self.coexistence_probe("reverted-legacy-reader",self.j8,"read",coexistence)
         self.git("git-bundle","bundle","create",str(self.out/"portfolio.bundle"),"--all")
         summary={"legacy_revision":baseline_head,"modern_revision":modern_head,"changed_paths":sorted(CHANGES|POMS),
                  "waves":plan,"parity_rows":len(baseline),"named_tests_each_era":3,"rollback":True,
-                 "rewrite_idempotent":True,"mixed_era_negative":True,"blanket_replace_negative":True,
+                 "modern_write_legacy_read":True,"rewrite_idempotent":True,"mixed_era_negative":True,"blanket_replace_negative":True,
                  "artifact_sha256":artifacts,"source_only_scope":"fixture; no production DB rollback"}
         (self.out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
         print("AI_S36_PORTFOLIO_PASS",json.dumps(summary),flush=True)
