@@ -35,7 +35,7 @@ public final class Workspace implements AutoCloseable {
     public Action admit(String recipe,String source){
         if(!recipes(readOnly).contains(recipe))throw new IllegalArgumentException("unknown or unauthorized recipe");
         if("write".equals(recipe)){
-            if(!CANDIDATES.contains(source))throw new IllegalArgumentException("only reviewed synthetic candidates allowed");
+            if(source==null||!CANDIDATES.contains(source))throw new IllegalArgumentException("only reviewed synthetic candidates allowed");
         }else if(source!=null)throw new IllegalArgumentException("unexpected source");
         return new Action(recipe,source);
     }
