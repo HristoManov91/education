@@ -17,12 +17,47 @@ import time
 TRUST = "wif.example.test"
 SUBJECT = "spiffe://" + TRUST + "/reporting"
 AUD = "llm-federation.example.test"
-JWT_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+(?![A-Za-z0-9_.-])")
+TOKEN_HEADER = re.compile(r"token\(([^()\r\n]+)\):")
+JWT_PATTERN = re.compile(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")
 
 
 def check(ok, reason):
     if not ok:
         raise RuntimeError(reason)
+
+
+def decode_segment(segment):
+    # Structural validation only; cryptographic validation is performed by SPIRE.
+    return json.loads(base64.b64decode(segment + "=" * (-len(segment) % 4),
+                                      altchars=b"-_", validate=True))
+
+
+def extract_jwt(output, subject):
+    """Parse SPIRE v1.16.0 pretty CLI's token(<SPIFFE ID>): record.
+
+    Domains such as wif.example.test also look like three compact JWT segments.
+    Never search the entire CLI response for a JWT-like substring.
+    """
+    lines = output.splitlines()
+    records = [(i, match.group(1)) for i, line in enumerate(lines)
+               if (match := TOKEN_HEADER.fullmatch(line.strip()))]
+    check(len(records) == 1, "expected exactly one JWT-SVID record")
+    index, actual_subject = records[0]
+    check(actual_subject == subject and index + 1 < len(lines),
+          "unexpected JWT-SVID record subject or missing token")
+    token = lines[index + 1].strip()
+    check(len(token) <= 16384 and JWT_PATTERN.fullmatch(token) is not None,
+          "invalid JWT-SVID compact syntax")
+    try:
+        parts = token.split(".")
+        header, claims = decode_segment(parts[0]), decode_segment(parts[1])
+    except (ValueError, UnicodeError):
+        raise RuntimeError("JWT-SVID header/claims encoding rejected") from None
+    check(isinstance(header, dict) and isinstance(header.get("alg"), str)
+          and header["alg"] not in ("", "none") and isinstance(claims, dict),
+          "invalid JWT-SVID header/claims structure")
+    check(claims.get("sub") == subject, "wrong JWT-SVID subject")
+    return token, claims
 
 
 def cli(binary, args, label, check_exit=True):
@@ -141,23 +176,25 @@ plugins {{
                            "fetch JWT-SVID", False)
             def issued():
                 p = fetch(SUBJECT)
-                match = JWT_PATTERN.search(p.stdout) if p.returncode == 0 else None
-                return match.group(0) if match else None
-            token = wait_step(issued, "workload attestation and JWT-SVID", processes)
+                return extract_jwt(p.stdout, SUBJECT) if p.returncode == 0 else None
+            token, claims = wait_step(issued, "workload attestation and JWT-SVID", processes)
             def validate(audience):
                 return cli(agent, ["api", "validate", "jwt", "-socketPath", str(agent_sock),
                                    "-audience", audience, "-svid", token],
                            "validate JWT-SVID", False)
-            parts = token.split(".")
-            claims = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
             check(claims.get("sub") == SUBJECT, "wrong SVID subject")
             aud = claims.get("aud")
             check(aud == AUD or aud == [AUD], "wrong SVID audience")
             check(isinstance(claims.get("exp"), int) and claims["exp"] > time.time(), "expired SVID")
-            check(validate(AUD).returncode == 0, "correct SVID validation failed")
-            check(validate("wrong-audience.example.test").returncode != 0, "wrong audience accepted")
+            positive = validate(AUD)
+            check(positive.returncode == 0 and "SVID is valid." in positive.stdout,
+                  "correct SVID validation failed")
+            wrong_audience = validate("wrong-audience.example.test")
+            check(wrong_audience.returncode != 0 and "SVID is not valid:" in wrong_audience.stderr,
+                  "wrong audience was not rejected by SVID validation")
             negative = fetch("spiffe://" + TRUST + "/unregistered")
-            check(negative.returncode != 0 and not JWT_PATTERN.search(negative.stdout),
+            check(negative.returncode != 0 and not any(
+                      TOKEN_HEADER.fullmatch(line.strip()) for line in negative.stdout.splitlines()),
                   "unregistered identity was issued")
             check(validate(AUD).returncode == 0, "valid SVID no longer accepted")
             print("AI_S40_SPIRE_PASS actual node/workload attestation; JWT-SVID validated; wrong audience and unregistered ID denied")

@@ -53,6 +53,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Regression tests for SPIRE CLI output parsing
+        run: python3 -m unittest discover -s ai/agentic-systems/production-infrastructure/lab/workload-identity/platform -p 'test_spire_probe.py' -v
       - name: Download verified SPIRE release
         run: |
           set -eu
