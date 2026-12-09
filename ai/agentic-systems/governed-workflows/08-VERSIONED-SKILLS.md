@@ -14,3 +14,7 @@ Release contract:
 Учебният manifest е статична, synthetic approval fixture; няма цифров подпис, действителен team approval workflow или GitHub protected-release attestation. SHA-256 открива несъответствие спрямо доверена стойност, не доказва authenticity на самата стойност. В production bind release към source commit, build/toolchain, artifact digest, environment, approval policy и signer. Не регенерирай golden files автоматично, за да стане CI green.
 
 Свързано: [AS-10 skill supply chain](../../security/10-SKILLS-SUPPLY-CHAIN.md), [release skills](../../agentic-development/fleet/07-RELEASE-SKILLS.md), [documentation gates](../../../docs/documentation-engineering/README.md).
+
+## AI-S43 — extension lifecycle
+
+[BBA-15](../../agentic-development/build-the-builder/15.md) extends reviewed release to catalog refresh, source/digest pinning and version-bound offline activation. A changed artifact needs new approval.

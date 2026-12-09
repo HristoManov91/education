@@ -17,3 +17,7 @@ flowchart LR
 The host controls sandbox privileges, CSP, UI initialization/bridge and capability grants; untrusted HTML must not gain same-origin access, ambient secrets or arbitrary network. Validate messages against their expected source, bridge contract and correlation ID. Treat payloads as untrusted even after checking frame identity. An origin of null from a sandboxed frame is not an identity by itself. A tool call from UI must still pass the ordinary authenticated actor, resource scope and approval checks. No application-level side effect solely because a button exists.
 
 **Evidence:** the real Java SDK serves a synthetic report resource and matching tool metadata/text result. [report.html](lab/modern-mcp/src/test/resources/report.html) and [browser_check.py](lab/modern-mcp/browser_check.py) form a limited local bridge with actual Chromium: sort rows, allow a report request, deny a non-granted tool, reject a parent-window spoof, prevent parent DOM access and external connect. This is not a complete MCP Apps initialization protocol, official host SDK, browser escape audit or ChatGPT/Claude compatibility test. Extension lifecycle details remain source study. See [AS-06](../security/06-STRUCTURED-OUTPUT.md) and [AS-09](../security/09-MCP-SECURITY.md) for independent host/tool security.
+
+## AI-S43 — extension lifecycle
+
+[BBA-16](../agentic-development/build-the-builder/16.md) adds a separate long-lived local sidecar and session-bound panel. It is not MCP Apps extension conformance or ACP, and no UI message is an authority grant.
