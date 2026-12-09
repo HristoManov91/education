@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "education.diagnostics",
+  "version": "1.0.0",
+  "description": "Inert teaching package; inspect only.",
+  "extensions": {
+    "org.example.education": {
+      "sidecar": "metadata-only"
+    }
+  }
+}

@@ -26,6 +26,7 @@ EXPECTED = {
             "test_path_containment_and_symlink_are_checked_without_launch",
             "test_remote_endpoint_and_headers_have_separate_semantic_checks",
             "test_missing_optional_components_and_linked_manifest",
+            "test_checked_in_example_package_is_valid_and_inert",
         ),
         "test_plans.PlanTest": (
             "test_valid_dynamic_plan_is_bounded_and_scope_isolated",

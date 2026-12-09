@@ -25,3 +25,7 @@ Actual community SkillsTool with local synthetic knowledge, no untrusted script 
 ## AI-S41 — residual boundary controls
 
 [AS-SBX-09](sandbox/09-RESIDUAL-ATTACK-PATHS.md) adds review of hidden local execution metadata and immutable artifact handoff.
+
+## AI-S43 — extension lifecycle
+
+[BBA-15](../agentic-development/build-the-builder/15.md) covers official Agent Plugins 1.0.0 schemas, resolved package containment and inert extension inspection. A valid package/digest is not an executable grant; no automatic script launch.

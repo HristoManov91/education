@@ -23,3 +23,7 @@ Send same minimal authorized brief: goal, exact head, relevant files and constra
 ## AI-S39 — cognitive ownership extension
 
 [XP-09](../extreme-programming/09.md) shows why repeating a false asynchronous finding in separate sessions is not evidence; use actual runtime negative controls.
+
+## AI-S43 — extension lifecycle
+
+[BBA-16](../build-the-builder/16.md) uses behavioral skills (uno-reverse, parallel, Grill Me) as the speaker's examples. Multiple critics sharing a model or context do not automatically provide independent evidence.

@@ -149,6 +149,18 @@ class PluginTest(unittest.TestCase):
         self.mcp(servers)
         self.assertEqual({"ok"}, set(self.inspect().servers))
 
+    def test_checked_in_example_package_is_valid_and_inert(self):
+        example = HERE / "fixtures/example-plugin"
+        plugin = json.loads((example / "plugin.json").read_bytes())
+        mcp = json.loads((example / "mcp.json").read_bytes())
+        self.assertTrue(lint_authoring(plugin, mcp))
+        result = inspect(example, self.data)
+        self.assertEqual("education.diagnostics", result.name)
+        self.assertEqual(("review-report",), result.skills)
+        self.assertEqual({"example-diagnostics"}, set(result.servers))
+        self.assertEqual({"sidecar": "metadata-only"}, result.extensions[SUPPORTED_NAMESPACE])
+        self.assertEqual((), result.warnings)
+
     def test_missing_optional_components_and_linked_manifest(self):
         (self.root / "skills/review/SKILL.md").unlink()
         (self.root / "skills/review").rmdir()
