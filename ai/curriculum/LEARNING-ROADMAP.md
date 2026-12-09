@@ -201,7 +201,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Engineering Practices & Team Organization** — XP, ownership, reviews, flow, adoption.
 
-Начало: [TEAM-XP](CONCEPT-INDEX.md#team-xp) · [TEAM-OWNERSHIP](CONCEPT-INDEX.md#team-ownership) · [TEAM-FLOW](CONCEPT-INDEX.md#team-flow) · [TEAM-ADOPTION](CONCEPT-INDEX.md#team-adoption).
+Начало: [TEAM-XP](CONCEPT-INDEX.md#team-xp) · [TEAM-OWNERSHIP](CONCEPT-INDEX.md#team-ownership) · [TEAM-FLOW](CONCEPT-INDEX.md#team-flow) · [TEAM-ADOPTION](CONCEPT-INDEX.md#team-adoption) · [TEAM-COGNITIVE-OWNERSHIP](CONCEPT-INDEX.md#team-cognitive-ownership) · [TEAM-PHASED-REVIEW](CONCEPT-INDEX.md#team-phased-review).
 
 Основни модули:
 - [agentic-development/extreme-programming](../../ai/agentic-development/extreme-programming/README.md)

@@ -12,6 +12,8 @@ P1 · Java backend and AI-assisted delivery. [Nacho Cougil — Is AI killing XP 
 | XP-06 | [Collective ownership and bus factor](06.md) |
 | XP-07 | [Continuous integration and semantic merge conflicts](07.md) |
 | XP-08 | [Small releases and readiness audit](08.md) |
+| XP-09 | [Engineering depth and cognitive ownership](09.md) |
+| XP-10 | [Phased delivery and guided review](10.md) |
 
 ```mermaid
 flowchart LR
@@ -26,3 +28,7 @@ flowchart LR
 ```
 
 [Six practical directions](lab/README.md) · [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md). Java 25 runner, Java 21 source, JUnit 5.11.4; actual Maven/JUnit and Git history in disposable repositories. Knowledge-transfer and release acceptance are human exercises; CI cannot prove human learning or production adoption. No paid AI, Codex, production credentials, real release, original incident reproduction or database runtime. Reuse existing PIT/ArchUnit, SDD, CAH and ACT labs rather than duplicating them.
+
+## AI-S39 — Owning the code you did not type
+
+[XP-09/10](09.md) extend the existing XP ownership/delivery material with Java 8/25 asynchronous review counterexamples, explicit domain defaults, exact-revision Git phase and walkthrough lab. [Ownership lab](lab/ownership/README.md) · [Sources](lab/ownership/SOURCES-AND-EVIDENCE.md) · [Templates and skill](lab/ownership/templates/README.md). No model inference or proof of human cognition.

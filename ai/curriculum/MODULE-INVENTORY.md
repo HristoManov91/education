@@ -9,7 +9,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-development/architecture-observability](../../ai/agentic-development/architecture-observability/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 12 |
 | [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md) | [T05](LEARNING-ROADMAP.md#t05) | 14 |
 | [agentic-development/coding-harness](../../ai/agentic-development/coding-harness/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 8 |
-| [agentic-development/extreme-programming](../../ai/agentic-development/extreme-programming/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
+| [agentic-development/extreme-programming](../../ai/agentic-development/extreme-programming/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 10 |
 | [agentic-development/fleet](../../ai/agentic-development/fleet/README.md) | [T10](LEARNING-ROADMAP.md#t10) | 9 |
 | [agentic-development/living-architecture](../../ai/agentic-development/living-architecture/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 8 |
 | [agentic-development/quality-gates](../../ai/agentic-development/quality-gates/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 8 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
 
-Total: 29 modules; 293 indexed lessons.
+Total: 29 modules; 295 indexed lessons.
 
 ## agentic-development
 
@@ -127,6 +127,8 @@ Total: 29 modules; 293 indexed lessons.
 | [06.md](../../ai/agentic-development/extreme-programming/06.md) | [T19](LEARNING-ROADMAP.md#t19) |
 | [07.md](../../ai/agentic-development/extreme-programming/07.md) | [T12](LEARNING-ROADMAP.md#t12) |
 | [08.md](../../ai/agentic-development/extreme-programming/08.md) | [T19](LEARNING-ROADMAP.md#t19) |
+| [09.md](../../ai/agentic-development/extreme-programming/09.md) | [T19](LEARNING-ROADMAP.md#t19) |
+| [10.md](../../ai/agentic-development/extreme-programming/10.md) | [T19](LEARNING-ROADMAP.md#t19) |
 
 ## agentic-development/fleet
 
@@ -518,3 +520,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S36 | [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S37 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15), [T16](LEARNING-ROADMAP.md#t16) |
 | AI-S38 | [T01](LEARNING-ROADMAP.md#t01), [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18) |
+| AI-S39 | [T02](LEARNING-ROADMAP.md#t02), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |

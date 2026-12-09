@@ -19,3 +19,7 @@ Send same minimal authorized brief: goal, exact head, relevant files and constra
 
 ## Decision contract
 Кога: complex design/security/migration decision. Кога НЕ: trivial mechanical changes or prohibited data. Benefit: diverse hypotheses; cost: time, token budget, common bias/false positives. Simpler: independent human reviewer and targeted test. Proof: one verified critical finding beats two rejected claims; [existing review capacity](../../decision-engineering/scale/03-REVIEW-CAPACITY.md).
+
+## AI-S39 — cognitive ownership extension
+
+[XP-09](../extreme-programming/09.md) shows why repeating a false asynchronous finding in separate sessions is not evidence; use actual runtime negative controls.

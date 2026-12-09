@@ -77,3 +77,7 @@ record RequestPair(String id, int quantity) {
 ## AE-GATE-01–08 — Executable quality gates
 
 [Guardrail maturity and static analysis](quality-gates/README.md): strict date contracts, named test identity, pinned isolated analyzer fixtures and Java source/binary linkage. See [guardrail protection](quality-gates/07-GUARD-THE-GUARDRAILS.md) and [empirical evidence](quality-gates/08-EXPERIMENTS-EVIDENCE.md); no claim of proven Java superiority.
+
+## AI-S39 — cognitive ownership extension
+
+[XP-09](extreme-programming/09.md) demonstrates actual Java 8/25 CompletionStage failure propagation, false-positive finding, eager execution and recovery negative controls. Prove a bug before fixing it.

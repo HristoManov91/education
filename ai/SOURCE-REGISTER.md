@@ -60,6 +60,8 @@
 
 | AI-S38 | [One tool to rule them all: bash, a tiny LLM, and the birth of a coding agent — Philippe Charrière](https://www.youtube.com/watch?v=wWfj4AJahlQ) | Exact SRT 36805 chars, 539 cues 00:00:03.274–30:08.279 reopened 2026-12-08; official session, Mellum2 Instruct card, DMR API, gopls CLI and speaker follow-up reviewed; original Codeberg code inaccessible. Independent Java wire/process and guarded loop fixtures, CI pending; no live inference or SBX reproduction. | [BBA-13/14](agentic-development/build-the-builder/13.md), [source map](agentic-development/build-the-builder/lab/minimal-agent/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S39 | [Owning the Code You Didn't Type — Renato Guerra Cavalcanti](https://www.youtube.com/watch?v=SQUrHzMie3o) | Exact SRT 77708 chars, 1098 cues 00:00:03.274–50:22.914 reopened 2026-12-09; CompletionStage API and Bainbridge abstract verified; original Octo repository not confirmed. Independent Java 8/25, Git and manual ownership fixtures; CI pending. | [XP-09/10](agentic-development/extreme-programming/09.md), [source map](agentic-development/extreme-programming/lab/ownership/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -125,3 +127,5 @@
 - 2026-12-08: AI-S37 — legacy API facade, curated GraphQL MCP contracts, dynamic schema discovery and independent effect checks; existing AA module retained.
 
 - 2026-12-08: AI-S38 — minimal coding-agent runtime, local model serving, bounded streaming, fixed Bash recipes and independent artifact checks; existing BBA module retained.
+
+- 2026-12-09: AI-S39 — engineering depth and cognitive ownership, false asynchronous finding, context contamination, phased Git delivery and guided review; existing XP module retained.

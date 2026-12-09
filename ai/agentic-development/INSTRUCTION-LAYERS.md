@@ -243,3 +243,7 @@ task-specific → task contract
 [ ] Има ли subtree-specific rules, които трябва да се изнесат?
 [ ] Има ли contradictions със scoped/vendor instructions?
 ```
+
+## AI-S39 — cognitive ownership extension
+
+[XP-10](extreme-programming/10.md) adds scoped writing rules, ignored review notes and reminders. Guidance is not guaranteed attention, enforcement or security.
