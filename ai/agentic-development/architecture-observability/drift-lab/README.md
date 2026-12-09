@@ -10,3 +10,18 @@ python3 run_lab.py
 ```
 
 The runner uses a disposable Maven repository for two separate invocations, installs the library locally, then runs the consumer tests and validates the exact named Surefire evidence. Maven downloads dependencies during setup. No external runtime service, model, Codex, production credentials, real Spring wiring or DB. No publication. No global installation of analyzers or rule profiles. The rules are narrow fixtures, not complete architectural, domain or compiler policies; runtime policy and independent branch protection are separate. The original source is the supplied SRT; code is an independent adaptation. CI is authoritative for execution.
+
+## Evidence inventory
+
+| Contract family | Named JUnit methods |
+| --- | ---: |
+| Actual compiled architecture variants | 9 |
+| Actual frozen baseline lifecycle and independent shrink-only policy | 5 |
+| Actual compiler checks | 6 |
+| Actual Checkstyle AST | 3 |
+| Actual separate JAR loading | 1 |
+| Total | 24 |
+
+[Rule library](rules/src/main/java/edu/drift/rules/ArchitectureRules.java), [reviewed store](rules/src/main/java/edu/drift/rules/ReviewedViolationStore.java), [time checker](rules/src/main/java/edu/drift/rules/InjectedTime.java), [aggregate warning](rules/src/main/java/edu/drift/rules/AggregateDecision.java), [comment checker](rules/src/main/java/edu/drift/rules/ReasonCommentCheck.java). The separate consumer uses Maven resolution and verifies the rule classes originate from the installed JAR. CompilationTestHelper selects our BugCheckers directly; plugin discovery/install into arbitrary applications is manual. No additional compiler plugin or runtime modifications in existing modules.
+
+[Runner](run_lab.py) verifies the exact receipt inventory; a named test can contain several compiled fixtures. The freeze tests use a fresh real temporary store and a separately enforced shrink-only mode, not a preapproved production debt list. The consumer's class-roster gate rejects incomplete fixture imports. The comment policy applies only to opted-in fixture source. No claim that warnings prove a missing domain method or that structural integration markers prove real DB wiring.
