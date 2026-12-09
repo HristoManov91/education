@@ -36,3 +36,7 @@ public synchronized Optional<Lease> startNext() {
 
 ## Decision contract
 Кога: independent tasks with explicit dependency/resource contracts. Кога НЕ: uncertain semantics or tightly coupled edits. Benefit: useful concurrency/backpressure; cost: planning, coordination, starvation risk. Simpler: serial PRs. Proof: concurrent claim + stale/retry/blocked negative tests, no live agent run. See [existing orchestration](../PLANNING-AGENTS-ORCHESTRATION.md).
+
+## AI-S43 — extension lifecycle
+
+[BBA-16](../build-the-builder/16.md) extends task decomposition with proposed parent/dependency graphs, total worker/depth constraints and non-escalating grants. The independent static validator does not replace TaskFleet scheduling/leases.

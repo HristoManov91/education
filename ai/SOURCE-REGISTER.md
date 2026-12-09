@@ -68,6 +68,8 @@
 
 | AI-S42 | [Software engineering in the age of AI agents: who’s in control? — Bert Jan Schrijver](https://www.youtube.com/watch?v=Z64CjgCO5gk) | Exact SRT 80350 decoded chars, 1147 cues 00:00:03.274–48:21.738 reopened 2026-12-09; METR original/follow-up, Cursor study and Oxide RFD checked. Independent synthetic Python/Git risk/provenance and metrics; no actual organizational experiment or provider calls. CI pending. | [AE-SCALE-08](decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md), [source map](decision-engineering/scale/accountability-lab/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S43 | [State of Agentic Coding — Daniela Petruzalek](https://www.youtube.com/watch?v=nHRSwiFNQ9E) | Exact SRT 88276 chars/bytes, 1343 cues 00:00:03.274–48:01.433 reopened 2026-12-09; original demo companion, KungFu, Paint Studio, discovery draft and published Agent Plugins 1.0.0 specification/schema sources checked. Independent local HTTP/file/schema, plan, child process and Chromium fixtures; vendor runtime manual. CI pending. | [BBA-15/16](agentic-development/build-the-builder/15.md), [source map](agentic-development/build-the-builder/lab/extensions/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -141,3 +143,5 @@
 - 2026-12-09: AI-S41 — sandbox taxonomy, independent policy and residual artifact/render/network boundaries; existing AS-SBX module retained.
 
 - 2026-12-09: AI-S42 — risk-tiered autonomy, exact-head provenance and measured delivery; existing AE-SCALE module retained.
+
+- 2026-12-09: AI-S43 — JIT skill/plugin lifecycle, dynamic plan constraints and session-bound developer sidecars; existing BBA module retained.

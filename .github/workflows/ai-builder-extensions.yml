@@ -1,0 +1,45 @@
+name: Builder Extensions — BBA-15–16
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/build-the-builder/15.md'
+      - 'ai/agentic-development/build-the-builder/16.md'
+      - 'ai/agentic-development/build-the-builder/lab/extensions/**'
+      - '.github/workflows/ai-builder-extensions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai/agentic-development/build-the-builder/lab/extensions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Require actual named catalog, plugin, plan and subprocess scenarios
+        run: python verify_inventory.py contracts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ai/agentic-development/build-the-builder/lab/extensions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Require actual named Chromium scenarios
+        run: python verify_inventory.py browser

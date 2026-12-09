@@ -18,6 +18,8 @@ P1/P2 · [Vadim Briliantov — Build the Builder](https://www.youtube.com/watch?
 | BBA-12 | [Enterprise coding agent governance](12.md) |
 | BBA-13 | [Minimal Coding Agent Runtime](13.md) |
 | BBA-14 | [Local Models & Resilient Agent Loops](14.md) |
+| BBA-15 | [Just-in-time skills and Agent Plugins lifecycle](15.md) |
+| BBA-16 | [Agent sidecars and session-bound developer UI](16.md) |
 
 ## Lab tracks
 
@@ -40,3 +42,7 @@ Java 25 separate reactor, no provider calls: `cd lab && mvn -B verify`. Run inde
 ## AI-S38 — one-tool coding agent
 
 [Minimal Java runtime](lab/minimal-agent/README.md) extends BBA-01/04/10 with actual local streaming wire and bounded fixed Bash recipes. No arbitrary host shell, no live inference by default. Local model serving and guardrails in [BBA-14](14.md); existing ACP/Koog labs and sandbox owner remain unchanged.
+
+## AI-S43 — extension lifecycle
+
+[BBA-15/16](15.md) · [Independent catalog/plugin/sidecar lab](lab/extensions/README.md). Actual local HTTP/file integrity, official Agent Plugins 1.0.0 schemas, bounded plan validation, real local child lifecycle and Chromium panel; no live vendor agent or model. Existing ACP, MCP Apps/Skills, fleet and security labs remain canonical.

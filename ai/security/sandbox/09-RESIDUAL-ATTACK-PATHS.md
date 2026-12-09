@@ -38,3 +38,7 @@ Practice: explain each positive/negative control and its boundary. Mark uncertai
 ## AI-S42 — accountable autonomy extension
 
 [AE-SCALE-08](../../decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) binds candidate provenance to scope and review; existing safe blob promotion remains canonical.
+
+## AI-S43 — extension lifecycle
+
+[BBA-16](../../agentic-development/build-the-builder/16.md) adds an actual Chromium round trip, separate agent/UI bearer grants, fixed loopback routes and typed text events; no generalized OS network or browser isolation claim.

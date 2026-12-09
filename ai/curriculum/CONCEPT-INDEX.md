@@ -38,6 +38,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-development/PROJECT-SETUP-GUIDE.md](../../ai/agentic-development/PROJECT-SETUP-GUIDE.md) — Project setup
 - [regulated-harness/03.md](../../ai/agentic-development/regulated-harness/03.md) — External documentation
 - [documentation-engineering/06-AI-READY-DOCUMENTATION.md](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) — AI-ready docs
+- [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Instruction rot and version-bound revalidation
 
 ### CONTEXT-MEMORY
 
@@ -58,6 +59,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [regulated-harness/06.md](../../ai/agentic-development/regulated-harness/06.md) — RTK and context economy
 - [coding-harness/05.md](../../ai/agentic-development/coding-harness/05.md) — Fresh repair context
 - [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md) — Code-as-context defaults and boundary contracts
+- [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Version drift distinct from context rot
 
 ### PROMPT-CONTEXT
 
@@ -235,6 +237,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [fleet/07-RELEASE-SKILLS.md](../../ai/agentic-development/fleet/07-RELEASE-SKILLS.md) — Release skill
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Beta Skills transport and local SkillsJars delivery
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Reusable migration skill with scoped evidence gates
+- [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Catalog approval, JIT activation and plugin packaging
 
 ### TOOLS-PROTOCOLS
 
@@ -289,6 +292,24 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md](../../ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md).
 
 - [spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md](../../ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md) — Canonical progressive disclosure
+
+### TOOLS-JIT-PLUGINS
+
+**JIT skill catalogs, Agent Plugins packaging and version-bound activation**
+
+Основен материал: [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md).
+
+- [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — MCP Skills transport and SkillsJars delivery
+- [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Reviewed skill release
+
+### TOOLS-SESSION-SIDECARS
+
+**Agent sidecar lifecycle and session-bound developer UI**
+
+Основен материал: [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md).
+
+- [agentic-systems/14-MCP-APPS.md](../../ai/agentic-systems/14-MCP-APPS.md) — Separate MCP Apps host boundary
+- [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md) — Distinct ACP session protocol
 
 ## T06 — AI Agents & Design Patterns
 
@@ -383,6 +404,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [fleet/03-WORKTREE-ISOLATION.md](../../ai/agentic-development/fleet/03-WORKTREE-ISOLATION.md) — Real Git
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Reconciliation
 - [build-the-builder/08.md](../../ai/agentic-development/build-the-builder/08.md) — ACP orchestration
+- [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md) — Bounded dynamic plan admission
 
 ### TOOLS-MCP-TASKS
 
@@ -844,6 +866,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [sandbox/05-MCP-CAPABILITIES.md](../../ai/security/sandbox/05-MCP-CAPABILITIES.md) — Capability gateway
 - [bootiful-security/OAUTH2-BFF-MCP.md](../../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) — OAuth2
 - [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — OAuth metadata identity and resource binding
+- [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Package format validation is not authorization
 
 ### SEC-ISOLATION
 
@@ -925,6 +948,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Safe rendering
 - [sandbox/07-FACTORY-HANDOFF.md](../../ai/security/sandbox/07-FACTORY-HANDOFF.md) — Artifact handoff
+- [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md) — Local UI and session-bound message isolation
 
 ## T17 — Observability & Production Infrastructure
 

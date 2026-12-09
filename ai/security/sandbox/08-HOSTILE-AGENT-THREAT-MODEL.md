@@ -35,3 +35,7 @@ Exercise: score a read-only reviewer, a local Java builder and a release service
 ## AI-S42 — accountable autonomy extension
 
 [AE-SCALE-08](../../decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) adds external risk classification to task admission; sandbox presence does not lower impact or convey release authority.
+
+## AI-S43 — extension lifecycle
+
+[BBA-16](../../agentic-development/build-the-builder/16.md) adds an actual local child-process lifecycle and session-specific grant boundary; subprocess setup is not a kernel sandbox and the browser remains a separate principal.

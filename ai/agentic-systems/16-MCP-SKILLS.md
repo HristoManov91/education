@@ -11,3 +11,7 @@ List metadata first; approve exact server, URI and manifest before fetching a se
 ## Java delivery
 
 [SkillsJars Maven plugin](https://github.com/skillsjars/skillsjars-maven-plugin) packages curated skills into META-INF/skills and extracts dependency-provided skills. Pin the artifact/version, review transitives and inspect packaged files before adding to any agent discovery directory. Packaging does not authorize invocation. The fixture uses an isolated local Maven provider and consumer, not a remote third-party skill or user directory. Tests compare original, actual JAR and actual extracted bytes and then serve those bytes via a small HTTP protocol fixture. No official Java Skills extension runtime claim; the existing [SME-03](../evaluation/skills-mcp/03.md) retains actual tool/skill eval ownership. [SA-HARNESS-09](spring-harness/09-RUNTIME-SKILLS.md) retains actual SkillsTool activation.
+
+## AI-S43 — extension lifecycle
+
+[BBA-15](../agentic-development/build-the-builder/15.md) distinguishes MCP Skills transport from discovery draft 0.2.0, JIT catalog admission and Agent Plugins 1.0.0 package format; existing wire and JAR proof remains canonical.

@@ -392,6 +392,14 @@
         {
           "path": "ai/agentic-development/build-the-builder/14.md",
           "track": "T01"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "track": "T05"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/16.md",
+          "track": "T05"
         }
       ]
     },
@@ -1603,6 +1611,10 @@
         {
           "path": "docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md",
           "note": "AI-ready docs"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "note": "Instruction rot and version-bound revalidation"
         }
       ]
     },
@@ -1643,6 +1655,10 @@
         {
           "path": "ai/agentic-development/extreme-programming/09.md",
           "note": "Code-as-context defaults and boundary contracts"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "note": "Version drift distinct from context rot"
         }
       ]
     },
@@ -1987,6 +2003,10 @@
         {
           "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
           "note": "Reusable migration skill with scoped evidence gates"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "note": "Catalog approval, JIT activation and plugin packaging"
         }
       ]
     },
@@ -2215,6 +2235,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/08.md",
           "note": "ACP orchestration"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/16.md",
+          "note": "Bounded dynamic plan admission"
         }
       ]
     },
@@ -3043,6 +3067,10 @@
         {
           "path": "ai/security/14-MCP-CIMD.md",
           "note": "OAuth metadata identity and resource binding"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "note": "Package format validation is not authorization"
         }
       ]
     },
@@ -3659,6 +3687,10 @@
         {
           "path": "ai/security/sandbox/07-FACTORY-HANDOFF.md",
           "note": "Artifact handoff"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/16.md",
+          "note": "Local UI and session-bound message isolation"
         }
       ]
     },
@@ -3675,6 +3707,38 @@
         {
           "path": "ai/agentic-development/extreme-programming/10.md",
           "note": "Exact-revision guided review"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-JIT-PLUGINS",
+      "track": "T05",
+      "title": "JIT skill catalogs, Agent Plugins packaging and version-bound activation",
+      "owner": "ai/agentic-development/build-the-builder/15.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/16-MCP-SKILLS.md",
+          "note": "MCP Skills transport and SkillsJars delivery"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md",
+          "note": "Reviewed skill release"
+        }
+      ]
+    },
+    {
+      "id": "TOOLS-SESSION-SIDECARS",
+      "track": "T05",
+      "title": "Agent sidecar lifecycle and session-bound developer UI",
+      "owner": "ai/agentic-development/build-the-builder/16.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/14-MCP-APPS.md",
+          "note": "Separate MCP Apps host boundary"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/05.md",
+          "note": "Distinct ACP session protocol"
         }
       ]
     }
@@ -4034,6 +4098,19 @@
         "T16",
         "T18",
         "T19"
+      ]
+    },
+    {
+      "id": "AI-S43",
+      "tracks": [
+        "T02",
+        "T05",
+        "T07",
+        "T10",
+        "T12",
+        "T13",
+        "T16",
+        "T17"
       ]
     }
   ]

@@ -72,3 +72,5 @@ AI-S40: [AIG-13/14](agentic-systems/production-infrastructure/13.md) — workloa
 AI-S41: [AS-SBX-08/09](security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — hostile agent taxonomy and residual Git/browser/network boundaries.
 
 AI-S42: [AE-SCALE-08](decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — risk-tiered autonomy, engineering accountability, provenance and measured delivery.
+
+AI-S43: [BBA-15/16](agentic-development/build-the-builder/15.md) — JIT skill/plugin lifecycle, dynamic subagent admission and session-bound developer sidecars.

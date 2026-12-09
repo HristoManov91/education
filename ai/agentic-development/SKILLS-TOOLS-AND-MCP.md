@@ -332,3 +332,7 @@ pin source/version when practical
 ## Versioned transport and delivery extension
 
 [AA-16 Skills over MCP](../agentic-systems/16-MCP-SKILLS.md) extends this canonical skill definition with the beta transport manifest, full SKILL.md URI, origin-bound approval, and local SkillsJars build/extraction. Packaging and discovery do not grant execution permission.
+
+## AI-S43 — extension lifecycle
+
+[BBA-15](build-the-builder/15.md) develops documentation/process/trait skill categories, exact catalog approval, JIT activation, UTF-8 byte paging, cache and Agent Plugins 1.0.0. These are distinct from executable tool grants and the MCP Skills wire extension.

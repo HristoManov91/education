@@ -247,3 +247,7 @@ task-specific → task contract
 ## AI-S39 — cognitive ownership extension
 
 [XP-10](extreme-programming/10.md) adds scoped writing rules, ignored review notes and reminders. Guidance is not guaranteed attention, enforcement or security.
+
+## AI-S43 — extension lifecycle
+
+[BBA-15](build-the-builder/15.md) distinguishes context rot from instruction/version drift. Revalidate exact prompt/rules/skills/model/harness/dependency identity with the same independent oracle; major release is a trigger, not proof of failure.
