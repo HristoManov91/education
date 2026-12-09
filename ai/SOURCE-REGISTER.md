@@ -66,6 +66,8 @@
 
 | AI-S41 | [Secure Your Coding Agent Like It’s Malware — Richard Gross](https://www.youtube.com/watch?v=GLJGhkxMdgU) | Exact SRT 45464 chars, 663 cues 00:00:03.274–30:25.560 reopened 2026-12-09; Devoxx, supplementary taxonomy and official references. Independent local Git, browser and HTTP controls; stage demo skipped, no exploit or microVM reproduction. CI pending. | [AS-SBX-08/09](security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md), [source map](security/sandbox/residual-lab/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S42 | [Software engineering in the age of AI agents: who’s in control? — Bert Jan Schrijver](https://www.youtube.com/watch?v=Z64CjgCO5gk) | Exact SRT 80350 decoded chars, 1147 cues 00:00:03.274–48:21.738 reopened 2026-12-09; METR original/follow-up, Cursor study and Oxide RFD checked. Independent synthetic Python/Git risk/provenance and metrics; no actual organizational experiment or provider calls. CI pending. | [AE-SCALE-08](decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md), [source map](decision-engineering/scale/accountability-lab/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -137,3 +139,5 @@
 - 2026-12-09: AI-S40 — workload federation, provider-specific contracts, keyless Java lifecycle and local platform evidence; existing AIG module retained.
 
 - 2026-12-09: AI-S41 — sandbox taxonomy, independent policy and residual artifact/render/network boundaries; existing AS-SBX module retained.
+
+- 2026-12-09: AI-S42 — risk-tiered autonomy, exact-head provenance and measured delivery; existing AE-SCALE module retained.

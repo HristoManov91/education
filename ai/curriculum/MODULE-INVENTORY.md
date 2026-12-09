@@ -24,7 +24,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-systems/production-infrastructure](../../ai/agentic-systems/production-infrastructure/README.md) | [T17](LEARNING-ROADMAP.md#t17) | 14 |
 | [agentic-systems/spring-harness](../../ai/agentic-systems/spring-harness/README.md) | [T08](LEARNING-ROADMAP.md#t08) | 15 |
 | [decision-engineering](../../ai/decision-engineering/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
-| [decision-engineering/scale](../../ai/decision-engineering/scale/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 7 |
+| [decision-engineering/scale](../../ai/decision-engineering/scale/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
 | [evaluation](../../ai/evaluation/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
 | [evaluation/probabilistic-security](../../ai/evaluation/probabilistic-security/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
 | [evaluation/skills-mcp](../../ai/evaluation/skills-mcp/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 7 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 9 |
 
-Total: 29 modules; 299 indexed lessons.
+Total: 29 modules; 300 indexed lessons.
 
 ## agentic-development
 
@@ -355,6 +355,7 @@ Total: 29 modules; 299 indexed lessons.
 | [05-BUDGET-ENFORCEMENT.md](../../ai/decision-engineering/scale/05-BUDGET-ENFORCEMENT.md) | [T18](LEARNING-ROADMAP.md#t18) |
 | [06-MODEL-ROUTING.md](../../ai/decision-engineering/scale/06-MODEL-ROUTING.md) | [T18](LEARNING-ROADMAP.md#t18) |
 | [07-COMMUNITIES-METRICS.md](../../ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md) | [T19](LEARNING-ROADMAP.md#t19) |
+| [08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) | [T19](LEARNING-ROADMAP.md#t19) |
 
 ## evaluation
 
@@ -527,3 +528,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S39 | [T02](LEARNING-ROADMAP.md#t02), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S40 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17), [T18](LEARNING-ROADMAP.md#t18) |
 | AI-S41 | [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |
+| AI-S42 | [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18), [T19](LEARNING-ROADMAP.md#t19) |

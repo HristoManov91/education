@@ -70,3 +70,5 @@ AI-S39: [XP-09/10](agentic-development/extreme-programming/09.md) — engineerin
 AI-S40: [AIG-13/14](agentic-systems/production-infrastructure/13.md) — workload identity federation and keyless Java credential lifecycle.
 
 AI-S41: [AS-SBX-08/09](security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — hostile agent taxonomy and residual Git/browser/network boundaries.
+
+AI-S42: [AE-SCALE-08](decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — risk-tiered autonomy, engineering accountability, provenance and measured delivery.
