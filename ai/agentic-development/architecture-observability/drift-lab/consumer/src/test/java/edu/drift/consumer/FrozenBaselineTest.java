@@ -5,8 +5,7 @@ import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.library.freeze.FreezingArchRule;
 import com.tngtech.archunit.library.freeze.TextFileBasedViolationStore;
 import com.tngtech.archunit.library.freeze.ViolationStore;
-import com.tngtech.archunit.library.freeze.StoreInitializationFailedException;
-import com.tngtech.archunit.library.freeze.StoreUpdateFailedException;
+import edu.drift.rules.ReviewedViolationStore.BaselinePolicyException;
 import edu.drift.rules.ReviewedViolationStore;
 import static edu.drift.rules.ReviewedViolationStore.Mode.*;
 import org.junit.jupiter.api.Test;
@@ -95,14 +94,17 @@ class FrozenBaselineTest {
         Path missing = temp.resolve("missing");
         JavaClasses old = state("old", true, false);
         // Tool-specific exceptions (not generic build failures) must indicate store creation/update.
-        var creation = assertThrows(StoreInitializationFailedException.class, () -> frozen(missing, false, false).check(old));
-        assertTrue(creation.getClass().getName().contains("Store"), creation.toString());
+        var creation = assertThrows(RuntimeException.class, () -> frozen(missing, false, false).check(old));
+        assertEquals("com.tngtech.archunit.library.freeze.StoreInitializationFailedException", creation.getClass().getName());
+        assertTrue(creation.getMessage().contains("Creating new violation store is disabled"), creation.toString());
+        assertFalse(Files.exists(missing.resolve("stored.rules")));
         Path store = temp.resolve("store");
         frozen(store, true, true).check(old);
         var before = snapshot(store);
         JavaClasses fixed = state("fixed", false, false);
-        var update = assertThrows(StoreUpdateFailedException.class, () -> frozen(store, false, false).check(fixed));
-        assertTrue(update.getClass().getName().contains("Store"), update.toString());
+        var update = assertThrows(RuntimeException.class, () -> frozen(store, false, false).check(fixed));
+        assertEquals("com.tngtech.archunit.library.freeze.StoreUpdateFailedException", update.getClass().getName());
+        assertTrue(update.getMessage().contains("Updating frozen violations is disabled"), update.toString());
         assertEquals(before, snapshot(store));
     }
 
@@ -116,8 +118,10 @@ class FrozenBaselineTest {
         var initial = snapshot(directory);
         var reviewer = new ReviewedViolationStore(directory, SHRINK_REVIEW);
         reviewer.initialize(new Properties());
-        assertThrows(StoreUpdateFailedException.class, () -> reviewer.save(legacyDebt(), violations(changed)));
-        assertThrows(StoreUpdateFailedException.class, () -> reviewer.save(legacyDebt().as("unknown rule"), List.of()));
+        var widening = assertThrows(BaselinePolicyException.class, () -> reviewer.save(legacyDebt(), violations(changed)));
+        assertTrue(widening.getMessage().contains("DRIFT-F2"), widening.toString());
+        var unknown = assertThrows(BaselinePolicyException.class, () -> reviewer.save(legacyDebt().as("unknown rule"), List.of()));
+        assertTrue(unknown.getMessage().contains("DRIFT-F2"), unknown.toString());
         assertEquals(initial, snapshot(directory));
         FreezingArchRule.freeze(legacyDebt()).persistIn(reviewer).check(fixed);
         assertNotEquals(initial, snapshot(directory));
