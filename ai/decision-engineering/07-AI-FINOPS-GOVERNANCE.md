@@ -35,3 +35,7 @@ Decision contract: за повторяеми AI workloads с реален раз
 ## AE-SCALE-05/06 — Budget enforcement & model routing
 
 [Atomic reservation and actual settlement](scale/05-BUDGET-ENFORCEMENT.md) и [policy-aware model routing](scale/06-MODEL-ROUTING.md) надграждат ROI и governance с [каноничен offline contract](scale/SPECIFICATION.md), scope limits, concurrent reservations, grant/timeout/overrun/retry и negative tests. Принципите за cost per accepted task остават тук; runtime pricing и capabilities са synthetic.
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-07](scale/07-COMMUNITIES-METRICS.md) adds executable task-roster and unsuccessful-work accounting; cost per accepted outcome remains canonical here.

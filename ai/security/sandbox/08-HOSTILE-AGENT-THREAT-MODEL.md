@@ -31,3 +31,7 @@ At 18:13–22:42 Gross compares built-in sandboxing, containers and microVMs. Hi
 Docker-in-Docker within a dedicated microVM's private engine is different from exposing the host daemon. For Java Testcontainers choose a disposable private engine/runner; do not grant host daemon or production credentials. [Firecracker design](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md) reduces emulated devices and shared surface, but hypervisor/kernel vulnerabilities, mounted files and allowed external actions remain. Maintain versions and patching, constrain filesystem/network, credentials, resource limits, monitoring and independent action policy. No actual microVM escape or sandboxed malicious code exercise.
 
 Exercise: score a read-only reviewer, a local Java builder and a release service separately. Identify the first unverified hard boundary, say what observed evidence would resolve it, and explain why a green L1 test does not prove L4–L7. Reuse [AS-SBX-02](02-CREDENTIAL-BROKER.md) and [AIG-13/14](../../agentic-systems/production-infrastructure/13.md) for temporary credentials.
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-08](../../decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) adds external risk classification to task admission; sandbox presence does not lower impact or convey release authority.
