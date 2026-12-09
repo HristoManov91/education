@@ -1,0 +1,59 @@
+name: Cognitive Ownership — XP-09–10
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/extreme-programming/09.md'
+      - 'ai/agentic-development/extreme-programming/10.md'
+      - 'ai/agentic-development/extreme-programming/lab/ownership/**'
+      - '.github/workflows/ai-cognitive-ownership.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  java-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['8', '25']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ai/agentic-development/extreme-programming/lab/ownership/java
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Run actual JDK contracts
+        run: |
+          java -version
+          mvn -B -ntp clean test
+          python3 verify_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership-java-${{ matrix.java }}
+          path: ai/agentic-development/extreme-programming/lab/ownership/java/target/surefire-reports
+          if-no-files-found: warn
+  git-review-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: ai/agentic-development/extreme-programming/lab/ownership
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_ownership.py
+      - run: python3 run_ownership.py --out target/ownership-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership-git-evidence
+          path: ai/agentic-development/extreme-programming/lab/ownership/target/ownership-evidence
+          if-no-files-found: warn
