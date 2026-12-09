@@ -125,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         lengths = self.headers.get_all("Content-Length") or []
         if self.headers.get("Transfer-Encoding") is not None or len(lengths) != 1 \
-                or not lengths[0].isascii() or not lengths[0].isdigit():
+                or len(lengths[0]) > 6 or not lengths[0].isascii() or not lengths[0].isdigit():
             self.fail(400, "invalid_length")
             return
         length = int(lengths[0])

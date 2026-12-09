@@ -164,6 +164,8 @@ class Catalog:
         self.cache = {}
 
     def discover(self):
+        # A failed refresh must not silently authorize activation from a stale roster.
+        self.entries = {}
         raw = decode_json(self.source.read(INDEX))
         require(isinstance(raw, dict) and raw.get("$schema") == SCHEMA
                 and isinstance(raw.get("skills"), list), "unsupported catalog schema")

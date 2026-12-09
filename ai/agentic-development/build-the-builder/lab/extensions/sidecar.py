@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -25,7 +26,8 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def request(origin, path, *, token=None, data=None, method=None, browser_origin=None, headers=None):
-    if not origin.startswith("http://127.0.0.1:") or not path.startswith("/") or path.startswith("//"):
+    match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})", origin)
+    if match is None or int(match.group(1)) > 65535 or not re.fullmatch(r"/health|/sessions/[a-z0-9-]+/(?:ui|agent)/messages", path):
         raise Denied("fixed local fixture only")
     final_headers = dict(headers or {})
     if token is not None:

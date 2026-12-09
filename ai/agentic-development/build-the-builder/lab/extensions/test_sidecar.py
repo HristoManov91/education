@@ -69,6 +69,21 @@ class SidecarTest(unittest.TestCase):
             self.assertEqual("fixed fixture", messages[0]["text"])
             self.assertEqual(201, manager.messages("beta", "ui", event())[0])
 
+    def test_concurrent_retries_are_idempotent_within_one_session(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with Manager() as manager:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                results = list(pool.map(lambda _: manager.messages("alpha", "ui", event()), range(8)))
+            self.assertEqual(1, sum(status == 201 for status, _ in results))
+            self.assertEqual(7, sum(status == 200 and result["duplicate"] for status, result in results))
+            self.assertEqual([1], [m["sequence"] for m in manager.messages("alpha", "agent")[1]["messages"]])
+
+    def test_client_rejects_noncanonical_origin_before_network(self):
+        for origin in ("http://127.0.0.1:123@fixture.invalid", "http://127.0.0.1:123/path",
+                       "http://127.0.0.1:99999", "http://localhost:123"):
+            with self.assertRaisesRegex(Denied, "fixed local"):
+                request(origin, "/health")
+
     def test_crash_recovery_reissues_grants_and_does_not_replay_messages(self):
         with Manager() as manager:
             old_proc, old_generation = manager.proc, manager.generation

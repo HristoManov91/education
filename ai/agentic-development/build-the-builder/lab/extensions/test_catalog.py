@@ -168,6 +168,18 @@ class CatalogTest(unittest.TestCase):
                 catalog.load("review", Approval(server.origin, replace(ENTRY, kind="archive")))
             self.assertEqual(before, len(server.hits))
 
+    def test_failed_refresh_does_not_leave_stale_activation_authority(self):
+        with HttpFixture() as server:
+            catalog = Catalog(Source(origin=server.origin))
+            catalog.discover()
+            approved = Approval(server.origin, ENTRY)
+            self.assertEqual(DATA.decode(), catalog.load("review", approved))
+            server.data[INDEX] = b'{"$schema":"unknown","skills":[]}'
+            with self.assertRaises(Rejected):
+                catalog.discover()
+            with self.assertRaisesRegex(Rejected, "approval"):
+                catalog.load("review", approved, offline=True)
+
     def test_utf8_pages_reassemble_without_truncation_or_overbudget(self):
         text = "Знание 🧪" * 1500
         for limit in (4, 17, 6000):
