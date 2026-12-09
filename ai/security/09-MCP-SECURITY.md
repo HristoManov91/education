@@ -42,3 +42,7 @@ Progressive discovery is not permission: [SA-HARNESS-06](../agentic-systems/spri
 ## AI-S37 — legacy API wrapping extension
 
 [AA-18](../agentic-systems/18-CURATED-GRAPHQL-MCP.md) connects OAuth resource/audience, baseline/write scopes and downstream ownership; [AA-19](../agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md) covers schema disclosure and dynamic admission.
+
+## AI-S40 — workload identity federation
+
+[AIG-13/14](../agentic-systems/production-infrastructure/13.md): separate MCP resource audience and provider access credentials; no arbitrary token forwarding.

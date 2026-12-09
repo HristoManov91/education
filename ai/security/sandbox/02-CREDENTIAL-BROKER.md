@@ -37,3 +37,7 @@ private synchronized Grant reserve(Session session, Route route) {
 [11 tests](../lab/src/test/java/bg/hristomanov/education/aisecurity/sandbox/CredentialBrokerTest.java) check positive injection inside trusted transport, route/role/task denial, canonical URI, expiry, revocation, budget, concurrency and sanitized failure. Untrusted body bounded but no service schema/field authorization, TLS proxy or cryptographic session auth. Production must implement trusted bindings and external runtime enforcement. [Contract SBX-01–05](SPECIFICATION.md).
 
 Decision: useful when autonomous calls need credential, not for tasks that can use public read-only data. Gain secret exposure reduction; cost proxy trust/latency/rotation/audit; simpler dedicated short-lived scoped token for trusted runner when appropriate. [Docker credential bindings](https://docs.docker.com/ai/sandboxes/configuration/credentials/), [MCP security](../09-MCP-SECURITY.md).
+
+## AI-S40 — workload identity federation
+
+[AIG-14](../../agentic-systems/production-infrastructure/14.md) adds dynamically exchanged workload access credentials and cache binding. Hidden tokens are not tool authorization.

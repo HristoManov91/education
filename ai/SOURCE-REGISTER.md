@@ -62,6 +62,8 @@
 
 | AI-S39 | [Owning the Code You Didn't Type — Renato Guerra Cavalcanti](https://www.youtube.com/watch?v=SQUrHzMie3o) | Exact SRT 77708 chars, 1098 cues 00:00:03.274–50:22.914 reopened 2026-12-09; CompletionStage API and Bainbridge abstract verified; original Octo repository not confirmed. Independent Java 8/25, Git and manual ownership fixtures; CI pending. | [XP-09/10](agentic-development/extreme-programming/09.md), [source map](agentic-development/extreme-programming/lab/ownership/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S40 | [Say Goodbye to LLM API keys with Workload Identity Federation — Siarhei Biarozkin](https://www.youtube.com/watch?v=xEAYnXyt3L4) | Exact SRT 66058 chars, 943 cues 00:00:01.964–43:28.950 read 2026-12-09; provider exchange refs, Quarkiverse and SPIRE tag/CLI, Spring AI 2.1.0 source checked. Independent local HTTP/JWT/cache, projected-SA and SPIRE fixtures; original OpenShift, real providers and Quarkus runtime not reproduced. CI pending. | [AIG-13/14](agentic-systems/production-infrastructure/13.md), [source map](agentic-systems/production-infrastructure/lab/workload-identity/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -129,3 +131,5 @@
 - 2026-12-08: AI-S38 — minimal coding-agent runtime, local model serving, bounded streaming, fixed Bash recipes and independent artifact checks; existing BBA module retained.
 
 - 2026-12-09: AI-S39 — engineering depth and cognitive ownership, false asynchronous finding, context contamination, phased Git delivery and guided review; existing XP module retained.
+
+- 2026-12-09: AI-S40 — workload federation, provider-specific contracts, keyless Java lifecycle and local platform evidence; existing AIG module retained.

@@ -16,6 +16,8 @@ P1/P2 · [Tom O'Rourke, Ep Heijting — Building, Shipping and Governing AI Agen
 | AIG-10 | [Agent Substrate, Worker Pools & Sandboxing](10.md) |
 | AIG-11 | [Agent Observability, Evaluation & Audit](11.md) |
 | AIG-12 | [Enterprise Governance & Production Checklist](12.md) |
+| AIG-13 | [Workload Identity Federation for LLMs](13.md) |
+| AIG-14 | [Keyless Java applications and credential lifecycle](14.md) |
 
 ## Six practical tracks
 
@@ -39,3 +41,7 @@ flowchart LR
 ```
 
 Diagram: logical architecture; only solid agent→gateway→fixture and denied direct path are cluster integration. Other policy and lifecycle tests run independently offline, not wired to real gateway. Java25, Boot BOM 4.2.0, OTel SDK 1.49.0; `mvn -B -f lab/pom.xml clean verify`, `python3 lab/verify_inventory.py`, `python3 -m unittest discover -s lab/tls -v`. Dedicated CI cluster job uses kind, Calico 3.32.3, agentgateway 1.7.0. No paid inference or cloud resources. CI is runtime evidence; external downloads required. [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md) · [Manual platform integrations](PLATFORM-RUNBOOK.md).
+
+## AI-S40 — keyless LLM credentials
+
+[AIG-13/14](13.md) and [isolated workload identity lab](lab/workload-identity/README.md): provider-specific exchanges, real Spring AI HTTP, refresh and rotation, independent projected-SA and local SPIRE probes. Existing CNI/mTLS/authorization fixtures unchanged. No live provider or production OpenShift.

@@ -818,6 +818,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [natural-language-query/08.md](../../ai/retrieval/natural-language-query/08.md) — Query budget
 - [production-infrastructure/08.md](../../ai/agentic-systems/production-infrastructure/08.md) — Delegation
 - [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — Signed JWT audience/issuer/resource contract
+- [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md) — Workload vs user authority
 
 ### SEC-CONSENT
 
@@ -853,6 +854,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [sandbox/04-REPRODUCIBLE-KITS.md](../../ai/security/sandbox/04-REPRODUCIBLE-KITS.md) — Digest
 - [sandbox/06-LOCAL-CLOUD-LIFECYCLE.md](../../ai/security/sandbox/06-LOCAL-CLOUD-LIFECYCLE.md) — Manual lifecycle
 - [production-infrastructure/09.md](../../ai/agentic-systems/production-infrastructure/09.md) — Egress
+- [production-infrastructure/14.md](../../ai/agentic-systems/production-infrastructure/14.md) — Credential cache and trusted route
 
 ### SEC-TESTING
 
@@ -884,6 +886,24 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Canonical general MCP security
 
+### SEC-WORKLOAD-FEDERATION
+
+**Workload identity federation and provider trust mapping**
+
+Основен материал: [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md).
+
+- [production-infrastructure/07.md](../../ai/agentic-systems/production-infrastructure/07.md) — SPIFFE and attestation
+- [production-infrastructure/08.md](../../ai/agentic-systems/production-infrastructure/08.md) — Distinct delegated exchange
+
+### SEC-CREDENTIAL-LIFECYCLE
+
+**Keyless Java credentials, rotation and single-flight renewal**
+
+Основен материал: [production-infrastructure/14.md](../../ai/agentic-systems/production-infrastructure/14.md).
+
+- [sandbox/02-CREDENTIAL-BROKER.md](../../ai/security/sandbox/02-CREDENTIAL-BROKER.md) — Credential isolation
+- [production-infrastructure/11.md](../../ai/agentic-systems/production-infrastructure/11.md) — Sanitized audit
+
 ## T17 — Observability & Production Infrastructure
 
 ### OBS-TRACING
@@ -908,6 +928,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/07.md](../../ai/agentic-systems/production-infrastructure/07.md) — SPIFFE
 - [production-infrastructure/10.md](../../ai/agentic-systems/production-infrastructure/10.md) — Workers
 - [vector-search/10.md](../../ai/retrieval/vector-search/10.md) — Native deployment manual
+- [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md) — Actual local platform identity probes
 
 ### OBS-RECOVERY
 

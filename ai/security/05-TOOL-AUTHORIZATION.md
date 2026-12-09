@@ -37,3 +37,7 @@ Native tool confirmation is separate from authorization/idempotency. Actual mana
 ## AI-S37 — legacy API wrapping extension
 
 [AA-18](../agentic-systems/18-CURATED-GRAPHQL-MCP.md): reviewed document and valid variable schema do not grant writes. MCP and in-process GATool have different security pipelines.
+
+## AI-S40 — workload identity federation
+
+[AIG-13](../agentic-systems/production-infrastructure/13.md): machine identity and provider permissions do not convey user's consent or object ownership.
