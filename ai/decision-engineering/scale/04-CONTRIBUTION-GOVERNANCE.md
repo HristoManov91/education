@@ -29,3 +29,7 @@ Billing service owner: Team Billing. External teams may propose docs and isolate
 
 ## Източници
 [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU); [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners); [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets); [agent instructions](../../agentic-development/INSTRUCTION-LAYERS.md); [design debt ownership](../../../spring/architecture/strategic-ddd/design-debt/05-EXTRINSIC-COUPLING.md).
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-08](08-RISK-TIERED-AUTONOMY.md) provides trusted risk facts and tier-specific authority, exact-head provenance and independent human review. Actual repository rules remain separate.

@@ -43,3 +43,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 ## AI-S38 — minimal local coding agent
 
 [BBA-14](../../agentic-development/build-the-builder/14.md) adds local inference constraints, active vs total parameters and capability-aware routing; no real inference benchmark.
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-08](08-RISK-TIERED-AUTONOMY.md) discusses provider availability and sovereignty; only reviewed eligible fallback, not an unrestricted route or a claim about a specific provider incident.
