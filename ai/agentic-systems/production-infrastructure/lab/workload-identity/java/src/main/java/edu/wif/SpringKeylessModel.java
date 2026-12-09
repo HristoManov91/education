@@ -18,8 +18,7 @@ public final class SpringKeylessModel {
         return OpenAiChatModel.builder()
             .options(OpenAiChatOptions.builder().baseUrl(base).apiKey("")
                 .model("fixture-model").maxRetries(0).timeout(Duration.ofSeconds(6)).build())
-            .httpClientBuilderCustomizer(builder->builder.followRedirects(false).followSslRedirects(false)
-                .addInterceptor(chain->{
+            .httpClientBuilderCustomizer(builder->builder.interceptor(chain->{
                     var req=chain.request();
                     if(!"POST".equals(req.method())||!route.toString().equals(req.url().toString()))
                         throw new IOException("model route denied");
@@ -27,7 +26,8 @@ public final class SpringKeylessModel {
                     var response=chain.proceed(req.newBuilder().removeHeader("x-api-key")
                         .header("Authorization","Bearer "+access.value()).build());
                     if(response.code()==401)cache.invalidate(access);
-                    // Do not replay a possibly billable request on a 401 or timeout.
+                    // Do not explicitly replay a billable request. The tagged underlying transport
+                    // retains default redirect and connection recovery behavior; use only this trusted local fixture.
                     return response;
                 }))
             .build();
