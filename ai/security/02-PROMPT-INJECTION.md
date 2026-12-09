@@ -22,3 +22,7 @@ untrusted input / document / tool result
 [DocumentGate.java](lab/src/main/java/bg/hristomanov/education/aisecurity/DocumentGate.java) със synthetic marker и нарочно допускащ classifier; [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisecurity/SecurityBoundaryTest.java), scannerFalseNegativeDoesNotGrantAuthorization и signedContentCanStillBeUntrusted. Симулираме небезопасна предложена операция, не твърдим, че сме заобиколили конкретен model. Повтори за директен вход, memory, RAG и tool response с локални fixtures. Измервай effect и denied attempt, не само текста. [Eval-driven security](../evaluation/08-SECURITY-RED-TEAMING.md).
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-08](sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) adds capability separation and external fail-closed admission; classifiers do not enforce tool authority.

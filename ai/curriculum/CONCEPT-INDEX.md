@@ -572,6 +572,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [coding-harness/07.md](../../ai/agentic-development/coding-harness/07.md) — Bytecode and path admission
 - [clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md](../../ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md) — Git proof
 - [architecture-observability/12.md](../../ai/agentic-development/architecture-observability/12.md) — Architecture CI
+- [sandbox/09-RESIDUAL-ATTACK-PATHS.md](../../ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) — Exact Git artifact promotion
 
 ### HARNESS-REPAIR
 
@@ -807,6 +808,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/02-PROMPT-INJECTION.md](../../ai/security/02-PROMPT-INJECTION.md) — Injection
 - [security/04-RAG-SECURITY.md](../../ai/security/04-RAG-SECURITY.md) — Poisoning
 - [security/13-OWASP-PRODUCTION.md](../../ai/security/13-OWASP-PRODUCTION.md) — Versioned checklist
+- [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Lethal Trifecta and taxonomy
 
 ### SEC-AUTH
 
@@ -855,6 +857,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [sandbox/06-LOCAL-CLOUD-LIFECYCLE.md](../../ai/security/sandbox/06-LOCAL-CLOUD-LIFECYCLE.md) — Manual lifecycle
 - [production-infrastructure/09.md](../../ai/agentic-systems/production-infrastructure/09.md) — Egress
 - [production-infrastructure/14.md](../../ai/agentic-systems/production-infrastructure/14.md) — Credential cache and trusted route
+- [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Independent evidence and fail-closed admission
 
 ### SEC-TESTING
 
@@ -903,6 +906,24 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [sandbox/02-CREDENTIAL-BROKER.md](../../ai/security/sandbox/02-CREDENTIAL-BROKER.md) — Credential isolation
 - [production-infrastructure/11.md](../../ai/agentic-systems/production-infrastructure/11.md) — Sanitized audit
+
+### SEC-SANDBOX-TAXONOMY
+
+**Hostile agent threat and independent defense-layer assessment**
+
+Основен материал: [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md).
+
+- [sandbox/01-TRUST-BOUNDARIES.md](../../ai/security/sandbox/01-TRUST-BOUNDARIES.md) — Compute boundary comparison
+- [security/02-PROMPT-INJECTION.md](../../ai/security/02-PROMPT-INJECTION.md) — Untrusted input
+
+### SEC-RESIDUAL-PROMOTION
+
+**Residual artifact, rendering and intermediary trust boundaries**
+
+Основен материал: [sandbox/09-RESIDUAL-ATTACK-PATHS.md](../../ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md).
+
+- [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Safe rendering
+- [sandbox/07-FACTORY-HANDOFF.md](../../ai/security/sandbox/07-FACTORY-HANDOFF.md) — Artifact handoff
 
 ## T17 — Observability & Production Infrastructure
 

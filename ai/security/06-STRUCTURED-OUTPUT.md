@@ -18,3 +18,7 @@ Strict schema + domain validation: за machine-consumed outputs; за своб�
 ## Natural language query extension
 
 [NLQ-01–09](../retrieval/natural-language-query/README.md) — actual Spring AI extraction into bounded typed DSL, explicit reviewed filters and real PostgreSQL Specification/QueryDSL parity. This material remains canonical for its own contracts. No live model or Oracle runtime.
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-09](sandbox/09-RESIDUAL-ATTACK-PATHS.md) adds actual Chromium evidence for fixed local image loading, constrained Markdown, escaping and CSP. No universal sanitizer proof.

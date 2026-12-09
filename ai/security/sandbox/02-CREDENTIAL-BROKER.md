@@ -41,3 +41,7 @@ Decision: useful when autonomous calls need credential, not for tasks that can u
 ## AI-S40 — workload identity federation
 
 [AIG-14](../../agentic-systems/production-infrastructure/14.md) adds dynamically exchanged workload access credentials and cache binding. Hidden tokens are not tool authorization.
+
+## AI-S41 — residual boundary controls
+
+[AIG-13/14](../../agentic-systems/production-infrastructure/13.md) provides actual local federation and temporary credential lifecycle. [AS-SBX-09](09-RESIDUAL-ATTACK-PATHS.md) adds exact route and redirect evidence; secrets outside worker do not authorize all operations.

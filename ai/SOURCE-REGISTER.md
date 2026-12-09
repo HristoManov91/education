@@ -64,6 +64,8 @@
 
 | AI-S40 | [Say Goodbye to LLM API keys with Workload Identity Federation — Siarhei Biarozkin](https://www.youtube.com/watch?v=xEAYnXyt3L4) | Exact SRT 66058 chars, 943 cues 00:00:01.964–43:28.950 read 2026-12-09; provider exchange refs, Quarkiverse and SPIRE tag/CLI, Spring AI 2.1.0 source checked. Independent local HTTP/JWT/cache, projected-SA and SPIRE fixtures; original OpenShift, real providers and Quarkus runtime not reproduced. CI pending. | [AIG-13/14](agentic-systems/production-infrastructure/13.md), [source map](agentic-systems/production-infrastructure/lab/workload-identity/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S41 | [Secure Your Coding Agent Like It’s Malware — Richard Gross](https://www.youtube.com/watch?v=GLJGhkxMdgU) | Exact SRT 45464 chars, 663 cues 00:00:03.274–30:25.560 reopened 2026-12-09; Devoxx, supplementary taxonomy and official references. Independent local Git, browser and HTTP controls; stage demo skipped, no exploit or microVM reproduction. CI pending. | [AS-SBX-08/09](security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md), [source map](security/sandbox/residual-lab/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -133,3 +135,5 @@
 - 2026-12-09: AI-S39 — engineering depth and cognitive ownership, false asynchronous finding, context contamination, phased Git delivery and guided review; existing XP module retained.
 
 - 2026-12-09: AI-S40 — workload federation, provider-specific contracts, keyless Java lifecycle and local platform evidence; existing AIG module retained.
+
+- 2026-12-09: AI-S41 — sandbox taxonomy, independent policy and residual artifact/render/network boundaries; existing AS-SBX module retained.

@@ -1,4 +1,4 @@
-# AS-SBX-01–07 · Agent sandbox architecture and secure execution
+# AS-SBX-01–09 · Agent sandbox architecture and secure execution
 
 P1/P2 · Backend/platform/security engineer. Разширение на [AS-11](../11-SANDBOXING.md), [AS-09](../09-MCP-SECURITY.md) и [AE-FLEET](../../agentic-development/fleet/README.md), не нов scheduler. [Jean-Laurent de Morlhon — A Fleet of AI Agents, Each in Its Own Sandbox](https://www.youtube.com/watch?v=mnoUXIT4nMY): предоставен auto-generated SRT, 00:00:03–20:48, прегледан 2026-12-04. Четири въпроса: trust, repeat, run without me, build my own. Авторът представя Docker product architecture и вътрешна AI factory, не независимо security/efficiency измерване.
 
@@ -11,6 +11,8 @@ P1/P2 · Backend/platform/security engineer. Разширение на [AS-11](.
 | [AS-SBX-05](05-MCP-CAPABILITIES.md) | MCP Gateway and fine-grained access | 12:40–13:40; role/call-budget proof |
 | [AS-SBX-06](06-LOCAL-CLOUD-LIFECYCLE.md) | Local/cloud, snapshot and lifecycle | 11:10–14:40, 20:05–20:43; manual shell only |
 | [AS-SBX-07](07-FACTORY-HANDOFF.md) | AI Factory and artifact handoff | 14:40–20:05; Java receipt and existing fleet |
+| [AS-SBX-08](08-HOSTILE-AGENT-THREAT-MODEL.md) | Hostile agent threat model and taxonomy | AI-S41; policy and evidence worksheet |
+| [AS-SBX-09](09-RESIDUAL-ATTACK-PATHS.md) | Residual paths and artifact promotion | AI-S41; Git, Chromium and HTTP |
 
 [Canonical contracts](SPECIFICATION.md) · [Evidence map](SOURCES-AND-EVIDENCE.md) · [NotebookLM and active recall](NOTEBOOKLM.md).
 
@@ -31,3 +33,7 @@ Java 25 in existing AI Security reactor; 22 new named JUnit contracts. Docker ru
 ## AI-S38 — minimal local coding agent
 
 [BBA-13](../../agentic-development/build-the-builder/13.md) reuses the actual Docker fixture proof; a host process with a timeout, temporary directory or scrubbed environment is not a sandbox.
+
+## AI-S41 — residual boundary proof
+
+[AS-SBX-08/09](08-HOSTILE-AGENT-THREAT-MODEL.md) · [Independent labs](residual-lab/README.md) · [Source map](residual-lab/SOURCES-AND-EVIDENCE.md). Existing Docker/credential labs remain canonical; no new escape or model experiment.

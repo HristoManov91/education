@@ -17,3 +17,7 @@ Paths need real normalized/canonical resolution including symlinks, archive extr
 PostgreSQL and Oracle: sandbox does not authorize DB calls; use dedicated disposable database/schema and low privilege; PostgreSQL roles/schema grants differ from Oracle users/schema/PDB and privileges. No production DB credentials. Existing [SEC-02](../../../spring/security/SEC-02-DEFENSE-IN-DEPTH.md) has engine-specific evidence; no new DB tests.
 
 Decision: use least privilege and default-deny for executing agents; choose narrow read-only alternative if possible. Cost: registry access, resource monitoring, false refusals; proof must include positive intended workflow and negative denied side effect.
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-09](09-RESIDUAL-ATTACK-PATHS.md) tests fixed local HTTP routes and redirect denial; allowed intermediaries and renderer have their own trust boundary.

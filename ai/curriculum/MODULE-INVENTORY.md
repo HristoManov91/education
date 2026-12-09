@@ -32,9 +32,9 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [retrieval/vector-internals](../../ai/retrieval/vector-internals/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 11 |
 | [retrieval/vector-search](../../ai/retrieval/vector-search/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 10 |
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
-| [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
+| [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 9 |
 
-Total: 29 modules; 297 indexed lessons.
+Total: 29 modules; 299 indexed lessons.
 
 ## agentic-development
 
@@ -477,6 +477,8 @@ Total: 29 modules; 297 indexed lessons.
 | [05-MCP-CAPABILITIES.md](../../ai/security/sandbox/05-MCP-CAPABILITIES.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [06-LOCAL-CLOUD-LIFECYCLE.md](../../ai/security/sandbox/06-LOCAL-CLOUD-LIFECYCLE.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [07-FACTORY-HANDOFF.md](../../ai/security/sandbox/07-FACTORY-HANDOFF.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [09-RESIDUAL-ATTACK-PATHS.md](../../ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) | [T16](LEARNING-ROADMAP.md#t16) |
 
 ## Source to track navigation
 
@@ -524,3 +526,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S38 | [T01](LEARNING-ROADMAP.md#t01), [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18) |
 | AI-S39 | [T02](LEARNING-ROADMAP.md#t02), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S40 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17), [T18](LEARNING-ROADMAP.md#t18) |
+| AI-S41 | [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |
