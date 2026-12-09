@@ -25,3 +25,7 @@ Avoid host docker.sock, privileged host containers, host home or broad credentia
 [AE-FLEET-03](../../agentic-development/fleet/03-WORKTREE-ISOLATION.md) remains canonical for real Git/Maven proof; [Docker hardening](../../../spring/testing/testcontainers/JAVA-IMAGE-HARDENING.md) for image security; [runtime proof](docker-lab/README.md) tests ordinary container. Manual microVM in [MANUAL-SBX](MANUAL-SBX.md).
 
 Decision: use container for controlled tooling, stronger isolated VM/runner for autonomous hostile code; neither required for read-only textual explanation. Gain containment, cost startup, memory/disk, management and debug; simplest alternative read-only tool + trusted CI. Verify actual boundary and mounts. [Docker isolation layers](https://docs.docker.com/ai/sandboxes/security/isolation/).
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-08](08-HOSTILE-AGENT-THREAT-MODEL.md) assesses actual boundary strength, granularity and environment; no microVM escape guarantee.

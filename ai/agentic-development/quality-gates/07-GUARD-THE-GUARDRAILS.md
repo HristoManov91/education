@@ -25,3 +25,7 @@ Baseline tests: new contract should add names. Intentional rename/removal requir
 [ACA-07 protected Git objects](../../agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md) adds actual disposable Git repository tests for unchanged existing test source, manifests, build/gate configuration and versioned migrations. The scoped checker is loaded from the reviewed PR base after bootstrap; candidate-controlled workflow and external branch protection are distinct trust boundaries.
 
 [CAH-07](../coding-harness/07.md) applies these principles to trusted probes and an actual ArchUnit bytecode sensor; [AOG-12](../architecture-observability/12.md) applies them to architecture contracts and Git base-policy checks. ACA-07 retains migration-specific checks and the distinction from Flyway validation.
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-09](../../security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) extends exact-head review with Git metadata and isolated artifact admission; existing CI guard remains canonical.

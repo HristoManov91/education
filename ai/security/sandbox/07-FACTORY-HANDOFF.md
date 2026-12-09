@@ -20,3 +20,7 @@ Reuse [TaskFleet](../../decision-engineering/lab/src/main/java/bg/hristomanov/ed
 Operational checklist: bounded WIP/cost; explicit per-task policy; checkpoint/lease, revoke on terminal failure, reconcile unknown in-flight calls; artifact access audit, no raw secret logs; review design before fanout, small PRs, preserve test names. PostgreSQL/Oracle distributed lease persistence only design, see [AE-FLEET-08](../../agentic-development/fleet/08-DELIVERY-LOOP.md). For system use exact current state not stale handoff; [existing handoff](../../agentic-development/HANDOFF-AND-RESUME.md).
 
 Decision: useful for repeated scoped tasks, not unresolved business decisions or unsafe automation. Gain clear ownership and bounded blast radius; cost coordination/review/policy/attestation. Alternative sequential read-only planning and trusted CI. Proof: offline artifact guard + existing scheduler, no actual factory rollout.
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-09](09-RESIDUAL-ATTACK-PATHS.md) adds actual Git tree/blob promotion and protected metadata negative controls.

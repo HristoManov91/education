@@ -18,3 +18,7 @@ Use [SecurityBoundaryTest.java](lab/src/test/java/bg/hristomanov/education/aisec
 ## AS-SBX-01–07 — Runtime evidence and credential separation
 
 [Seven-chapter sandbox extension](sandbox/README.md) develops the existing architecture note with actual ordinary Docker filesystem/network positive/negative controls and deterministic Java credential, admission and receipt guards. Manual SBX shell is not a tested microVM guarantee.
+
+## AI-S41 — residual boundary controls
+
+[AS-SBX-08/09](sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) add seven-layer taxonomy, fail-closed policy and residual Git/browser/network boundaries.
