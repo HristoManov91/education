@@ -1,0 +1,73 @@
+name: Workload Identity Federation — AIG-13–14
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/production-infrastructure/13.md'
+      - 'ai/agentic-systems/production-infrastructure/14.md'
+      - 'ai/agentic-systems/production-infrastructure/lab/workload-identity/**'
+      - '.github/workflows/ai-workload-identity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  java-federation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/production-infrastructure/lab/workload-identity/java
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: mvn -B -ntp clean test
+      - run: python3 verify_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: wif-java-test-receipts
+          path: ai/agentic-systems/production-infrastructure/lab/workload-identity/java/target/surefire-reports
+          if-no-files-found: error
+  kubernetes-identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: helm/kind-action@v1.14.0
+        with:
+          cluster_name: education-wif
+      - run: python3 ai/agentic-systems/production-infrastructure/lab/workload-identity/platform/kind_probe.py
+      - name: Delete disposable cluster
+        if: always()
+        run: kind delete cluster --name education-wif
+  standalone-spire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Regression tests for SPIRE CLI output parsing
+        run: python3 -m unittest discover -s ai/agentic-systems/production-infrastructure/lab/workload-identity/platform -p 'test_spire_probe.py' -v
+      - name: Download verified SPIRE release
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/wif-spire"
+          curl --fail --location --max-time 150 --retry 2 -o "$RUNNER_TEMP/wif-spire/spire.tar.gz" https://github.com/spiffe/spire/releases/download/v1.16.0/spire-1.16.0-linux-amd64-musl.tar.gz
+          echo "7bcf5e167151a1fc58293768462b44e155ba8784214582aefa6adf18c633d1d5  $RUNNER_TEMP/wif-spire/spire.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/wif-spire/spire.tar.gz" -C "$RUNNER_TEMP/wif-spire"
+      - name: Actual local node and workload attestation
+        run: |
+          set -eu
+          binary="$(find "$RUNNER_TEMP/wif-spire" -type f -name spire-server -print -quit)"
+          test -n "$binary"
+          python3 ai/agentic-systems/production-infrastructure/lab/workload-identity/platform/spire_probe.py "$(dirname "$binary")"
+      - name: Remove downloaded fixture
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wif-spire"

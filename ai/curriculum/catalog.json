@@ -1024,6 +1024,14 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/12.md",
           "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/13.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/14.md",
+          "track": "T16"
         }
       ]
     },
@@ -2959,6 +2967,10 @@
         {
           "path": "ai/security/14-MCP-CIMD.md",
           "note": "Signed JWT audience/issuer/resource contract"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/13.md",
+          "note": "Workload vs user authority"
         }
       ]
     },
@@ -3039,6 +3051,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/09.md",
           "note": "Egress"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/14.md",
+          "note": "Credential cache and trusted route"
         }
       ]
     },
@@ -3139,6 +3155,10 @@
         {
           "path": "ai/retrieval/vector-search/10.md",
           "note": "Native deployment manual"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/13.md",
+          "note": "Actual local platform identity probes"
         }
       ]
     },
@@ -3541,6 +3561,38 @@
           "note": "Approved iterative spec"
         }
       ]
+    },
+    {
+      "id": "SEC-WORKLOAD-FEDERATION",
+      "track": "T16",
+      "title": "Workload identity federation and provider trust mapping",
+      "owner": "ai/agentic-systems/production-infrastructure/13.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/production-infrastructure/07.md",
+          "note": "SPIFFE and attestation"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/08.md",
+          "note": "Distinct delegated exchange"
+        }
+      ]
+    },
+    {
+      "id": "SEC-CREDENTIAL-LIFECYCLE",
+      "track": "T16",
+      "title": "Keyless Java credentials, rotation and single-flight renewal",
+      "owner": "ai/agentic-systems/production-infrastructure/14.md",
+      "extensions": [
+        {
+          "path": "ai/security/sandbox/02-CREDENTIAL-BROKER.md",
+          "note": "Credential isolation"
+        },
+        {
+          "path": "ai/agentic-systems/production-infrastructure/11.md",
+          "note": "Sanitized audit"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3866,6 +3918,16 @@
         "T12",
         "T13",
         "T19"
+      ]
+    },
+    {
+      "id": "AI-S40",
+      "tracks": [
+        "T05",
+        "T08",
+        "T16",
+        "T17",
+        "T18"
       ]
     }
   ]

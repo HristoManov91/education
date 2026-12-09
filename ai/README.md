@@ -66,3 +66,5 @@ Modern MCP: [AA-12–16](agentic-systems/12-MCP-MODERN.md) extend existing agent
 AI-S38: [BBA-13/14](agentic-development/build-the-builder/13.md) — minimal coding-agent loop, local models, fixed Bash recipes and independent termination/acceptance.
 
 AI-S39: [XP-09/10](agentic-development/extreme-programming/09.md) — engineering depth, cognitive ownership, phased delivery and guided review.
+
+AI-S40: [AIG-13/14](agentic-systems/production-infrastructure/13.md) — workload identity federation and keyless Java credential lifecycle.

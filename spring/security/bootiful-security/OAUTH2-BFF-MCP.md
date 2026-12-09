@@ -245,3 +245,7 @@ AI-specific trust boundaries, tool composition and supply chain: [AS-09 MCP Secu
 ## AA-10 — MCP 2026-07-28 and A2A
 
 [Version-specific protocol comparison](../../../ai/agentic-systems/10-MCP-A2A.md) distinguishes earlier initialize/session lifecycle from the newer stateless protocol core. The existing example is unchanged; authentication/authorization and tenant-scoped business state remain necessary.
+
+## AI-S40 — workload identity federation
+
+[AIG-13/14](../../../ai/agentic-systems/production-infrastructure/13.md) extends OAuth with workload identity and actual local Spring AI 2.1 HTTP credential integration; user/BFF flow remains distinct.

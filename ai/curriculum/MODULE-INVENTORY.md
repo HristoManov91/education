@@ -21,7 +21,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-systems/first-principles](../../ai/agentic-systems/first-principles/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 8 |
 | [agentic-systems/governed-workflows](../../ai/agentic-systems/governed-workflows/README.md) | [T07](LEARNING-ROADMAP.md#t07) | 9 |
 | [agentic-systems/langchain4j-runtime](../../ai/agentic-systems/langchain4j-runtime/README.md) | [T09](LEARNING-ROADMAP.md#t09) | 11 |
-| [agentic-systems/production-infrastructure](../../ai/agentic-systems/production-infrastructure/README.md) | [T17](LEARNING-ROADMAP.md#t17) | 12 |
+| [agentic-systems/production-infrastructure](../../ai/agentic-systems/production-infrastructure/README.md) | [T17](LEARNING-ROADMAP.md#t17) | 14 |
 | [agentic-systems/spring-harness](../../ai/agentic-systems/spring-harness/README.md) | [T08](LEARNING-ROADMAP.md#t08) | 15 |
 | [decision-engineering](../../ai/decision-engineering/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
 | [decision-engineering/scale](../../ai/decision-engineering/scale/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 7 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 7 |
 
-Total: 29 modules; 295 indexed lessons.
+Total: 29 modules; 297 indexed lessons.
 
 ## agentic-development
 
@@ -308,6 +308,8 @@ Total: 29 modules; 295 indexed lessons.
 | [10.md](../../ai/agentic-systems/production-infrastructure/10.md) | [T17](LEARNING-ROADMAP.md#t17) |
 | [11.md](../../ai/agentic-systems/production-infrastructure/11.md) | [T17](LEARNING-ROADMAP.md#t17) |
 | [12.md](../../ai/agentic-systems/production-infrastructure/12.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [13.md](../../ai/agentic-systems/production-infrastructure/13.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [14.md](../../ai/agentic-systems/production-infrastructure/14.md) | [T16](LEARNING-ROADMAP.md#t16) |
 
 ## agentic-systems/spring-harness
 
@@ -521,3 +523,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S37 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15), [T16](LEARNING-ROADMAP.md#t16) |
 | AI-S38 | [T01](LEARNING-ROADMAP.md#t01), [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18) |
 | AI-S39 | [T02](LEARNING-ROADMAP.md#t02), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T19](LEARNING-ROADMAP.md#t19) |
+| AI-S40 | [T05](LEARNING-ROADMAP.md#t05), [T08](LEARNING-ROADMAP.md#t08), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17), [T18](LEARNING-ROADMAP.md#t18) |
