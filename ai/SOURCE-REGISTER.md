@@ -70,6 +70,8 @@
 
 | AI-S43 | [State of Agentic Coding — Daniela Petruzalek](https://www.youtube.com/watch?v=nHRSwiFNQ9E) | Exact SRT 88276 chars/bytes, 1343 cues 00:00:03.274–48:01.433 reopened 2026-12-09; original demo companion, KungFu, Paint Studio, discovery draft and published Agent Plugins 1.0.0 specification/schema sources checked. Independent local HTTP/file/schema, plan, child process and Chromium fixtures; vendor runtime manual. CI pending. | [BBA-15/16](agentic-development/build-the-builder/15.md), [source map](agentic-development/build-the-builder/lab/extensions/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S44 | [Stopping AI Generated Architectural Drift: Deterministic Guardrails for Agentic Coding — Sasha Podlesniuk](https://www.youtube.com/watch?v=K3kD89Y1YCk) | Exact SRT 34167 chars/bytes, 493 cues 00:00:01.964–23:55.799 reopened 2026-12-09; ArchUnit 1.5.1 freeze API/source, Error Prone and Checkstyle documentation checked. Actual source/bytecode/compiler fixture and separate rule JAR consumer; independent adaptation, original demo source unavailable. CI pending. | [AOG-13/14](agentic-development/architecture-observability/13.md), [source map](agentic-development/architecture-observability/drift-lab/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -145,3 +147,5 @@
 - 2026-12-09: AI-S42 — risk-tiered autonomy, exact-head provenance and measured delivery; existing AE-SCALE module retained.
 
 - 2026-12-09: AI-S43 — JIT skill/plugin lifecycle, dynamic plan constraints and session-bound developer sidecars; existing BBA module retained.
+
+- 2026-12-09: AI-S44 — deterministic architectural checks, frozen violation ratcheting and structural mutation testing; existing AOG module retained.

@@ -16,6 +16,8 @@ P1/P2 · Victor Rentea — [Architecture Observability and Guardrails](https://w
 | AOG-10 | [Code City & Architecture Metrics](10.md) |
 | AOG-11 | [Playwright Replay & Fixtures](11.md) |
 | AOG-12 | [Protected Guardrails & CI](12.md) |
+| AOG-13 | [Deterministic architecture guardrails & legacy ratcheting](13.md) |
+| AOG-14 | [Architectural mutation testing](14.md) |
 
 ## Практически лаборатории
 
@@ -38,3 +40,7 @@ For a real Git comparison, use `python3 lab/git_report.py REPO BASE HEAD DECLARE
 ## Living architecture and human operational ownership
 
 [DSF-01–08](../living-architecture/README.md) — real scanner and curated Markdown, exact Git source-to-map review, duplicate logic findings and synthetic PG incident recovery. Existing architecture, protected evidence and approval contracts remain canonical.
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13/14](13.md) · [Drift lab](drift-lab/README.md): actual compiled structural mutants, weak-rule survivors, actual ArchUnit frozen store and reviewed shrink-only policy, custom Error Prone and Checkstyle checks, separate versioned rule JAR consumer. JDK25, 24 named JUnit contracts, isolated Maven invocations; CI authoritative. Existing behavioral, integration and protected-policy labs remain canonical. No live agent, provider or DB.

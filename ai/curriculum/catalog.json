@@ -330,6 +330,14 @@
         {
           "path": "ai/agentic-development/architecture-observability/12.md",
           "track": "T12"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/13.md",
+          "track": "T15"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/14.md",
+          "track": "T15"
         }
       ]
     },
@@ -2539,6 +2547,10 @@
         {
           "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
           "note": "Actual resolved Maven graph, namespace and runtime compatibility evidence"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/13.md",
+          "note": "Custom compiler/source rules and actual frozen store"
         }
       ]
     },
@@ -2563,6 +2575,10 @@
         {
           "path": "ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md",
           "note": "Exact Git artifact promotion"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/13.md",
+          "note": "Separate bootstrap and shrink-only violation store"
         }
       ]
     },
@@ -2627,6 +2643,10 @@
         {
           "path": "spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md",
           "note": "ArchUnit/Taikai"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/14.md",
+          "note": "Architectural mutations distinct from behavioral mutation"
         }
       ]
     },
@@ -2895,6 +2915,10 @@
         {
           "path": "system-design/03-STYLES-BOUNDARIES.md",
           "note": "General architecture"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/14.md",
+          "note": "Compiled boundary mutation and valid alternatives"
         }
       ]
     },
@@ -2923,6 +2947,10 @@
         {
           "path": "system-design/06-C4-ADR-REVIEWS.md",
           "note": "General ADR"
+        },
+        {
+          "path": "ai/agentic-development/architecture-observability/13.md",
+          "note": "Prevent structural drift via executable intent"
         }
       ]
     },
@@ -3741,6 +3769,38 @@
           "note": "Distinct ACP session protocol"
         }
       ]
+    },
+    {
+      "id": "ARCH-RATCHET",
+      "track": "T15",
+      "title": "Deterministic architecture guardrails and legacy baseline ratcheting",
+      "owner": "ai/agentic-development/architecture-observability/13.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/quality-gates/04-COMPILER-STATIC-ANALYSIS.md",
+          "note": "Compiler and static analysis baseline"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md",
+          "note": "Independent policy ownership"
+        }
+      ]
+    },
+    {
+      "id": "ARCH-MUTATION",
+      "track": "T15",
+      "title": "Architectural mutation testing and independent rule-quality evidence",
+      "owner": "ai/agentic-development/architecture-observability/14.md",
+      "extensions": [
+        {
+          "path": "spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md",
+          "note": "ArchUnit and Taikai negative controls"
+        },
+        {
+          "path": "spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md",
+          "note": "Distinct behavioral mutation testing"
+        }
+      ]
     }
   ],
   "sources": [
@@ -4111,6 +4171,15 @@
         "T13",
         "T16",
         "T17"
+      ]
+    },
+    {
+      "id": "AI-S44",
+      "tracks": [
+        "T10",
+        "T12",
+        "T13",
+        "T15"
       ]
     }
   ]

@@ -74,3 +74,5 @@ AI-S41: [AS-SBX-08/09](security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — ho
 AI-S42: [AE-SCALE-08](decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — risk-tiered autonomy, engineering accountability, provenance and measured delivery.
 
 AI-S43: [BBA-15/16](agentic-development/build-the-builder/15.md) — JIT skill/plugin lifecycle, dynamic subagent admission and session-bound developer sidecars.
+
+AI-S44: [AOG-13/14](agentic-development/architecture-observability/13.md) — deterministic architecture checks, legacy ratcheting and architectural mutation testing.
