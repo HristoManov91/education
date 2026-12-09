@@ -87,7 +87,9 @@ class ArchitectureMutationTest {
         killed(mediatorPresence(), compiled("missing", source), "PolicyController", "Mediator");
         var empty = base();
         empty.put("fixture.api.PolicyController", "package fixture.api; public class PolicyController {}");
-        assertThrows(AssertionError.class, () -> mediatorPresence().check(compiled("empty", empty)));
+        JavaClasses noControllers = compiled("empty", empty);
+        var failure = assertThrows(AssertionError.class, () -> mediatorPresence().check(noControllers));
+        assertTrue(failure.getMessage().contains("DRIFT-A1"), failure.getMessage());
     }
 
     @Test void validHandlerRenamePassesStrongRules() throws Exception {

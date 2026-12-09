@@ -5,6 +5,10 @@ import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.library.freeze.FreezingArchRule;
 import com.tngtech.archunit.library.freeze.TextFileBasedViolationStore;
 import com.tngtech.archunit.library.freeze.ViolationStore;
+import com.tngtech.archunit.library.freeze.StoreInitializationFailedException;
+import com.tngtech.archunit.library.freeze.StoreUpdateFailedException;
+import edu.drift.rules.ReviewedViolationStore;
+import static edu.drift.rules.ReviewedViolationStore.Mode.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.*;
@@ -12,6 +16,7 @@ import java.util.*;
 import static edu.drift.consumer.FixtureCompiler.*;
 import static edu.drift.rules.ArchitectureRules.legacyDebt;
 import static org.junit.jupiter.api.Assertions.*;
+import static edu.drift.rules.ReviewedViolationStore.shrinkOnly;
 
 class FrozenBaselineTest {
     @TempDir Path temp;
@@ -54,13 +59,6 @@ class FrozenBaselineTest {
         return legacyDebt().evaluate(classes).getFailureReport().getDetails();
     }
 
-    // Separate independent ratchet check: actual named violation multiset, not count.
-    static boolean shrinkOnly(List<String> previous, List<String> proposed) {
-        var remaining = new ArrayList<>(previous);
-        for (String next : proposed) if (!remaining.remove(next)) return false;
-        return true;
-    }
-
     @Test void reviewedBootstrapKnownDebtAndNewDebtOnActualStore() throws Exception {
         Path store = temp.resolve("store");
         JavaClasses old = state("old", true, false);
@@ -70,8 +68,9 @@ class FrozenBaselineTest {
         assertTrue(baseline.containsKey("stored.rules"));
         assertTrue(baseline.values().stream().anyMatch(x -> x.contains("fixture.legacy.Old")));
         frozen(store, false, false).check(state("known", true, false));
+        JavaClasses changed = state("new", true, true);
         var error = assertThrows(AssertionError.class,
-            () -> frozen(store, false, false).check(state("new", true, true)));
+            () -> frozen(store, false, false).check(changed));
         assertTrue(error.getMessage().contains("fixture.legacy.More"), error.getMessage());
         assertEquals(baseline, snapshot(store));
     }
@@ -86,8 +85,9 @@ class FrozenBaselineTest {
         frozen(store, false, true).check(repaired);
         assertNotEquals(prior, snapshot(store));
         assertTrue(violations(repaired).isEmpty());
+        JavaClasses reintroduced = state("reintroduced", true, false);
         var error = assertThrows(AssertionError.class,
-            () -> frozen(store, false, false).check(state("reintroduced", true, false)));
+            () -> frozen(store, false, false).check(reintroduced));
         assertTrue(error.getMessage().contains("fixture.legacy.Old"), error.getMessage());
     }
 
@@ -95,15 +95,35 @@ class FrozenBaselineTest {
         Path missing = temp.resolve("missing");
         JavaClasses old = state("old", true, false);
         // Tool-specific exceptions (not generic build failures) must indicate store creation/update.
-        RuntimeException creation = assertThrows(RuntimeException.class, () -> frozen(missing, false, false).check(old));
+        var creation = assertThrows(StoreInitializationFailedException.class, () -> frozen(missing, false, false).check(old));
         assertTrue(creation.getClass().getName().contains("Store"), creation.toString());
         Path store = temp.resolve("store");
         frozen(store, true, true).check(old);
         var before = snapshot(store);
         JavaClasses fixed = state("fixed", false, false);
-        RuntimeException update = assertThrows(RuntimeException.class, () -> frozen(store, false, false).check(fixed));
+        var update = assertThrows(StoreUpdateFailedException.class, () -> frozen(store, false, false).check(fixed));
         assertTrue(update.getClass().getName().contains("Store"), update.toString());
         assertEquals(before, snapshot(store));
+    }
+
+    @Test void reviewedStoreRejectsWideningAndUnknownRuleThenAllowsOnlyShrink() throws Exception {
+        Path directory = temp.resolve("reviewed");
+        var old = state("old", true, false);
+        var fixed = state("fixed", false, false);
+        var changed = state("changed", false, true);
+        FreezingArchRule.freeze(legacyDebt())
+            .persistIn(new ReviewedViolationStore(directory, BOOTSTRAP)).check(old);
+        var initial = snapshot(directory);
+        var reviewer = new ReviewedViolationStore(directory, SHRINK_REVIEW);
+        reviewer.initialize(new Properties());
+        assertThrows(StoreUpdateFailedException.class, () -> reviewer.save(legacyDebt(), violations(changed)));
+        assertThrows(StoreUpdateFailedException.class, () -> reviewer.save(legacyDebt().as("unknown rule"), List.of()));
+        assertEquals(initial, snapshot(directory));
+        FreezingArchRule.freeze(legacyDebt()).persistIn(reviewer).check(fixed);
+        assertNotEquals(initial, snapshot(directory));
+        var deny = assertThrows(AssertionError.class, () -> FreezingArchRule.freeze(legacyDebt())
+            .persistIn(new ReviewedViolationStore(directory, READ_ONLY)).check(old));
+        assertTrue(deny.getMessage().contains("fixture.legacy.Old"), deny.getMessage());
     }
 
     @Test void equalCountReplacementCannotWidenReviewedBaseline() throws Exception {

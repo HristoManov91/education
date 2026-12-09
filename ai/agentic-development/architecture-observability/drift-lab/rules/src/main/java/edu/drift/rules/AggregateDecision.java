@@ -22,7 +22,8 @@ public final class AggregateDecision extends BugChecker implements BugChecker.Me
 
     @Override public Description matchMethod(MethodTree tree, VisitorState state) {
         var pkg = state.getPath().getCompilationUnit().getPackageName();
-        if (pkg == null || !pkg.toString().startsWith("fixture.business")) return Description.NO_MATCH;
+        if (pkg == null || !(pkg.toString().equals("fixture.business")
+                || pkg.toString().startsWith("fixture.business."))) return Description.NO_MATCH;
         ExecutableElement symbol = ASTHelpers.getSymbol(tree);
         if (symbol == null || !symbol.getModifiers().contains(Modifier.PRIVATE)
             || symbol.getModifiers().contains(Modifier.STATIC)

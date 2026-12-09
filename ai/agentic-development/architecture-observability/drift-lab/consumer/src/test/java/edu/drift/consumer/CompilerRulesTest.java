@@ -1,6 +1,7 @@
 package edu.drift.consumer;
 
 import com.google.errorprone.CompilationTestHelper;
+import com.sun.tools.javac.main.Main.Result;
 import edu.drift.rules.AggregateDecision;
 import edu.drift.rules.InjectedTime;
 import org.junit.jupiter.api.Test;
@@ -48,7 +49,7 @@ class CompilerRulesTest {
                     return Clock.systemUTC();
                 }
             }
-            """).doTest();
+            """).expectResult(Result.ERROR).doTest();
     }
 
     @Test void explicitClockAndUnrelatedNowMethodAreAllowed() {
@@ -84,7 +85,7 @@ class CompilerRulesTest {
                 // BUG: Diagnostic contains: DRIFT-E2
                 private boolean canCancel(Policy p) { return p.isActive() && p.getLimit() > 0; }
             }
-            """).doTest();
+            """).expectResult(Result.OK).doTest();
     }
 
     @Test void externalDependencyAndDelegatedAggregateBehaviorAreAllowed() {
