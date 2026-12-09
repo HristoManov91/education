@@ -56,3 +56,7 @@ JVM synchronized не защитава няколко instances. За persistent
 ## AE-FLEET-06 — Cache-aware token economics
 
 [Cache pricing and conservative reservation](../../agentic-development/fleet/06-CACHE-ECONOMICS.md) extends the same ledger and existing admission path. Estimated cache hit affects routing, not worst-case hold; actual settlement still uses verified usage.
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-08](08-RISK-TIERED-AUTONOMY.md): tiered admission/spend escalation is an external policy, not permission to change risk or silently raise a cap. Existing atomic ledger remains canonical.

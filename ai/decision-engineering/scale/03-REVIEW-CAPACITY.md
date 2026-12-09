@@ -29,3 +29,7 @@ Bad: giant PR с mechanical refactor, business rule, dependency update и migrat
 ## AI-S39 — cognitive ownership extension
 
 [XP-10](../../agentic-development/extreme-programming/10.md): Looks Green To Me is not understanding; inspect coherent phases and unresolved questions.
+
+## AI-S42 — accountable autonomy extension
+
+[AE-SCALE-07](07-COMMUNITIES-METRICS.md) and [accountability lab](accountability-lab/README.md) add executable synthetic WIP/backlog conservation, review time and rework accounting, not stochastic queue forecasts.

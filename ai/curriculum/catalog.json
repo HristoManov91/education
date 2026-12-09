@@ -1170,6 +1170,10 @@
         {
           "path": "ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md",
           "track": "T19"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "track": "T19"
         }
       ]
     },
@@ -3123,6 +3127,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/12.md",
           "note": "Checklist"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "note": "Tiered authority and immutable review evidence"
         }
       ]
     },
@@ -3323,6 +3331,10 @@
         {
           "path": "ai/agentic-development/extreme-programming/09.md",
           "note": "Cognitive ownership and manual diagnostics"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "note": "Human responsibility and exact-head review"
         }
       ]
     },
@@ -3347,6 +3359,10 @@
         {
           "path": "ai/agentic-development/extreme-programming/10.md",
           "note": "Exact phase checkpoints and guided review"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "note": "Risk-bound reviewer capacity and provenance"
         }
       ]
     },
@@ -3643,6 +3659,22 @@
         {
           "path": "ai/security/sandbox/07-FACTORY-HANDOFF.md",
           "note": "Artifact handoff"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-RISK-AUTONOMY",
+      "track": "T19",
+      "title": "Risk-tiered autonomy and accountable agent provenance",
+      "owner": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+      "extensions": [
+        {
+          "path": "ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md",
+          "note": "Ownership and independent review"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/10.md",
+          "note": "Exact-revision guided review"
         }
       ]
     }
@@ -3990,6 +4022,18 @@
         "T12",
         "T16",
         "T17"
+      ]
+    },
+    {
+      "id": "AI-S42",
+      "tracks": [
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T16",
+        "T18",
+        "T19"
       ]
     }
   ]

@@ -880,6 +880,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [scale/04-CONTRIBUTION-GOVERNANCE.md](../../ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md) — Cross-team rules
 - [production-infrastructure/06.md](../../ai/agentic-systems/production-infrastructure/06.md) — Registry
 - [production-infrastructure/12.md](../../ai/agentic-systems/production-infrastructure/12.md) — Checklist
+- [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Tiered authority and immutable review evidence
 
 ### SEC-CIMD
 
@@ -1025,6 +1026,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [living-architecture/07.md](../../ai/agentic-development/living-architecture/07.md) — Visibility
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Owner-controlled sidetrack, knowledge capture and review
 - [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md) — Cognitive ownership and manual diagnostics
+- [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Human responsibility and exact-head review
 
 ### TEAM-FLOW
 
@@ -1036,6 +1038,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [extreme-programming/08.md](../../ai/agentic-development/extreme-programming/08.md) — Actual revert
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Integration
 - [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact phase checkpoints and guided review
+- [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Risk-bound reviewer capacity and provenance
 
 ### TEAM-ADOPTION
 
@@ -1065,3 +1068,12 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [extreme-programming/08.md](../../ai/agentic-development/extreme-programming/08.md) — Small releases and recovery
 - [spec-driven-development/02.md](../../ai/agentic-development/spec-driven-development/02.md) — Approved iterative spec
+
+### TEAM-RISK-AUTONOMY
+
+**Risk-tiered autonomy and accountable agent provenance**
+
+Основен материал: [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md).
+
+- [scale/04-CONTRIBUTION-GOVERNANCE.md](../../ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md) — Ownership and independent review
+- [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact-revision guided review

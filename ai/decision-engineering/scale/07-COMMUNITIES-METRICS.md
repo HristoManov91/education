@@ -22,3 +22,15 @@ Use DORA service-level metrics (deployment frequency, change lead time, failed d
 
 ## Източници
 [Nicolas Martignole — 0 to 350 Engineers on Claude Code](https://www.youtube.com/watch?v=HzbNrEDZkYU); [DORA metrics](https://dora.dev/guides/dora-metrics/), [FinOps unit economics](https://www.finops.org/framework/capabilities/unit-economics/), [Team Topologies](../06-TEAM-TOPOLOGIES.md).
+
+## AI-S42 — perceived speed, real delivery and study design
+
+The lecture (08:11–10:05, 26:40–31:52, 44:50–45:45) contrasts fast code generation with useful verified outcomes. METR's 2025 randomized study (16 experienced OSS developers, 246 familiar-repository tasks) measured 19% longer task completion with the Feb–June 2025 tools, despite 24% expected and 20% perceived reductions. The auto-generated captions misstate this as 90%; use the primary result. [Paper](https://arxiv.org/abs/2507.09089) · [Study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/). The [Feb 24 2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/) highlights selection, lower compensation and concurrent-agent measurement problems: it is weak evidence of the magnitude of later productivity improvement. Neither study is a claim about all developers/tools today.
+
+[He et al., MSR 2026](https://doi.org/10.1145/3793302.3793349) used a matched-project difference-in-differences design for Cursor adoption. The study reports a large but transient increase in project-level velocity, and persistent increases in static warnings and complexity; those proxies are not accepted user value. Distinguish actual outcomes, quality, selection and confounding. An early burst of code can create later review and maintenance work. Speaker's 5–15% organizational uplift estimate and vendor claims are observations, not independently established bounds.
+
+### Executable worked example
+
+[Metrics lab](accountability-lab/README.md) uses a frozen roster of matched synthetic tasks, explicit outcomes, attempt labor and cost, plus daily review arrivals/completions. Track implementation, review and rework separately, elapsed versus person-time separately, and include failed/abandoned attempts. Use equal units and comparable tasks, not PR/LOC count as productivity. Report accepted fraction and quality violations alongside cost per accepted task (undefined for zero accepted); don't drop difficult cases. WIP/backlog accounting uses conservation and observed capacity, not an M/M/1 prediction. Example scenario: quicker implementation but additional review/rework and failed attempts makes accepted output or cost worse. No real organizational effect estimated.
+
+Use [pilot worksheet](accountability-lab/PILOT.md) with preregistered task population, comparable allocation, exclusion rules, safety and quality stop criteria. Measure before, during and after; use actual deployment events for the five DORA metrics, not ticket completion times. Human comprehension and safe operation need separately observed evidence; do not instrument private prompts or rank staff by tokens.
