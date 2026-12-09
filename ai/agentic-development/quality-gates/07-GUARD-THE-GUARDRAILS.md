@@ -29,3 +29,7 @@ Baseline tests: new contract should add names. Intentional rename/removal requir
 ## AI-S41 — residual boundary controls
 
 [AS-SBX-09](../../security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) extends exact-head review with Git metadata and isolated artifact admission; existing CI guard remains canonical.
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13](../architecture-observability/13.md) adds real FreezingArchRule store creation, read-only admission and reviewed shrink-only behavior; equal-count replacement is rejected. External baseline/rule ownership remains mandatory.
