@@ -16,6 +16,8 @@ P1/P2 · [Vadim Briliantov — Build the Builder](https://www.youtube.com/watch?
 | BBA-10 | [IDE intelligence & semantic refactoring](10.md) |
 | BBA-11 | [Agent skills & runtime debugging](11.md) |
 | BBA-12 | [Enterprise coding agent governance](12.md) |
+| BBA-13 | [Minimal Coding Agent Runtime](13.md) |
+| BBA-14 | [Local Models & Resilient Agent Loops](14.md) |
 
 ## Lab tracks
 
@@ -34,3 +36,7 @@ Java 25 separate reactor, no provider calls: `cd lab && mvn -B verify`. Run inde
 ## Agent Control Theory extension
 
 [ACT-01–12](../agent-control-theory/README.md) — exact mandatory jury, least intelligence, version-pinned independent SDKs, persisted trajectory diagnostics, paired experiments and steward scope. Existing evaluation, architecture and release contracts remain canonical.
+
+## AI-S38 — one-tool coding agent
+
+[Minimal Java runtime](lab/minimal-agent/README.md) extends BBA-01/04/10 with actual local streaming wire and bounded fixed Bash recipes. No arbitrary host shell, no live inference by default. Local model serving and guardrails in [BBA-14](14.md); existing ACP/Koog labs and sandbox owner remain unchanged.

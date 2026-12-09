@@ -58,6 +58,8 @@
 
 | AI-S37 | [No Country For Old APIs — Wrapping legacy Java services as MCP tools without rewriting them](https://www.youtube.com/watch?v=a5cQAl0g2AM) | Exact SRT 54610 chars, 814 cues 00:00:03.274–44:31.560 reopened 2026-12-08; tagged GATool 0.1.0 README/POM and references inspected. Synthetic Spring GraphQL/REST/SOAP and curated MCP, bounded AST and PG effect lab; original API, Oracle, Keycloak and model/Promptfoo replay not claimed; CI pending. | [AA-17–19](agentic-systems/17-LEGACY-GRAPHQL-FACADE.md), [source map](agentic-systems/lab/legacy-mcp/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S38 | [One tool to rule them all: bash, a tiny LLM, and the birth of a coding agent — Philippe Charrière](https://www.youtube.com/watch?v=wWfj4AJahlQ) | Exact SRT 36805 chars, 539 cues 00:00:03.274–30:08.279 reopened 2026-12-08; official session, Mellum2 Instruct card, DMR API, gopls CLI and speaker follow-up reviewed; original Codeberg code inaccessible. Independent Java wire/process and guarded loop fixtures, CI pending; no live inference or SBX reproduction. | [BBA-13/14](agentic-development/build-the-builder/13.md), [source map](agentic-development/build-the-builder/lab/minimal-agent/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -121,3 +123,5 @@
 - 2026-12-08: AI-S36 — dependency-first modernization and sidetrack, actual Maven and runtime parity lab, bounded COBOL/Java and parser evidence, migration skill. Existing decision-engineering module retained.
 
 - 2026-12-08: AI-S37 — legacy API facade, curated GraphQL MCP contracts, dynamic schema discovery and independent effect checks; existing AA module retained.
+
+- 2026-12-08: AI-S38 — minimal coding-agent runtime, local model serving, bounded streaming, fixed Bash recipes and independent artifact checks; existing BBA module retained.

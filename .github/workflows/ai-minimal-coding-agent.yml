@@ -1,0 +1,76 @@
+name: Minimal Coding Agent — BBA-13–14
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/build-the-builder/13.md'
+      - 'ai/agentic-development/build-the-builder/14.md'
+      - 'ai/agentic-development/build-the-builder/lab/minimal-agent/**'
+      - '.github/workflows/ai-minimal-coding-agent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  minimal-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ai/agentic-development/build-the-builder/lab/minimal-agent
+    env:
+      EDUCATION_TEST_SECRET: synthetic-parent-only-fixture
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -ntp clean test
+      - name: Require each independent named contract
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected = {
+              'splitWireCallsRealCompileFailureRepairAndIndependentAcceptance',
+              'falseGreenFinalAndWrongCompilingProgramAreNotAccepted',
+              'malformedUnknownAndExtraArgumentsDenyWholeBatchBeforeDispatch',
+              'duplicateCallIdAndTruncatedBatchCannotDispatch',
+              'repeatWarningStopsNextIdenticalActionAndGlobalCallBudgetIsSeparate',
+              'actualHeartbeatOnlyStreamCannotResetWatchdog',
+              'continuousMeaningfulDeltasStillObeyAbsoluteDeadline',
+              'completedPairsAreCompressedWithoutLosingPolicyTaskAndLedger',
+              'typedAndOneToolCatalogSameScenarioAndDifferentSerializedBytes',
+              'readOnlyLocalModeCannotWriteAndRemoteEndpointRejected',
+              'actualBashOutputExitEnvironmentAndTimeout',
+              'actualLargeStdoutIsBoundedAndProcessStopped',
+              'arbitraryShellAndSourceDeniedAndStaleClassCannotRun',
+              'actualJavacSemanticResolutionDistinguishesHomonyms'
+          }
+          observed = {}
+          for file in Path('target/surefire-reports').glob('TEST-*.xml'):
+              for case in ET.parse(file).getroot().findall('testcase'):
+                  name = case.attrib['name']
+                  assert name not in observed, name
+                  observed[name] = not any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+          assert expected == observed.keys(), (expected-observed.keys(), observed.keys()-expected)
+          assert all(observed.values()), observed
+          print('AI_S38_NAMED_CONTRACTS_PASS',len(expected))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-agent-test-receipts
+          path: ai/agentic-development/build-the-builder/lab/minimal-agent/target/surefire-reports
+          if-no-files-found: warn
+  existing-sandbox-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EDUCATION_HOST_ONLY: synthetic-fixture
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 ai/security/sandbox/docker-lab/verify_isolation.py

@@ -39,3 +39,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 ## AA-06/07 — Runtime adaptive selection and Decision Models
 
 [Bounded review loop](../../agentic-systems/06-ADAPTIVE-MODELS.md) and [Decision Router](../../agentic-systems/07-DECISION-MODELS.md): separate relevance, quality, policy eligibility and budget. Synthetic round costs, not a live gateway integration.
+
+## AI-S38 — minimal local coding agent
+
+[BBA-14](../../agentic-development/build-the-builder/14.md) adds local inference constraints, active vs total parameters and capability-aware routing; no real inference benchmark.
