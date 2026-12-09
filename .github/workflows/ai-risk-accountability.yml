@@ -1,0 +1,55 @@
+name: AI Risk-tiered Accountability — AE-SCALE-08
+on:
+  pull_request:
+    paths:
+      - 'ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md'
+      - 'ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md'
+      - 'ai/decision-engineering/scale/accountability-lab/**'
+      - '.github/workflows/ai-risk-accountability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  accountability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: ai/decision-engineering/scale/accountability-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require actual named Git and policy scenarios
+        run: |
+          python3 -m unittest -v \
+            test_accountability.AccountabilityTest.test_risk_facts_are_external_and_high_impact_dominates \
+            test_accountability.AccountabilityTest.test_unknown_or_wrong_owner_cannot_authorize \
+            test_accountability.AccountabilityTest.test_execution_tiers_and_separate_integration \
+            test_accountability.AccountabilityTest.test_no_risk_downgrade_and_changed_contract_invalidates_authorization \
+            test_accountability.AccountabilityTest.test_budget_limit_cannot_be_raised_by_agent \
+            test_accountability.AccountabilityTest.test_green_yellow_and_red_human_exact_candidate_positive \
+            test_accountability.AccountabilityTest.test_red_agent_implementation_denied_even_with_all_green_receipts \
+            test_accountability.AccountabilityTest.test_provenance_missing_model_wrong_contract_or_overspend \
+            test_accountability.AccountabilityTest.test_actual_protected_path_change_rejected_even_with_claimed_green_checks \
+            test_accountability.AccountabilityTest.test_new_commit_and_dirty_candidate_invalidate_evidence \
+            test_accountability.AccountabilityTest.test_evidence_missing_failed_skipped_or_nonindependent_is_not_green \
+            test_accountability.AccountabilityTest.test_stale_evidence_or_untrusted_issuer_denied \
+            test_accountability.AccountabilityTest.test_required_human_reviews_no_missing_or_self_approval \
+            test_accountability.AccountabilityTest.test_review_order_and_owner_gate \
+            test_accountability.AccountabilityTest.test_red_requires_specialist_and_distinct_human_roles
+      - name: Require actual named metrics scenarios
+        run: |
+          python3 -m unittest -v \
+            test_metrics.MetricsTest.test_matched_example_counts_all_tasks_attempts_and_costs \
+            test_metrics.MetricsTest.test_missing_duplicate_and_extra_tasks_cannot_improve_metrics \
+            test_metrics.MetricsTest.test_changed_task_units_or_criteria_denied \
+            test_metrics.MetricsTest.test_duplicate_attempt_cannot_be_double_counted \
+            test_metrics.MetricsTest.test_zero_accepted_undefined_unit_cost_but_keeps_all_spend \
+            test_metrics.MetricsTest.test_acceptance_needs_independent_evidence_and_terminal_consistency \
+            test_metrics.MetricsTest.test_negative_or_ambiguous_units_rejected_exact_fractional_cost \
+            test_metrics.MetricsTest.test_quality_acceptance_cost_and_human_review_are_distinct \
+            test_metrics.MetricsTest.test_backlog_conservation_and_observed_review_load \
+            test_metrics.MetricsTest.test_unseen_completion_duplicate_arrival_and_capacity_overrun_denied \
+            test_metrics.MetricsTest.test_zero_capacity_is_not_zero_load_and_backlog_is_retained
+      - run: python3 run_pilot.py
