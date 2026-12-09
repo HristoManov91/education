@@ -468,6 +468,14 @@
         {
           "path": "ai/agentic-development/extreme-programming/08.md",
           "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/09.md",
+          "track": "T19"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/10.md",
+          "track": "T19"
         }
       ]
     },
@@ -1611,6 +1619,10 @@
         {
           "path": "ai/agentic-development/coding-harness/05.md",
           "note": "Fresh repair context"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/09.md",
+          "note": "Code-as-context defaults and boundary contracts"
         }
       ]
     },
@@ -2351,6 +2363,10 @@
         {
           "path": "docs/case-studies/005-hardwood-ai-parquet-engineering.md",
           "note": "Case study"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/09.md",
+          "note": "Actual Java async false-positive and negative controls"
         }
       ]
     },
@@ -3263,6 +3279,10 @@
         {
           "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
           "note": "Owner-controlled sidetrack, knowledge capture and review"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/09.md",
+          "note": "Cognitive ownership and manual diagnostics"
         }
       ]
     },
@@ -3283,6 +3303,10 @@
         {
           "path": "ai/agentic-development/fleet/08-DELIVERY-LOOP.md",
           "note": "Integration"
+        },
+        {
+          "path": "ai/agentic-development/extreme-programming/10.md",
+          "note": "Exact phase checkpoints and guided review"
         }
       ]
     },
@@ -3483,6 +3507,38 @@
         {
           "path": "ai/decision-engineering/scale/06-MODEL-ROUTING.md",
           "note": "Capability and budget-aware routing"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-COGNITIVE-OWNERSHIP",
+      "track": "T19",
+      "title": "Engineering depth, deliberate practice and cognitive ownership",
+      "owner": "ai/agentic-development/extreme-programming/09.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/extreme-programming/05.md",
+          "note": "Independent human teach-back"
+        },
+        {
+          "path": "ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md",
+          "note": "Falsifiable review claims"
+        }
+      ]
+    },
+    {
+      "id": "TEAM-PHASED-REVIEW",
+      "track": "T19",
+      "title": "Phased delivery, guided review and revision-bound replay",
+      "owner": "ai/agentic-development/extreme-programming/10.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/extreme-programming/08.md",
+          "note": "Small releases and recovery"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/02.md",
+          "note": "Approved iterative spec"
         }
       ]
     }
@@ -3799,6 +3855,17 @@
         "T12",
         "T16",
         "T18"
+      ]
+    },
+    {
+      "id": "AI-S39",
+      "tracks": [
+        "T02",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T19"
       ]
     }
   ]

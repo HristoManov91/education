@@ -18,3 +18,5 @@ python3 run_xp.py --out target/xp-evidence
 | Small releases | Local release and actual Git revert, manual feedback/approval |
 
 Runner builds fresh disposable Git repos and Java projects from independent fixture templates, parses named Surefire XML assertions; infrastructure failure never counts as RED. Outputs logs, XML copies, report and exact commit IDs; no production writes, model, provider tokens or real deployment. Maven downloads pinned dependencies; all code is synthetic. [Knowledge transfer](KNOWLEDGE-TRANSFER.md) and [release review](RELEASE-REVIEW.md) are manual.
+
+[AI-S39 ownership extension](ownership/README.md): actual JDK 8/25 future contracts, scoped Git checkpoints, independent weak/strong oracle and exact-head walkthrough/replay. Existing XP labs remain unchanged.

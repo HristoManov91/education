@@ -57,6 +57,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [regulated-harness/06.md](../../ai/agentic-development/regulated-harness/06.md) — RTK and context economy
 - [coding-harness/05.md](../../ai/agentic-development/coding-harness/05.md) — Fresh repair context
+- [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md) — Code-as-context defaults and boundary contracts
 
 ### PROMPT-CONTEXT
 
@@ -478,6 +479,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [fleet/05-JAVA-LSP.md](../../ai/agentic-development/fleet/05-JAVA-LSP.md) — LSP proof
 - [case-studies/005-hardwood-ai-parquet-engineering.md](../../docs/case-studies/005-hardwood-ai-parquet-engineering.md) — Case study
+- [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md) — Actual Java async false-positive and negative controls
 
 ### DEV-MIGRATION-PORTFOLIO
 
@@ -980,6 +982,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [living-architecture/01.md](../../ai/agentic-development/living-architecture/01.md) — Human ownership
 - [living-architecture/07.md](../../ai/agentic-development/living-architecture/07.md) — Visibility
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Owner-controlled sidetrack, knowledge capture and review
+- [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md) — Cognitive ownership and manual diagnostics
 
 ### TEAM-FLOW
 
@@ -990,6 +993,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [extreme-programming/07.md](../../ai/agentic-development/extreme-programming/07.md) — Actual semantic merge
 - [extreme-programming/08.md](../../ai/agentic-development/extreme-programming/08.md) — Actual revert
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Integration
+- [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact phase checkpoints and guided review
 
 ### TEAM-ADOPTION
 
@@ -1001,3 +1005,21 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [scale/02-FAILURE-PATTERNS.md](../../ai/decision-engineering/scale/02-FAILURE-PATTERNS.md) — Failure patterns
 - [scale/07-COMMUNITIES-METRICS.md](../../ai/decision-engineering/scale/07-COMMUNITIES-METRICS.md) — Pilot
 - [decision-engineering/01-DECISION-HYPOTHESES.md](../../ai/decision-engineering/01-DECISION-HYPOTHESES.md) — Outcomes
+
+### TEAM-COGNITIVE-OWNERSHIP
+
+**Engineering depth, deliberate practice and cognitive ownership**
+
+Основен материал: [extreme-programming/09.md](../../ai/agentic-development/extreme-programming/09.md).
+
+- [extreme-programming/05.md](../../ai/agentic-development/extreme-programming/05.md) — Independent human teach-back
+- [agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md](../../ai/agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md) — Falsifiable review claims
+
+### TEAM-PHASED-REVIEW
+
+**Phased delivery, guided review and revision-bound replay**
+
+Основен материал: [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md).
+
+- [extreme-programming/08.md](../../ai/agentic-development/extreme-programming/08.md) — Small releases and recovery
+- [spec-driven-development/02.md](../../ai/agentic-development/spec-driven-development/02.md) — Approved iterative spec

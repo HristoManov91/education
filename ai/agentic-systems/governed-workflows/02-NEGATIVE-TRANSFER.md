@@ -23,3 +23,7 @@ flowchart LR
 [Tests](lab/src/test/java/bg/hristomanov/education/governed/TrajectoryKnowledgeTest.java). Това е tenant-shared organizational knowledge, не private user memory. При production добави subject/role ACL, classification, source revoke, versioned schema, trusted review metadata и deletion propagation. Пазим provenance и failure labels; не превръщаме embedding score или повторен agent claim в authority.
 
 Връзки: [AS-03 memory integrity](../../security/03-MEMORY-INTEGRITY.md), [AS-04 RAG security](../../security/04-RAG-SECURITY.md), [long-term memory](../spring-harness/12-LONGTERM-MEMORY.md), [semantic cache](../../../spring/ai/semantic-caching/README.md). Не дублираме тяхната storage/integrity логика; тук решаваме applicability на научена процедура.
+
+## AI-S39 — cognitive ownership extension
+
+[XP-09](../../agentic-development/extreme-programming/09.md) adds code-as-context contamination: silent Optional/default normalization is contract-specific, and observed fixture behavior is not a model contamination experiment.
