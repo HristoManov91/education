@@ -12,3 +12,5 @@ mvn -B -ntp -f ai/agentic-systems/production-infrastructure/lab/workload-identit
 ```
 
 CI runs exact named tests and separate platform probes. Actual Quarkus provider and live cloud identity setup remain manual. Local server has a narrow fixture policy, not production OAuth AS or general JWT validator. No static API key, paid inference, Codex, DB or Oracle runtime.
+
+Transport limits: the exchange path uses a bounded wait, no redirects and checks body length after receipt. The Spring AI tagged wrapper retains OkHttp redirect/connection recovery defaults, so the model fixture must be trusted and must not redirect; no production redirect or exactly-once model-call proof. The Spring test checks an actual 401 does not trigger an explicit SDK retry. The in-memory audit contains only bounded synthetic metadata, not a real audit sink.
