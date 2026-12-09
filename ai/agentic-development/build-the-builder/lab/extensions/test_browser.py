@@ -1,6 +1,6 @@
 """Actual Chromium panel against the owned child; no provider or external page."""
 import unittest
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from sidecar import Manager
 from test_sidecar import event
 
@@ -36,7 +36,13 @@ class BrowserTest(unittest.TestCase):
         context.route("**/*", route)
         page = context.new_page()
         page.set_default_timeout(10000)
-        self.assertEqual(200, page.goto(panel, wait_until="load").status)
+        response = page.goto(panel, wait_until="load")
+        self.assertEqual(200, response.status)
+        csp = response.headers["content-security-policy"]
+        self.assertIn("script-src 'self'", csp)
+        self.assertIn("connect-src 'self'", csp)
+        self.assertNotIn("unsafe-eval", csp)
+        self.assertNotIn("unsafe-inline", csp)
         return page
 
     def test_actual_panel_sends_note_and_receives_agent_diagnostics_as_text(self):
@@ -44,12 +50,12 @@ class BrowserTest(unittest.TestCase):
             page = self.panel(manager)
             page.locator("#note").fill("review fixture")
             page.locator("#send").click()
-            page.wait_for_function("document.querySelector('#status').textContent === 'sent'")
+            expect(page.locator("#status")).to_have_text("sent", timeout=10000)
             self.assertEqual("review fixture", manager.messages("alpha", "agent")[1]["messages"][0]["text"])
             text = "<b>fixed diagnostic</b>"
             self.assertEqual(201, manager.messages("alpha", "agent", event(kind="diagnostic", text=text))[0])
             page.locator("#refresh").click()
-            page.wait_for_function("document.querySelector('#status').textContent === 'refreshed'")
+            expect(page.locator("#status")).to_have_text("refreshed", timeout=10000)
             self.assertEqual(text, page.locator("#inbox").inner_text())
             self.assertEqual(0, page.locator("#inbox b").count())
             self.assertNotIn(manager.tokens["alpha"]["ui"], page.content())
@@ -66,7 +72,7 @@ class BrowserTest(unittest.TestCase):
             }""")
             self.assertEqual({"status": 403, "body": {"error": "grant_denied"}}, result)
             page.locator("#refresh").click()
-            page.wait_for_function("document.querySelector('#status').textContent === 'refreshed'")
+            expect(page.locator("#status")).to_have_text("refreshed", timeout=10000)
             self.assertEqual("", page.locator("#inbox").inner_text())
 
 
