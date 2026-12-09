@@ -268,3 +268,7 @@ human review of architecture / business intent
 **За запомняне:** *Архитектурните решения са полезни, когато можем да ги обясним, измерим и предотвратим неволното им нарушаване. Те не трябва да замразяват всяка имплементационна подробност.*
 
 [ACA-03](../../../ai/agentic-systems/clean-architecture/03-MODULE-BOUNDARIES.md) adds actual multimodule AI adapter boundaries and JDK filesystem/javac negative controls. [ACA-07](../../../ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md) demonstrates why rule source must also be compared with a trusted base. Existing Taikai lab unchanged.
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13](../../../ai/agentic-development/architecture-observability/13.md) adds actual ArchUnit 1.5.1 FreezingArchRule lifecycle and reviewed shrink-only protection. [AOG-14](../../../ai/agentic-development/architecture-observability/14.md) supplies compiled structural mutations and a valid alternative; existing Taikai profiles remain canonical.

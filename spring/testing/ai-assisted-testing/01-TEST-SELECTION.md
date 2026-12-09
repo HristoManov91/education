@@ -96,3 +96,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 3. Защо `@WithMockUser` не удостоверява реален remote request?
 4. Защо boundary test има по-голяма стойност от тест с произволна валидна възраст?
 5. Кога `mvn test` е зелено, но `mvn verify` правилно е червено?
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13/14](../../../ai/agentic-development/architecture-observability/13.md) discuss structural drift in tests that claim full application wiring. The fixture restricts direct handler/persistence dependencies only for that selected role; this does not prove a real Spring context or database. Keep unit and slice tests where sufficient; PostgreSQL and Oracle runtime semantics require engine-specific evidence.
