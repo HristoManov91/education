@@ -1,0 +1,64 @@
+name: Governed AI Software Factory — AI-S48
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md'
+      - 'ai/agentic-systems/governed-workflows/factory-lab/**'
+      - '.github/workflows/ai-governed-factory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  factory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/governed-workflows/factory-lab
+    env:
+      FACTORY_LAB_ENABLED: 'true'
+      FACTORY_PG_PORT: '15432'
+      FACTORY_OPA_PORT: '18181'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Start owned loopback PostgreSQL and actual OPA
+        run: |
+          set -euo pipefail
+          docker run --rm -d --name education-sf-pg -p 127.0.0.1:15432:5432 -e POSTGRES_DB=factory -e POSTGRES_USER=factory -e POSTGRES_PASSWORD=factory-test-only postgres:17
+          docker run --rm -d --name education-sf-opa -p 127.0.0.1:18181:8181 -v "$PWD/opa:/policy:ro" openpolicyagent/opa:1.22.4 run --server --addr=0.0.0.0:8181 /policy/factory.rego
+          ready=false
+          for i in $(seq 1 60); do
+            if docker exec education-sf-pg pg_isready -U factory -d factory && curl --noproxy '*' --fail --silent --max-time 2 http://127.0.0.1:18181/health; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          docker exec education-sf-pg postgres --version
+          docker exec education-sf-opa opa version
+      - name: Actual Rego unit tests with independent named results
+        run: docker run --rm -v "$PWD/opa:/policy:ro" openpolicyagent/opa:1.22.4 test /policy --format=json > opa-results.json
+      - name: Actual Java OPA and PostgreSQL queue contracts
+        run: mvn -B -ntp -DskipTests=false -Dmaven.test.skip=false -Dmaven.test.failure.ignore=false clean test
+      - name: Require 30 Java and 9 Rego receipts
+        run: python3 verify_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: governed-factory-evidence
+          path: |
+            ai/agentic-systems/governed-workflows/factory-lab/opa-results.json
+            ai/agentic-systems/governed-workflows/factory-lab/target/surefire-reports
+          if-no-files-found: warn
+      - name: Stop owned fixture containers
+        if: always()
+        run: |
+          docker rm -f education-sf-pg || true
+          docker rm -f education-sf-opa || true
