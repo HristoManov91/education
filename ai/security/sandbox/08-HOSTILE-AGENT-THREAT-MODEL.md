@@ -43,3 +43,7 @@ Exercise: score a read-only reviewer, a local Java builder and a release service
 ## AI-S47 — toxic-flow and curated skill admission
 
 [AS-09](../09-MCP-SECURITY.md) implements a bounded modern MCP composition fixture for the Lethal Trifecta. Independent server counters show denied-before-dispatch versus accepted local effect; the sample gateway does not enforce OS isolation.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AS-01](../01-THREAT-MODELING.md) adds the lecture's Mental Model Gap and assigns accountable owners, independent verifier and incident owner for eight mandatory controls. Missing or unknown evidence holds release. This is complementary to the seven-layer sandbox taxonomy, not a second taxonomy or averaged risk score.

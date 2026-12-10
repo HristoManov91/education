@@ -86,3 +86,7 @@ Curate capability combinations per task instead of an ever-growing allowlist of 
 ## AI-S48 — governed software factory
 
 [AGW-10](../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) demonstrates real external OPA decisions and a narrow host-issued runtime grant with actual read-only spec access. This is not a live MCP or authorization-server integration; exact tool origin, composition, recipient and sandbox controls remain canonical here.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AI-S49 source-reviewed historical cases](lab/responsibility/SOURCES-AND-EVIDENCE.md) distinguish the community alexei-led/aws-mcp-server advisory CVE-2025-5277 from official AWS products. Patch the actual dependency, enforce typed capability and receiver authorization, protect effective connector config from candidate writes. The new Git/HTTP fixture is not another MCP transport implementation; AI-S47 remains canonical.

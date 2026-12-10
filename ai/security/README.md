@@ -77,3 +77,7 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 ## AI-S47 — actual MCP toxic-flow and curated skill admission
 
 [AS-09](09-MCP-SECURITY.md) and [AS-10](10-SKILLS-SUPPLY-CHAIN.md) extended without another chapter. [Standalone lab](lab/toxic-flows/README.md): genuine MCP Java SDK 2.2.0 modern 2026-07-28 loopback server/client, exact definition/artifact snapshot/launcher admission, qualified tool identity, cumulative session provenance, independent call/effect counters and real-file inventory/scan receipt/registry lifecycle. 28 named contracts (12 Java, 16 Python); CI authoritative. Scanner is manual-only; no real model, external connector, attack payload, production data or DB. Existing legacy wire, OAuth, sandbox, SkillsJars and package schema labs remain canonical.
+
+## AI-S49 — shared responsibility and incident-derived engineering controls
+
+[AS-01](01-THREAT-MODELING.md) extended without another chapter. [Independent responsibility lab](lab/responsibility/README.md) and [historical case/source map](lab/responsibility/SOURCES-AND-EVIDENCE.md): eight-control evidence roster, actual Git configuration integrity and scoped base-context, actual Java HTTP model-artifact review/activation/quarantine/inference fixture. 23 named tests, CI authoritative. Existing Chromium, Docker, MCP, OPA, approval and Git promotion evidence reused. No actual historical exploit, Ollama or model execution, real credentials or database.

@@ -46,3 +46,7 @@ Practice: explain each positive/negative control and its boundary. Mark uncertai
 ## AI-S47 — toxic-flow and curated skill admission
 
 [AS-09/10](../09-MCP-SECURITY.md) add actual MCP composition and strict inert package/scan admission. An approved service or package is not authority for downstream effects; no new browser, network-sandbox or artifact promotion implementation.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+The historical [CamoLeak research](https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code) (published 2025-09-30) demonstrates why a trusted image proxy and CSP alone do not guarantee confidentiality across an agent/browser context boundary. Researcher reports a GitHub fix by 2025-08-14, involving disabling image rendering in Copilot Chat; do not infer present product behavior. [AS-01 source map](../lab/responsibility/SOURCES-AND-EVIDENCE.md) and existing Chromium/receiver tests are the reading and safe evidence. No original bypass or attack sequence is reproduced.

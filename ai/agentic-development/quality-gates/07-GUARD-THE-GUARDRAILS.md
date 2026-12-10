@@ -33,3 +33,7 @@ Baseline tests: new contract should add names. Intentional rename/removal requir
 ## AI-S44 — deterministic architecture drift
 
 [AOG-13](../architecture-observability/13.md) adds real FreezingArchRule store creation, read-only admission and reviewed shrink-only behavior; equal-count replacement is rejected. External baseline/rule ownership remains mandatory.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AS-01](../../security/01-THREAT-MODELING.md) adds actual disposable Git direct-child base/head checks including agent instructions, IDE settings, MCP configuration and CI definitions; deny unknown paths and mode changes by default. Configuration is part of the authority boundary, not a harmless code change. Effective global/host/plugin settings may live outside the repository; enforce protected policy and review externally. The fixture never executes a candidate, changes real IDE settings or configures GitHub rulesets.
