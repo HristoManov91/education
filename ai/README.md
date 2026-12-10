@@ -80,3 +80,5 @@ AI-S44: [AOG-13/14](agentic-development/architecture-observability/13.md) — de
 AI-S45: [AS-15](security/15-SECURE-EXTRACTION.md) and [AE-13](evaluation/13-CONSENSUS-STABILITY-MIRROR.md) — secure extraction, deterministic validation, whole-record quorum, stability and independent mirror verification.
 
 AI-S46: [BBA-11](agentic-development/build-the-builder/11.md) — actual owned JDI debugger, source/runtime evidence, bounded lifecycle and independent regression.
+
+AI-S47: [AS-09](security/09-MCP-SECURITY.md) and [AS-10](security/10-SKILLS-SUPPLY-CHAIN.md) — actual modern MCP toxic-flow admission, complete bounded inert skill inventory and curated scan/approval lifecycle.

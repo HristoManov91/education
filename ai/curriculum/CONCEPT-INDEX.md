@@ -238,6 +238,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Beta Skills transport and local SkillsJars delivery
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Reusable migration skill with scoped evidence gates
 - [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Catalog approval, JIT activation and plugin packaging
+- [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Complete inert file review and explicit reapproval
 
 ### TOOLS-PROTOCOLS
 
@@ -301,6 +302,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — MCP Skills transport and SkillsJars delivery
 - [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Reviewed skill release
+- [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Separate scan freshness, exact coverage and execution policy
 
 ### TOOLS-SESSION-SIDECARS
 
@@ -724,6 +726,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [skills-mcp/02.md](../../ai/evaluation/skills-mcp/02.md) — Version references
 - [skills-mcp/05.md](../../ai/evaluation/skills-mcp/05.md) — Accounting
 - [agentic-systems/16-MCP-SKILLS.md](../../ai/agentic-systems/16-MCP-SKILLS.md) — Separate wire and packaged resource evidence
+- [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Separate security inventory and scan admission
 
 ### EVAL-TEXT-METRICS
 
@@ -893,6 +896,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/08.md](../../ai/agentic-systems/production-infrastructure/08.md) — Delegation
 - [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — Signed JWT audience/issuer/resource contract
 - [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md) — Workload vs user authority
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Actual qualified MCP dispatch and independent effect counts
 
 ### SEC-CONSENT
 
@@ -933,6 +937,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/14.md](../../ai/agentic-systems/production-infrastructure/14.md) — Credential cache and trusted route
 - [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Independent evidence and fail-closed admission
 - [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Narrow owned debugger authority, no external attach
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Composition across independently approved MCP processes
 
 ### SEC-TESTING
 
@@ -945,6 +950,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [probabilistic-security/06.md](../../ai/evaluation/probabilistic-security/06.md) — Probes
 - [probabilistic-security/09.md](../../ai/evaluation/probabilistic-security/09.md) — Multi-turn
 - [probabilistic-security/11.md](../../ai/evaluation/probabilistic-security/11.md) — Leakage
+- [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Synthetic scan evidence is not a scanner certification
 
 ### SEC-GOVERNANCE
 
@@ -1010,6 +1016,16 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Syntax, domain and authorization boundaries
 - [clean-architecture/06-GUARDRAILS-TRANSACTIONS.md](../../ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md) — Separate preview and transactional publication
+
+### SEC-SCAN-ADMISSION
+
+**Curated skill inventory and version-bound scanner evidence admission**
+
+Основен материал: [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md).
+
+- [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Version-bound package/discovery admission
+- [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Independent owning-team approval and revocation
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Runtime composition gate remains mandatory
 
 ## T17 — Observability & Production Infrastructure
 
