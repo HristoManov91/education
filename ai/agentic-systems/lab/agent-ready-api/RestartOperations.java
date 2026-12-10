@@ -84,10 +84,13 @@ public final class RestartOperations {
     /** Checks an exact previously claimed operation, including a late UNKNOWN worker.
      * Synthetic host contract only; real provider dispatch needs durable fencing.
      */
-    public synchronized boolean matchesClaim(Actor actor,View claimed){
+    public synchronized void applyClaim(Actor actor,View claimed,Runnable localEffect){
         Operation op=operations.get(claimed.id());
-        return op!=null&&op.actor.equals(actor)&&(op.status==Status.RUNNING||op.status==Status.UNKNOWN)
-            &&claimed.status()==Status.RUNNING&&claimed.revision()==op.revision&&claimed.javaVersion()==op.javaVersion;
+        if(op==null||!op.actor.equals(actor)||(op.status!=Status.RUNNING&&op.status!=Status.UNKNOWN)
+            ||claimed.status()!=Status.RUNNING||claimed.revision()!=op.revision||claimed.javaVersion()!=op.javaVersion)
+            throw new IllegalStateException("unknown or foreign claim");
+        // Only a short trusted in-memory effect, never external I/O under this monitor.
+        localEffect.run();
     }
     /** Observation is independent from worker's completion claim. Mismatch remains UNKNOWN. */
     public synchronized View reconcileObserved(UUID id) {

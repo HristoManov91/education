@@ -263,6 +263,16 @@ public final class HttpContracts {
             if(c.status()==202)assertStatus(f,r.location(),Status.QUEUED);
         }
     }
+    static void testLateOrForeignWorkerCannotApplyAfterKnownNoEffect()throws Exception{
+        try(var f=fixture()){
+            var r=start(f,A,"7","worker-fence");UUID id=id(r);
+            var claim=f.operations().claim(id);
+            expect(IllegalStateException.class,()->f.workerEffect(new Actor("tenant-b","foreign",17),claim));
+            f.operations().knownNoEffect(id);
+            expect(IllegalStateException.class,()->f.workerEffect(AgentReadyHttp.actor17(),claim));
+            eq(0,f.effects());assertStatus(f,r.location(),Status.FAILED);
+        }
+    }
     private static final List<String> EXPECTED=List.of(
         "testCapabilityClassificationIsPerOperation",
         "testSemanticContractCannotOmitCompletionOrImpact",
@@ -288,7 +298,7 @@ public final class HttpContracts {
         "testUnknownRetainsActiveSeatUntilTrustedReconciliation",
         "testKnownNoEffectCanReleaseButCannotReopenTerminal",
         "testChangedDesiredRevisionAfterEffectCannotVerifyOldGoal",
-        "testGoldenBehaviorFixturesCheckObservedCallsAndState");
+        "testGoldenBehaviorFixturesCheckObservedCallsAndState","testLateOrForeignWorkerCannotApplyAfterKnownNoEffect");
     public static void main(String[] args)throws Exception{
         Set<String> observed=new HashSet<>();
         for(Method m:HttpContracts.class.getDeclaredMethods())
