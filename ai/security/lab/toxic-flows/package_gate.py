@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import stat
 from dataclasses import dataclass
@@ -107,10 +108,19 @@ def inventory(root: Path) -> Snapshot:
     facts, signals = [], []
     total = 0
     seen_dirs = 0
+    entries_seen = 0
 
     def walk(directory: Path, prefix: str = ""):
-        nonlocal total, seen_dirs
-        for child in sorted(directory.iterdir(), key=lambda p: p.name):
+        nonlocal total, seen_dirs, entries_seen
+        # Bound enumeration before sorting/materializing a potentially large directory.
+        children = []
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                entries_seen += 1
+                need(entries_seen <= MAX_FILES * 2, "BOUNDS")
+                children.append(Path(entry.path))
+        need(bool(children) or directory == root, "EMPTY_DIRECTORY")
+        for child in sorted(children, key=lambda p: p.name):
             rel = prefix + child.name
             need(path_ok(rel), "PATH")
             mode = child.lstat().st_mode
@@ -123,7 +133,7 @@ def inventory(root: Path) -> Snapshot:
             need(stat.S_ISREG(mode), "SPECIAL_FILE")
             need(child.lstat().st_nlink == 1, "HARDLINK")
             need(len(facts) < MAX_FILES, "BOUNDS")
-            need(not mode & 0o111 and child.suffix.lower() in ALLOWED_SUFFIXES, "EXECUTABLE_OR_OPAQUE")
+            need(not mode & 0o7111 and child.suffix.lower() in ALLOWED_SUFFIXES, "EXECUTABLE_OR_OPAQUE")
             need(child.lstat().st_size <= MAX_FILE, "BOUNDS")
             with child.open("rb") as stream:
                 raw = stream.read(MAX_FILE + 1)

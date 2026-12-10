@@ -71,6 +71,8 @@ final class FlowGateway {
     static Approval reviewedSnapshot(FlowFixture fixture)throws Exception {
         // Called only by trusted reviewer on this checked-in fixture. Expected definitions
         // come from the reviewed local specification, not candidate-supplied approval data.
+        if(!fixture.client.discover().supportedVersions().contains("2026-07-28"))
+            throw new Denied(Reason.DISCOVERY_ERROR);
         var expected=definitions(FlowFixture.expectedTools(fixture.origin));
         if(!expected.equals(definitions(fixture.freshTools())))throw new Denied(Reason.CATALOG_DRIFT);
         return new Approval(digest(fixture.artifact),digest(fixture.launcher),expected);

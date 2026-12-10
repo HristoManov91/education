@@ -112,13 +112,15 @@ final class FlowFixture implements AutoCloseable {
     }
 
     List<Tool> freshTools(){
-        // Modern SDK cache bypass: inspect actual returned definition, not old approval.
-        var result=client.listTools().skipCache().list();
+        // Modern SDK one-page direct exchange, no cached aggregate or unbounded pagination.
+        var result=client.tools().list();
         if(result.nextCursor()!=null)throw new IllegalStateException("unexpected pagination");
         return result.tools();
     }
 
     CallToolResult dispatch(String name,Map<String,Object> args){
+        // Use the just-observed fixed definition (the gateway checked its digest).
+        // No additional implicit discovery is necessary for this narrow fixture.
         return client.tool(name).arguments(args).call();
     }
 
