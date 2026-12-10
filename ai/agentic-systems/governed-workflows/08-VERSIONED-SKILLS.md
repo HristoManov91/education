@@ -22,3 +22,7 @@ Release contract:
 ## AI-S47 — toxic-flow and curated skill admission
 
 [AS-10](../../security/10-SKILLS-SUPPLY-CHAIN.md) adds a separate synthetic scanner receipt contract bound to exact origin/version, bytes, full file coverage, policy and freshness. A changed receipt or package requires explicit review; revocation blocks later activation. No live scanner, actual approval service or execution.
+
+## AI-S48 — governed software factory
+
+[AGW-10](10-SOFTWARE-FACTORY.md) distinguishes shared team definitions/skills/guardrails/workflow fingerprints from project-specific approved specs. Configuration drift prevents new execution; it does not cancel in-flight work. Existing reviewed artifacts and AI-S47 scan admission remain canonical.

@@ -82,3 +82,7 @@ In the fixture an untrusted public catalog and a synthetic sensitive-record sour
 ### Operational decision
 
 Curate capability combinations per task instead of an ever-growing allowlist of individual tools. Prefer separation of private reads and external writes; enforce egress outside the agent. Review actual destination/actor/resource and exact effect; apply [AS-07](07-GUARDRAILS-APPROVAL.md) for immutable operation-specific consent and reauthorization at commit. A human repeatedly clicking approval is susceptible to fatigue; consent is necessary where required, not the only security control. On update/revocation stop new dispatches immediately; in-flight effects and already disclosed data need separate incident response. Scanner results cannot waive runtime policy. [AS-10](10-SKILLS-SUPPLY-CHAIN.md) owns package and scan lifecycle. No live OAuth, actual external MCP, DB runtime or production attestation; PostgreSQL/Oracle privileges remain separately governed.
+
+## AI-S48 — governed software factory
+
+[AGW-10](../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) demonstrates real external OPA decisions and a narrow host-issued runtime grant with actual read-only spec access. This is not a live MCP or authorization-server integration; exact tool origin, composition, recipient and sandbox controls remain canonical here.

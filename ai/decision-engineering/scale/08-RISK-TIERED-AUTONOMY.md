@@ -49,3 +49,7 @@ Preserve deliberate debugging, design, boundary prediction, operations and paire
 ## Practice
 
 [Risk and provenance lab](accountability-lab/README.md): evaluate synthetic cases and trusted evidence receipts; actual disposable Git verifies changed paths and revision binding. [Pilot worksheet](accountability-lab/PILOT.md). No new database runtime; use the existing PostgreSQL/Oracle migration, permission and transaction material for real persistence risks. No production permissions or automatic merge.
+
+## AI-S48 — governed software factory
+
+[AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) adds a concrete OPA policy and exact-head eligibility for reviewed low-risk candidates with project/task opt-in. ELIGIBLE never writes Git; a separate trusted human integration observation advances the fixture queue. Medium-risk manual record is distinct from auto-merge eligibility.

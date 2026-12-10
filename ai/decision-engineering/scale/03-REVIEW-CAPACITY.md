@@ -33,3 +33,7 @@ Bad: giant PR с mechanical refactor, business rule, dependency update и migrat
 ## AI-S42 — accountable autonomy extension
 
 [AE-SCALE-07](07-COMMUNITIES-METRICS.md) and [accountability lab](accountability-lab/README.md) add executable synthetic WIP/backlog conservation, review time and rework accounting, not stochastic queue forecasts.
+
+## AI-S48 — governed software factory
+
+[AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) examines OpenJCockpit's reported oversized spec/PR problem, readiness bottleneck and small dependency-aware specs. The speaker's 18 productive human hours for a migration is not a controlled throughput benchmark.
