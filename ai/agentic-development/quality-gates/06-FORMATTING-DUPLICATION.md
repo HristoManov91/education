@@ -17,3 +17,7 @@ For large existing repos, agree a stable base ref and enforce formatting of chan
 Кога: review noise and repeated duplication. Кога НЕ: prohibit all similar code or rewrite legacy code with no approved scope. Gain: readable diffs, clearer review signals; cost: formatter upgrades, false positives and refactoring risk. Alternative: IDE formatter and one convention, scoped CPD when duplication is meaningful. Proof: positive and negative fixture, baseline technique concept-only.
 
 [Spotless Maven](https://github.com/diffplug/spotless/tree/main/plugin-maven); [Checkstyle AvoidStarImport](https://checkstyle.org/checks/imports/avoidstarimport.html); [PMD CPD check](https://maven.apache.org/plugins/maven-pmd-plugin/cpd-check-mojo.html); [small PRs](../../decision-engineering/scale/03-REVIEW-CAPACITY.md).
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13](../architecture-observability/13.md) adds an actual custom Checkstyle comment AST check in a separate rule JAR. The WHY marker is an opt-in example, not a repository-wide ban on comments.

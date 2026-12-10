@@ -162,7 +162,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **AI Architecture & System Design** — Ports, modular boundaries, living architecture, drift.
 
-Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision) · [LEGACY-API-FACADE](CONCEPT-INDEX.md#legacy-api-facade).
+Начало: [ARCH-CLEAN](CONCEPT-INDEX.md#arch-clean) · [ARCH-LIVING](CONCEPT-INDEX.md#arch-living) · [ARCH-CONTRACT](CONCEPT-INDEX.md#arch-contract) · [ARCH-DECISION](CONCEPT-INDEX.md#arch-decision) · [LEGACY-API-FACADE](CONCEPT-INDEX.md#legacy-api-facade) · [ARCH-RATCHET](CONCEPT-INDEX.md#arch-ratchet) · [ARCH-MUTATION](CONCEPT-INDEX.md#arch-mutation).
 
 Основни модули:
 - [agentic-development/architecture-observability](../../ai/agentic-development/architecture-observability/README.md)

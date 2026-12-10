@@ -157,3 +157,7 @@ Mutation testing изпълнява много тестове, потенциа�
 - [PIT — Maven quickstart](https://pitest.org/quickstart/maven/).
 - [PIT — FAQ: bytecode, test selection, scope](https://pitest.org/faq/).
 - [PIT — incremental analysis and its limits](https://pitest.org/quickstart/incremental_analysis/).
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-14](../../../ai/agentic-development/architecture-observability/14.md) distinguishes deliberate structural mutation of dependencies from PIT behavioral mutations. Require a compiling mutant and named architectural diagnostic; survivors need human design triage, not an automatic score.

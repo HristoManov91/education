@@ -24,3 +24,7 @@ python3 ai/agentic-development/quality-gates/analyzer-lab/verify_gates.py
 Кога: recurring null bugs, ignored errors, deprecated APIs or architectural drift. Кога НЕ: assume analyzer output establishes domain correctness; don't enable many untriaged legacy rules at once. Gain: earlier, repeatable feedback; cost: build time, false positives, integration with compiler versions. Alternative: scoped rule/changed-code baseline, independent test for domain behavior. Proof: clean and deliberately defective fixtures; actual status is CI evidence. See [guardrail maturity](01-GUARDRAIL-MATURITY.md) and [scope protection](07-GUARD-THE-GUARDRAILS.md).
 
 Sources: [javac JDK25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html), [Error Prone Maven](https://errorprone.info/docs/installation), [NullAway compatibility](https://github.com/uber/NullAway/wiki/Compatibility), [SpotBugs Maven](https://spotbugs.github.io/spotbugs-maven-plugin/), [PMD Java support](https://pmd.github.io/pmd/pmd_languages_java.html), [PMD Maven versions](https://maven.apache.org/plugins/maven-pmd-plugin/examples/upgrading-PMD-at-runtime.html).
+
+## AI-S44 — deterministic architecture drift
+
+[AOG-13](../architecture-observability/13.md) adds actual custom Error Prone checks, compiler diagnostics and exact success/error result for a scoped direct time invariant and an aggregate decision warning. These are not replacements for the existing full analyzer fixture.

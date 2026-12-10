@@ -2,9 +2,9 @@
 
 Учебният ред е по концепция, не по хронология на лекциите. Не местим работещите лаборатории.
 
-- [Concept index](CONCEPT-INDEX.md): 104 concept entries, canonical owner / extension / gap.
+- [Concept index](CONCEPT-INDEX.md): 106 concept entries, canonical owner / extension / gap.
 - [Learning roadmap](LEARNING-ROADMAP.md): 19 thematic tracks, prerequisites and known gaps.
-- [Module inventory](MODULE-INVENTORY.md): 29 module roots, 302 lesson paths and 43 source IDs.
+- [Module inventory](MODULE-INVENTORY.md): 29 module roots, 304 lesson paths and 44 source IDs.
 - [Consolidation audit](CONSOLIDATION-AUDIT.md): overlap decisions and limitations.
 - [Source register](../SOURCE-REGISTER.md): original sources and evidence.
 - [Maintenance policy](../KNOWLEDGE-MAINTENANCE.md): future intake.

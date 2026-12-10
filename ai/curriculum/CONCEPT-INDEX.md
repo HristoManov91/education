@@ -584,6 +584,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [quality-gates/06-FORMATTING-DUPLICATION.md](../../ai/agentic-development/quality-gates/06-FORMATTING-DUPLICATION.md) — Style
 - [coding-harness/03.md](../../ai/agentic-development/coding-harness/03.md) — Integrated bank
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Actual resolved Maven graph, namespace and runtime compatibility evidence
+- [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md) — Custom compiler/source rules and actual frozen store
 
 ### HARNESS-PROTECT
 
@@ -595,6 +596,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md](../../ai/agentic-systems/clean-architecture/07-PROTECTED-TESTS-MIGRATIONS.md) — Git proof
 - [architecture-observability/12.md](../../ai/agentic-development/architecture-observability/12.md) — Architecture CI
 - [sandbox/09-RESIDUAL-ATTACK-PATHS.md](../../ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) — Exact Git artifact promotion
+- [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md) — Separate bootstrap and shrink-only violation store
 
 ### HARNESS-REPAIR
 
@@ -628,6 +630,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [ai-assisted-testing/02-CONTEXT-CACHING-CI.md](../../spring/testing/ai-assisted-testing/02-CONTEXT-CACHING-CI.md) — Context caching
 - [ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md](../../spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md) — PIT
 - [ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md](../../spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md) — ArchUnit/Taikai
+- [architecture-observability/14.md](../../ai/agentic-development/architecture-observability/14.md) — Architectural mutations distinct from behavioral mutation
 
 ### EVAL-DATASETS
 
@@ -778,6 +781,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [clean-architecture/04-AI-PORTS-ADAPTERS.md](../../ai/agentic-systems/clean-architecture/04-AI-PORTS-ADAPTERS.md) — Spring/LC4j
 - [clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md](../../ai/agentic-systems/clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md) — Semantics
 - [system-design/03-STYLES-BOUNDARIES.md](../../system-design/03-STYLES-BOUNDARIES.md) — General architecture
+- [architecture-observability/14.md](../../ai/agentic-development/architecture-observability/14.md) — Compiled boundary mutation and valid alternatives
 
 ### ARCH-LIVING
 
@@ -790,6 +794,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [living-architecture/05.md](../../ai/agentic-development/living-architecture/05.md) — Groma
 - [living-architecture/06.md](../../ai/agentic-development/living-architecture/06.md) — Git delta
 - [system-design/06-C4-ADR-REVIEWS.md](../../system-design/06-C4-ADR-REVIEWS.md) — General ADR
+- [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md) — Prevent structural drift via executable intent
 
 ### ARCH-CONTRACT
 
@@ -818,6 +823,24 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md).
 
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration versus wrapping
+
+### ARCH-RATCHET
+
+**Deterministic architecture guardrails and legacy baseline ratcheting**
+
+Основен материал: [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md).
+
+- [quality-gates/04-COMPILER-STATIC-ANALYSIS.md](../../ai/agentic-development/quality-gates/04-COMPILER-STATIC-ANALYSIS.md) — Compiler and static analysis baseline
+- [quality-gates/07-GUARD-THE-GUARDRAILS.md](../../ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md) — Independent policy ownership
+
+### ARCH-MUTATION
+
+**Architectural mutation testing and independent rule-quality evidence**
+
+Основен материал: [architecture-observability/14.md](../../ai/agentic-development/architecture-observability/14.md).
+
+- [ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md](../../spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md) — ArchUnit and Taikai negative controls
+- [ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md](../../spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md) — Distinct behavioral mutation testing
 
 ## T16 — Security & Governance
 
