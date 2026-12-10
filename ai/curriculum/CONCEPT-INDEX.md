@@ -39,6 +39,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [regulated-harness/03.md](../../ai/agentic-development/regulated-harness/03.md) — External documentation
 - [documentation-engineering/06-AI-READY-DOCUMENTATION.md](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) — AI-ready docs
 - [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Instruction rot and version-bound revalidation
+- [security/01-THREAT-MODELING.md](../../ai/security/01-THREAT-MODELING.md) — Approved Git blob context and immutable agent configuration
 
 ### CONTEXT-MEMORY
 
@@ -625,6 +626,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [architecture-observability/12.md](../../ai/agentic-development/architecture-observability/12.md) — Architecture CI
 - [sandbox/09-RESIDUAL-ATTACK-PATHS.md](../../ai/security/sandbox/09-RESIDUAL-ATTACK-PATHS.md) — Exact Git artifact promotion
 - [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md) — Separate bootstrap and shrink-only violation store
+- [security/01-THREAT-MODELING.md](../../ai/security/01-THREAT-MODELING.md) — Exact base/head agent and IDE configuration gate
 
 ### HARNESS-REPAIR
 
@@ -910,6 +912,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) — Signed JWT audience/issuer/resource contract
 - [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md) — Workload vs user authority
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Actual qualified MCP dispatch and independent effect counts
+- [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Independent inference and artifact management capabilities
 
 ### SEC-CONSENT
 
@@ -951,6 +954,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Independent evidence and fail-closed admission
 - [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Narrow owned debugger authority, no external attach
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Composition across independently approved MCP processes
+- [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Secure local serving and bounded model artifact lifecycle
 
 ### SEC-TESTING
 
@@ -964,6 +968,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [probabilistic-security/09.md](../../ai/evaluation/probabilistic-security/09.md) — Multi-turn
 - [probabilistic-security/11.md](../../ai/evaluation/probabilistic-security/11.md) — Leakage
 - [security/10-SKILLS-SUPPLY-CHAIN.md](../../ai/security/10-SKILLS-SUPPLY-CHAIN.md) — Synthetic scan evidence is not a scanner certification
+- [security/01-THREAT-MODELING.md](../../ai/security/01-THREAT-MODELING.md) — Exact owner and current independent control receipt roster
 
 ### SEC-GOVERNANCE
 
@@ -1050,6 +1055,18 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Deterministic orchestration and independent decision
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Independent tool scope and composition gate
 - [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Independent risk classification and exact-head eligibility
+
+### SEC-SHARED-RESPONSIBILITY
+
+**Shared responsibility, independent control evidence and incident re-admission**
+
+Основен материал: [security/01-THREAT-MODELING.md](../../ai/security/01-THREAT-MODELING.md).
+
+- [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Mental model gap and independent defense layers
+- [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Accountable owner and integration responsibility
+- [quality-gates/07-GUARD-THE-GUARDRAILS.md](../../ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md) — Protect agent and tool configuration
+- [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Local model-serving artifact and management boundaries
+- [security/12-SECURITY-TESTING.md](../../ai/security/12-SECURITY-TESTING.md) — Incident-derived positive and negative regression evidence
 
 ## T17 — Observability & Production Infrastructure
 
@@ -1204,3 +1221,4 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [scale/04-CONTRIBUTION-GOVERNANCE.md](../../ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md) — Ownership and independent review
 - [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact-revision guided review
 - [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Eligibility only, no automatic Git merge
+- [security/01-THREAT-MODELING.md](../../ai/security/01-THREAT-MODELING.md) — Shared responsibility and incident owners
