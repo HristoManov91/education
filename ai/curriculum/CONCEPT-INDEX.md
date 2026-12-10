@@ -293,6 +293,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/18-CURATED-GRAPHQL-MCP.md](../../ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md).
 
 - [security/05-TOOL-AUTHORIZATION.md](../../ai/security/05-TOOL-AUTHORIZATION.md) — Independent authorization
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Intent-specific composed operation, complete semantic contract.
 
 ### GRAPHQL-SCHEMA-DISCOVERY
 
@@ -301,6 +302,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md](../../ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md).
 
 - [spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md](../../ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md) — Canonical progressive disclosure
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Code Mode vs authorized discovery vs typed read-plan admission.
 
 ### TOOLS-JIT-PLUGINS
 
@@ -396,6 +398,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/03.md](../../ai/agentic-development/build-the-builder/03.md) — Koog
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Workflow local H2
 - [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Deterministic parser first; bounded fallback and verified publication.
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Actual HTTP diagnostics, root dependency then independent reads.
 
 ### FLOW-DURABLE
 
@@ -409,6 +412,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Workflow reopen
 - [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md) — Task wire state, real PG persistence; business effect boundary
 - [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Separate queue lifecycle and exact integration observation
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Exact impact roster and parent locking, separate observed async completion.
 
 ### FLOW-COMPILED
 
@@ -438,6 +442,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md).
 
 - [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Independent transactional business effects
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — HTTP 202 and independent completion; distinct from dated MCP Tasks wire.
 
 ### FLOW-SPEC-QUEUE
 
@@ -454,6 +459,25 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 **Application-owned embedded AI and verified publication**
 
 Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
+
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Agent-ready API design complements host-owned orchestration.
+
+### FLOW-INTENT-DIAGNOSTICS
+
+**Intent-oriented composite API with partial and inconsistent evidence**
+
+Основен материал: [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md).
+
+- [agentic-systems/09-RELIABILITY-OBSERVABILITY.md](../../ai/agentic-systems/09-RELIABILITY-OBSERVABILITY.md) — Fault policy and observed outcomes
+
+### FLOW-OBSERVED-COMPLETION
+
+**Asynchronous API operation and independently observed business completion**
+
+Основен материал: [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md).
+
+- [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md) — Separate versioned MCP Tasks wire lifecycle
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Unknown outcomes and reconciliation
 
 ## T08 — Spring AI
 
@@ -722,6 +746,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [evaluation/07-MULTI-TURN.md](../../ai/evaluation/07-MULTI-TURN.md) — State
 - [skills-mcp/07.md](../../ai/evaluation/skills-mcp/07.md) — Replay
 - [agent-control-theory/08.md](../../ai/agentic-development/agent-control-theory/08.md) — Persisted ledger
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Scripted golden intent, observed calls, forbidden effects and final state.
 
 ### EVAL-STATISTICS
 
@@ -865,6 +890,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [architecture-observability/05.md](../../ai/agentic-development/architecture-observability/05.md) — Schema drift
 - [spec-driven-development/10.md](../../ai/agentic-development/spec-driven-development/10.md) — jOOQ/Hibernate
 - [regulated-harness/04.md](../../ai/agentic-development/regulated-harness/04.md) — Regulated policies
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Dependencies, reversibility, blast radius and completion as semantic contract.
 
 ### ARCH-DECISION
 
@@ -883,6 +909,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md).
 
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Migration versus wrapping
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Per-capability wrap/reshape/redesign and semantic gap.
 
 ### ARCH-RATCHET
 
@@ -901,6 +928,15 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md](../../spring/testing/ai-assisted-testing/06-ARCHITECTURE-TESTING-TAIKAI.md) — ArchUnit and Taikai negative controls
 - [ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md](../../spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md) — Distinct behavioral mutation testing
+
+### ARCH-SEMANTIC-API
+
+**Agent-ready semantic API contracts and per-capability adaptation**
+
+Основен материал: [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md).
+
+- [agentic-systems/17-LEGACY-GRAPHQL-FACADE.md](../../ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md) — Legacy facade and transport decisions
+- [documentation-engineering/06-AI-READY-DOCUMENTATION.md](../../docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md) — Explicit semantics as documentation contract
 
 ## T16 — Security & Governance
 
@@ -930,6 +966,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Actual qualified MCP dispatch and independent effect counts
 - [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Independent inference and artifact management capabilities
 - [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Exact host-issued actor/tenant/run/item scope.
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Discovery is not an authorization grant; exact item scope.
 
 ### SEC-CONSENT
 
@@ -943,6 +980,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Persisted framework scope; not business commit
 - [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Request-state integrity versus actual consent
 - [security/15-SECURE-EXTRACTION.md](../../ai/security/15-SECURE-EXTRACTION.md) — Accepted extraction is not authorization
+- [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Immutable impact plan, independent approval and version/dependency revalidation.
 
 ### SEC-MCP
 
@@ -1091,6 +1129,15 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 **Exact execution scope beyond authorization**
 
 Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
+
+### SEC-IMPACT-PLAN
+
+**Version-bound impact plan and dependency-writer locking**
+
+Основен материал: [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md).
+
+- [security/07-GUARDRAILS-APPROVAL.md](../../ai/security/07-GUARDRAILS-APPROVAL.md) — Consent and reauthorization
+- [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Durable local effects and replay
 
 ## T17 — Observability & Production Infrastructure
 
