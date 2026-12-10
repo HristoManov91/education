@@ -39,3 +39,7 @@ Exercise: score a read-only reviewer, a local Java builder and a release service
 ## AI-S43 — extension lifecycle
 
 [BBA-16](../../agentic-development/build-the-builder/16.md) adds an actual local child-process lifecycle and session-specific grant boundary; subprocess setup is not a kernel sandbox and the browser remains a separate principal.
+
+## AI-S47 — toxic-flow and curated skill admission
+
+[AS-09](../09-MCP-SECURITY.md) implements a bounded modern MCP composition fixture for the Lethal Trifecta. Independent server counters show denied-before-dispatch versus accepted local effect; the sample gateway does not enforce OS isolation.

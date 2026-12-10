@@ -18,3 +18,7 @@ Release contract:
 ## AI-S43 — extension lifecycle
 
 [BBA-15](../../agentic-development/build-the-builder/15.md) extends reviewed release to catalog refresh, source/digest pinning and version-bound offline activation. A changed artifact needs new approval.
+
+## AI-S47 — toxic-flow and curated skill admission
+
+[AS-10](../../security/10-SKILLS-SUPPLY-CHAIN.md) adds a separate synthetic scanner receipt contract bound to exact origin/version, bytes, full file coverage, policy and freshness. A changed receipt or package requires explicit review; revocation blocks later activation. No live scanner, actual approval service or execution.

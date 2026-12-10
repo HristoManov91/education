@@ -2023,6 +2023,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/15.md",
           "note": "Catalog approval, JIT activation and plugin packaging"
+        },
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "note": "Complete inert file review and explicit reapproval"
         }
       ]
     },
@@ -2839,6 +2843,10 @@
         {
           "path": "ai/agentic-systems/16-MCP-SKILLS.md",
           "note": "Separate wire and packaged resource evidence"
+        },
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "note": "Separate security inventory and scan admission"
         }
       ]
     },
@@ -3071,6 +3079,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/13.md",
           "note": "Workload vs user authority"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Actual qualified MCP dispatch and independent effect counts"
         }
       ]
     },
@@ -3171,6 +3183,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/11.md",
           "note": "Narrow owned debugger authority, no external attach"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Composition across independently approved MCP processes"
         }
       ]
     },
@@ -3199,6 +3215,10 @@
         {
           "path": "ai/evaluation/probabilistic-security/11.md",
           "note": "Leakage"
+        },
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "note": "Synthetic scan evidence is not a scanner certification"
         }
       ]
     },
@@ -3791,6 +3811,10 @@
         {
           "path": "ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md",
           "note": "Reviewed skill release"
+        },
+        {
+          "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+          "note": "Separate scan freshness, exact coverage and execution policy"
         }
       ]
     },
@@ -3899,6 +3923,26 @@
         {
           "path": "java/jvm/jfr-troubleshooting/INTELLIJ-DEBUGGER-PLAYBOOK.md",
           "note": "Version-specific manual IDE workflow"
+        }
+      ]
+    },
+    {
+      "id": "SEC-SCAN-ADMISSION",
+      "track": "T16",
+      "title": "Curated skill inventory and version-bound scanner evidence admission",
+      "owner": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/build-the-builder/15.md",
+          "note": "Version-bound package/discovery admission"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md",
+          "note": "Independent owning-team approval and revocation"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Runtime composition gate remains mandatory"
         }
       ]
     }
@@ -4302,6 +4346,16 @@
         "T13",
         "T16",
         "T17"
+      ]
+    },
+    {
+      "id": "AI-S47",
+      "tracks": [
+        "T05",
+        "T10",
+        "T12",
+        "T13",
+        "T16"
       ]
     }
   ]

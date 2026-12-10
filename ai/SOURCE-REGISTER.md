@@ -76,6 +76,8 @@
 
 | AI-S46 | [Teaching a New Dog Old Tricks: Give the Agent a Debugger — Anton Arhipov](https://www.youtube.com/watch?v=rk22mStXsGU) | Exact SRT 55372 chars/bytes, 889 cues 00:00:03.274–34:50.838 reopened 2026-12-10; JDK25 JDI API/OpenJDK source and IntelliJ 2026.3 help inspected. Independent actual local debugger and regressions, original demo source unavailable. 13/13 on local JDK21; JDK25 CI pending, no actual IDE/model. | [BBA-11](agentic-development/build-the-builder/11.md), [source map](agentic-development/build-the-builder/lab/debugger/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S47 | [Toxic Flows in MCP Servers and Skills: What Your Agent Blindly Trusts — Brian Vermeer](https://www.youtube.com/watch?v=c4F7Iy3XqaY) | Exact SRT 80499 chars/bytes, 1145 cues 00:00:03.274–49:37.064 reopened 2026-12-10; dated Snyk ToxicSkills research, official MCP tools/Skills and tagged Java SDK 2.2.0 source inspected. Independent defensive loopback/counter and inert file/scan gate lab; no original attack payloads, real scanner/model or external connector. CI pending. | [AS-09](security/09-MCP-SECURITY.md), [AS-10](security/10-SKILLS-SUPPLY-CHAIN.md), [source map](security/lab/toxic-flows/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -157,3 +159,5 @@
 - 2026-12-10: AI-S45 — actual framework guardrails, deterministic business extraction and independent quorum/stability/mirror verification; existing AS and AE modules retained.
 
 - 2026-12-10: AI-S46 — evidence-first owned JDI runtime debugging, method/line events, thread-filtered path, deterministic race and independent regressions; BBA-11 extended without adding a chapter.
+
+- 2026-12-10: AI-S47 — actual cross-server composition admission, exact tool definition/identity and artifact snapshot drift, bounded skill inventory and version-bound scan/approval lifecycle. AS-09/10 extended, no new chapter.

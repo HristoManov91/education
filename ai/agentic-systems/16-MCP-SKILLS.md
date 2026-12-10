@@ -15,3 +15,7 @@ List metadata first; approve exact server, URI and manifest before fetching a se
 ## AI-S43 — extension lifecycle
 
 [BBA-15](../agentic-development/build-the-builder/15.md) distinguishes MCP Skills transport from discovery draft 0.2.0, JIT catalog admission and Agent Plugins 1.0.0 package format; existing wire and JAR proof remains canonical.
+
+## AI-S47 — toxic-flow and curated skill admission
+
+[AS-09/10](../security/09-MCP-SECURITY.md) add actual modern SDK cross-server tool identity and a separate local package review gate, including same-name tool controls, exact digest/coverage and origin/version binding. Existing Skills beta wire and SkillsJars delivery remain canonical.
