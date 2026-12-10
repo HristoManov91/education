@@ -36,3 +36,7 @@ Typed records validate shape, not truth. The application owns the graph edges, b
 | [AGW-06](governed-workflows/06-WORKFLOW-COMPILER.md) | Compile reviewed graph into deterministic Java procedure |
 
 Use the smallest ordinary Java solution that preserves the required invariant. Read one relevant runtime extension after this shared theory, not all implementations as mandatory repeats.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](20-EMBEDDED-AI-EXECUTION.md) — Deterministic-first application orchestration, bounded model fallback and independent verification.

@@ -18,3 +18,7 @@ Decision: add observability and fault policy proportionate to effect risk; don't
 ## LangChain4j advanced runtime extension
 
 [LAR-01–11](langchain4j-runtime/10.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](20-EMBEDDED-AI-EXECUTION.md) — Atomic multi-resource admission, queue cancellation and unknown terminal outcomes; observe reconciliation.

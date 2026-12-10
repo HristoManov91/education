@@ -48,3 +48,7 @@ Practice: predict the call counts and verdict for a denied input, classifier err
 ## AI-S46 — runtime debugger evidence
 
 [BBA-11](../agentic-development/build-the-builder/11.md) demonstrates real runtime BigDecimal scale observation and ordinary cents-normalized stream regression. BigDecimal equality includes scale; compareTo is numeric. Exact currency policy is domain-specific; no silent rounding or change to the extraction contract.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Independent source verification, immutable artifact identity and current version before an extracted proposal becomes a business fact.

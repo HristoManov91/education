@@ -946,3 +946,7 @@ Business scenario-то е опростено нарочно, за да държ�
 ## AI-S46 — concurrency debugging
 
 [Actual deterministic check-then-act race and independent regression](../../../ai/agentic-development/build-the-builder/lab/debugger/README.md): two platform threads observe missing=true on a synchronized collection before a barrier permits both writes. A concurrent set fixes only the specific atomic uniqueness invariant. The debugger changes scheduling; ordinary regression without a debugger is required. This is not a virtual-thread debugger or Structured Concurrency test; existing Loom tests remain canonical.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Actual virtual-thread timeout/cancellation and ScopedValue lexical scope; caller timeout is not remote termination.

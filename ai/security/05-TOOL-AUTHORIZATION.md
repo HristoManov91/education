@@ -45,3 +45,7 @@ Native tool confirmation is separate from authorization/idempotency. Actual mana
 ## AI-S49 — shared responsibility and incident-derived controls
 
 [AS-01](01-THREAT-MODELING.md) adds the historical community aws-mcp-server CVE-2025-5277 (<1.3.0) case: classic injection and overly broad tool authority remain ordinary application-security problems. Prefer narrow typed SDK functions, explicit operation/argument constraints, trusted actor/resource authorization, and independent effect receipts. ProcessBuilder's argv separation is not an authorization boundary; options, paths, executable identity and side effects still need validation. The new Java HTTP fixture admits only fixed route/method/epoch/digest values, no shell or process recipe. Existing [BBA-13](../agentic-development/build-the-builder/13.md) owns bounded fixed local process recipes; [AS-09](09-MCP-SECURITY.md) owns actual MCP composition.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — An actor's general rights do not authorize a different item in the current run; exact host-issued execution scope.

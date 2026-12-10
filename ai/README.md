@@ -29,7 +29,7 @@
 | Spec-driven development & AI Unified Process (P1) | Actual spec traceability, API/PG/jOOQ and lifecycle labs | [SDD-01–12](agentic-development/spec-driven-development/README.md) |
 | AI-assisted Java review (P1) | Налична | [Modern Java 25 review contract](agentic-development/MODERN-JAVA-REVIEW-CONTRACT.md) · [Agent-safe Java quality gates AE-GATE-01–08](agentic-development/quality-gates/README.md) |
 | Agent engineering fundamentals (P1) | Entry course | [AFP-01–08 — first principles](agentic-systems/first-principles/README.md) |
-| AI application engineering (P1/P2) | Начален agentic curriculum; live integration остава | [Enterprise agentic systems (AA-01–19)](agentic-systems/README.md) · [Spring AI harness (SA-HARNESS-00–14)](agentic-systems/spring-harness/README.md) · [Governed workflows (AGW-01–09)](agentic-systems/governed-workflows/README.md) · [Clean AI architecture (ACA-01–08)](agentic-systems/clean-architecture/README.md) · [Semantic caching](../spring/ai/semantic-caching/README.md), [secured MCP](../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) |
+| AI application engineering (P1/P2) | Начален agentic curriculum; live integration остава | [Enterprise agentic systems (AA-01–20)](agentic-systems/README.md) · [Spring AI harness (SA-HARNESS-00–14)](agentic-systems/spring-harness/README.md) · [Governed workflows (AGW-01–09)](agentic-systems/governed-workflows/README.md) · [Clean AI architecture (ACA-01–08)](agentic-systems/clean-architecture/README.md) · [Semantic caching](../spring/ai/semantic-caching/README.md), [secured MCP](../spring/security/bootiful-security/OAUTH2-BFF-MCP.md) |
 | Agentic patterns runtime extension (P1/P2) | Actual SDK labs | [ADP-01–06](agentic-systems/design-patterns-extension/README.md) |
 | LangChain4j advanced agentic runtime (P1/P2) | Actual runtime, planners, file recovery and monitor | [LAR-01–11](agentic-systems/langchain4j-runtime/README.md) |
 | Production agent infrastructure (P1/P2) | [AIG labs](agentic-systems/production-infrastructure/README.md) | [AIG-01–12](agentic-systems/production-infrastructure/README.md) |
@@ -86,3 +86,7 @@ AI-S47: [AS-09](security/09-MCP-SECURITY.md) and [AS-10](security/10-SKILLS-SUPP
 AI-S48: [AGW-10](agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — governed software factory, spec readiness, actual OPA and durable PostgreSQL project queue with exact integration evidence.
 
 AI-S49: [AS-01](security/01-THREAT-MODELING.md) — shared responsibility, verified historical security cases, exact agent configuration integrity, scoped context and inert local model service admission.
+
+### AI-S50 — Embedded enterprise AI
+
+[AA-20](agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — application-owned workflow, exact execution scope, immutable artifacts, deterministic-first routing and atomic RPM/TPM/concurrency admission; isolated Nucleo 0.1.1 smoke tests.

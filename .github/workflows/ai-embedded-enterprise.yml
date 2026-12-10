@@ -1,0 +1,73 @@
+name: AI embedded enterprise contracts
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md'
+      - 'ai/agentic-systems/lab/embedded-ai/**'
+      - '.github/workflows/ai-embedded-enterprise.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  embedded-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/embedded-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compile and run exactly 35 named contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          classes=$(mktemp -d)
+          trap 'rm -rf "$classes"' EXIT
+          javac --release 25 -d "$classes" QuotaGate.java EmbeddedWorkflow.java TimedModelPort.java EmbeddedContracts.java
+          timeout 90s java -cp "$classes" edu.embeddedai.EmbeddedContracts | tee embedded-evidence.txt
+          grep -Fx 'AI_S50_NAMED_CONTRACTS_PASS 35' embedded-evidence.txt
+          test "$(grep -c '^PASS test' embedded-evidence.txt)" -eq 35
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-s50-embedded-evidence
+          path: ai/agentic-systems/lab/embedded-ai/embedded-evidence.txt
+          if-no-files-found: warn
+  nucleo-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/embedded-ai/nucleo-smoke
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Run real Nucleo API smoke tests
+        run: mvn -B --no-transfer-progress clean test
+      - name: Verify exact test evidence
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          suite = ET.parse(Path('target/surefire-reports/TEST-edu.embeddedai.nucleo.NucleoSmokeTest.xml')).getroot()
+          expected = {'testDirectReadUsesActualVirtualThread', 'testDoerOwnsStepsAndChildLineage', 'testTypedInvalidInputDoesNotRead'}
+          actual = [case.get('name') for case in suite.findall('testcase')]
+          assert len(actual) == 3 and set(actual) == expected, actual
+          assert all(suite.get(k) == '0' for k in ('failures', 'errors', 'skipped')), suite.attrib
+          assert suite.get('tests') == '3', suite.attrib
+          print('AI_S50_NUCLEO_PASS 3')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-s50-nucleo-evidence
+          path: ai/agentic-systems/lab/embedded-ai/nucleo-smoke/target/surefire-reports/
+          if-no-files-found: warn

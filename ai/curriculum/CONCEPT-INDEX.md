@@ -70,6 +70,12 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [first-principles/02.md](../../ai/agentic-systems/first-principles/02.md) — Structured intent
 
+### CONTEXT-ARTIFACT-HANDOFF
+
+**Immutable artifact handoff and source verification**
+
+Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
+
 ## T03 — Embeddings & Vector Databases
 
 ### VECTOR-MATH
@@ -215,6 +221,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [natural-language-query/02.md](../../ai/retrieval/natural-language-query/02.md) — Flat and extended calls
 - [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Explicit MRTR continuation versus model/tool loop
 - [build-the-builder/13.md](../../ai/agentic-development/build-the-builder/13.md) — Actual bounded Java SSE/tool implementation
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Application-owned read-only model adapter; no effect authority.
 
 ### TOOLS-STRUCTURED
 
@@ -388,6 +395,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [langchain4j-runtime/02.md](../../ai/agentic-systems/langchain4j-runtime/02.md) — LC4j
 - [build-the-builder/03.md](../../ai/agentic-development/build-the-builder/03.md) — Koog
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Workflow local H2
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Deterministic parser first; bounded fallback and verified publication.
 
 ### FLOW-DURABLE
 
@@ -441,6 +449,12 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Durable local effects and transactional recovery
 - [spec-driven-development/08.md](../../ai/agentic-development/spec-driven-development/08.md) — Specification evidence and status gates
 
+### FLOW-EMBEDDED-AI
+
+**Application-owned embedded AI and verified publication**
+
+Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
+
 ## T08 — Spring AI
 
 ### SA-RUNTIME
@@ -475,6 +489,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-systems/01-AI-SERVICES.md](../../ai/agentic-systems/01-AI-SERVICES.md) — Foundations
 - [langchain4j-runtime/03.md](../../ai/agentic-systems/langchain4j-runtime/03.md) — Async and error recovery
 - [langchain4j-runtime/04.md](../../ai/agentic-systems/langchain4j-runtime/04.md) — Model selection
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Framework-independent execution and admission contract.
 
 ### LC4J-MONITOR
 
@@ -826,6 +841,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md](../../ai/agentic-systems/clean-architecture/05-BEHAVIORAL-COMPATIBILITY.md) — Semantics
 - [system-design/03-STYLES-BOUNDARIES.md](../../system-design/03-STYLES-BOUNDARIES.md) — General architecture
 - [architecture-observability/14.md](../../ai/agentic-development/architecture-observability/14.md) — Compiled boundary mutation and valid alternatives
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Typed proposal, independent fact and explicit application effect.
 
 ### ARCH-LIVING
 
@@ -913,6 +929,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/13.md](../../ai/agentic-systems/production-infrastructure/13.md) — Workload vs user authority
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Actual qualified MCP dispatch and independent effect counts
 - [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Independent inference and artifact management capabilities
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Exact host-issued actor/tenant/run/item scope.
 
 ### SEC-CONSENT
 
@@ -1035,6 +1052,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Syntax, domain and authorization boundaries
 - [clean-architecture/06-GUARDRAILS-TRANSACTIONS.md](../../ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md) — Separate preview and transactional publication
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Verified fact and immutable source reference.
 
 ### SEC-SCAN-ADMISSION
 
@@ -1068,6 +1086,12 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Local model-serving artifact and management boundaries
 - [security/12-SECURITY-TESTING.md](../../ai/security/12-SECURITY-TESTING.md) — Incident-derived positive and negative regression evidence
 
+### SEC-EXECUTION-SCOPE
+
+**Exact execution scope beyond authorization**
+
+Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
+
 ## T17 — Observability & Production Infrastructure
 
 ### OBS-TRACING
@@ -1080,6 +1104,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [vector-search/09.md](../../ai/retrieval/vector-search/09.md) — Phoenix
 - [architecture-observability/07.md](../../ai/agentic-development/architecture-observability/07.md) — Sequence
 - [production-infrastructure/11.md](../../ai/agentic-systems/production-infrastructure/11.md) — OTel
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Queue wait, usage, unknown holds and reconciliation.
 
 ### OBS-INFRA
 
@@ -1126,6 +1151,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [evaluation/10-CONTINUOUS-EVAL.md](../../ai/evaluation/10-CONTINUOUS-EVAL.md) — Cost per verified result
 - [agent-control-theory/10.md](../../ai/agentic-development/agent-control-theory/10.md) — Known/unknown
 - [production-infrastructure/03.md](../../ai/agentic-systems/production-infrastructure/03.md) — Token economics
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Distinguish financial budget from atomic RPM/TPM/concurrency admission.
 
 ### PERF-ROUTING
 
@@ -1136,6 +1162,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [agentic-systems/06-ADAPTIVE-MODELS.md](../../ai/agentic-systems/06-ADAPTIVE-MODELS.md) — Adaptive models
 - [production-infrastructure/04.md](../../ai/agentic-systems/production-infrastructure/04.md) — Residency
 - [langchain4j-runtime/04.md](../../ai/agentic-systems/langchain4j-runtime/04.md) — Dynamic selection
+- [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Task-specific quality threshold before cost ranking.
 
 ### PERF-CACHE
 
@@ -1145,6 +1172,12 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [semantic-caching/README.md](../../spring/ai/semantic-caching/README.md) — Semantic cache
 - [regulated-harness/06.md](../../ai/agentic-development/regulated-harness/06.md) — RTK
+
+### PERF-TOKEN-ADMISSION
+
+**Atomic RPM, TPM and concurrency admission**
+
+Основен материал: [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md).
 
 ## T19 — Engineering Practices & Team Organization
 

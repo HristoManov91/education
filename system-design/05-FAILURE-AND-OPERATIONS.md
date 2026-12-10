@@ -63,3 +63,7 @@ slow DB → long lock/connection hold → queue of request threads
 ## Distributed SQL — architecture and transaction boundaries
 
 [SD-09/11/12 · Distributed SQL](08-DISTRIBUTED-SQL.md) — sharding, per-group quorum, multi-tablet transaction status, connection/failure semantics and PG17/Oracle19c/YugabyteDB comparison. Real local PG prepared transaction contracts and deterministic Java model; YB and Oracle manual-only.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Bounded queue, atomic multi-resource admission, known vs unknown failure and reconciliation.

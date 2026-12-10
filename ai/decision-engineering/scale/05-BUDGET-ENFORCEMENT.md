@@ -60,3 +60,7 @@ JVM synchronized не защитава няколко instances. За persistent
 ## AI-S42 — accountable autonomy extension
 
 [AE-SCALE-08](08-RISK-TIERED-AUTONOMY.md): tiered admission/spend escalation is an external policy, not permission to change risk or silently raise a cap. Existing atomic ledger remains canonical.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../../agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Separate financial ledger from atomic RPM/TPM/concurrency reservation; retain unknown terminal holds until reconciliation.

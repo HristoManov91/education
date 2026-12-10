@@ -13,3 +13,7 @@ P1 · [Maarten Vandeperre & Lutske van der Meer — AI without spaghetti: Clean 
 Both actual adapters validate PNG and pass real image bytes to the model API. Shared [RecipeJson](lab/adapter-ai/src/main/java/bg/hristomanov/education/cleanai/adapterai/RecipeJson.java) checks exact JSON fields, no duplicate/extra/missing keys, correct JSON types, size and supported enum. Domain constructor validates recipe. Provider-specific exceptions become a sanitized ExtractionFailed. No tools, network requests or provider starters in the examples; the injected client/model in production still needs appropriate policy, timeout, token and privacy controls. The prompt asks for transcription without invention; it cannot guarantee faithful reading. Original OCR native engine and external model inference are not executed.
 
 [AdapterBehaviorTest](lab/verification/src/test/java/bg/hristomanov/education/cleanai/verification/AdapterBehaviorTest.java) independently checks media MIME/bytes for both libraries, equivalent domain values and failure cases. Test image text and scripted answers are synthetic. We demonstrate actual message construction and parsing, not model image recognition accuracy. For AI service primitives see [AA-01](../01-AI-SERVICES.md) and [SA-HARNESS-01](../spring-harness/01-CHATCLIENT-CONTEXT.md).
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../20-EMBEDDED-AI-EXECUTION.md) — Model port returns a proposal, not a verified business fact; host owns routing, scope and effects.
