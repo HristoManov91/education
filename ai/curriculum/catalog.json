@@ -788,6 +788,10 @@
         {
           "path": "ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md",
           "track": "T05"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "track": "T07"
         }
       ]
     },
@@ -1975,6 +1979,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/13.md",
           "note": "Actual bounded Java SSE/tool implementation"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Application-owned read-only model adapter; no effect authority."
         }
       ]
     },
@@ -2199,6 +2207,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/06.md",
           "note": "Workflow local H2"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Deterministic parser first; bounded fallback and verified publication."
         }
       ]
     },
@@ -2339,6 +2351,10 @@
         {
           "path": "ai/agentic-systems/langchain4j-runtime/04.md",
           "note": "Model selection"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Framework-independent execution and admission contract."
         }
       ]
     },
@@ -2975,6 +2991,10 @@
         {
           "path": "ai/agentic-development/architecture-observability/14.md",
           "note": "Compiled boundary mutation and valid alternatives"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Typed proposal, independent fact and explicit application effect."
         }
       ]
     },
@@ -3111,6 +3131,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/14.md",
           "note": "Independent inference and artifact management capabilities"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Exact host-issued actor/tenant/run/item scope."
         }
       ]
     },
@@ -3307,6 +3331,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/11.md",
           "note": "OTel"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Queue wait, usage, unknown holds and reconciliation."
         }
       ]
     },
@@ -3403,6 +3431,10 @@
         {
           "path": "ai/agentic-systems/production-infrastructure/03.md",
           "note": "Token economics"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Distinguish financial budget from atomic RPM/TPM/concurrency admission."
         }
       ]
     },
@@ -3423,6 +3455,10 @@
         {
           "path": "ai/agentic-systems/langchain4j-runtime/04.md",
           "note": "Dynamic selection"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Task-specific quality threshold before cost ranking."
         }
       ]
     },
@@ -3935,6 +3971,10 @@
         {
           "path": "ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md",
           "note": "Separate preview and transactional publication"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Verified fact and immutable source reference."
         }
       ]
     },
@@ -4065,6 +4105,34 @@
           "note": "Incident-derived positive and negative regression evidence"
         }
       ]
+    },
+    {
+      "id": "FLOW-EMBEDDED-AI",
+      "title": "Application-owned embedded AI and verified publication",
+      "track": "T07",
+      "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+      "extensions": []
+    },
+    {
+      "id": "CONTEXT-ARTIFACT-HANDOFF",
+      "title": "Immutable artifact handoff and source verification",
+      "track": "T02",
+      "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+      "extensions": []
+    },
+    {
+      "id": "SEC-EXECUTION-SCOPE",
+      "title": "Exact execution scope beyond authorization",
+      "track": "T16",
+      "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+      "extensions": []
+    },
+    {
+      "id": "PERF-TOKEN-ADMISSION",
+      "title": "Atomic RPM, TPM and concurrency admission",
+      "track": "T18",
+      "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+      "extensions": []
     }
   ],
   "sources": [
@@ -4499,6 +4567,21 @@
         "T13",
         "T16",
         "T19"
+      ]
+    },
+    {
+      "id": "AI-S50",
+      "tracks": [
+        "T02",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T13",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
       ]
     }
   ]
