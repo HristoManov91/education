@@ -104,6 +104,7 @@ public final class EmbeddedWorkflow {
     private static RunItem key(Scope s) { return new RunItem(s.run, s.item); }
     private void check(Scope scope, Item requested) {
         require(scope != null && scopes.contains(scope), Code.FORBIDDEN);
+        require(requested != null, Code.FORBIDDEN);
         authorize(scope.actor, requested); // broad authorization is necessary, not sufficient
         require(scope.item.equals(requested), Code.WRONG_SCOPE);
     }
@@ -241,8 +242,8 @@ public final class EmbeddedWorkflow {
             if (reply instanceof Failure failure) {
                 // Only an observed terminal, read-only retryable outcome permits a new attempt.
                 if (failure.code() == Code.RETRYABLE_READ && attempt == 0) continue;
-                return result(Status.REVIEW, failure.code() == Code.FORBIDDEN
-                        ? Code.FORBIDDEN : Code.MODEL_REJECTED);
+                if (failure.code() == Code.FORBIDDEN) return result(Status.DENIED, Code.FORBIDDEN);
+                return result(Status.REVIEW, Code.MODEL_REJECTED);
             }
             Proposal proposal = ((Success) reply).proposal();
             if (proposal == null || !ref.equals(proposal.reference())) return result(Status.REVIEW, Code.BAD_REFERENCE);
