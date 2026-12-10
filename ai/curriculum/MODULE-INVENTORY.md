@@ -25,16 +25,16 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-systems/spring-harness](../../ai/agentic-systems/spring-harness/README.md) | [T08](LEARNING-ROADMAP.md#t08) | 15 |
 | [decision-engineering](../../ai/decision-engineering/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
 | [decision-engineering/scale](../../ai/decision-engineering/scale/README.md) | [T19](LEARNING-ROADMAP.md#t19) | 8 |
-| [evaluation](../../ai/evaluation/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
+| [evaluation](../../ai/evaluation/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 13 |
 | [evaluation/probabilistic-security](../../ai/evaluation/probabilistic-security/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 12 |
 | [evaluation/skills-mcp](../../ai/evaluation/skills-mcp/README.md) | [T13](LEARNING-ROADMAP.md#t13) | 7 |
 | [retrieval/natural-language-query](../../ai/retrieval/natural-language-query/README.md) | [T04](LEARNING-ROADMAP.md#t04) | 9 |
 | [retrieval/vector-internals](../../ai/retrieval/vector-internals/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 11 |
 | [retrieval/vector-search](../../ai/retrieval/vector-search/README.md) | [T03](LEARNING-ROADMAP.md#t03) | 10 |
-| [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 14 |
+| [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 15 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 9 |
 
-Total: 29 modules; 304 indexed lessons.
+Total: 29 modules; 306 indexed lessons.
 
 ## agentic-development
 
@@ -377,6 +377,7 @@ Total: 29 modules; 304 indexed lessons.
 | [10-CONTINUOUS-EVAL.md](../../ai/evaluation/10-CONTINUOUS-EVAL.md) | [T13](LEARNING-ROADMAP.md#t13) |
 | [11-TEXT-SIMILARITY-METRICS.md](../../ai/evaluation/11-TEXT-SIMILARITY-METRICS.md) | [T13](LEARNING-ROADMAP.md#t13) |
 | [12-PRODUCT-QUALITY-RUBRICS.md](../../ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md) | [T13](LEARNING-ROADMAP.md#t13) |
+| [13-CONSENSUS-STABILITY-MIRROR.md](../../ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md) | [T13](LEARNING-ROADMAP.md#t13) |
 
 ## evaluation/probabilistic-security
 
@@ -470,6 +471,7 @@ Total: 29 modules; 304 indexed lessons.
 | [12-SECURITY-TESTING.md](../../ai/security/12-SECURITY-TESTING.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [13-OWASP-PRODUCTION.md](../../ai/security/13-OWASP-PRODUCTION.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [14-MCP-CIMD.md](../../ai/security/14-MCP-CIMD.md) | [T16](LEARNING-ROADMAP.md#t16) |
+| [15-SECURE-EXTRACTION.md](../../ai/security/15-SECURE-EXTRACTION.md) | [T16](LEARNING-ROADMAP.md#t16) |
 
 ## security/sandbox
 
@@ -535,3 +537,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S42 | [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S43 | [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T07](LEARNING-ROADMAP.md#t07), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |
 | AI-S44 | [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15) |
+| AI-S45 | [T07](LEARNING-ROADMAP.md#t07), [T09](LEARNING-ROADMAP.md#t09), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |

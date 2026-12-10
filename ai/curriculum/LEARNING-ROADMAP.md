@@ -142,7 +142,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Testing & Eval-Driven Development** — Independent tests, dataset, judge, statistical and continuous evaluation.
 
-Начало: [TEST-TDD](CONCEPT-INDEX.md#test-tdd) · [TEST-LAYERS](CONCEPT-INDEX.md#test-layers) · [EVAL-DATASETS](CONCEPT-INDEX.md#eval-datasets) · [EVAL-JUDGE](CONCEPT-INDEX.md#eval-judge) · [EVAL-RETRIEVAL](CONCEPT-INDEX.md#eval-retrieval) · [EVAL-TRAJECTORY](CONCEPT-INDEX.md#eval-trajectory) · [EVAL-STATISTICS](CONCEPT-INDEX.md#eval-statistics) · [EVAL-RELEASE](CONCEPT-INDEX.md#eval-release) · [EVAL-SKILLS](CONCEPT-INDEX.md#eval-skills) · [EVAL-TEXT-METRICS](CONCEPT-INDEX.md#eval-text-metrics) · [EVAL-PRODUCT-RUBRIC](CONCEPT-INDEX.md#eval-product-rubric).
+Начало: [TEST-TDD](CONCEPT-INDEX.md#test-tdd) · [TEST-LAYERS](CONCEPT-INDEX.md#test-layers) · [EVAL-DATASETS](CONCEPT-INDEX.md#eval-datasets) · [EVAL-JUDGE](CONCEPT-INDEX.md#eval-judge) · [EVAL-RETRIEVAL](CONCEPT-INDEX.md#eval-retrieval) · [EVAL-TRAJECTORY](CONCEPT-INDEX.md#eval-trajectory) · [EVAL-STATISTICS](CONCEPT-INDEX.md#eval-statistics) · [EVAL-RELEASE](CONCEPT-INDEX.md#eval-release) · [EVAL-SKILLS](CONCEPT-INDEX.md#eval-skills) · [EVAL-TEXT-METRICS](CONCEPT-INDEX.md#eval-text-metrics) · [EVAL-PRODUCT-RUBRIC](CONCEPT-INDEX.md#eval-product-rubric) · [EVAL-CONSENSUS-FIDELITY](CONCEPT-INDEX.md#eval-consensus-fidelity).
 
 Основни модули:
 - [evaluation](../../ai/evaluation/README.md)
@@ -173,7 +173,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Security & Governance** — Trust, authorization, injection, isolation and protected promotion.
 
-Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance) · [SEC-CIMD](CONCEPT-INDEX.md#sec-cimd) · [SEC-WORKLOAD-FEDERATION](CONCEPT-INDEX.md#sec-workload-federation) · [SEC-CREDENTIAL-LIFECYCLE](CONCEPT-INDEX.md#sec-credential-lifecycle) · [SEC-SANDBOX-TAXONOMY](CONCEPT-INDEX.md#sec-sandbox-taxonomy) · [SEC-RESIDUAL-PROMOTION](CONCEPT-INDEX.md#sec-residual-promotion).
+Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance) · [SEC-CIMD](CONCEPT-INDEX.md#sec-cimd) · [SEC-WORKLOAD-FEDERATION](CONCEPT-INDEX.md#sec-workload-federation) · [SEC-CREDENTIAL-LIFECYCLE](CONCEPT-INDEX.md#sec-credential-lifecycle) · [SEC-SANDBOX-TAXONOMY](CONCEPT-INDEX.md#sec-sandbox-taxonomy) · [SEC-RESIDUAL-PROMOTION](CONCEPT-INDEX.md#sec-residual-promotion) · [SEC-EXTRACTION](CONCEPT-INDEX.md#sec-extraction).
 
 Основни модули:
 - [security](../../ai/security/README.md)

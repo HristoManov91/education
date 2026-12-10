@@ -35,6 +35,7 @@ flowchart LR
 | AS-12 | [Security Testing, Red Teaming & CI/CD](12-SECURITY-TESTING.md) |
 | AS-13 | [OWASP AI Security & Production Checklist](13-OWASP-PRODUCTION.md) |
 | AS-14 | [MCP CIMD and resource binding](14-MCP-CIMD.md) |
+| AS-15 | [Secure LLM extraction & deterministic business validation](15-SECURE-EXTRACTION.md) |
 
 ## README → code and evidence
 
@@ -68,3 +69,7 @@ Default Maven lab няма LLM calls, external tools, credentials или vector 
 [AIG-01–12 — Production agent infrastructure](../agentic-systems/production-infrastructure/README.md): workload identity, RFC 8693-inspired signed delegation, actual mTLS fixture, gateway MCP/HTTP policy and CNI path tests. Complements AS; actual SPIRE and Substrate manual.
 
 [AS-14](14-MCP-CIMD.md) extends AS-09 with OAuth client identity; actual local signed JWT resource-server and separate CIMD policy fixture, no live authorization server.
+
+## AI-S45 — secure extraction and source fidelity
+
+[AS-15](15-SECURE-EXTRACTION.md) and [AE-13](../evaluation/13-CONSENSUS-STABILITY-MIRROR.md) share the [standalone extraction lab](extraction-lab/LAB.md): actual LangChain4j 1.22.0 guardrails with scripted inference, strict JSON, Jakarta validation, exact money arithmetic, bounded correction, whole-record quorum, fixed source facts and typed verdicts. 34 named contracts; CI authoritative. Existing authorization, durable effects and probabilistic-security labs remain canonical. No actual payment, live model or DB.

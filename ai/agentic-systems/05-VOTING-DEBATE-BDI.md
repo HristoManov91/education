@@ -17,3 +17,7 @@ Decision: independent critics when diverse criteria useful; debate when actual c
 ## LangChain4j advanced runtime extension
 
 [LAR-01–11](langchain4j-runtime/07.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
+
+## AI-S45 — secure extraction and fidelity
+
+[AE-13](../evaluation/13-CONSENSUS-STABILITY-MIRROR.md) adds whole normalized record quorum over the full planned roster, including failure/missing accounting and independent source verification. Field voting and agreement alone do not prove truth.

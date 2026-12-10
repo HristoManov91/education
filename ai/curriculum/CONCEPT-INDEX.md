@@ -687,6 +687,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [probabilistic-security/03.md](../../ai/evaluation/probabilistic-security/03.md) — PUnit
 - [probabilistic-security/10.md](../../ai/evaluation/probabilistic-security/10.md) — Paired fairness
 - [probabilistic-security/05.md](../../ai/evaluation/probabilistic-security/05.md) — Scan–fixture–validate
+- [evaluation/13-CONSENSUS-STABILITY-MIRROR.md](../../ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md) — Full planned trial denominator and stable wrong results
 
 ### EVAL-RELEASE
 
@@ -728,6 +729,16 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [evaluation/02-GOLDEN-DATASETS.md](../../ai/evaluation/02-GOLDEN-DATASETS.md) — Frozen scenario family and dataset lifecycle
 - [evaluation/04-LLM-JUDGE-CALIBRATION.md](../../ai/evaluation/04-LLM-JUDGE-CALIBRATION.md) — Independent judge qualification
 - [evaluation/10-CONTINUOUS-EVAL.md](../../ai/evaluation/10-CONTINUOUS-EVAL.md) — Canonical ReleaseGate and budget
+- [evaluation/13-CONSENSUS-STABILITY-MIRROR.md](../../ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md) — Mandatory source-fact gate and advisory semantic score
+
+### EVAL-CONSENSUS-FIDELITY
+
+**Whole-record consensus, stability and independent round-trip fidelity**
+
+Основен материал: [evaluation/13-CONSENSUS-STABILITY-MIRROR.md](../../ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md).
+
+- [evaluation/05-RAG-EVALUATION.md](../../ai/evaluation/05-RAG-EVALUATION.md) — Independent correctness, completeness and faithfulness
+- [agentic-systems/05-VOTING-DEBATE-BDI.md](../../ai/agentic-systems/05-VOTING-DEBATE-BDI.md) — Bounded voting and independent oracle
 
 ## T14 — Agent Control Theory & Optimization
 
@@ -749,6 +760,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [skills-mcp/04.md](../../ai/evaluation/skills-mcp/04.md) — Different SDK statuses
 - [agent-control-theory/02.md](../../ai/agentic-development/agent-control-theory/02.md) — Normative criterion
+- [evaluation/13-CONSENSUS-STABILITY-MIRROR.md](../../ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md) — Whole-record quorum remains a proposal
 
 ### CONTROL-JOURNAL
 
@@ -854,6 +866,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/04-RAG-SECURITY.md](../../ai/security/04-RAG-SECURITY.md) — Poisoning
 - [security/13-OWASP-PRODUCTION.md](../../ai/security/13-OWASP-PRODUCTION.md) — Versioned checklist
 - [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Lethal Trifecta and taxonomy
+- [security/15-SECURE-EXTRACTION.md](../../ai/security/15-SECURE-EXTRACTION.md) — Layered input/output guardrails and canary limits
 
 ### SEC-AUTH
 
@@ -878,6 +891,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spring-harness/13-DURABLE-CONFIRMATION.md](../../ai/agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md) — Actual Spring AI pending call and replay
 - [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Persisted framework scope; not business commit
 - [agentic-systems/13-MCP-MRTR.md](../../ai/agentic-systems/13-MCP-MRTR.md) — Request-state integrity versus actual consent
+- [security/15-SECURE-EXTRACTION.md](../../ai/security/15-SECURE-EXTRACTION.md) — Accepted extraction is not authorization
 
 ### SEC-MCP
 
@@ -972,6 +986,15 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Safe rendering
 - [sandbox/07-FACTORY-HANDOFF.md](../../ai/security/sandbox/07-FACTORY-HANDOFF.md) — Artifact handoff
 - [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md) — Local UI and session-bound message isolation
+
+### SEC-EXTRACTION
+
+**Secure LLM extraction, deterministic financial validation and typed outcomes**
+
+Основен материал: [security/15-SECURE-EXTRACTION.md](../../ai/security/15-SECURE-EXTRACTION.md).
+
+- [security/06-STRUCTURED-OUTPUT.md](../../ai/security/06-STRUCTURED-OUTPUT.md) — Syntax, domain and authorization boundaries
+- [clean-architecture/06-GUARDRAILS-TRANSACTIONS.md](../../ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md) — Separate preview and transactional publication
 
 ## T17 — Observability & Production Infrastructure
 

@@ -40,6 +40,7 @@ flowchart LR
 | AE-10 | [Continuous eval & cost](10-CONTINUOUS-EVAL.md) | Slice release gate, trials, budget; manual/live policy |
 | AE-11 | [Text similarity metrics](11-TEXT-SIMILARITY-METRICS.md) | Actual BLEU, ROUGE, pinned local BERTScore |
 | AE-12 | [Product quality rubrics](12-PRODUCT-QUALITY-RUBRICS.md) | Actual Dokimos triage, exact rubric/ReleaseGate, synthetic calibration |
+| AE-13 | [Consensus, stability & round-trip verification](13-CONSENSUS-STABILITY-MIRROR.md) | Whole-record quorum, frozen trials, source-bound mirror |
 
 ## README → code
 
@@ -79,3 +80,6 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 
 [AE-11](11-TEXT-SIMILARITY-METRICS.md) and [AE-12](12-PRODUCT-QUALITY-RUBRICS.md) extend the same module; [evidence](PRODUCT-EVAL-EVIDENCE.md) and [contracts](PRODUCT-EVAL-SPECIFICATION.md). Original conference assistant remains intact. New fictional DEMO product separates triage, retrieval, answer quality and business acceptance. No duplicate gate or judge theory. Actual text metric inference is local; semantic judge traces are synthetic, specialized live tests opt-in/compile-only.
 
+## AI-S45 — consensus, stability and mirror
+
+[AE-13](13-CONSENSUS-STABILITY-MIRROR.md) shares [AS-15 extraction lab](../security/extraction-lab/LAB.md). Agreement over the full planned roster is diagnostic, not accuracy; exact source evidence is mandatory for extraction acceptance. Scripted responses only, not a live benchmark or semantic judge.

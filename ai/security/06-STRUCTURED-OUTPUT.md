@@ -22,3 +22,7 @@ Strict schema + domain validation: за machine-consumed outputs; за своб�
 ## AI-S41 — residual boundary controls
 
 [AS-SBX-09](sandbox/09-RESIDUAL-ATTACK-PATHS.md) adds actual Chromium evidence for fixed local image loading, constrained Markdown, escaping and CSP. No universal sanitizer proof.
+
+## AI-S45 — secure extraction and fidelity
+
+[AS-15](15-SECURE-EXTRACTION.md) adds actual strict Jackson parsing and structural checks (duplicate, unknown, missing fields, types and bounds), followed by real Jakarta Validation and independent financial arithmetic. Valid syntax/domain does not establish source fidelity.
