@@ -1,6 +1,6 @@
 # AS-15 — Secure LLM extraction and deterministic business validation
 
-P1 · **SEC-EXTRACTION**. AI-S45 — [Rustam Mehmandarov, Taming the Chaos: Security and Predictability in LLM Powered Applications](https://www.youtube.com/watch?v=vNeyNkeU4ms), 04:15–33:55, 37:50–41:10. [Lab](extraction-lab/README.md) · [Source map](extraction-lab/SOURCES-AND-EVIDENCE.md) · [Contracts](extraction-lab/SPECIFICATION.md). Extend [AS-02](02-PROMPT-INJECTION.md), [AS-06](06-STRUCTURED-OUTPUT.md), [AS-07](07-GUARDRAILS-APPROVAL.md) and [AS-08](08-SECURE-ORCHESTRATION.md), not a new security module.
+P1 · **SEC-EXTRACTION**. AI-S45 — [Rustam Mehmandarov, Taming the Chaos: Security and Predictability in LLM Powered Applications](https://www.youtube.com/watch?v=vNeyNkeU4ms), 04:15–33:55, 37:50–41:10. [Lab](extraction-lab/LAB.md) · [Source map](extraction-lab/SOURCES-AND-EVIDENCE.md) · [Contracts](extraction-lab/SPECIFICATION.md). Extend [AS-02](02-PROMPT-INJECTION.md), [AS-06](06-STRUCTURED-OUTPUT.md), [AS-07](07-GUARDRAILS-APPROVAL.md) and [AS-08](08-SECURE-ORCHESTRATION.md), not a new security module.
 
 ## The five stages of LLM grief
 

@@ -1,6 +1,6 @@
 # AE-13 — Consensus, stability and round-trip verification
 
-P1 · **EVAL-CONSENSUS-FIDELITY**. AI-S45 33:56–42:48. [Rustam Mehmandarov, Taming the Chaos](https://www.youtube.com/watch?v=vNeyNkeU4ms) · [AS-15](../security/15-SECURE-EXTRACTION.md) · [Shared executable lab](../security/extraction-lab/README.md). Extend [AA-05](../agentic-systems/05-VOTING-DEBATE-BDI.md), [PST-02](probabilistic-security/02.md), [AE-05](05-RAG-EVALUATION.md), [ACT-10](../agentic-development/agent-control-theory/10.md). No duplicate general evaluator or release gate.
+P1 · **EVAL-CONSENSUS-FIDELITY**. AI-S45 33:56–42:48. [Rustam Mehmandarov, Taming the Chaos](https://www.youtube.com/watch?v=vNeyNkeU4ms) · [AS-15](../security/15-SECURE-EXTRACTION.md) · [Shared executable lab](../security/extraction-lab/LAB.md). Extend [AA-05](../agentic-systems/05-VOTING-DEBATE-BDI.md), [PST-02](probabilistic-security/02.md), [AE-05](05-RAG-EVALUATION.md), [ACT-10](../agentic-development/agent-control-theory/10.md). No duplicate general evaluator or release gate.
 
 ## Agreement is not truth
 

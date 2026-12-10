@@ -82,4 +82,4 @@ Actual Spring AI 2.1 DecisionModel used as bounded recursive evaluator with inde
 
 ## AI-S45 — consensus, stability and mirror
 
-[AE-13](13-CONSENSUS-STABILITY-MIRROR.md) shares [AS-15 extraction lab](../security/extraction-lab/README.md). Agreement over the full planned roster is diagnostic, not accuracy; exact source evidence is mandatory for extraction acceptance. Scripted responses only, not a live benchmark or semantic judge.
+[AE-13](13-CONSENSUS-STABILITY-MIRROR.md) shares [AS-15 extraction lab](../security/extraction-lab/LAB.md). Agreement over the full planned roster is diagnostic, not accuracy; exact source evidence is mandatory for extraction acceptance. Scripted responses only, not a live benchmark or semantic judge.
