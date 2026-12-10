@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import uuid
 
 CONTROL_OWNERS = {
     "model-limitations": "model-provider",
@@ -168,3 +169,28 @@ def context(repo, approved_base, scope):
     if scope == "private":
         docs["docs/private.md"] = blob("docs/private.md")
     return {"instruction": blob("AGENTS.md"), "data": docs}
+
+
+class ContextBroker:
+    """Trusted host creates grants; agent supplies only the opaque grant.
+    Separate fixture instance per project, no cross-project context transfer.
+    """
+    def __init__(self, repo, approved_base):
+        self.repo = repo
+        self.approved_base = approved_base
+        self.grants = {}
+
+    def grant(self, actor, scope):
+        need(actor in {"public-reader", "private-reader"}, "CONTEXT_SCOPE")
+        need(scope == "public" or (scope == "private" and actor == "private-reader"), "CONTEXT_SCOPE")
+        token = uuid.uuid4().hex
+        self.grants[token] = (actor, scope)
+        return token
+
+    def read(self, actor, token):
+        bound = self.grants.get(token)
+        need(bound is not None and bound[0] == actor, "CONTEXT_SCOPE")
+        return context(self.repo, self.approved_base, bound[1])
+
+    def revoke(self, token):
+        self.grants.pop(token, None)
