@@ -3,6 +3,7 @@ package edu.factory;
 import java.sql.SQLException;
 import java.time.*;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static edu.factory.Readiness.*;
 import static edu.factory.PolicyClient.*;
@@ -14,6 +15,9 @@ import static edu.factory.PolicyClient.*;
 public final class FactoryController {
     private final SpecQueue queue;
     private final PolicyClient policy;
+    public record RuntimeGrant(UUID token){}
+    private record BoundRuntime(Actor actor,SpecQueue.Lease lease,String runId){}
+    private final Map<UUID,BoundRuntime> grants=new ConcurrentHashMap<>();
     public FactoryController(SpecQueue queue,PolicyClient policy){this.queue=queue;this.policy=policy;}
 
     public void submit(List<Spec> proposed,Facts facts,String actualConfig,Map<String,Review> reviews,Actor actor)throws SQLException{
@@ -37,17 +41,29 @@ public final class FactoryController {
         return queue.claim(c,current.specs().get(c.item()),current.config(),now,ttl);
     }
 
+    // Trusted management-only issuance, not an external agent endpoint.
+    RuntimeGrant bindRuntime(Actor runtime,SpecQueue.Lease lease,String runId)throws SQLException{
+        need("runtime".equals(runtime.role())&&runtime.permitted(lease.project())&&queue.running(lease,runId),"RUN_SCOPE");
+        UUID token=UUID.randomUUID();
+        grants.put(token,new BoundRuntime(runtime,lease,runId));
+        return new RuntimeGrant(token);
+    }
+    void revokeRuntime(RuntimeGrant grant){grants.remove(grant.token());}
+
     /** Scoped inert spec read. The fixture models trusted runtime grant issuance; this
      * is not a network token, authentication system or sandbox. Recheck after the PDP call.
      */
-    public String readSpec(Actor runtime,SpecQueue.Lease lease,String runId,Integration.Current current,Spec spec)throws SQLException{
+    public String readSpec(Actor runtime,RuntimeGrant grant,Integration.Current current,Spec spec)throws SQLException{
+        var bound=grant==null?null:grants.get(grant.token());
+        need(bound!=null&&bound.actor().equals(runtime),"RUN_SCOPE");
+        var lease=bound.lease();String runId=bound.runId();
         need(current.matches(lease)&&spec.id().equals(lease.item())&&spec.digest().equals(lease.spec())
             &&queue.running(lease,runId),"RUN_SCOPE");
         // Current risk is retrieved from the queue, not supplied by the runtime.
         var risk=queue.riskFor(lease,runId).orElseThrow(()->new Held("RUN_SCOPE"));
         policy.require(input("tool.read",runtime,lease.project(),lease.item(),lease.spec(),lease.config(),
             risk,spec.creator(),true,true,true,"read-reviewed-spec",false,false,false));
-        need(queue.running(lease,runId),"RUN_SCOPE");
+        need(bound.equals(grants.get(grant.token()))&&queue.running(lease,runId),"RUN_SCOPE");
         return spec.body();
     }
 
@@ -59,7 +75,8 @@ public final class FactoryController {
         var l=waiting.lease();
         var d=policy.decide(input("integration.eligible",reviewer,l.project(),l.item(),l.spec(),l.config(),
             waiting.risk(),waiting.creator(),true,true,false,"",flags.project(),flags.task(),true));
-        return d==Decision.ALLOW&&queue.current(l)?Integration.Eligibility.ELIGIBLE:Integration.Eligibility.HELD;
+        return d==Decision.ALLOW&&queue.current(l)&&queue.awaiting(l.project(),l.item()).filter(waiting::equals).isPresent()
+            ?Integration.Eligibility.ELIGIBLE:Integration.Eligibility.HELD;
     }
 
     /** Record independently observed exact-head human integration only. Opt-in flags are
