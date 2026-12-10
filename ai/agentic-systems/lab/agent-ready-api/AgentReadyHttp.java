@@ -99,7 +99,11 @@ public final class AgentReadyHttp implements AutoCloseable {
         if(revision<=s.desiredRevision())throw new IllegalArgumentException("revision");
         state.put(new Key(actor.tenant(),actor.app()),new Snapshot(revision,desired,s.appliedRevision(),s.effectiveJava()));
     }
-    public synchronized void workerEffect(Actor actor,View claimed){
+    public void workerEffect(Actor actor,View claimed){
+        if(!operations.matchesClaim(actor,claimed))throw new IllegalStateException("unknown or foreign claim");
+        applyWorkerEffect(actor,claimed);
+    }
+    private synchronized void applyWorkerEffect(Actor actor,View claimed){
         Snapshot s=snapshot(actor);
         if(claimed.status()!=Status.RUNNING || claimed.revision()!=s.desiredRevision()
                 ||claimed.javaVersion()!=s.desiredJava())throw new IllegalStateException("worker intent");

@@ -81,6 +81,14 @@ public final class RestartOperations {
         if(op.status!=Status.RUNNING && op.status!=Status.VERIFYING)throw new Conflict("invalid transition");
         op.status=Status.UNKNOWN; return op.view(); // active remains held
     }
+    /** Checks an exact previously claimed operation, including a late UNKNOWN worker.
+     * Synthetic host contract only; real provider dispatch needs durable fencing.
+     */
+    public synchronized boolean matchesClaim(Actor actor,View claimed){
+        Operation op=operations.get(claimed.id());
+        return op!=null&&op.actor.equals(actor)&&(op.status==Status.RUNNING||op.status==Status.UNKNOWN)
+            &&claimed.status()==Status.RUNNING&&claimed.revision()==op.revision&&claimed.javaVersion()==op.javaVersion;
+    }
     /** Observation is independent from worker's completion claim. Mismatch remains UNKNOWN. */
     public synchronized View reconcileObserved(UUID id) {
         Operation op=owned(id);
