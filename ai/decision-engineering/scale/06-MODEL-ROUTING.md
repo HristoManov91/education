@@ -51,3 +51,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 ## AI-S48 — governed software factory
 
 [AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) studies OpenJCockpit's local/cloud routing through LiteLLM and documented direct OpenAI routes. Routing remains a separately governed policy, not price-only choice. No actual provider benchmarking or contextual-bandit implementation.
+
+### AI-S50 — Embedded enterprise execution
+
+[AA-20](../../agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Approved routes and task-specific quality threshold before cost; deterministic parser first.
