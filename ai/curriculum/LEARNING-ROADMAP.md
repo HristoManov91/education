@@ -85,7 +85,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Agent Orchestration & Workflows** — Known paths, state, parallelism and durable execution.
 
-Начало: [FLOW-PATTERNS](CONCEPT-INDEX.md#flow-patterns) · [FLOW-DURABLE](CONCEPT-INDEX.md#flow-durable) · [FLOW-COMPILED](CONCEPT-INDEX.md#flow-compiled) · [FLOW-FLEET](CONCEPT-INDEX.md#flow-fleet) · [TOOLS-MCP-TASKS](CONCEPT-INDEX.md#tools-mcp-tasks).
+Начало: [FLOW-PATTERNS](CONCEPT-INDEX.md#flow-patterns) · [FLOW-DURABLE](CONCEPT-INDEX.md#flow-durable) · [FLOW-COMPILED](CONCEPT-INDEX.md#flow-compiled) · [FLOW-FLEET](CONCEPT-INDEX.md#flow-fleet) · [TOOLS-MCP-TASKS](CONCEPT-INDEX.md#tools-mcp-tasks) · [FLOW-SPEC-QUEUE](CONCEPT-INDEX.md#flow-spec-queue).
 
 Основни модули:
 - [agentic-systems/governed-workflows](../../ai/agentic-systems/governed-workflows/README.md)
@@ -173,7 +173,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Security & Governance** — Trust, authorization, injection, isolation and protected promotion.
 
-Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance) · [SEC-CIMD](CONCEPT-INDEX.md#sec-cimd) · [SEC-WORKLOAD-FEDERATION](CONCEPT-INDEX.md#sec-workload-federation) · [SEC-CREDENTIAL-LIFECYCLE](CONCEPT-INDEX.md#sec-credential-lifecycle) · [SEC-SANDBOX-TAXONOMY](CONCEPT-INDEX.md#sec-sandbox-taxonomy) · [SEC-RESIDUAL-PROMOTION](CONCEPT-INDEX.md#sec-residual-promotion) · [SEC-EXTRACTION](CONCEPT-INDEX.md#sec-extraction) · [SEC-SCAN-ADMISSION](CONCEPT-INDEX.md#sec-scan-admission).
+Начало: [SEC-THREATS](CONCEPT-INDEX.md#sec-threats) · [SEC-AUTH](CONCEPT-INDEX.md#sec-auth) · [SEC-CONSENT](CONCEPT-INDEX.md#sec-consent) · [SEC-MCP](CONCEPT-INDEX.md#sec-mcp) · [SEC-ISOLATION](CONCEPT-INDEX.md#sec-isolation) · [SEC-TESTING](CONCEPT-INDEX.md#sec-testing) · [SEC-GOVERNANCE](CONCEPT-INDEX.md#sec-governance) · [SEC-CIMD](CONCEPT-INDEX.md#sec-cimd) · [SEC-WORKLOAD-FEDERATION](CONCEPT-INDEX.md#sec-workload-federation) · [SEC-CREDENTIAL-LIFECYCLE](CONCEPT-INDEX.md#sec-credential-lifecycle) · [SEC-SANDBOX-TAXONOMY](CONCEPT-INDEX.md#sec-sandbox-taxonomy) · [SEC-RESIDUAL-PROMOTION](CONCEPT-INDEX.md#sec-residual-promotion) · [SEC-EXTRACTION](CONCEPT-INDEX.md#sec-extraction) · [SEC-SCAN-ADMISSION](CONCEPT-INDEX.md#sec-scan-admission) · [SEC-OPA-POLICY](CONCEPT-INDEX.md#sec-opa-policy).
 
 Основни модули:
 - [security](../../ai/security/README.md)

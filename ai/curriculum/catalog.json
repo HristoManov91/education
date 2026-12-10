@@ -936,6 +936,10 @@
         {
           "path": "ai/agentic-systems/governed-workflows/09-INTEGRATED-LAB.md",
           "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "track": "T07"
         }
       ]
     },
@@ -2219,6 +2223,10 @@
         {
           "path": "ai/agentic-systems/15-MCP-TASKS.md",
           "note": "Task wire state, real PG persistence; business effect boundary"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Separate queue lifecycle and exact integration observation"
         }
       ]
     },
@@ -2259,6 +2267,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/16.md",
           "note": "Bounded dynamic plan admission"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Project-row locking, persistent queue and unknown start reconciliation"
         }
       ]
     },
@@ -2475,6 +2487,10 @@
         {
           "path": "ai/decision-engineering/05-AI-DISCOVERY.md",
           "note": "EventStorming"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Independent interview/readiness obligations"
         }
       ]
     },
@@ -3243,6 +3259,10 @@
         {
           "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
           "note": "Tiered authority and immutable review evidence"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Actual external policy decisions and audited admission"
         }
       ]
     },
@@ -3475,6 +3495,10 @@
         {
           "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
           "note": "Risk-bound reviewer capacity and provenance"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Small ready specs and independent downstream review"
         }
       ]
     },
@@ -3795,6 +3819,10 @@
         {
           "path": "ai/agentic-development/extreme-programming/10.md",
           "note": "Exact-revision guided review"
+        },
+        {
+          "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+          "note": "Eligibility only, no automatic Git merge"
         }
       ]
     },
@@ -3943,6 +3971,46 @@
         {
           "path": "ai/security/09-MCP-SECURITY.md",
           "note": "Runtime composition gate remains mandatory"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-SPEC-QUEUE",
+      "track": "T07",
+      "title": "Governed software factory, spec readiness and durable project queue",
+      "owner": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/fleet/02-TASK-DAG.md",
+          "note": "Independent task DAG and leases"
+        },
+        {
+          "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+          "note": "Durable local effects and transactional recovery"
+        },
+        {
+          "path": "ai/agentic-development/spec-driven-development/08.md",
+          "note": "Specification evidence and status gates"
+        }
+      ]
+    },
+    {
+      "id": "SEC-OPA-POLICY",
+      "track": "T16",
+      "title": "External OPA policy decisions and fail-closed enforcement",
+      "owner": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-development/agent-control-theory/06.md",
+          "note": "Deterministic orchestration and independent decision"
+        },
+        {
+          "path": "ai/security/09-MCP-SECURITY.md",
+          "note": "Independent tool scope and composition gate"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "note": "Independent risk classification and exact-head eligibility"
         }
       ]
     }
@@ -4356,6 +4424,18 @@
         "T12",
         "T13",
         "T16"
+      ]
+    },
+    {
+      "id": "AI-S48",
+      "tracks": [
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T16",
+        "T18",
+        "T19"
       ]
     }
   ]

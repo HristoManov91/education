@@ -34,7 +34,7 @@ jobs:
           docker run --rm -d --name education-sf-opa -p 127.0.0.1:18181:8181 -v "$PWD/opa:/policy:ro" openpolicyagent/opa:1.22.4 run --server --addr=0.0.0.0:8181 /policy/factory.rego
           ready=false
           for i in $(seq 1 60); do
-            if docker exec education-sf-pg pg_isready -U factory -d factory && curl --noproxy '*' --fail --silent --max-time 2 http://127.0.0.1:18181/health; then
+            if docker exec education-sf-pg pg_isready -h 127.0.0.1 -U factory -d factory && curl --noproxy '*' --fail --silent --max-time 2 http://127.0.0.1:18181/health; then
               ready=true
               break
             fi
@@ -42,7 +42,7 @@ jobs:
           done
           test "$ready" = true
           docker exec education-sf-pg postgres --version
-          docker exec education-sf-opa opa version
+          docker run --rm openpolicyagent/opa:1.22.4 version
       - name: Actual Rego unit tests with independent named results
         run: docker run --rm -v "$PWD/opa:/policy:ro" openpolicyagent/opa:1.22.4 test /policy --format=json > opa-results.json
       - name: Actual Java OPA and PostgreSQL queue contracts

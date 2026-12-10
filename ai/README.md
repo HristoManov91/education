@@ -82,3 +82,5 @@ AI-S45: [AS-15](security/15-SECURE-EXTRACTION.md) and [AE-13](evaluation/13-CONS
 AI-S46: [BBA-11](agentic-development/build-the-builder/11.md) — actual owned JDI debugger, source/runtime evidence, bounded lifecycle and independent regression.
 
 AI-S47: [AS-09](security/09-MCP-SECURITY.md) and [AS-10](security/10-SKILLS-SUPPLY-CHAIN.md) — actual modern MCP toxic-flow admission, complete bounded inert skill inventory and curated scan/approval lifecycle.
+
+AI-S48: [AGW-10](agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — governed software factory, spec readiness, actual OPA and durable PostgreSQL project queue with exact integration evidence.

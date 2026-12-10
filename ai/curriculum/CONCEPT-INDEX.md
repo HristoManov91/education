@@ -399,6 +399,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [langchain4j-runtime/09.md](../../ai/agentic-systems/langchain4j-runtime/09.md) — Scope recovery
 - [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Workflow reopen
 - [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md) — Task wire state, real PG persistence; business effect boundary
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Separate queue lifecycle and exact integration observation
 
 ### FLOW-COMPILED
 
@@ -419,6 +420,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Reconciliation
 - [build-the-builder/08.md](../../ai/agentic-development/build-the-builder/08.md) — ACP orchestration
 - [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md) — Bounded dynamic plan admission
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Project-row locking, persistent queue and unknown start reconciliation
 
 ### TOOLS-MCP-TASKS
 
@@ -427,6 +429,16 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 Основен материал: [agentic-systems/15-MCP-TASKS.md](../../ai/agentic-systems/15-MCP-TASKS.md).
 
 - [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Independent transactional business effects
+
+### FLOW-SPEC-QUEUE
+
+**Governed software factory, spec readiness and durable project queue**
+
+Основен материал: [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md).
+
+- [fleet/02-TASK-DAG.md](../../ai/agentic-development/fleet/02-TASK-DAG.md) — Independent task DAG and leases
+- [agentic-systems/08-DURABLE-WORKFLOWS.md](../../ai/agentic-systems/08-DURABLE-WORKFLOWS.md) — Durable local effects and transactional recovery
+- [spec-driven-development/08.md](../../ai/agentic-development/spec-driven-development/08.md) — Specification evidence and status gates
 
 ## T08 — Spring AI
 
@@ -560,6 +572,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [spec-driven-development/04.md](../../ai/agentic-development/spec-driven-development/04.md) — Use cases
 - [spec-driven-development/05.md](../../ai/agentic-development/spec-driven-development/05.md) — Domain/process
 - [decision-engineering/05-AI-DISCOVERY.md](../../ai/decision-engineering/05-AI-DISCOVERY.md) — EventStorming
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Independent interview/readiness obligations
 
 ### SPEC-TRACE
 
@@ -962,6 +975,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/06.md](../../ai/agentic-systems/production-infrastructure/06.md) — Registry
 - [production-infrastructure/12.md](../../ai/agentic-systems/production-infrastructure/12.md) — Checklist
 - [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Tiered authority and immutable review evidence
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Actual external policy decisions and audited admission
 
 ### SEC-CIMD
 
@@ -1026,6 +1040,16 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/15.md](../../ai/agentic-development/build-the-builder/15.md) — Version-bound package/discovery admission
 - [governed-workflows/08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) — Independent owning-team approval and revocation
 - [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Runtime composition gate remains mandatory
+
+### SEC-OPA-POLICY
+
+**External OPA policy decisions and fail-closed enforcement**
+
+Основен материал: [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md).
+
+- [agent-control-theory/06.md](../../ai/agentic-development/agent-control-theory/06.md) — Deterministic orchestration and independent decision
+- [security/09-MCP-SECURITY.md](../../ai/security/09-MCP-SECURITY.md) — Independent tool scope and composition gate
+- [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Independent risk classification and exact-head eligibility
 
 ## T17 — Observability & Production Infrastructure
 
@@ -1140,6 +1164,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [fleet/08-DELIVERY-LOOP.md](../../ai/agentic-development/fleet/08-DELIVERY-LOOP.md) — Integration
 - [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact phase checkpoints and guided review
 - [scale/08-RISK-TIERED-AUTONOMY.md](../../ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md) — Risk-bound reviewer capacity and provenance
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Small ready specs and independent downstream review
 
 ### TEAM-ADOPTION
 
@@ -1178,3 +1203,4 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [scale/04-CONTRIBUTION-GOVERNANCE.md](../../ai/decision-engineering/scale/04-CONTRIBUTION-GOVERNANCE.md) — Ownership and independent review
 - [extreme-programming/10.md](../../ai/agentic-development/extreme-programming/10.md) — Exact-revision guided review
+- [governed-workflows/10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — Eligibility only, no automatic Git merge
