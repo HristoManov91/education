@@ -42,3 +42,7 @@ The executable schema is [PostgreSQL V1](lab/adapter-jdbc/src/main/resources/db/
     transactions.executeWithoutResult(status -> publisher.publish(id, reviewed));
 }
 ```
+
+## AI-S45 — secure extraction and fidelity
+
+[AS-15](../../security/15-SECURE-EXTRACTION.md) adds read-only extraction, strict financial validation and independent source evidence before an ACCEPTED proposal. The extraction result is not payment approval. PostgreSQL/Oracle transactional publication and real persistence evidence remain separate.
