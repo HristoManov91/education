@@ -119,9 +119,12 @@ final class FlowGateway {
                 ||!approval.launcher().equals(digest(endpoint.launcher)))throw new Denied(Reason.ARTIFACT_DRIFT);
         }catch(Denied failure){throw failure;}
         catch(Exception failure){throw new Denied(Reason.ARTIFACT_DRIFT);}
+        Tool observed;
         try {
+            var fresh=endpoint.freshTools();
             if(!approval.definitions().containsKey(key.name())
-                ||!approval.definitions().equals(definitions(endpoint.freshTools())))throw new Denied(Reason.CATALOG_DRIFT);
+                ||!approval.definitions().equals(definitions(fresh)))throw new Denied(Reason.CATALOG_DRIFT);
+            observed=fresh.stream().filter(t->key.name().equals(t.name())).findFirst().orElseThrow();
         }catch(Denied failure){throw failure;}
         catch(IllegalArgumentException failure){throw new Denied(Reason.CATALOG_DRIFT);}
         catch(Exception failure){throw new Denied(Reason.DISCOVERY_ERROR);}
@@ -130,7 +133,7 @@ final class FlowGateway {
         if(cap==Capability.READ_RESTRICTED&&s.label==Label.PUBLIC)s.label=Label.RESTRICTED;
         // No arbitrary body, raw source content or URL is forwarded. Only a fixed receipt slot.
         var args=destination==null?Map.<String,Object>of():Map.<String,Object>of("destination",destination);
-        String receipt=FlowFixture.resultText(endpoint.dispatch(key.name(),args));
+        String receipt=FlowFixture.resultText(endpoint.dispatch(observed,args));
         return new Observation(s.label,receipt);
     }
 }

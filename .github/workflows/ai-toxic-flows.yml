@@ -1,0 +1,50 @@
+name: MCP Toxic Flows and Skill Admission — AI-S47
+on:
+  pull_request:
+    paths:
+      - 'ai/security/09-MCP-SECURITY.md'
+      - 'ai/security/10-SKILLS-SUPPLY-CHAIN.md'
+      - 'ai/security/lab/toxic-flows/**'
+      - '.github/workflows/ai-toxic-flows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ai/security/lab/toxic-flows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require 16 named real-file and synthetic scan admission cases
+        run: python3 test_package_gate.py
+  mcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: ai/security/lab/toxic-flows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Actual modern MCP wire and independent counters
+        run: mvn -B -ntp -f java/pom.xml -DskipTests=false -Dmaven.test.skip=false -Dmaven.test.failure.ignore=false clean test
+      - run: python3 verify_java_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toxic-flow-mcp-surefire
+          path: ai/security/lab/toxic-flows/java/target/surefire-reports
+          if-no-files-found: warn

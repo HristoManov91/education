@@ -16,6 +16,7 @@ import org.apache.catalina.startup.Tomcat;
 import org.apache.tomcat.util.descriptor.web.FilterDef;
 import org.apache.tomcat.util.descriptor.web.FilterMap;
 import java.nio.file.*;
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.atomic.*;
 import java.util.function.UnaryOperator;
@@ -104,7 +105,8 @@ final class FlowFixture implements AutoCloseable {
             tomcat.start();url="http://127.0.0.1:"+tomcat.getConnector().getLocalPort()+"/mcp";
             var transport=HttpClientMcpTransport.builder(url).requestCustomizer(McpHttpRequestCustomizer.fromSync(
                 (req,headers,ctx)->headers.set("Authorization","Bearer "+token))).build();
-            client=McpClient.sync(transport).build();
+            client=McpClient.sync(transport).roundTimeout(Duration.ofSeconds(10))
+                .callTimeout(Duration.ofSeconds(15)).maxListPages(1).maxInputRounds(1).build();
         } catch(Exception failure){
             try{tomcat.stop();}finally{tomcat.destroy();}
             throw failure;
@@ -118,10 +120,10 @@ final class FlowFixture implements AutoCloseable {
         return result.tools();
     }
 
-    CallToolResult dispatch(String name,Map<String,Object> args){
+    CallToolResult dispatch(Tool definition,Map<String,Object> args){
         // Use the just-observed fixed definition (the gateway checked its digest).
         // No additional implicit discovery is necessary for this narrow fixture.
-        return client.tool(name).arguments(args).call();
+        return client.tool(definition).arguments(args).call();
     }
 
     void change(UnaryOperator<Tool> edit) {
