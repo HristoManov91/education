@@ -54,7 +54,7 @@ public final class FactoryController {
      * is not a network token, authentication system or sandbox. Recheck after the PDP call.
      */
     public String readSpec(Actor runtime,RuntimeGrant grant,Integration.Current current,Spec spec)throws SQLException{
-        var bound=grant==null?null:grants.get(grant.token());
+        var bound=grant==null||grant.token()==null?null:grants.get(grant.token());
         need(bound!=null&&bound.actor().equals(runtime),"RUN_SCOPE");
         var lease=bound.lease();String runId=bound.runId();
         need(current.matches(lease)&&spec.id().equals(lease.item())&&spec.digest().equals(lease.spec())

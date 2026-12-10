@@ -46,7 +46,7 @@ class PolicyClientTest {
             assertEquals(Decision.DENY,client.decide(request));
         assertEquals(Decision.ALLOW,client.decide(request("integration.record",actor,Risk.MEDIUM,true,true,false,"",false,false,true)));
     }
-    private static final class Reply implements AutoCloseable {
+    static final class Reply implements AutoCloseable {
         final HttpServer server;
         final AtomicInteger calls=new AtomicInteger();
         Reply(int status,String body,Duration delay,String location)throws Exception{
