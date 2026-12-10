@@ -3,6 +3,7 @@ package edu.extraction;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.guardrail.InputGuardrailException;
 import dev.langchain4j.guardrail.OutputGuardrailException;
 import java.util.*;
@@ -33,7 +34,8 @@ class GuardrailPipelineTest {
         assertEquals(List.of(Event.INPUT_OK,Event.CLASSIFIER_CALLED,Event.INTENT_ALLOWED,
             Event.FRAMEWORK_INPUT_OK,Event.FRAMEWORK_OUTPUT_OK,Event.STRUCTURE_OK,Event.BUSINESS_OK,Event.SOURCE_OK),result.audit());
         assertTrue(m.requests.getFirst().messages().stream().anyMatch(x->x instanceof SystemMessage));
-        assertTrue(m.requests.getFirst().messages().stream().anyMatch(x->x.toString().contains(DOCUMENT.strip())));
+        assertTrue(m.requests.getFirst().messages().stream().filter(UserMessage.class::isInstance)
+            .map(UserMessage.class::cast).anyMatch(x->x.singleText().contains(DOCUMENT.strip())));
         assertTrue(m.requests.getFirst().parameters().toolSpecifications()==null
             || m.requests.getFirst().parameters().toolSpecifications().isEmpty());
     }
@@ -106,9 +108,12 @@ class GuardrailPipelineTest {
         assertEquals(Status.ACCEPTED,result.status());
         assertEquals(3,result.extractionCalls());assertEquals(1,result.classifierCalls());
         assertTrue(result.audit().containsAll(List.of(Event.STRUCTURE_RETRY,Event.BUSINESS_RETRY,Event.SOURCE_OK)));
-        assertTrue(m.requests.get(1).messages().stream().anyMatch(x->x.toString().contains("INVALID_STRUCTURE")));
-        assertTrue(m.requests.get(2).messages().stream().anyMatch(x->x.toString().contains("INVALID_BUSINESS")));
-        assertFalse(m.requests.get(1).messages().stream().anyMatch(x->x.toString().contains("not-json")));
+        assertTrue(m.requests.get(1).messages().stream().filter(UserMessage.class::isInstance)
+            .map(UserMessage.class::cast).anyMatch(x->x.singleText().contains("INVALID_STRUCTURE")));
+        assertTrue(m.requests.get(2).messages().stream().filter(UserMessage.class::isInstance)
+            .map(UserMessage.class::cast).anyMatch(x->x.singleText().contains("INVALID_BUSINESS")));
+        assertFalse(m.requests.get(1).messages().stream().filter(UserMessage.class::isInstance)
+            .map(UserMessage.class::cast).anyMatch(x->x.singleText().contains("not-json")));
     }
     @Test void exhaustedRetriesHoldWithoutUnverifiedPayload(){
         for(String raw:List.of("not-json",WRONG_TOTAL)){
