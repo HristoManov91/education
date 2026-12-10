@@ -19,7 +19,13 @@ public final class EmbeddedWorkflow {
     private static void require(boolean condition, Code code) {
         if (!condition) throw new Rejected(code);
     }
-    public record Item(String tenant, int number) {}
+    public record Item(String tenant, int number) {
+        public Item {
+            if (tenant == null || !tenant.matches("[A-Za-z0-9-]{1,48}") || number < 1)
+                throw new IllegalArgumentException("item");
+        }
+    }
+    private record RunItem(String run, Item item) {}
     public record Ref(UUID id, int version, String digest) {}
     private record Stored(Item item, String run, Ref ref, String source) {}
     public record ModelInput(Ref reference, String source) {}
@@ -60,8 +66,8 @@ public final class EmbeddedWorkflow {
     private final Set<Scope> scopes = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Map<Scope, Set<Ref>> grants = new IdentityHashMap<>();
     private final Map<UUID, Stored> registry = new HashMap<>();
-    private final Map<Scope, Ref> current = new IdentityHashMap<>();
-    private final Map<String, Verified> published = new HashMap<>();
+    private final Map<RunItem, Ref> current = new HashMap<>();
+    private final Map<RunItem, Verified> published = new HashMap<>();
     private final Map<UUID, QuotaGate.Lease> unknown = new HashMap<>();
     private final QuotaGate quota;
     private final List<Model> catalog;
@@ -87,6 +93,7 @@ public final class EmbeddedWorkflow {
         require(permissions.getOrDefault(actor, Set.of()).contains(item), Code.FORBIDDEN);
     }
     public synchronized Scope open(String actor, String run, Item item) {
+        require(actor != null && item != null, Code.FORBIDDEN);
         authorize(actor, item);
         require(run != null && run.matches("[A-Za-z0-9-]{1,48}"), Code.INVALID_INPUT);
         require(scopes.size() < 128, Code.BUSY);
@@ -94,6 +101,7 @@ public final class EmbeddedWorkflow {
         scopes.add(s); grants.put(s, new HashSet<>());
         return s;
     }
+    private static RunItem key(Scope s) { return new RunItem(s.run, s.item); }
     private void check(Scope scope, Item requested) {
         require(scope != null && scopes.contains(scope), Code.FORBIDDEN);
         authorize(scope.actor, requested); // broad authorization is necessary, not sufficient
@@ -108,15 +116,16 @@ public final class EmbeddedWorkflow {
 
     /** New source version invalidates the previous grant and verified result. Host only. */
     public synchronized Ref register(Scope scope, String source) {
+        require(scope != null, Code.FORBIDDEN);
         check(scope, scope.item);
         require(source != null && source.length() <= 512 && !source.isBlank()
                 && source.chars().allMatch(c -> c >= 32 && c <= 126), Code.INVALID_INPUT);
         require(registry.size() < 512, Code.BUSY);
-        Ref old = current.get(scope);
+        Ref old = current.get(key(scope));
         int version = old == null ? 1 : old.version() + 1;
         Ref ref = new Ref(UUID.randomUUID(), version, hash(source));
         registry.put(ref.id(), new Stored(scope.item, scope.run, ref, source));
-        current.put(scope, ref);
+        current.put(key(scope), ref);
         grants.get(scope).clear();
         grants.get(scope).add(ref);
         return ref;
@@ -124,12 +133,13 @@ public final class EmbeddedWorkflow {
     /** Explicit handoff for a separately created, matching child scope, not a model self-grant. */
     public synchronized void handoff(Scope parent, Scope child, Ref ref) {
         String source = read(parent, ref).source();
+        require(child != null, Code.FORBIDDEN);
         check(child, child.item);
         require(parent.actor.equals(child.actor) && parent.run.equals(child.run)
                 && parent.item.equals(child.item), Code.WRONG_SCOPE);
         require(ref.digest().equals(hash(source)), Code.BAD_REFERENCE);
-        require(!current.containsKey(child) || current.get(child).equals(ref), Code.BAD_REFERENCE);
-        current.put(child, ref);
+        require(ref.equals(current.get(key(child))), Code.BAD_REFERENCE);
+        grants.get(child).clear();
         grants.get(child).add(ref);
     }
     public synchronized void revoke(Scope scope) {
@@ -139,7 +149,7 @@ public final class EmbeddedWorkflow {
         require(scope != null && scopes.contains(scope), Code.FORBIDDEN);
         check(scope, scope.item);
         require(ref != null && grants.get(scope).contains(ref)
-                && ref.equals(current.get(scope)), Code.BAD_REFERENCE);
+                && ref.equals(current.get(key(scope))), Code.BAD_REFERENCE);
         Stored stored = registry.get(ref.id());
         require(stored != null && stored.ref().equals(ref) && stored.item().equals(scope.item)
                 && stored.run().equals(scope.run) && hash(stored.source()).equals(ref.digest()), Code.BAD_REFERENCE);
@@ -191,6 +201,11 @@ public final class EmbeddedWorkflow {
         unknown.remove(id);
     }
 
+    private synchronized void startDispatch(Scope s, Ref ref, QuotaGate.Lease lease) {
+        read(s, ref);
+        lease.dispatch();
+    }
+
     public Outcome process(Scope s, Ref ref, Duration wait) {
         final ModelInput input;
         try { input = read(s, ref); }
@@ -209,14 +224,13 @@ public final class EmbeddedWorkflow {
             catch (InterruptedException e) {
                 Thread.currentThread().interrupt(); return result(Status.HELD, Code.BUSY);
             }
-            try { read(s, ref); }
-            catch (Rejected e) {
-                lease.cancelBeforeDispatch(); return result(Status.DENIED, e.code);
-            }
             if (Thread.currentThread().isInterrupted()) {
                 lease.cancelBeforeDispatch(); return result(Status.HELD, Code.BUSY);
             }
-            lease.dispatch();
+            try { startDispatch(s, ref, lease); }
+            catch (Rejected e) {
+                lease.cancelBeforeDispatch(); return result(Status.DENIED, e.code);
+            }
             Reply reply;
             try { reply = port.parse(selected.get(), input); }
             catch (InterruptedException e) {
@@ -247,7 +261,7 @@ public final class EmbeddedWorkflow {
         check(s, requested);
         require(verified != null && verified.scope == s, Code.WRONG_SCOPE);
         read(s, verified.ref);
-        String key = s.run + ":" + s.item.tenant() + ":" + s.item.number();
+        RunItem key = key(s);
         Verified old = published.get(key);
         if (old != null) {
             require(old.ref.equals(verified.ref) && old.event.equals(verified.event), Code.BAD_REFERENCE);

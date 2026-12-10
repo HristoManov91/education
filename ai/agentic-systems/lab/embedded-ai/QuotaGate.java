@@ -49,7 +49,7 @@ public final class QuotaGate {
             charges.removeFirst();
     }
     private long cooldownRemaining(long now) {
-        return Math.max(0, blockedFor - (now - blockedAt));
+        return blockedFor == 0 ? 0 : Math.max(0, blockedFor - (now - blockedAt));
     }
     private long chargedTokens() {
         long n = 0;
