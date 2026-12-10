@@ -24,3 +24,7 @@ Deterministic boundary tests for every privileged capability, always; don't repl
 Create one new negative and one benign case; intentionally remove one ownership check in your disposable local copy and show the test fails; restore it. Report actual side effects and any inconclusive results. No attack-success-rate claim for this lab.
 
 [AI Security index](README.md) · [Sources and evidence](SOURCES-AND-EVIDENCE.md) · [Exercises](EXERCISES.md)
+
+## AI-S47 — toxic-flow and curated skill admission
+
+[AS-09/10](09-MCP-SECURITY.md) add actual server call/effect evidence and real-file inventory/scan receipt negative controls. A scanner error, partial report, stale identity or missing coverage is never clean; synthetic reports do not establish scanner efficacy or actual exploit resistance.

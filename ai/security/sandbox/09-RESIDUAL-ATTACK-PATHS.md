@@ -42,3 +42,7 @@ Practice: explain each positive/negative control and its boundary. Mark uncertai
 ## AI-S43 — extension lifecycle
 
 [BBA-16](../../agentic-development/build-the-builder/16.md) adds an actual Chromium round trip, separate agent/UI bearer grants, fixed loopback routes and typed text events; no generalized OS network or browser isolation claim.
+
+## AI-S47 — toxic-flow and curated skill admission
+
+[AS-09/10](../09-MCP-SECURITY.md) add actual MCP composition and strict inert package/scan admission. An approved service or package is not authority for downstream effects; no new browser, network-sandbox or artifact promotion implementation.
