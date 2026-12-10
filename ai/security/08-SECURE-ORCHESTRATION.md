@@ -28,3 +28,7 @@ Compartmentalization for agents mixing untrusted data and privileged effects; do
 ## AA-02–10 — Runtime agentic application contracts
 
 [Agentic systems](../agentic-systems/README.md) extends the runtime orchestration perspective with pure-workflow guards, independent decision routing, durable approval and tenant-scoped remote access fixtures. Existing security boundary remains mandatory.
+
+## AI-S45 — secure extraction and fidelity
+
+[AS-15](15-SECURE-EXTRACTION.md) provides the integrated read-only invoice extraction controller, independent source facts and bounded adapter calls. No configured tools or financial effect; existing durable workflow remains canonical.

@@ -26,3 +26,7 @@ untrusted input / document / tool result
 ## AI-S41 — residual boundary controls
 
 [AS-SBX-08](sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) adds capability separation and external fail-closed admission; classifiers do not enforce tool authority.
+
+## AI-S45 — secure extraction and fidelity
+
+[AS-15](15-SECURE-EXTRACTION.md) adds actual LangChain4j 1.22.0 input/output guardrails, synthetic canary exposure detection, prompt sandwiching and bounded extraction. The literal marker fixture is not a general injection detector; absence of a canary is not security evidence.

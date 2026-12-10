@@ -32,3 +32,7 @@ Guardrails: input, retrieved content, tool calls, output. Semantic classifier п
 ## Shared approval contract and runtime extensions
 
 Authorization ([AS-05](05-TOOL-AUTHORIZATION.md)) answers whether the actor may perform an effect; approval answers whether this exact operation has independently obtained the required consent. Bind the decision to exact immutable payload, actor, target, tenant, revision, expiration and applicable policy version. Recheck authorization and business constraints when resuming/committing, not just at proposal time. A model-generated yes, a framework pause/resume API and a valid serialized callback are not authenticated consent. [AA-08](../agentic-systems/08-DURABLE-WORKFLOWS.md) owns the durable transactional effect contract, [SA-HARNESS-13](../agentic-systems/spring-harness/13-DURABLE-CONFIRMATION.md) the Spring AI tool-manager integration, and [LAR-09](../agentic-systems/langchain4j-runtime/09.md) the distinct serialized scope lifecycle.
+
+## AI-S45 — secure extraction and fidelity
+
+[AS-15](15-SECURE-EXTRACTION.md) adds Bouncer routing with exact labels, bounded correction and typed verdicts. A security refusal is terminal; ACCEPTED extraction is not user consent, payment authority or source authenticity.

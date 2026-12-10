@@ -35,3 +35,6 @@ Decision: evaluate retrieval and generation separately for RAG; avoid using judg
 [VDB-06 — graph/ANN internals](../retrieval/vector-internals/06.md) · [Concept EVAL-RETRIEVAL](../curriculum/CONCEPT-INDEX.md#eval-retrieval).
 [AE-12](12-PRODUCT-QUALITY-RUBRICS.md) separates input triage from the Q&A RAG answer stage and tests refusal/route/evidence independently. [AE-11](11-TEXT-SIMILARITY-METRICS.md) adds lexical and contextual metrics; high overlap with reference is not evidence that claims are grounded or factually correct. No new retrieval database lab: existing VS/VDB remain canonical.
 
+## AI-S45 — secure extraction and fidelity
+
+[AE-13](13-CONSENSUS-STABILITY-MIRROR.md) extends fidelity with a narrow deterministic Mirror Test: reconstruct canonical labeled facts and check exact round-trip, omissions, changed/unsupported facts and reviewed document digest. No semantic entailment claim.
