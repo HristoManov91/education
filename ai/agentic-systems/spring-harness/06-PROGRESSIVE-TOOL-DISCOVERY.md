@@ -18,3 +18,7 @@
 ## AI-S37 — legacy API wrapping extension
 
 [AA-19](../19-DYNAMIC-API-SCHEMA-DISCOVERY.md) specializes progressive discovery to GraphQL schema coordinates, introspection and AST admission. Visibility is not authorization.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../21-AGENT-READY-API.md) — Code Mode is not synonymous with discovery: a generated program needs separate isolation and per-call authorization; the bounded read-plan fixture intentionally executes no generated code.

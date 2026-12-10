@@ -22,3 +22,7 @@ sequenceDiagram
 Това е fixture с trusted actor/event/revision/amount и едно approved action. Не claim-ваме production approval UI или durable workflow engine за произволни multi-tool calls. Apply [AS-07 consent and recheck](../../security/07-GUARDRAILS-APPROVAL.md) and [AA-08 transaction recovery](../08-DURABLE-WORKFLOWS.md). Spring-specific requirement: bind decision to the exact stored reply/call IDs and policy version; protect storage from user modification; reconcile gaps between session log and domain commit using the existing idempotency/outbox contract. За отказ persist rejection explicitly; не bypass-вай failure. Oracle остава [AA-08 design boundary](../08-DURABLE-WORKFLOWS.md), няма Oracle runtime test.
 
 [Tool confirmation reference](https://docs.spring.io/spring-ai/reference/api/tools/tool-call-confirmation.html).
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../21-AGENT-READY-API.md) — Bind reviewed destructive intent to exact impact and revalidate it transactionally. A confirmed call or accepted HTTP operation is not independent business completion.

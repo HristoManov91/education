@@ -40,3 +40,7 @@ Decision: use trace eval for tool agents, not for pure chat without tools; hard 
 ## AI-S37 — legacy API wrapping extension
 
 [AA-18](../agentic-systems/18-CURATED-GRAPHQL-MCP.md): the lecture's accidental writes contaminated later read tests. Read-only catalog/credential, exact arguments and independent state check, not just tool names or answer.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../agentic-systems/21-AGENT-READY-API.md) — Golden intent regressions check observed calls, forbidden effects and final state. The scripted local HTTP cases are deterministic contract evidence, not live model selection quality.
