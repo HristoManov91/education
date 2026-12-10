@@ -17,6 +17,7 @@ public final class SpecQueue {
     public record Lease(String project,String item,String spec,String config,String base,long epoch,Instant deadline){}
     public record Awaiting(Lease lease,String creator,String reviewer,Readiness.Risk risk,String runId,String head){}
     public record Snapshot(State state,long epoch,String runId,String head,String receipt){}
+    public record Audit(String item,long epoch,String kind,String observation){}
     public sealed interface Reconciliation permits Accepted,NoEffect {
         Lease lease();
     }
@@ -67,6 +68,10 @@ public final class SpecQueue {
     }
     private static int execute(Connection c,String sql,Object... args)throws SQLException{
         try(var p=stmt(c,sql,args)){return p.executeUpdate();}
+    }
+    private static void event(Connection c,String project,String item,long epoch,String kind,String observation)throws SQLException{
+        one(execute(c,"INSERT INTO sf_event(project_id,item_id,epoch,kind,observation_id) VALUES(?,?,?,?,?)",
+            project,item,epoch,kind,observation));
     }
     private static void one(int rows)throws SQLException{
         if(rows!=1)throw new SQLException("unexpected queue update count");
@@ -138,6 +143,7 @@ public final class SpecQueue {
                     INSERT INTO sf_item(project_id,item_id,position,spec_digest,config_digest,reviewed_spec_base,
                     creator,reviewer,risk) VALUES(?,?,?,?,?,?,?,?,?)
                     """,project,a.item(),i,a.specDigest(),a.configDigest(),a.baseRevision(),a.creator(),a.reviewer(),a.risk().name()));
+                event(c,project,a.item(),0,"QUEUED",null);
             }
             for(var a:plan)for(String dep:a.dependencies())
                 one(execute(c,"INSERT INTO sf_dependency VALUES(?,?,?)",project,a.item(),dep));
@@ -152,6 +158,16 @@ public final class SpecQueue {
     }
     public Snapshot snapshot(String project,String item)throws SQLException{
         return tx(c->{var r=item(c,project,item);if(r==null)throw new Readiness.Held("ITEM");return r.snapshot();});
+    }
+    public List<Audit> audit(String project)throws SQLException{
+        return tx(c->{
+            List<Audit> entries=new ArrayList<>();
+            try(var p=stmt(c,"SELECT item_id,epoch,kind,observation_id FROM sf_event WHERE project_id=? ORDER BY sequence_id",project);
+                var r=p.executeQuery()){
+                while(r.next())entries.add(new Audit(r.getString(1),r.getLong(2),r.getString(3),r.getString(4)));
+            }
+            return List.copyOf(entries);
+        });
     }
     /** Compare candidate observed before OPA with the fresh ready row under lock.
      * No policy decision may be transferred to a different candidate or epoch.
@@ -174,6 +190,7 @@ public final class SpecQueue {
                 UPDATE sf_item SET state='STARTING',epoch=?,lease_until=?,attempt_base=?
                 WHERE project_id=? AND item_id=? AND state='QUEUED' AND epoch=?
                 """,epoch,deadline,gate.base(),expected.project(),expected.item(),expected.epoch()));
+            event(c,expected.project(),expected.item(),epoch,"CLAIMED",null);
             return Optional.of(new Lease(expected.project(),expected.item(),expected.spec(),actualConfig,gate.base(),epoch,deadline));
         });
     }
@@ -194,6 +211,7 @@ public final class SpecQueue {
         one(execute(c,"UPDATE sf_item SET state='RECONCILE' WHERE project_id=? AND item_id=? AND state='STARTING'",
             r.project(),r.item()));
         one(execute(c,"UPDATE sf_project SET halted=true WHERE project_id=?",r.project()));
+        event(c,r.project(),r.item(),r.epoch(),"START_UNKNOWN",null);
     }
     boolean startUnknown(Lease lease)throws SQLException{
         return tx(c->{if(lock(c,lease.project())==null)return false;
@@ -211,6 +229,7 @@ public final class SpecQueue {
             var r=item(c,lease.project(),lease.item());if(!matches(r,lease,State.STARTING))return false;
             if(!now.isBefore(r.deadline())){enterReconcile(c,r);return false;}
             one(execute(c,"UPDATE sf_item SET state='RUNNING',run_id=? WHERE project_id=? AND item_id=?",runId,r.project(),r.item()));
+            event(c,r.project(),r.item(),r.epoch(),"STARTED",runId);
             return true;});
     }
 
@@ -228,10 +247,12 @@ public final class SpecQueue {
                 case Accepted a -> {
                     if(!Readiness.id(a.runId()))return false;
                     one(execute(c,"UPDATE sf_item SET state='RUNNING',run_id=? WHERE project_id=? AND item_id=?",a.runId(),r.project(),r.item()));
+                    event(c,r.project(),r.item(),r.epoch(),"RECONCILED_ACCEPTED",a.runId());
                 }
                 case NoEffect n -> {
                     if(!Readiness.id(n.observationId())||r.epoch()>=3)return false;
                     one(execute(c,"UPDATE sf_item SET state='QUEUED',lease_until=NULL,attempt_base=NULL WHERE project_id=? AND item_id=?",r.project(),r.item()));
+                    event(c,r.project(),r.item(),r.epoch(),"RECONCILED_NO_EFFECT",n.observationId());
                 }
             }
             one(execute(c,"UPDATE sf_project SET halted=false WHERE project_id=?",r.project()));
@@ -242,6 +263,7 @@ public final class SpecQueue {
         return tx(c->{if(lock(c,lease.project())==null)return false;
             var r=item(c,lease.project(),lease.item());if(!matches(r,lease,State.RUNNING)||!runId.equals(r.runId()))return false;
             one(execute(c,"UPDATE sf_item SET state='AWAITING_REVIEW',candidate_head=? WHERE project_id=? AND item_id=?",head,r.project(),r.item()));
+            event(c,r.project(),r.item(),r.epoch(),"CANDIDATE_READY",null);
             return true;});
     }
     Optional<Awaiting> awaiting(String project,String item)throws SQLException{
@@ -253,6 +275,14 @@ public final class SpecQueue {
             return matches(r,lease,State.RUNNING)&&Objects.equals(runId,r.runId())&&p!=null
                 &&lease.config().equals(p.config())&&lease.base().equals(p.base());});
     }
+    Optional<Readiness.Risk> riskFor(Lease lease,String runId)throws SQLException{
+        return tx(c->{var r=item(c,lease.project(),lease.item());
+            return matches(r,lease,State.RUNNING)&&Objects.equals(runId,r.runId())?Optional.of(r.risk()):Optional.empty();});
+    }
+    boolean current(Lease lease)throws SQLException{
+        return tx(c->{var p=project(c,lease.project(),"");
+            return p!=null&&!p.halted()&&lease.config().equals(p.config())&&lease.base().equals(p.base());});
+    }
     boolean integrated(Awaiting reviewed,Integration.Receipt receipt)throws SQLException{
         Lease lease=reviewed.lease();
         return tx(c->{var gate=lock(c,lease.project());if(gate==null||gate.halted())return false;
@@ -262,6 +292,7 @@ public final class SpecQueue {
                 !Integration.matches(reviewed,receipt))return false;
             one(execute(c,"UPDATE sf_item SET state='DONE',integration_receipt=? WHERE project_id=? AND item_id=?",receipt.observationId(),r.project(),r.item()));
             one(execute(c,"UPDATE sf_project SET base_sha=? WHERE project_id=?",receipt.newBase(),r.project()));
+            event(c,r.project(),r.item(),r.epoch(),"INTEGRATED",receipt.observationId());
             return true;});
     }
 }

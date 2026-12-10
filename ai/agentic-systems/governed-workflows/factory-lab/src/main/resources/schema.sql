@@ -53,3 +53,13 @@ CREATE TABLE sf_dependency (
     FOREIGN KEY (project_id,requires_id) REFERENCES sf_item(project_id,item_id),
     CHECK (item_id <> requires_id)
 );
+
+CREATE TABLE sf_event (
+    sequence_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_id varchar(64) NOT NULL,
+    item_id varchar(64) NOT NULL,
+    epoch bigint NOT NULL CHECK (epoch >= 0),
+    kind varchar(40) NOT NULL,
+    observation_id varchar(64),
+    FOREIGN KEY(project_id,item_id) REFERENCES sf_item(project_id,item_id)
+);

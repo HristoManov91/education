@@ -72,3 +72,11 @@ test_integration_requires_low_risk_both_flags_and_review if {
     deny(object.union(request, {"risk": "MEDIUM"}))
     deny(object.union(request, {"actor": "author-a"}))
 }
+
+test_manual_record_is_not_auto_merge_eligibility if {
+    request := object.union(baseline, {"action": "integration.record", "role": "approver",
+        "actor": "reviewer-a", "risk": "MEDIUM", "exactEvidence": true})
+    allow(request)
+    deny(object.union(request, {"exactEvidence": false}))
+    deny(object.union(request, {"actor": "author-a"}))
+}

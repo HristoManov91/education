@@ -58,4 +58,14 @@ permitted if {
     input.exactEvidence == true
 }
 
+permitted if {
+    common
+    input.action == "integration.record"
+    input.role == "approver"
+    is_string(input.creator)
+    input.creator != ""
+    input.actor != input.creator
+    input.exactEvidence == true
+}
+
 decision := {"allowed": true, "code": "ALLOW", "policyRevision": "factory-v1"} if permitted
