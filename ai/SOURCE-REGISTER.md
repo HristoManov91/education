@@ -72,6 +72,8 @@
 
 | AI-S44 | [Stopping AI Generated Architectural Drift: Deterministic Guardrails for Agentic Coding — Sasha Podlesniuk](https://www.youtube.com/watch?v=K3kD89Y1YCk) | Exact SRT 34167 chars/bytes, 493 cues 00:00:01.964–23:55.799 reopened 2026-12-09; ArchUnit 1.5.1 freeze API/source, Error Prone and Checkstyle documentation checked. Actual source/bytecode/compiler fixture and separate rule JAR consumer; independent adaptation, original demo source unavailable. CI pending. | [AOG-13/14](agentic-development/architecture-observability/13.md), [source map](agentic-development/architecture-observability/drift-lab/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S45 | [Taming the Chaos: Security and Predictability in LLM Powered Applications — Rustam Mehmandarov](https://www.youtube.com/watch?v=vNeyNkeU4ms) | Exact SRT 84639 chars/bytes, 1179 cues 00:00:03.274–48:35.319 reopened 2026-12-10; original GPLv3 companion code/POM inspected, tagged LangChain4j 1.22.0 APIs verified. Independent Java extraction, consensus and mirror lab; no copied demo, actual provider/Ollama or payment. CI pending. | [AS-15](security/15-SECURE-EXTRACTION.md), [AE-13](evaluation/13-CONSENSUS-STABILITY-MIRROR.md), [source map](security/extraction-lab/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -149,3 +151,5 @@
 - 2026-12-09: AI-S43 — JIT skill/plugin lifecycle, dynamic plan constraints and session-bound developer sidecars; existing BBA module retained.
 
 - 2026-12-09: AI-S44 — deterministic architectural checks, frozen violation ratcheting and structural mutation testing; existing AOG module retained.
+
+- 2026-12-10: AI-S45 — actual framework guardrails, deterministic business extraction and independent quorum/stability/mirror verification; existing AS and AE modules retained.

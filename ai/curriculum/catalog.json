@@ -1244,6 +1244,10 @@
         {
           "path": "ai/evaluation/12-PRODUCT-QUALITY-RUBRICS.md",
           "track": "T13"
+        },
+        {
+          "path": "ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md",
+          "track": "T13"
         }
       ]
     },
@@ -1531,6 +1535,10 @@
         },
         {
           "path": "ai/security/14-MCP-CIMD.md",
+          "track": "T16"
+        },
+        {
+          "path": "ai/security/15-SECURE-EXTRACTION.md",
           "track": "T16"
         }
       ]
@@ -2771,6 +2779,10 @@
         {
           "path": "ai/evaluation/probabilistic-security/05.md",
           "note": "Scan–fixture–validate"
+        },
+        {
+          "path": "ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md",
+          "note": "Full planned trial denominator and stable wrong results"
         }
       ]
     },
@@ -2855,6 +2867,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/02.md",
           "note": "Normative criterion"
+        },
+        {
+          "path": "ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md",
+          "note": "Whole-record quorum remains a proposal"
         }
       ]
     },
@@ -3015,6 +3031,10 @@
         {
           "path": "ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md",
           "note": "Lethal Trifecta and taxonomy"
+        },
+        {
+          "path": "ai/security/15-SECURE-EXTRACTION.md",
+          "note": "Layered input/output guardrails and canary limits"
         }
       ]
     },
@@ -3071,6 +3091,10 @@
         {
           "path": "ai/agentic-systems/13-MCP-MRTR.md",
           "note": "Request-state integrity versus actual consent"
+        },
+        {
+          "path": "ai/security/15-SECURE-EXTRACTION.md",
+          "note": "Accepted extraction is not authorization"
         }
       ]
     },
@@ -3527,6 +3551,10 @@
         {
           "path": "ai/evaluation/10-CONTINUOUS-EVAL.md",
           "note": "Canonical ReleaseGate and budget"
+        },
+        {
+          "path": "ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md",
+          "note": "Mandatory source-fact gate and advisory semantic score"
         }
       ]
     },
@@ -3799,6 +3827,38 @@
         {
           "path": "spring/testing/ai-assisted-testing/05-MUTATION-TESTING-DEEP-DIVE.md",
           "note": "Distinct behavioral mutation testing"
+        }
+      ]
+    },
+    {
+      "id": "SEC-EXTRACTION",
+      "track": "T16",
+      "title": "Secure LLM extraction, deterministic financial validation and typed outcomes",
+      "owner": "ai/security/15-SECURE-EXTRACTION.md",
+      "extensions": [
+        {
+          "path": "ai/security/06-STRUCTURED-OUTPUT.md",
+          "note": "Syntax, domain and authorization boundaries"
+        },
+        {
+          "path": "ai/agentic-systems/clean-architecture/06-GUARDRAILS-TRANSACTIONS.md",
+          "note": "Separate preview and transactional publication"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-CONSENSUS-FIDELITY",
+      "track": "T13",
+      "title": "Whole-record consensus, stability and independent round-trip fidelity",
+      "owner": "ai/evaluation/13-CONSENSUS-STABILITY-MIRROR.md",
+      "extensions": [
+        {
+          "path": "ai/evaluation/05-RAG-EVALUATION.md",
+          "note": "Independent correctness, completeness and faithfulness"
+        },
+        {
+          "path": "ai/agentic-systems/05-VOTING-DEBATE-BDI.md",
+          "note": "Bounded voting and independent oracle"
         }
       ]
     }
@@ -4180,6 +4240,17 @@
         "T12",
         "T13",
         "T15"
+      ]
+    },
+    {
+      "id": "AI-S45",
+      "tracks": [
+        "T07",
+        "T09",
+        "T12",
+        "T13",
+        "T16",
+        "T17"
       ]
     }
   ]
