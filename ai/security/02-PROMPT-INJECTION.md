@@ -30,3 +30,7 @@ untrusted input / document / tool result
 ## AI-S45 — secure extraction and fidelity
 
 [AS-15](15-SECURE-EXTRACTION.md) adds actual LangChain4j 1.22.0 input/output guardrails, synthetic canary exposure detection, prompt sandwiching and bounded extraction. The literal marker fixture is not a general injection detector; absence of a canary is not security evidence.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+The lecture's Invisible Collaborator means shared repository content can become persistent instruction-bearing context. Review provenance and effective loading of agent instructions, configuration, skills and tools; never treat arbitrary PR/issue/document content as authority. [AS-01](01-THREAT-MODELING.md) adds actual immutable Git base-context selection and scoped grants. [AE-GATE-07](../agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md) owns independent protection, not prompt filtering.

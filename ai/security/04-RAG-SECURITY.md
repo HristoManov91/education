@@ -34,3 +34,7 @@ Actual Spring AI 2.1 DecisionDocumentFilter/Reranker, unavailable/refused screen
 ## Production vector retrieval extension
 
 [VS-01–10](../retrieval/vector-search/README.md) — constrained vector/SQL/spatial search, actual PostgreSQL pgvector/PostGIS and Hibernate Vector, lifecycle CAS, authorized retrieval and Phoenix evidence; Oracle 23ai/26ai opt-in, 19c distinctions. Existing material remains canonical for its own contracts.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+Separate pretraining-data poisoning, indexed document poisoning and inference-time prompt injection: they affect different stages and require different controls. [Anthropic/UK AISI/Alan Turing Institute study, 2025-10-09](https://www.anthropic.com/research/small-samples-poison) reports a narrow backdoor behavior with about 250 documents in studied 600M–13B parameter models. Generalization to larger frontier models or more harmful behaviors was not established. Training provenance and independent model evals are distinct from RAG source ACLs; a runtime document filter cannot undo a training defect. No training or poisoning experiment is implemented. [Source map](lab/responsibility/SOURCES-AND-EVIDENCE.md).

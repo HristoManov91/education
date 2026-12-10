@@ -1635,6 +1635,10 @@
         {
           "path": "ai/agentic-development/build-the-builder/15.md",
           "note": "Instruction rot and version-bound revalidation"
+        },
+        {
+          "path": "ai/security/01-THREAT-MODELING.md",
+          "note": "Approved Git blob context and immutable agent configuration"
         }
       ]
     },
@@ -2611,6 +2615,10 @@
         {
           "path": "ai/agentic-development/architecture-observability/13.md",
           "note": "Separate bootstrap and shrink-only violation store"
+        },
+        {
+          "path": "ai/security/01-THREAT-MODELING.md",
+          "note": "Exact base/head agent and IDE configuration gate"
         }
       ]
     },
@@ -3099,6 +3107,10 @@
         {
           "path": "ai/security/09-MCP-SECURITY.md",
           "note": "Actual qualified MCP dispatch and independent effect counts"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "note": "Independent inference and artifact management capabilities"
         }
       ]
     },
@@ -3203,6 +3215,10 @@
         {
           "path": "ai/security/09-MCP-SECURITY.md",
           "note": "Composition across independently approved MCP processes"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "note": "Secure local serving and bounded model artifact lifecycle"
         }
       ]
     },
@@ -3235,6 +3251,10 @@
         {
           "path": "ai/security/10-SKILLS-SUPPLY-CHAIN.md",
           "note": "Synthetic scan evidence is not a scanner certification"
+        },
+        {
+          "path": "ai/security/01-THREAT-MODELING.md",
+          "note": "Exact owner and current independent control receipt roster"
         }
       ]
     },
@@ -3823,6 +3843,10 @@
         {
           "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
           "note": "Eligibility only, no automatic Git merge"
+        },
+        {
+          "path": "ai/security/01-THREAT-MODELING.md",
+          "note": "Shared responsibility and incident owners"
         }
       ]
     },
@@ -4011,6 +4035,34 @@
         {
           "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
           "note": "Independent risk classification and exact-head eligibility"
+        }
+      ]
+    },
+    {
+      "id": "SEC-SHARED-RESPONSIBILITY",
+      "track": "T16",
+      "title": "Shared responsibility, independent control evidence and incident re-admission",
+      "owner": "ai/security/01-THREAT-MODELING.md",
+      "extensions": [
+        {
+          "path": "ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md",
+          "note": "Mental model gap and independent defense layers"
+        },
+        {
+          "path": "ai/decision-engineering/scale/08-RISK-TIERED-AUTONOMY.md",
+          "note": "Accountable owner and integration responsibility"
+        },
+        {
+          "path": "ai/agentic-development/quality-gates/07-GUARD-THE-GUARDRAILS.md",
+          "note": "Protect agent and tool configuration"
+        },
+        {
+          "path": "ai/agentic-development/build-the-builder/14.md",
+          "note": "Local model-serving artifact and management boundaries"
+        },
+        {
+          "path": "ai/security/12-SECURITY-TESTING.md",
+          "note": "Incident-derived positive and negative regression evidence"
         }
       ]
     }
@@ -4435,6 +4487,17 @@
         "T12",
         "T16",
         "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "AI-S49",
+      "tracks": [
+        "T02",
+        "T10",
+        "T12",
+        "T13",
+        "T16",
         "T19"
       ]
     }

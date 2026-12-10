@@ -251,3 +251,7 @@ task-specific → task contract
 ## AI-S43 — extension lifecycle
 
 [BBA-15](build-the-builder/15.md) distinguishes context rot from instruction/version drift. Revalidate exact prompt/rules/skills/model/harness/dependency identity with the same independent oracle; major release is a trigger, not proof of failure.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AS-01](../security/01-THREAT-MODELING.md) adds the lecture's Invisible Collaborator and actual Git blob selection from a trusted approved base, not candidate or dirty files. Separate data from durable instructions and scope retrieval before sending context. Review exact vendor/version loading semantics, global/workspace settings, referenced skills, plugins and MCP definitions; the fixed fixture is not a loader discovery engine. No text source can confer capabilities.

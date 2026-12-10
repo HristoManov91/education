@@ -28,3 +28,7 @@ Create one new negative and one benign case; intentionally remove one ownership 
 ## AI-S47 — toxic-flow and curated skill admission
 
 [AS-09/10](09-MCP-SECURITY.md) add actual server call/effect evidence and real-file inventory/scan receipt negative controls. A scanner error, partial report, stale identity or missing coverage is never clean; synthetic reports do not establish scanner efficacy or actual exploit resistance.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AS-01](01-THREAT-MODELING.md) adds incident-derived regression cases and an exact owner/assurance/incident-owner evidence roster. Missing, stale, failed or unexecuted required controls block admission. Actual Git object/context and local Java HTTP effect counters complement existing browser, MCP and Docker tests. Historical case review and synthetic control receipts do not certify the vendors.

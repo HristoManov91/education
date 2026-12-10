@@ -1,0 +1,40 @@
+name: AI Shared Responsibility — AI-S49
+on:
+  pull_request:
+    paths:
+      - 'ai/security/01-THREAT-MODELING.md'
+      - 'ai/security/lab/responsibility/**'
+      - '.github/workflows/ai-shared-responsibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: ai/security/lab/responsibility
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual Git objects, Java HTTP and independent responsibility checks
+        run: |
+          set -o pipefail
+          java -version
+          git --version
+          python3 test_responsibility.py 2>&1 | tee responsibility-evidence.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-responsibility-evidence
+          path: ai/security/lab/responsibility/responsibility-evidence.txt
+          if-no-files-found: warn

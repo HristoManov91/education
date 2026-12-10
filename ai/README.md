@@ -84,3 +84,5 @@ AI-S46: [BBA-11](agentic-development/build-the-builder/11.md) — actual owned J
 AI-S47: [AS-09](security/09-MCP-SECURITY.md) and [AS-10](security/10-SKILLS-SUPPLY-CHAIN.md) — actual modern MCP toxic-flow admission, complete bounded inert skill inventory and curated scan/approval lifecycle.
 
 AI-S48: [AGW-10](agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) — governed software factory, spec readiness, actual OPA and durable PostgreSQL project queue with exact integration evidence.
+
+AI-S49: [AS-01](security/01-THREAT-MODELING.md) — shared responsibility, verified historical security cases, exact agent configuration integrity, scoped context and inert local model service admission.

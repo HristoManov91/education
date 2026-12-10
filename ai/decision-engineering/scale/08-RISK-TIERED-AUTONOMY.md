@@ -53,3 +53,7 @@ Preserve deliberate debugging, design, boundary prediction, operations and paire
 ## AI-S48 — governed software factory
 
 [AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) adds a concrete OPA policy and exact-head eligibility for reviewed low-risk candidates with project/task opt-in. ELIGIBLE never writes Git; a separate trusted human integration observation advances the fixture queue. Medium-risk manual record is distinct from auto-merge eligibility.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[AS-01](../../security/01-THREAT-MODELING.md) adds the three lecture stakeholder roles plus platform/security and independent assurance/incident ownership. Each mandatory control needs a named accountable owner, independent current evidence and incident action. A new revision or quarantine invalidates the previous assessment. Synthetic receipt admission does not prove operational recovery or legal liability.

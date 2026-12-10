@@ -21,3 +21,7 @@ Decision: use least privilege and default-deny for executing agents; choose narr
 ## AI-S41 — residual boundary controls
 
 [AS-SBX-09](09-RESIDUAL-ATTACK-PATHS.md) tests fixed local HTTP routes and redirect denial; allowed intermediaries and renderer have their own trust boundary.
+
+## AI-S49 — shared responsibility and incident-derived controls
+
+[BBA-14](../../agentic-development/build-the-builder/14.md) extends local model-serving deployment review after the historical Ollama advisory. Bind/address, host port publication, authentication and isolation are distinct. [AS-01](../01-THREAT-MODELING.md) adds a separate actual loopback Java service with role separation and bounded inert artifact digest checks, not Ollama or OS isolation. Existing Docker runner remains the actual isolation evidence.

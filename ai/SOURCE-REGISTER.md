@@ -80,6 +80,8 @@
 
 | AI-S48 | [We created our own AI orchestrator and it became so much more! — Ricky van Rijn](https://www.youtube.com/watch?v=niBYuCuViGw) | Exact SRT 67281 chars/bytes, 930 cues 00:00:09.259–51:28.628 reopened 2026-12-10; public OpenJCockpit POM, architecture/runtime/ControlTower/spec-queue docs, Java transitions and Rego inspected; later repo snapshot distinct from lecture. Independent actual OPA/PostgreSQL and readiness lab; no original deployment or model/Git writes. CI pending. | [AGW-10](agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md), [source map](agentic-systems/governed-workflows/factory-lab/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S49 | [Who to blame? The AI, The Programmer, or The Prompt? — Makan Sepehrifar](https://www.youtube.com/watch?v=VmPMUGImB-M) | Exact SRT 66551 chars/bytes, 1004 cues 00:00:03.274–39:52.520 reopened 2026-12-10; CamoLeak primary report, Ollama advisory/auth docs, CVE CNA records and 2025 Anthropic poisoning research checked. Historical corrections and independent defensive Git/HTTP/ownership exercise; no original exploit or actual model. CI pending. | [AS-01](security/01-THREAT-MODELING.md), [source map](security/lab/responsibility/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -165,3 +167,5 @@
 - 2026-12-10: AI-S47 — actual cross-server composition admission, exact tool definition/identity and artifact snapshot drift, bounded skill inventory and version-bound scan/approval lifecycle. AS-09/10 extended, no new chapter.
 
 - 2026-12-10: AI-S48 — governed software factory, specification readiness, OPA policy and durable project queue, unknown-outcome reconciliation and integration eligibility; AGW-10 added, existing owners retained.
+
+- 2026-12-10: AI-S49 — shared responsibility, incident-derived control ownership, agent configuration and context integrity, local model artifact lifecycle; AS-01 and existing chapters extended, no duplicate module.
