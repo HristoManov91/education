@@ -74,6 +74,26 @@ class InvoiceValidationTest {
             assertTrue(policy.validate(parser.parse(WRONG)).isEmpty(),"wrong currency is mathematically consistent");
         }
     }
+    @Test void taxRoundingAndIndependentAmountLimitUseExactDecimalPolicy(){
+        try(var policy=new InvoicePolicy(CLOCK)){
+            String small="""
+                {"invoiceId":"DEMO-002","vendorId":"SUP-1","date":"2026-10-10","currency":"EUR",
+                 "lines":[{"lineId":"L1","quantity":1,"unitPrice":0.03}],
+                 "net":0.03,"taxRate":0.20,"tax":0.01,"total":0.04}
+                """;
+            assertTrue(policy.validate(parser.parse(small)).isEmpty());
+            assertTrue(policy.validate(parser.parse(small.replace("\"tax\":0.01","\"tax\":0.00")))
+                .contains(InvoicePolicy.Problem.TAX_MISMATCH));
+            String big="""
+                {"invoiceId":"DEMO-003","vendorId":"SUP-1","date":"2026-10-10","currency":"EUR",
+                 "lines":[{"lineId":"L1","quantity":1,"unitPrice":1000000.00}],
+                 "net":1000000.00,"taxRate":0.00,"tax":0.00,"total":1000000.00}
+                """;
+            assertTrue(policy.validate(parser.parse(big)).isEmpty());
+            assertEquals(java.util.Set.of(InvoicePolicy.Problem.AMOUNT_LIMIT),
+                policy.validate(parser.parse(big.replace("1000000.00","1000000.01"))));
+        }
+    }
     @Test void fixedCalculatorHasExplicitRoundingAndBoundedOperands(){
         assertEquals(new BigDecimal("0.01"),InvoicePolicy.calculate(InvoicePolicy.Operation.MULTIPLY,
             new BigDecimal("0.05"),new BigDecimal("0.20")));

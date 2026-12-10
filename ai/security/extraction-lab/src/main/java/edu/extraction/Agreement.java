@@ -24,12 +24,12 @@ public final class Agreement {
         public double recordAgreement(){return (double)wholeRecordMode/expected;}
         public double fieldAgreement(String key){return (double)fieldModes.getOrDefault(key,0)/expected;}
     }
-    public record RunIdentity(String sourceDigest,String modelRevision,String promptRevision,
+    public record RunIdentity(String sourceDigest,String modelRevision,String harnessRevision,String promptRevision,
                               String validatorRevision,String parameterRevision) {
         public RunIdentity {
             if(sourceDigest==null || !sourceDigest.matches("[0-9a-f]{64}")
-                || List.of(modelRevision,promptRevision,validatorRevision,parameterRevision)
-                    .stream().anyMatch(String::isBlank))
+                || Arrays.asList(modelRevision,harnessRevision,promptRevision,validatorRevision,parameterRevision)
+                    .stream().anyMatch(value->value==null || value.isBlank()))
                 throw new IllegalArgumentException("INVALID_RUN_IDENTITY");
         }
     }
@@ -75,7 +75,21 @@ public final class Agreement {
         return new Report(roster.size(),valid,invalid,errors,denied,missing,mode,fieldModes,quorum);
     }
 
-    /** Repeated trials belong to a frozen source/model/prompt/validator/parameter arm.
+    /** Separate, mandatory source verification after quorum selection.
+     * Receipts must already have passed the caller's independent security/recipient policy.
+     * This is extraction acceptance only, never authorization or payment.
+     */
+    public static Optional<Invoice> verifiedQuorum(String document,SourceVerification.Review review,
+                                    List<String> roster,List<Receipt> receipts,InvoicePolicy policy) {
+        if(review==null || !SecureExtraction.bounded(document,SecureExtraction.MAX_DOCUMENT_BYTES)
+            || SecureExtraction.hasMarker(document)
+            || !review.documentSha256().equals(SourceVerification.digest(document))) return Optional.empty();
+        return compare(roster,receipts,review.facts().keySet(),policy).quorum()
+            .filter(invoice->SourceVerification.compare(document,review,invoice,
+                SourceVerification.reconstruct(invoice)).faithful());
+    }
+
+    /** Repeated trials belong to a frozen source/model/harness/prompt/validator/parameter arm.
      * Parameter changes (including temperature/seed) require a different arm. */
     public static Report stability(RunIdentity frozen,List<String> planned,List<Trial> observations,
                                    Set<String> requiredFacts,InvoicePolicy policy) {

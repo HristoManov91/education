@@ -65,9 +65,21 @@ class ConsensusMirrorTest {
         assertEquals(Set.of("currency"),mirror.changed());
         assertFalse(SourceVerification.eligible(mirror,1.0));
     }
+    @Test void quorumMustStillPassIndependentSourceGateBeforeExtractionAcceptance(){
+        var roster=List.of("a","b","c");
+        try(var policy=new InvoicePolicy(CLOCK)){
+            var good=List.of(response("a",GOOD),response("b",NORMALIZED_VARIATION),response("c",WRONG));
+            assertEquals(parser.parse(GOOD),Agreement.verifiedQuorum(DOCUMENT,review(),roster,good,policy).orElseThrow());
+            var wrong=List.of(response("a",WRONG),response("b",WRONG),response("c",WRONG));
+            assertTrue(Agreement.verifiedQuorum(DOCUMENT,review(),roster,wrong,policy).isEmpty());
+            assertTrue(Agreement.verifiedQuorum(DOCUMENT,null,roster,good,policy).isEmpty());
+            assertTrue(Agreement.verifiedQuorum(DOCUMENT+"changed",review(),roster,good,policy).isEmpty());
+            assertTrue(Agreement.verifiedQuorum(DOCUMENT,review(),roster,List.of(response("a",GOOD)),policy).isEmpty());
+        }
+    }
     @Test void stabilityRequiresFrozenIdentityAndUsesPlannedTrialRoster(){
-        var identity=new RunIdentity(SourceVerification.digest(DOCUMENT),"model-v1","prompt-v1","validator-v1","temperature-0/seed-1");
-        var other=new RunIdentity(identity.sourceDigest(),identity.modelRevision(),identity.promptRevision(),
+        var identity=new RunIdentity(SourceVerification.digest(DOCUMENT),"model-v1","harness-v1","prompt-v1","validator-v1","temperature-0/seed-1");
+        var other=new RunIdentity(identity.sourceDigest(),identity.modelRevision(),identity.harnessRevision(),identity.promptRevision(),
             identity.validatorRevision(),"temperature-1/seed-1");
         try(var policy=new InvoicePolicy(CLOCK)){
             var trials=List.of(new Trial(identity,response("r1",GOOD)),new Trial(identity,response("r2",GOOD)),
