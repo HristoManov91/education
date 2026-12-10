@@ -52,7 +52,7 @@
 - [IntelliJ IDEA — Analyze Java Stream Operations](https://www.jetbrains.com/help/idea/analyze-java-stream-operations.html).
 - [IntelliJ IDEA — Logpoints](https://www.jetbrains.com/help/idea/logpoints.html).
 - [IntelliJ IDEA — Debugging](https://www.jetbrains.com/help/idea/debugging-code.html).
-- [JetBrains agent debugger skill](https://www.jetbrains.com/help/idea/ai-assisted-debugging.html) — проверявай версията/достъпността.
+- [JetBrains agent debugger skill](https://www.jetbrains.com/help/idea/agentic-debugging.html) — проверявай версията/достъпността.
 
 ## AI-S46 — runtime debugger evidence
 

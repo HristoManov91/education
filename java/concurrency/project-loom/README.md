@@ -942,3 +942,7 @@ Joiner.anySuccessfulOrThrow()
 ---
 
 Business scenario-то е опростено нарочно, за да държи фокуса върху concurrency модела, а не върху banking domain логиката.
+
+## AI-S46 — concurrency debugging
+
+[Actual deterministic check-then-act race and independent regression](../../../ai/agentic-development/build-the-builder/lab/debugger/README.md): two platform threads observe missing=true on a synchronized collection before a barrier permits both writes. A concurrent set fixes only the specific atomic uniqueness invariant. The debugger changes scheduling; ordinary regression without a debugger is required. This is not a virtual-thread debugger or Structured Concurrency test; existing Loom tests remain canonical.
