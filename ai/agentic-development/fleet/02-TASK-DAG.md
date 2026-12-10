@@ -40,3 +40,7 @@ public synchronized Optional<Lease> startNext() {
 ## AI-S43 — extension lifecycle
 
 [BBA-16](../build-the-builder/16.md) extends task decomposition with proposed parent/dependency graphs, total worker/depth constraints and non-escalating grants. The independent static validator does not replace TaskFleet scheduling/leases.
+
+## AI-S48 — governed software factory
+
+[AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) adds a real PostgreSQL17 project-row queue with SKIP LOCKED, one-held-item unique index, persistent epoch and unknown-start reconciliation. The original in-memory TaskFleet remains canonical for parallel resource scheduling; this serial project fixture does not replace it.

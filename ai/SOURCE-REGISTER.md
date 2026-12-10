@@ -78,6 +78,8 @@
 
 | AI-S47 | [Toxic Flows in MCP Servers and Skills: What Your Agent Blindly Trusts — Brian Vermeer](https://www.youtube.com/watch?v=c4F7Iy3XqaY) | Exact SRT 80499 chars/bytes, 1145 cues 00:00:03.274–49:37.064 reopened 2026-12-10; dated Snyk ToxicSkills research, official MCP tools/Skills and tagged Java SDK 2.2.0 source inspected. Independent defensive loopback/counter and inert file/scan gate lab; no original attack payloads, real scanner/model or external connector. CI pending. | [AS-09](security/09-MCP-SECURITY.md), [AS-10](security/10-SKILLS-SUPPLY-CHAIN.md), [source map](security/lab/toxic-flows/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S48 | [We created our own AI orchestrator and it became so much more! — Ricky van Rijn](https://www.youtube.com/watch?v=niBYuCuViGw) | Exact SRT 67281 chars/bytes, 930 cues 00:00:09.259–51:28.628 reopened 2026-12-10; public OpenJCockpit POM, architecture/runtime/ControlTower/spec-queue docs, Java transitions and Rego inspected; later repo snapshot distinct from lecture. Independent actual OPA/PostgreSQL and readiness lab; no original deployment or model/Git writes. CI pending. | [AGW-10](agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md), [source map](agentic-systems/governed-workflows/factory-lab/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -161,3 +163,5 @@
 - 2026-12-10: AI-S46 — evidence-first owned JDI runtime debugging, method/line events, thread-filtered path, deterministic race and independent regressions; BBA-11 extended without adding a chapter.
 
 - 2026-12-10: AI-S47 — actual cross-server composition admission, exact tool definition/identity and artifact snapshot drift, bounded skill inventory and version-bound scan/approval lifecycle. AS-09/10 extended, no new chapter.
+
+- 2026-12-10: AI-S48 — governed software factory, specification readiness, OPA policy and durable project queue, unknown-outcome reconciliation and integration eligibility; AGW-10 added, existing owners retained.

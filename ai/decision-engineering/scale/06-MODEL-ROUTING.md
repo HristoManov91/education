@@ -47,3 +47,7 @@ Canonical docs and task spec + AGENTS.md/portable skills + thin harness adapters
 ## AI-S42 — accountable autonomy extension
 
 [AE-SCALE-08](08-RISK-TIERED-AUTONOMY.md) discusses provider availability and sovereignty; only reviewed eligible fallback, not an unrestricted route or a claim about a specific provider incident.
+
+## AI-S48 — governed software factory
+
+[AGW-10](../../agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) studies OpenJCockpit's local/cloud routing through LiteLLM and documented direct OpenAI routes. Routing remains a separately governed policy, not price-only choice. No actual provider benchmarking or contextual-bandit implementation.

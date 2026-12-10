@@ -1,4 +1,4 @@
-# AGW-01–09 · Governed workflows: от agent exploration към проверен Java код
+# AGW-01–10 · Governed workflows: от agent exploration към проверен Java код
 
 P1 · Java backend / platform engineering. [Jeremy Adams — Agents Shouldn't Control Control Flow](https://www.youtube.com/watch?v=oey2TbFvfWE), предоставен English auto-generated SRT, 00:00:03–40:24; прегледан 2026-12-04. Продължение на [AA-01–11](../README.md) и [Spring AI Harness](../spring-harness/README.md). Не отричаме dynamic planning; когато path е познат, доказан и governance е ясен, преминаваме към deterministic execution.
 
@@ -15,6 +15,7 @@ P1 · Java backend / platform engineering. [Jeremy Adams — Agents Shouldn't Co
 | [AGW-07](07-DRIFT-GOVERNANCE.md) | Drift and capability governance | Denial before reads and runtime revoke |
 | [AGW-08](08-VERSIONED-SKILLS.md) | Versioned skills and release | Trusted fixture manifest, exact hashes |
 | [AGW-09](09-INTEGRATED-LAB.md) | Integrated exercise | Four→five-source scenario, named CI |
+| [AGW-10](10-SOFTWARE-FACTORY.md) | Governed software factory | Actual OPA/Rego and PostgreSQL queue, independent readiness and integration eligibility |
 
 [Canonical contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
@@ -36,3 +37,7 @@ mvn -B --no-transfer-progress -f ai/agentic-systems/governed-workflows/lab/pom.x
 ```
 
 Java 25, isolated Boot 4.2.0 dependency management, Spring AI 2.1.0, Neo4j Community 5.26.34 LTS, Java Driver 5.28.15. Docker for the integration profile. [Dedicated CI](../../../.github/workflows/governed-workflows.yml). No Codex, paid calls, credentials, actual CRM/ERP/MCP, or Aura. Original demo repo unconfirmed; synthetic graph and independently authored tests, not a reconstruction of actual customer data. No production speedup or financial decision claim. PostgreSQL/Oracle comparison is conceptual. See [scope](09-INTEGRATED-LAB.md).
+
+## AI-S48 — governed software factory
+
+[AGW-10](10-SOFTWARE-FACTORY.md) connects existing SDD, fleet, policy and durable workflow contracts in the [standalone factory lab](factory-lab/README.md). Actual OPA 1.22.4/Rego, Java HTTP client and PostgreSQL17 transaction/locking/journal tests; 30 Java + 9 Rego named cases (CI authoritative). Oracle19c manual SQL and lock verification only. No live agent, remote runtime sender, real Git merge or OpenJCockpit deployment. Existing Neo4j/compiler lab remains canonical for AGW-01–09.

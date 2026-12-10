@@ -62,3 +62,7 @@ Native Spring AI 2.1 confirmation integration reuses this actual ApprovalWorkflo
 [LAR-01–11](langchain4j-runtime/09.md) extends this chapter with actual LangChain4j 1.22.0/beta32 runtime evidence. Original pure teaching policy remains canonical. Scripted inference; tagged cap/recovery limits documented, no live models or new database runtime.
 
 [AA-15 MCP Tasks](15-MCP-TASKS.md) extends the wire lifecycle with persisted task status and PG row-lock tests. Task completion is not proof of business-effect idempotency; AA-08 remains canonical for the transaction/inbox/outbox contract.
+
+## AI-S48 — governed software factory
+
+[AGW-10](governed-workflows/10-SOFTWARE-FACTORY.md) adds a separate project queue lifecycle: committed STARTING, expiry into RECONCILE, independently confirmed existing run or terminal no-effect before a bounded retry, exact candidate integration and durable transition journal. [PG17/Oracle19c SQL and locking notes](governed-workflows/factory-lab/DATABASES.md) are engine-specific; Oracle remains manual. No claim of exactly-once remote effects.

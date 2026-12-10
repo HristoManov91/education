@@ -19,7 +19,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-systems/clean-architecture](../../ai/agentic-systems/clean-architecture/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 8 |
 | [agentic-systems/design-patterns-extension](../../ai/agentic-systems/design-patterns-extension/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 6 |
 | [agentic-systems/first-principles](../../ai/agentic-systems/first-principles/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 8 |
-| [agentic-systems/governed-workflows](../../ai/agentic-systems/governed-workflows/README.md) | [T07](LEARNING-ROADMAP.md#t07) | 9 |
+| [agentic-systems/governed-workflows](../../ai/agentic-systems/governed-workflows/README.md) | [T07](LEARNING-ROADMAP.md#t07) | 10 |
 | [agentic-systems/langchain4j-runtime](../../ai/agentic-systems/langchain4j-runtime/README.md) | [T09](LEARNING-ROADMAP.md#t09) | 11 |
 | [agentic-systems/production-infrastructure](../../ai/agentic-systems/production-infrastructure/README.md) | [T17](LEARNING-ROADMAP.md#t17) | 14 |
 | [agentic-systems/spring-harness](../../ai/agentic-systems/spring-harness/README.md) | [T08](LEARNING-ROADMAP.md#t08) | 15 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 15 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 9 |
 
-Total: 29 modules; 306 indexed lessons.
+Total: 29 modules; 307 indexed lessons.
 
 ## agentic-development
 
@@ -279,6 +279,7 @@ Total: 29 modules; 306 indexed lessons.
 | [07-DRIFT-GOVERNANCE.md](../../ai/agentic-systems/governed-workflows/07-DRIFT-GOVERNANCE.md) | [T16](LEARNING-ROADMAP.md#t16) |
 | [08-VERSIONED-SKILLS.md](../../ai/agentic-systems/governed-workflows/08-VERSIONED-SKILLS.md) | [T05](LEARNING-ROADMAP.md#t05) |
 | [09-INTEGRATED-LAB.md](../../ai/agentic-systems/governed-workflows/09-INTEGRATED-LAB.md) | [T07](LEARNING-ROADMAP.md#t07) |
+| [10-SOFTWARE-FACTORY.md](../../ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md) | [T07](LEARNING-ROADMAP.md#t07) |
 
 ## agentic-systems/langchain4j-runtime
 
@@ -540,3 +541,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S45 | [T07](LEARNING-ROADMAP.md#t07), [T09](LEARNING-ROADMAP.md#t09), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |
 | AI-S46 | [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17) |
 | AI-S47 | [T05](LEARNING-ROADMAP.md#t05), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16) |
+| AI-S48 | [T07](LEARNING-ROADMAP.md#t07), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18), [T19](LEARNING-ROADMAP.md#t19) |
