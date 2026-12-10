@@ -310,6 +310,18 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 
 - [agentic-systems/14-MCP-APPS.md](../../ai/agentic-systems/14-MCP-APPS.md) — Separate MCP Apps host boundary
 - [build-the-builder/05.md](../../ai/agentic-development/build-the-builder/05.md) — Distinct ACP session protocol
+- [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Owned JVM session and event lifecycle
+
+### TOOLS-RUNTIME-DEBUGGER
+
+**Evidence-driven runtime debugging with owned JVM sessions**
+
+Основен материал: [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md).
+
+- [coding-harness/02.md](../../ai/agentic-development/coding-harness/02.md) — Debugger events as runtime sensors
+- [coding-harness/05.md](../../ai/agentic-development/coding-harness/05.md) — Independent regression before accepting repair
+- [build-the-builder/16.md](../../ai/agentic-development/build-the-builder/16.md) — Owned session boundary and cleanup
+- [jfr-troubleshooting/INTELLIJ-DEBUGGER-PLAYBOOK.md](../../java/jvm/jfr-troubleshooting/INTELLIJ-DEBUGGER-PLAYBOOK.md) — Version-specific manual IDE workflow
 
 ## T06 — AI Agents & Design Patterns
 
@@ -585,6 +597,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [coding-harness/03.md](../../ai/agentic-development/coding-harness/03.md) — Integrated bank
 - [decision-engineering/08-AI-MIGRATION-ENGINEERING.md](../../ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md) — Actual resolved Maven graph, namespace and runtime compatibility evidence
 - [architecture-observability/13.md](../../ai/agentic-development/architecture-observability/13.md) — Custom compiler/source rules and actual frozen store
+- [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Actual bounded JDI observations
 
 ### HARNESS-PROTECT
 
@@ -608,6 +621,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [regulated-harness/09.md](../../ai/agentic-development/regulated-harness/09.md) — Scorecard
 - [quality-gates/08-EXPERIMENTS-EVIDENCE.md](../../ai/agentic-development/quality-gates/08-EXPERIMENTS-EVIDENCE.md) — Experiments
 - [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Inactivity and repeat-without-progress guards
+- [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Evidence-first debugging and ordinary no-debug regression
 
 ## T13 — Testing & Eval-Driven Development
 
@@ -918,6 +932,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [production-infrastructure/09.md](../../ai/agentic-systems/production-infrastructure/09.md) — Egress
 - [production-infrastructure/14.md](../../ai/agentic-systems/production-infrastructure/14.md) — Credential cache and trusted route
 - [sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md](../../ai/security/sandbox/08-HOSTILE-AGENT-THREAT-MODEL.md) — Independent evidence and fail-closed admission
+- [build-the-builder/11.md](../../ai/agentic-development/build-the-builder/11.md) — Narrow owned debugger authority, no external attach
 
 ### SEC-TESTING
 

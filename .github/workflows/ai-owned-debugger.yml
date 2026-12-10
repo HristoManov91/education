@@ -1,0 +1,36 @@
+name: Owned JDI Debugger — AI-S46
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-development/build-the-builder/11.md'
+      - 'ai/agentic-development/build-the-builder/lab/debugger/**'
+      - '.github/workflows/ai-owned-debugger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  owned-runtime-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: ai/agentic-development/build-the-builder/lab/debugger
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Real JDI / JDWP and independent regressions
+        run: |
+          set -o pipefail
+          java -version
+          python3 run_lab.py 2>&1 | tee debugger-evidence.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owned-jdi-evidence
+          path: ai/agentic-development/build-the-builder/lab/debugger/debugger-evidence.txt
+          if-no-files-found: warn

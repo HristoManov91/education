@@ -52,4 +52,8 @@
 - [IntelliJ IDEA — Analyze Java Stream Operations](https://www.jetbrains.com/help/idea/analyze-java-stream-operations.html).
 - [IntelliJ IDEA — Logpoints](https://www.jetbrains.com/help/idea/logpoints.html).
 - [IntelliJ IDEA — Debugging](https://www.jetbrains.com/help/idea/debugging-code.html).
-- [JetBrains agent debugger skill](https://www.jetbrains.com/help/idea/ai-assisted-debugging.html) — проверявай версията/достъпността.
+- [JetBrains agent debugger skill](https://www.jetbrains.com/help/idea/agentic-debugging.html) — проверявай версията/достъпността.
+
+## AI-S46 — runtime debugger evidence
+
+[BBA-11](../../../ai/agentic-development/build-the-builder/11.md) adds actual JDI line/method-entry/step, separate JAR, reflection/dynamic proxy, thread-filtered dependent breakpoint, three suspension policies and deterministic race tests. IntelliJ Stream Debugger, actual logpoint expression evaluation and MCP integration remain manual. Updated version-specific [IntelliJ agentic debugging help](https://www.jetbrains.com/help/idea/agentic-debugging.html) (2026.1.3+ tools, 2026.2+ router; verify edition/plugin).

@@ -74,6 +74,8 @@
 
 | AI-S45 | [Taming the Chaos: Security and Predictability in LLM Powered Applications — Rustam Mehmandarov](https://www.youtube.com/watch?v=vNeyNkeU4ms) | Exact SRT 84639 chars/bytes, 1179 cues 00:00:03.274–48:35.319 reopened 2026-12-10; original GPLv3 companion code/POM inspected, tagged LangChain4j 1.22.0 APIs verified. Independent Java extraction, consensus and mirror lab; no copied demo, actual provider/Ollama or payment. CI pending. | [AS-15](security/15-SECURE-EXTRACTION.md), [AE-13](evaluation/13-CONSENSUS-STABILITY-MIRROR.md), [source map](security/extraction-lab/SOURCES-AND-EVIDENCE.md) |
 
+| AI-S46 | [Teaching a New Dog Old Tricks: Give the Agent a Debugger — Anton Arhipov](https://www.youtube.com/watch?v=rk22mStXsGU) | Exact SRT 55372 chars/bytes, 889 cues 00:00:03.274–34:50.838 reopened 2026-12-10; JDK25 JDI API/OpenJDK source and IntelliJ 2026.3 help inspected. Independent actual local debugger and regressions, original demo source unavailable. 13/13 on local JDK21; JDK25 CI pending, no actual IDE/model. | [BBA-11](agentic-development/build-the-builder/11.md), [source map](agentic-development/build-the-builder/lab/debugger/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -153,3 +155,5 @@
 - 2026-12-09: AI-S44 — deterministic architectural checks, frozen violation ratcheting and structural mutation testing; existing AOG module retained.
 
 - 2026-12-10: AI-S45 — actual framework guardrails, deterministic business extraction and independent quorum/stability/mirror verification; existing AS and AE modules retained.
+
+- 2026-12-10: AI-S46 — evidence-first owned JDI runtime debugging, method/line events, thread-filtered path, deterministic race and independent regressions; BBA-11 extended without adding a chapter.

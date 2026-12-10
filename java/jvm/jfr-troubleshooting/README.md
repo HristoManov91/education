@@ -1303,3 +1303,7 @@ start recording
 ---
 
 Лабораторията използва Java 25 като project baseline. JavaOne 2026 материалът сочи и към Java 26 документация; core JFR mental model-ът е същият, но винаги проверявай конкретната JDK версия за event availability и нови capabilities.
+
+## AI-S46 — runtime debugger evidence
+
+[Actual owned debugger lab](../../../ai/agentic-development/build-the-builder/lab/debugger/README.md) is a separate Java 21+/25 local fixture with independent regressions. Use JFR/metrics/traces for production investigation; do not attach agent debuggers to production.
