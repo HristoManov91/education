@@ -29,3 +29,7 @@ GATool v0.1.0 in-process callback does not automatically apply MCP scope checks,
 The lecturer's read suite unexpectedly updated three pets and polluted later cases. Test exact tool name, exact arguments and independent observed state, then answer quality. Use fresh fixtures, writes disabled for reads, no-tool examples, missing date/phone that must prompt for input rather than invent data, cross-owner, wrong scope, malformed schema and repeated request controls. A correct tool F1 score cannot prove arguments or side effects. See canonical [AE-06](../evaluation/06-TOOL-TRAJECTORY.md), [AE-08](../evaluation/08-SECURITY-RED-TEAMING.md). The [Promptfoo worksheet](lab/legacy-mcp/PROMPTFOO.md) is optional; deterministic wire tests run without any model.
 
 Read [GATool tag README](https://github.com/api-agent-bridge/gatool/blob/v0.1.0/README.md), [MCP 2025-11-25 authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693), [Keycloak docs](https://www.keycloak.org/documentation).
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — Curated tool descriptions should expose dependencies, reversibility, blast radius and independently observable completion. Intent composition stays in application code; annotations are not authorization.
