@@ -29,7 +29,7 @@ P1/P2 · [Vadim Briliantov — Build the Builder](https://www.youtube.com/watch?
 | 2 — ACP Client/Agent | [actual Java SDK 0.83.0 STDIO subprocess](lab/acp/README.md), capabilities/session/update/permission/cancel |
 | 3 — Multi-agent | [two local processes + independent typed verifier](lab/acp/src/main/java/bg/hristomanov/education/bba/BuilderWorkflow.java) |
 | 4 — Protocol compatibility | [independent Python wire suite](lab/acp/wire_test.py), [official experimental TCK runbook](TCK-RUNBOOK.md) |
-| 5 — IDE intelligence | [manual refactoring/debugger](IDE-RUNBOOK.md), reuse existing javac navigation and debugger materials |
+| 5 — IDE intelligence | [manual refactoring/debugger](IDE-RUNBOOK.md), [actual owned JDI debugger](lab/debugger/README.md), reuse existing javac navigation |
 
 Java 25 separate reactor, no provider calls: `cd lab && mvn -B verify`. Run independent wire suite from lab/acp after `mvn -B dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`: `python3 -m unittest -v wire_test.py`. CI checks named JUnit inventory and wire tests. No real IDE or external agents, no production sandbox or certification. [Contracts](SPECIFICATION.md) · [Sources](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
@@ -46,3 +46,7 @@ Java 25 separate reactor, no provider calls: `cd lab && mvn -B verify`. Run inde
 ## AI-S43 — extension lifecycle
 
 [BBA-15/16](15.md) · [Independent catalog/plugin/sidecar lab](lab/extensions/README.md). Actual local HTTP/file integrity, official Agent Plugins 1.0.0 schemas, bounded plan validation, real local child lifecycle and Chromium panel; no live vendor agent or model. Existing ACP, MCP Apps/Skills, fleet and security labs remain canonical.
+
+## AI-S46 — actual debugger-first runtime evidence
+
+[BBA-11](11.md) substantially extended; [owned JDI lab](lab/debugger/README.md) runs 13 named real-JVM and independent no-debug regression scenarios. JDK21 local proof, JDK25 CI; no new module or chapter, no third-party dependency, no paid inference, real IDE or external attach. Existing JFR, tracing, concurrency and security controls remain canonical.

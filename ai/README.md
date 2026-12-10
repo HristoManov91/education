@@ -78,3 +78,5 @@ AI-S43: [BBA-15/16](agentic-development/build-the-builder/15.md) — JIT skill/p
 AI-S44: [AOG-13/14](agentic-development/architecture-observability/13.md) — deterministic architecture checks, legacy ratcheting and architectural mutation testing.
 
 AI-S45: [AS-15](security/15-SECURE-EXTRACTION.md) and [AE-13](evaluation/13-CONSENSUS-STABILITY-MIRROR.md) — secure extraction, deterministic validation, whole-record quorum, stability and independent mirror verification.
+
+AI-S46: [BBA-11](agentic-development/build-the-builder/11.md) — actual owned JDI debugger, source/runtime evidence, bounded lifecycle and independent regression.

@@ -65,7 +65,7 @@ Generated from [catalog.json](catalog.json). Existing = наличен мате�
 
 **Tool Calling, Skills, MCP, ACP & A2A** — Capabilities, protocols, permissions and lifecycle.
 
-Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp) · [TOOLS-MRTR](CONCEPT-INDEX.md#tools-mrtr) · [TOOLS-MCP-APPS](CONCEPT-INDEX.md#tools-mcp-apps) · [GRAPHQL-CURATED-TOOLS](CONCEPT-INDEX.md#graphql-curated-tools) · [GRAPHQL-SCHEMA-DISCOVERY](CONCEPT-INDEX.md#graphql-schema-discovery) · [TOOLS-JIT-PLUGINS](CONCEPT-INDEX.md#tools-jit-plugins) · [TOOLS-SESSION-SIDECARS](CONCEPT-INDEX.md#tools-session-sidecars).
+Начало: [TOOLS-LOOP](CONCEPT-INDEX.md#tools-loop) · [TOOLS-STRUCTURED](CONCEPT-INDEX.md#tools-structured) · [TOOLS-SKILLS](CONCEPT-INDEX.md#tools-skills) · [TOOLS-PROTOCOLS](CONCEPT-INDEX.md#tools-protocols) · [TOOLS-ACP](CONCEPT-INDEX.md#tools-acp) · [TOOLS-MRTR](CONCEPT-INDEX.md#tools-mrtr) · [TOOLS-MCP-APPS](CONCEPT-INDEX.md#tools-mcp-apps) · [GRAPHQL-CURATED-TOOLS](CONCEPT-INDEX.md#graphql-curated-tools) · [GRAPHQL-SCHEMA-DISCOVERY](CONCEPT-INDEX.md#graphql-schema-discovery) · [TOOLS-JIT-PLUGINS](CONCEPT-INDEX.md#tools-jit-plugins) · [TOOLS-SESSION-SIDECARS](CONCEPT-INDEX.md#tools-session-sidecars) · [TOOLS-RUNTIME-DEBUGGER](CONCEPT-INDEX.md#tools-runtime-debugger).
 
 Основни модули:
 - [agentic-development/build-the-builder](../../ai/agentic-development/build-the-builder/README.md)
