@@ -36,3 +36,7 @@ Authorization ([AS-05](05-TOOL-AUTHORIZATION.md)) answers whether the actor may 
 ## AI-S45 — secure extraction and fidelity
 
 [AS-15](15-SECURE-EXTRACTION.md) adds Bouncer routing with exact labels, bounded correction and typed verdicts. A security refusal is terminal; ACCEPTED extraction is not user consent, payment authority or source authenticity.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../agentic-systems/21-AGENT-READY-API.md) — Destruction binds approval to exact resource version, dependency roster, backup evidence, expiry and separate reviewer. Parent-row locking and transactional revalidation close the participating-writer TOCTOU gap.

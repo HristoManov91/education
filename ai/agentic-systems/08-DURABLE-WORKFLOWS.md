@@ -66,3 +66,7 @@ Native Spring AI 2.1 confirmation integration reuses this actual ApprovalWorkflo
 ## AI-S48 — governed software factory
 
 [AGW-10](governed-workflows/10-SOFTWARE-FACTORY.md) adds a separate project queue lifecycle: committed STARTING, expiry into RECONCILE, independently confirmed existing run or terminal no-effect before a bounded retry, exact candidate integration and durable transition journal. [PG17/Oracle19c SQL and locking notes](governed-workflows/factory-lab/DATABASES.md) are engine-specific; Oracle remains manual. No claim of exactly-once remote effects.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — The impact-plan fixture specializes approval to exact dependency roster and shared parent-row writer lock. It adds real PostgreSQL TOCTOU tests, not a duplicate general approval workflow.

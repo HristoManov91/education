@@ -15,7 +15,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [agentic-development/quality-gates](../../ai/agentic-development/quality-gates/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 8 |
 | [agentic-development/regulated-harness](../../ai/agentic-development/regulated-harness/README.md) | [T12](LEARNING-ROADMAP.md#t12) | 9 |
 | [agentic-development/spec-driven-development](../../ai/agentic-development/spec-driven-development/README.md) | [T11](LEARNING-ROADMAP.md#t11) | 12 |
-| [agentic-systems](../../ai/agentic-systems/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 20 |
+| [agentic-systems](../../ai/agentic-systems/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 21 |
 | [agentic-systems/clean-architecture](../../ai/agentic-systems/clean-architecture/README.md) | [T15](LEARNING-ROADMAP.md#t15) | 8 |
 | [agentic-systems/design-patterns-extension](../../ai/agentic-systems/design-patterns-extension/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 6 |
 | [agentic-systems/first-principles](../../ai/agentic-systems/first-principles/README.md) | [T06](LEARNING-ROADMAP.md#t06) | 8 |
@@ -34,7 +34,7 @@ Generated from [catalog.json](catalog.json). One primary track per indexed lesso
 | [security](../../ai/security/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 15 |
 | [security/sandbox](../../ai/security/sandbox/README.md) | [T16](LEARNING-ROADMAP.md#t16) | 9 |
 
-Total: 29 modules; 308 indexed lessons.
+Total: 29 modules; 309 indexed lessons.
 
 ## agentic-development
 
@@ -229,6 +229,7 @@ Total: 29 modules; 308 indexed lessons.
 | [18-CURATED-GRAPHQL-MCP.md](../../ai/agentic-systems/18-CURATED-GRAPHQL-MCP.md) | [T05](LEARNING-ROADMAP.md#t05) |
 | [19-DYNAMIC-API-SCHEMA-DISCOVERY.md](../../ai/agentic-systems/19-DYNAMIC-API-SCHEMA-DISCOVERY.md) | [T05](LEARNING-ROADMAP.md#t05) |
 | [20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) | [T07](LEARNING-ROADMAP.md#t07) |
+| [21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) | [T15](LEARNING-ROADMAP.md#t15) |
 
 ## agentic-systems/clean-architecture
 
@@ -545,3 +546,4 @@ Source provenance and exact original URLs stay in [source register](../SOURCE-RE
 | AI-S48 | [T07](LEARNING-ROADMAP.md#t07), [T10](LEARNING-ROADMAP.md#t10), [T11](LEARNING-ROADMAP.md#t11), [T12](LEARNING-ROADMAP.md#t12), [T16](LEARNING-ROADMAP.md#t16), [T18](LEARNING-ROADMAP.md#t18), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S49 | [T02](LEARNING-ROADMAP.md#t02), [T10](LEARNING-ROADMAP.md#t10), [T12](LEARNING-ROADMAP.md#t12), [T13](LEARNING-ROADMAP.md#t13), [T16](LEARNING-ROADMAP.md#t16), [T19](LEARNING-ROADMAP.md#t19) |
 | AI-S50 | [T02](LEARNING-ROADMAP.md#t02), [T05](LEARNING-ROADMAP.md#t05), [T06](LEARNING-ROADMAP.md#t06), [T07](LEARNING-ROADMAP.md#t07), [T09](LEARNING-ROADMAP.md#t09), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17), [T18](LEARNING-ROADMAP.md#t18) |
+| AI-S51 | [T05](LEARNING-ROADMAP.md#t05), [T06](LEARNING-ROADMAP.md#t06), [T07](LEARNING-ROADMAP.md#t07), [T13](LEARNING-ROADMAP.md#t13), [T15](LEARNING-ROADMAP.md#t15), [T16](LEARNING-ROADMAP.md#t16), [T17](LEARNING-ROADMAP.md#t17), [T18](LEARNING-ROADMAP.md#t18) |

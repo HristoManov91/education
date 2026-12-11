@@ -95,3 +95,7 @@ Nucleo Tool е typed leaf; Doer кодира application-selected steps; Thinker
 ## Checklist за production review
 
 Exact actor/tenant/run/item; model не публикува; immutable source и independent oracle; version check при effect; atomic admission на всички ресурси; bounded wait/retry; различаваме known failure от unknown; не освобождаваме unknown без reconciliation; cancellation и queue cleanup; no transaction across inference; измерваме queue wait, estimated/actual tokens, saturation, denied requests, unknown holds и reconciliation без чувствителни payloads.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — Complement the application-owned model port with agent-ready backend contracts: accepted request versus verified effect, exact intent and operation handle, unknown outcome reconciliation.

@@ -21,3 +21,7 @@ Completed includes a tool result with isError true; failed means JSON-RPC execut
 **Lab:** [extensions_lab.py](lab/modern-mcp/extensions_lab.py) deliberately implements a limited Tasks subset over actual HTTP with PostgreSQL transactions and row locks. [Tests](lab/modern-mcp/test_extensions.py) verify repeated creation, independent endpoint reopen, owner isolation, input_required→completed, error result vs failed, cancellation race and missing capability. It uses a test-controlled worker, no external side effect, scheduler, task notifications, TTL cleanup or official Tasks SDK. SDK 2.2.0 does not implement this extension in the tested Java path.
 
 **Database notes:** PostgreSQL uses uuid, timestamptz, jsonb, ON CONFLICT and SELECT FOR UPDATE. Oracle19c equivalents are explicit RAW(16) or CHAR(36), TIMESTAMP WITH TIME ZONE, CLOB with IS JSON and unique constraint + carefully handled insert collision; newer Oracle versions have native JSON. Lock/transaction behavior must be independently tested on Oracle. No Oracle runtime in this fixture. Do not port PostgreSQL syntax unchanged.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — REST 202 and operation polling require independent observed business completion. The HTTP fixture is distinct from this versioned MCP Tasks protocol and has no durable restart claim.

@@ -792,6 +792,10 @@
         {
           "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
           "track": "T07"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "track": "T15"
         }
       ]
     },
@@ -2211,6 +2215,10 @@
         {
           "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
           "note": "Deterministic parser first; bounded fallback and verified publication."
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Actual HTTP diagnostics, root dependency then independent reads."
         }
       ]
     },
@@ -2243,6 +2251,10 @@
         {
           "path": "ai/agentic-systems/governed-workflows/10-SOFTWARE-FACTORY.md",
           "note": "Separate queue lifecycle and exact integration observation"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Exact impact roster and parent locking, separate observed async completion."
         }
       ]
     },
@@ -2807,6 +2819,10 @@
         {
           "path": "ai/agentic-development/agent-control-theory/08.md",
           "note": "Persisted ledger"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Scripted golden intent, observed calls, forbidden effects and final state."
         }
       ]
     },
@@ -3047,6 +3063,10 @@
         {
           "path": "ai/agentic-development/regulated-harness/04.md",
           "note": "Regulated policies"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Dependencies, reversibility, blast radius and completion as semantic contract."
         }
       ]
     },
@@ -3135,6 +3155,10 @@
         {
           "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
           "note": "Exact host-issued actor/tenant/run/item scope."
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Discovery is not an authorization grant; exact item scope."
         }
       ]
     },
@@ -3167,6 +3191,10 @@
         {
           "path": "ai/security/15-SECURE-EXTRACTION.md",
           "note": "Accepted extraction is not authorization"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Immutable impact plan, independent approval and version/dependency revalidation."
         }
       ]
     },
@@ -3615,6 +3643,10 @@
         {
           "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
           "note": "Independent transactional business effects"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "HTTP 202 and independent completion; distinct from dated MCP Tasks wire."
         }
       ]
     },
@@ -3707,6 +3739,10 @@
         {
           "path": "ai/decision-engineering/08-AI-MIGRATION-ENGINEERING.md",
           "note": "Migration versus wrapping"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Per-capability wrap/reshape/redesign and semantic gap."
         }
       ]
     },
@@ -3719,6 +3755,10 @@
         {
           "path": "ai/security/05-TOOL-AUTHORIZATION.md",
           "note": "Independent authorization"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Intent-specific composed operation, complete semantic contract."
         }
       ]
     },
@@ -3731,6 +3771,10 @@
         {
           "path": "ai/agentic-systems/spring-harness/06-PROGRESSIVE-TOOL-DISCOVERY.md",
           "note": "Canonical progressive disclosure"
+        },
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Code Mode vs authorized discovery vs typed read-plan admission."
         }
       ]
     },
@@ -4111,7 +4155,12 @@
       "title": "Application-owned embedded AI and verified publication",
       "track": "T07",
       "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
-      "extensions": []
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/21-AGENT-READY-API.md",
+          "note": "Agent-ready API design complements host-owned orchestration."
+        }
+      ]
     },
     {
       "id": "CONTEXT-ARTIFACT-HANDOFF",
@@ -4133,6 +4182,66 @@
       "track": "T18",
       "owner": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
       "extensions": []
+    },
+    {
+      "id": "ARCH-SEMANTIC-API",
+      "title": "Agent-ready semantic API contracts and per-capability adaptation",
+      "track": "T15",
+      "owner": "ai/agentic-systems/21-AGENT-READY-API.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/17-LEGACY-GRAPHQL-FACADE.md",
+          "note": "Legacy facade and transport decisions"
+        },
+        {
+          "path": "docs/documentation-engineering/06-AI-READY-DOCUMENTATION.md",
+          "note": "Explicit semantics as documentation contract"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-INTENT-DIAGNOSTICS",
+      "title": "Intent-oriented composite API with partial and inconsistent evidence",
+      "track": "T07",
+      "owner": "ai/agentic-systems/21-AGENT-READY-API.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/09-RELIABILITY-OBSERVABILITY.md",
+          "note": "Fault policy and observed outcomes"
+        }
+      ]
+    },
+    {
+      "id": "SEC-IMPACT-PLAN",
+      "title": "Version-bound impact plan and dependency-writer locking",
+      "track": "T16",
+      "owner": "ai/agentic-systems/21-AGENT-READY-API.md",
+      "extensions": [
+        {
+          "path": "ai/security/07-GUARDRAILS-APPROVAL.md",
+          "note": "Consent and reauthorization"
+        },
+        {
+          "path": "ai/agentic-systems/08-DURABLE-WORKFLOWS.md",
+          "note": "Durable local effects and replay"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-OBSERVED-COMPLETION",
+      "title": "Asynchronous API operation and independently observed business completion",
+      "track": "T07",
+      "owner": "ai/agentic-systems/21-AGENT-READY-API.md",
+      "extensions": [
+        {
+          "path": "ai/agentic-systems/15-MCP-TASKS.md",
+          "note": "Separate versioned MCP Tasks wire lifecycle"
+        },
+        {
+          "path": "ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md",
+          "note": "Unknown outcomes and reconciliation"
+        }
+      ]
     }
   ],
   "sources": [
@@ -4577,6 +4686,19 @@
         "T06",
         "T07",
         "T09",
+        "T13",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S51",
+      "tracks": [
+        "T05",
+        "T06",
+        "T07",
         "T13",
         "T15",
         "T16",

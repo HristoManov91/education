@@ -49,3 +49,7 @@ Native tool confirmation is separate from authorization/idempotency. Actual mana
 ### AI-S50 — Embedded enterprise execution
 
 [AA-20](../agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — An actor's general rights do not authorize a different item in the current run; exact host-issued execution scope.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../agentic-systems/21-AGENT-READY-API.md) — Semantic metadata and catalog inclusion never grant execution authority. The loopback facade tests exact actor/item before dispatch; unsafe arbitrary execution is excluded.

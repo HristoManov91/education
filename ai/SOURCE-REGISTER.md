@@ -83,6 +83,8 @@
 | AI-S49 | [Who to blame? The AI, The Programmer, or The Prompt? — Makan Sepehrifar](https://www.youtube.com/watch?v=VmPMUGImB-M) | Exact SRT 66551 chars/bytes, 1004 cues 00:00:03.274–39:52.520 reopened 2026-12-10; CamoLeak primary report, Ollama advisory/auth docs, CVE CNA records and 2025 Anthropic poisoning research checked. Historical corrections and independent defensive Git/HTTP/ownership exercise; no original exploit or actual model. CI pending. | [AS-01](security/01-THREAT-MODELING.md), [source map](security/lab/responsibility/SOURCES-AND-EVIDENCE.md) |
 | AI-S50 | [Why Java Is Perfect for AI Just Not the AI You’re Thinking Of](https://www.youtube.com/watch?v=hHu3rLsbYog) — Trisha Gee, Andrey Santrosyan (Devoxx 2026) | Exact SRT 85,141 bytes / 85,136 chars, 1,188 cues 00:00:03.274–45:47.811 reopened 2026-12-10; JEPs, provider rate-limit docs, pinned Nucleo v0.1.1 source. Independent Java 25 lab and isolated real API smoke; no actual provider/DB. CI pending. | [AA-20](agentic-systems/20-EMBEDDED-AI-EXECUTION.md) · [source/evidence](agentic-systems/lab/embedded-ai/SOURCE.md) |
 
+| AI-S51 | [Wrap, Reshape, or Redesign: Retrofitting Your APIs for a World of Agents](https://www.youtube.com/watch?v=ymLlOAB8h_c) — Horacio Gonzalez (Devoxx 2026) | Exact SRT 61,529 bytes/chars, 881 cues 00:00:01.964–47:37.480 reopened 2026-12-10; source map distinguishes conference and later product docs. Independent HTTP and PG impact-plan contracts; reShapr 1.1.0 source verified, local fixture only and manual gateway. CI required. | [AA-21](agentic-systems/21-AGENT-READY-API.md) · [source map](agentic-systems/lab/agent-ready-api/SOURCES-AND-EVIDENCE.md) |
+
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
 ## История
@@ -172,3 +174,5 @@
 - 2026-12-10: AI-S49 — shared responsibility, incident-derived control ownership, agent configuration and context integrity, local model artifact lifecycle; AS-01 and existing chapters extended, no duplicate module.
 
 - 2026-12-10 — AI-S50: AA-20, independent Java 25 contracts and isolated Nucleo 0.1.1 smoke tests.
+
+- 2026-12-10: AI-S51 — agent-ready semantic API contracts, composite diagnostics, actual PG impact roster and dependency-lock protocol, scoped async operation and independent completion, manual reShapr 1.1.0; AA-21 in existing module.

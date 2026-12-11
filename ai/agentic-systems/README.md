@@ -1,4 +1,4 @@
-# AA-01–20 · Enterprise agentic application architecture
+# AA-01–21 · Enterprise agentic application architecture
 
 P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of Agentic AI Evolution](https://www.youtube.com/watch?v=nEW0kosJjc8). Предоставен английски auto-generated SRT, 00:00:01–51:35, прегледан 2026-12-04. Учим **AI в продукта**, не coding-agent management; [AE-FLEET](../agentic-development/fleet/README.md) остава отделна тема. Няма универсална progression от AI service до autonomous supervisor.
 
@@ -30,6 +30,7 @@ P1 · Java backend/platform engineer. [Mario Fusco & Kevin Dubois — A Year of 
 | [AA-18](18-CURATED-GRAPHQL-MCP.md) | Reviewed GraphQL MCP tools | GATool legacy MCP and PG effect fixture |
 | [AA-19](19-DYNAMIC-API-SCHEMA-DISCOVERY.md) | Dynamic schema discovery | bounded AST and lexical fixture |
 | [AA-20](20-EMBEDDED-AI-EXECUTION.md) | Embedded enterprise AI | exact scope, immutable artifacts, quota admission, Java 25 lab and Nucleo smoke |
+| [AA-21](21-AGENT-READY-API.md) | Agent-ready API semantic contracts | actual HTTP, PostgreSQL impact locks and manual reShapr exercise |
 
 [Pattern catalog](PATTERN-CATALOG.md) · [Canonical contracts](SPECIFICATION.md) · [Source map](SOURCES-AND-EVIDENCE.md) · [NotebookLM](NOTEBOOKLM.md).
 
@@ -86,3 +87,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## AI-S37 — legacy API wrapping
 
 [Isolated legacy MCP facade lab](lab/legacy-mcp/README.md) extends AA-10/12 with a Spring GraphQL facade, GATool curated reads and dynamic admission concepts; reuses authorization and evaluation owners. No rewrite required, original systems not replayed.
+
+## AI-S51 — Agent-ready APIs
+
+[AA-21](21-AGENT-READY-API.md) · [Labs](lab/agent-ready-api/README.md): 26 Java HTTP/semantic cases, 13 PostgreSQL JDBC cases, four local OpenAPI/HTTP fixture cases. Real reShapr gateway remains manual; no global dependency upgrades.

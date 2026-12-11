@@ -48,3 +48,7 @@ AI може да редактира граматика, превежда, отк
 ## Regulated engineering harness extension
 
 [RHE-01–09](../../ai/agentic-development/regulated-harness/README.md) — approved versioned research and Git candidate, actual local documentation sync, OpenRewrite, RTK context, outside-in event contract/Compose and evidence-aware scorecard. Existing canonical gates remain independent. No live bank or provider, no automatic production release.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](../../ai/agentic-systems/21-AGENT-READY-API.md) — Document API dependencies, reversibility, blast radius, completion, use/not-use and side effects alongside schemas; enforce invariants in backend code and verify them independently.

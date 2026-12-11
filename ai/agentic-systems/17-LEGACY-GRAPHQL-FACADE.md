@@ -40,3 +40,7 @@ A facade does not replace transaction semantics. A GraphQL mutation spanning RES
 4. Explain why an authenticated query may still be unauthorized for a particular object.
 
 Read [Spring annotated controllers](https://docs.spring.io/spring-graphql/reference/controllers.html), [GraphQL specification](https://spec.graphql.org/September2025/), [OWASP GraphQL](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — Classify each capability by semantic gap: wrap explicit bounded operation, reshape scattered workflow knowledge, redesign unsafe contract or exclude. Transport/facade choice is independent of semantic safety.

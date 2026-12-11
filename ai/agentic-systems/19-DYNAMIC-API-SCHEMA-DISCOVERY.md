@@ -23,3 +23,7 @@ The lab uses real GraphQL Java parsing/validation in the facade, a bounded indep
 - Evaluate same set of questions against reviewed curated tools, generated roots and dynamic search; compare exact expected tool/path, no-tool cases, missing values, unknown fields, wrong tenant, result and effect.
 - Try a nested expensive query, aliased duplicates, a mutation, multiple operations, fragments and a hidden field. Denied queries must generate zero downstream calls.
 - Turn on validate-only, inspect the document, then explain why actual execution still needs reauthorization and current policy.
+
+## AI-S51 — Agent-ready API contracts
+
+[AA-21](21-AGENT-READY-API.md) — Distinguish authorized discovery from bounded typed read-plan admission and generated-code Code Mode. Smaller upfront schema does not imply smaller authority or total task cost.

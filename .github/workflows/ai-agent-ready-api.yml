@@ -1,0 +1,115 @@
+name: Agent-ready APIs — AI-S51
+on:
+  pull_request:
+    paths:
+      - 'ai/agentic-systems/21-AGENT-READY-API.md'
+      - 'ai/agentic-systems/lab/agent-ready-api/**'
+      - '.github/workflows/ai-agent-ready-api.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  http-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/agent-ready-api
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Actual loopback HTTP and exact Java contract inventory
+        run: |
+          set -euo pipefail
+          java -version
+          classes=$(mktemp -d)
+          trap 'rm -rf "$classes"' EXIT
+          javac --release 25 --add-modules jdk.httpserver -d "$classes" SemanticContracts.java RestartOperations.java AgentReadyHttp.java HttpContracts.java
+          timeout 90s java --add-modules jdk.httpserver -cp "$classes" edu.agentready.HttpContracts | tee http-evidence.txt
+          grep -Fx 'AI_S51_HTTP_PASS 26' http-evidence.txt
+          test "$(grep -c '^PASS test' http-evidence.txt)" -eq 26
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-ready-http-evidence
+          path: ai/agentic-systems/lab/agent-ready-api/http-evidence.txt
+          if-no-files-found: warn
+  postgres-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: aa51
+          POSTGRES_PASSWORD: aa51-fixture-only
+          POSTGRES_DB: aa51
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U aa51 -d aa51"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/agent-ready-api/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ai/agentic-systems/lab/agent-ready-api/postgres/pom.xml
+      - name: Real PostgreSQL 17 JDBC, rollback and observed lock contention
+        env:
+          AA51_PG_URL: jdbc:postgresql://127.0.0.1:${{ job.services.postgres.ports[5432] }}/aa51
+          AA51_PG_USER: aa51
+          AA51_PG_PASSWORD: aa51-fixture-only
+        run: |
+          set -euo pipefail
+          mvn -B --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies
+          classes=$(mktemp -d)
+          trap 'rm -rf "$classes"' EXIT
+          javac --release 25 -d "$classes" ImpactStore.java PostgresContracts.java
+          timeout 120s java -cp "$classes:target/dependency/*" edu.agentready.pg.PostgresContracts | tee postgres-evidence.txt
+          grep -Fx 'AI_S51_POSTGRES_PASS 13' postgres-evidence.txt
+          test "$(grep -c '^PASS test' postgres-evidence.txt)" -eq 13
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-ready-postgres-evidence
+          path: ai/agentic-systems/lab/agent-ready-api/postgres/postgres-evidence.txt
+          if-no-files-found: warn
+  reshapr-local-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: ai/agentic-systems/lab/agent-ready-api/reshapr-manual
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Local OpenAPI and backend fixture (not reShapr runtime)
+        run: |
+          set -euo pipefail
+          python3 test_fixture.py 2>&1 | tee fixture-evidence.txt
+          grep -Fx 'AI_S51_RESHAPR_FIXTURE_PASS 4' fixture-evidence.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-ready-reshapr-fixture-evidence
+          path: ai/agentic-systems/lab/agent-ready-api/reshapr-manual/fixture-evidence.txt
+          if-no-files-found: warn
