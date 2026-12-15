@@ -249,3 +249,7 @@ AI-specific trust boundaries, tool composition and supply chain: [AS-09 MCP Secu
 ## AI-S40 — workload identity federation
 
 [AIG-13/14](../../../ai/agentic-systems/production-infrastructure/13.md) extends OAuth with workload identity and actual local Spring AI 2.1 HTTP credential integration; user/BFF flow remains distinct.
+
+## AI-S52 — изпълнима учебна MCP граница
+
+Към архитектурния урок добавяме [локален Spring Secure MCP tutorial](../../../ai/agentic-systems/lab/modern-mcp/SECURE-SERVER.md) с existing Spring resource-server fixture и business service, scope и ownership. Това не реализира описания multi-process BFF/IdP/browser lab от секция 9.

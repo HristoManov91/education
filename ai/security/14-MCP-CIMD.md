@@ -44,3 +44,7 @@ Spring Security's built-in PRM filter handles the well-known path before an MVC 
 ## AI-S40 — workload identity federation
 
 [AIG-13](../agentic-systems/production-infrastructure/13.md) distinguishes client metadata registration from platform workload attestation and federation.
+
+## AI-S52 — application authorization след resource server
+
+[Secure document server](../agentic-systems/lab/modern-mcp/SECURE-SERVER.md) използва съществуващия signed JWT/PRM fixture и добавя бизнес права. Не е нов CIMD или browser OAuth flow.

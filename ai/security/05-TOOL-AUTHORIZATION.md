@@ -53,3 +53,7 @@ Native tool confirmation is separate from authorization/idempotency. Actual mana
 ## AI-S51 — Agent-ready API contracts
 
 [AA-21](../agentic-systems/21-AGENT-READY-API.md) — Semantic metadata and catalog inclusion never grant execution authority. The loopback facade tests exact actor/item before dispatch; unsafe arbitrary execution is excluded.
+
+## AI-S52 — actual Spring MCP бизнес boundary
+
+[Практическият secure document server](../agentic-systems/lab/modern-mcp/SECURE-SERVER.md) свързва реалния Spring JWT decoder от AI-S34 с annotated tool, immutable actor и минимална projection. Scope/owner и независими state/audit проверки допълват директните adapter tests, без външна услуга или реални данни.

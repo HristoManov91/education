@@ -90,3 +90,7 @@ Curate capability combinations per task instead of an ever-growing allowlist of 
 ## AI-S49 — shared responsibility and incident-derived controls
 
 [AI-S49 source-reviewed historical cases](lab/responsibility/SOURCES-AND-EVIDENCE.md) distinguish the community alexei-led/aws-mcp-server advisory CVE-2025-5277 from official AWS products. Patch the actual dependency, enforce typed capability and receiver authorization, protect effective connector config from candidate writes. The new Git/HTTP fixture is not another MCP transport implementation; AI-S47 remains canonical.
+
+## AI-S52 — защитен Spring server
+
+[Практическо допълнение](../agentic-systems/lab/modern-mcp/SECURE-SERVER.md): собствен first-party MCP adapter към бизнес service, който използва проверен actor, read/write scopes, bounded results и независими state/audit проверки. AS-09 остава canonical за supply chain и composition. Няма повторение на атаките от лекцията.

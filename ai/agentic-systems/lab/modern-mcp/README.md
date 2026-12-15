@@ -21,3 +21,7 @@ python browser_check.py
 ```
 
 The DB fixture creates education_mcp_task; use a fresh database and discard it after the lab. Read/approval/cancel use a synthetic actor, not live OAuth. The tasks/skills server is a deliberately bounded wire model; no complete extension SDK claim. Browser check exercises local HTML and limited host policy only. [CI](../../../../.github/workflows/modern-mcp.yml) establishes actual execution, versions and reports. The source branch contains evidence definitions; do not infer passing status before the run.
+
+## AI-S52 — разработване и защитаване на MCP server
+
+[Практическо разширение на Dan Vega](SECURE-SERVER.md): избор на primitives, типизирани и ограничени документи, actor от проверен Spring Security контекст, per-tool read/write policy и локален audit. [DocumentService](src/main/java/edu/mcp/DocumentService.java) · [Domain tests](src/test/java/edu/mcp/DocumentServiceTest.java) · [Spring HTTP proof](src/test/java/edu/mcp/SpringMigrationTest.java). Без нови зависимости/модул; изпълнение се потвърждава отделно от CI.

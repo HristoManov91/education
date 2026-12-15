@@ -15,3 +15,14 @@
 | MCP34-11 | Actual Chromium sandbox and local allowlisted bridge, denied spoof/unapproved operation | browser_check.py (not a complete Apps host) |
 
 All named tests must execute without skip. The Java local shared store does not survive process loss; PG task store does. The browser bridge and Python wire subset are intentionally limited; no official conformance, complete OAuth AS, live SSRF defense, production scheduler, arbitrary task side effects, or full Skills SDK coverage is claimed.
+
+## AI-S52 — нови независими контракти
+
+| ID | Observable requirement | Proof |
+| --- | --- | --- |
+| MCP52-01 | Собствен, стабилно подреден и ограничен списък от summary DTO; невалиден limit и липса на actor се отказват | catalogReturnsOnlyBoundedSummaries |
+| MCP52-02 | Само actor с write право и ownership може да промени документ; denial не променя данни/audit, успешна промяна има един запис | writeRequiresScopeAndOwnershipBeforeEffect |
+| MCP52-03 | Невалидно заглавие не променя данни или audit | invalidInputLeavesStateUnchanged |
+| MCP52-04 | Реален локален Spring MODERN MCP: trusted principal, ограничен резултат, валидно read-only право не разрешава rename, разрешен rename променя независим state и audit | securedDocumentToolUsesVerifiedActorAndBusinessPolicy |
+
+Тези очаквания не са резултати от изпълнение. Няма live IdP, durable audit или продукционен deployment.
