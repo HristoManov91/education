@@ -1,6 +1,6 @@
 # AI source register
 
-Дата на последна редакция: 2026-12-07. Регистърът е индекс на обработените знания, не копие на чуждо съдържание. [Source → track map](curriculum/MODULE-INVENTORY.md#source-to-track-navigation) свързва всички ID с тематичната програма; [Concept Index](curriculum/CONCEPT-INDEX.md) определя каноничния материал, независимо от поредността на лекциите.
+Дата на последна редакция: 2026-12-15. Регистърът е индекс на обработените знания, не копие на чуждо съдържание. [Source → track map](curriculum/MODULE-INVENTORY.md#source-to-track-navigation) свързва всички ID с тематичната програма; [Concept Index](curriculum/CONCEPT-INDEX.md) определя каноничния материал, независимо от поредността на лекциите.
 
 | ID | Източник | Evidence и статус | Основно място |
 | --- | --- | --- | --- |
@@ -84,6 +84,8 @@
 | AI-S50 | [Why Java Is Perfect for AI Just Not the AI You’re Thinking Of](https://www.youtube.com/watch?v=hHu3rLsbYog) — Trisha Gee, Andrey Santrosyan (Devoxx 2026) | Exact SRT 85,141 bytes / 85,136 chars, 1,188 cues 00:00:03.274–45:47.811 reopened 2026-12-10; JEPs, provider rate-limit docs, pinned Nucleo v0.1.1 source. Independent Java 25 lab and isolated real API smoke; no actual provider/DB. CI pending. | [AA-20](agentic-systems/20-EMBEDDED-AI-EXECUTION.md) · [source/evidence](agentic-systems/lab/embedded-ai/SOURCE.md) |
 
 | AI-S51 | [Wrap, Reshape, or Redesign: Retrofitting Your APIs for a World of Agents](https://www.youtube.com/watch?v=ymLlOAB8h_c) — Horacio Gonzalez (Devoxx 2026) | Exact SRT 61,529 bytes/chars, 881 cues 00:00:01.964–47:37.480 reopened 2026-12-10; source map distinguishes conference and later product docs. Independent HTTP and PG impact-plan contracts; reShapr 1.1.0 source verified, local fixture only and manual gateway. CI required. | [AA-21](agentic-systems/21-AGENT-READY-API.md) · [source map](agentic-systems/lab/agent-ready-api/SOURCES-AND-EVIDENCE.md) |
+
+| AI-S52 | [Building and Securing MCP Servers for Java Developers — Dan Vega](https://www.youtube.com/watch?v=1LnpBJ6TLLc) | SRT 90 050 bytes, 1314 cues, 00:00:04.600–48:09.948; official talk page, mutable DVaaS README/POM/YouTubeTools, dated MCP spec and Spring AI 2.1 reference inspected 2026-12-15. Independent local domain and Spring wire fixtures; no original demo run or live IdP. CI pending. | [Secure server extension](agentic-systems/lab/modern-mcp/SECURE-SERVER.md), [AA-12](agentic-systems/12-MCP-MODERN.md), [AS-05](security/05-TOOL-AUTHORIZATION.md) |
 
 За следващ източник: ID, оригинален линк, автор/дата ако известни, какво е прочетено/непрочетено, дата на проверка, засегнат canonical lesson и конкретен принос. За първоначалните agentic материали виж техните оригинални източници; този регистър не претендира за ретроспективно пълна инвентаризация.
 
@@ -176,3 +178,5 @@
 - 2026-12-10 — AI-S50: AA-20, independent Java 25 contracts and isolated Nucleo 0.1.1 smoke tests.
 
 - 2026-12-10: AI-S51 — agent-ready semantic API contracts, composite diagnostics, actual PG impact roster and dependency-lock protocol, scoped async operation and independent completion, manual reShapr 1.1.0; AA-21 in existing module.
+
+- 2026-12-15: AI-S52 — secure MCP server adapter, bounded summaries, trusted actor, scope/ownership, local audit; existing AA/AS/Spring chapters extended.

@@ -24,3 +24,7 @@ Reviewed 2026-12-07. User supplied English auto-generated SRT, 1,150 cues, 83,46
 
 Original lecture and source excerpts are paraphrased. New security contracts, synthetic examples, test harness, PG and browser checks are our extensions. No paid inference, real provider credentials, external skill execution, or Oracle runtime. CI status is not inferred from code presence.
 - CI regression 2026-12-07: the native Spring Security PRM filter intercepted the well-known route before the MVC metadata fixture. The default request-derived resource differed from the configured JWT audience. Inspected Spring Security 7.1.0 tagged filter, configurer and metadata builder/tests. Replaced duplicate controller with the native metadata customizer, retaining the canonical HTTPS audience and adding a transport-URL negative case. This remains a local fixture, not a live CIMD authorization flow.
+
+## AI-S52 — Dan Vega (2026-12-15)
+
+[Подробен evidence/source map](SECURE-SERVER.md#оригинални-източници). SRT 1314 cues, 90 050 bytes, 00:00:04.600–00:48:09.948; SHA-256 f96d8f33fe7e32208be4c35fe8272e17d89e6de2ff3a58ed10833c13d3e3d8f2. Разграничени са статичен успешен demo, неприключил parameter demo и концептуална OAuth част. Новият код е независим учебен fixture. Изграждането и CI не се подразбират от присъствието на тестовете.

@@ -967,6 +967,7 @@ Generated from [catalog.json](catalog.json). One canonical reading location per 
 - [build-the-builder/14.md](../../ai/agentic-development/build-the-builder/14.md) — Independent inference and artifact management capabilities
 - [agentic-systems/20-EMBEDDED-AI-EXECUTION.md](../../ai/agentic-systems/20-EMBEDDED-AI-EXECUTION.md) — Exact host-issued actor/tenant/run/item scope.
 - [agentic-systems/21-AGENT-READY-API.md](../../ai/agentic-systems/21-AGENT-READY-API.md) — Discovery is not an authorization grant; exact item scope.
+- [modern-mcp/SECURE-SERVER.md](../../ai/agentic-systems/lab/modern-mcp/SECURE-SERVER.md) — Actual Spring MCP resource-server adapter and independent document service contracts
 
 ### SEC-CONSENT
 

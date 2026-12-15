@@ -91,3 +91,7 @@ Our domain is synthetic quote/approval, not original car-rental/trip planner. No
 ## AI-S51 — Agent-ready APIs
 
 [AA-21](21-AGENT-READY-API.md) · [Labs](lab/agent-ready-api/README.md): 26 Java HTTP/semantic cases, 13 PostgreSQL JDBC cases, four local OpenAPI/HTTP fixture cases. Real reShapr gateway remains manual; no global dependency upgrades.
+
+## AI-S52 — практическо изграждане на защитен MCP server
+
+[Secure server tutorial](lab/modern-mcp/SECURE-SERVER.md): extension към AA-12 и AS-05/09, с реален Spring wire тест и независими domain contracts. Без дублираща numbered chapter или Maven модул.

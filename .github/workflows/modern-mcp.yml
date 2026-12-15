@@ -43,7 +43,7 @@ jobs:
               for case in ET.parse(p).getroot().findall("testcase"):
                   assert not any(case.find(tag) is not None for tag in ("failure","error","skipped")),case.attrib
                   actual.add(case.attrib["name"])
-          expected={"actualModernClientAndPrivateCatalog","discoveryHeadersVersionAndLegacyNegative","explicitHandleAcrossInstancesAndOwnerCheck","actualMrtrAcrossInstancesTamperingExpiryAndReplay","sdkAutomaticElicitationAndTextFallbackUiResource","actualSpringModernAndLegacyStatelessSameAnnotatedTool","actualSignedJwtIssuerAudienceExpiryScopeAndMetadata"}
+          expected={"actualModernClientAndPrivateCatalog","discoveryHeadersVersionAndLegacyNegative","explicitHandleAcrossInstancesAndOwnerCheck","actualMrtrAcrossInstancesTamperingExpiryAndReplay","sdkAutomaticElicitationAndTextFallbackUiResource","actualSpringModernAndLegacyStatelessSameAnnotatedTool","actualSignedJwtIssuerAudienceExpiryScopeAndMetadata","catalogReturnsOnlyBoundedSummaries","writeRequiresScopeAndOwnershipBeforeEffect","invalidInputLeavesStateUnchanged","securedDocumentToolUsesVerifiedActorAndBusinessPolicy"}
           assert actual==expected,(actual,expected)
           print("MCP34_JAVA_PASS",len(actual))
           PY

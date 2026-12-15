@@ -3159,6 +3159,10 @@
         {
           "path": "ai/agentic-systems/21-AGENT-READY-API.md",
           "note": "Discovery is not an authorization grant; exact item scope."
+        },
+        {
+          "path": "ai/agentic-systems/lab/modern-mcp/SECURE-SERVER.md",
+          "note": "Actual Spring MCP resource-server adapter and independent document service contracts"
         }
       ]
     },
@@ -4703,6 +4707,16 @@
         "T15",
         "T16",
         "T17",
+        "T18"
+      ]
+    },
+    {
+      "id": "AI-S52",
+      "tracks": [
+        "T05",
+        "T08",
+        "T13",
+        "T16",
         "T18"
       ]
     }

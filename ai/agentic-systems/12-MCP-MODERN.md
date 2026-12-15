@@ -28,3 +28,7 @@ Stateless transport is not stateless business logic. A server may return an expl
 ## AI-S37 — legacy API wrapping extension
 
 [AA-18](18-CURATED-GRAPHQL-MCP.md) uses released GATool 0.1.0 and legacy stateless MCP, not the modern July wire. Keep version pins separate.
+
+## AI-S52 — практически server adapter
+
+[Dan Vega: защитен MCP server](lab/modern-mcp/SECURE-SERVER.md) свързва version-specific transport, tools/resources/prompts, аннотации, bounded results и Spring Security с контролирани бизнес операции. Оригиналният March 2026 demo не е modern July wire; използваме съществуващите 2.1.0/2.2.0 pins.
