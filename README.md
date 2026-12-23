@@ -26,6 +26,7 @@
 - В Java кода коментираме основно **защо** е използван даден подход и нетривиалното поведение; не дублираме целия README като JavaDoc/коментари.
 - За persistence/database теми, когато е практично, примерите трябва да разглеждат PostgreSQL и Oracle и да описват специфичните разлики.
 - За подходящи теми може да има `exercise` и `solution` варианти.
+- Обучителните тестове обясняват какво и защо доказват; при полезни наблюдения извеждат кратки действителни counters/резултати, без да заменят assertions. Интерактивни локални HTML модели се добавят при учебна стойност. Виж [стандарта за тестове и визуализации](docs/EDUCATIONAL-TESTS-AND-VISUALIZATIONS.md) и [приоритизирания backlog по модули](docs/EDUCATIONAL-VISUALIZATION-BACKLOG.md).
 - Използваме Java 25 като основна LTS версия и актуална съвместима Spring Boot 4.x версия.
 
 - [Documentation Style Guide](docs/DOCUMENTATION-STYLE-GUIDE.md) и [Documentation Review Checklist](docs/DOCUMENTATION-REVIEW-CHECKLIST.md): audience/altitude, canonical specification, invisible rationale, source/evidence, docs as code и AI context. При промяна на поведение обновяваме и свързаната документация в същия PR.

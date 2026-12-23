@@ -10,6 +10,7 @@ Read the active module and relevant current standards before planning or editing
 - [Learning module template](docs/LEARNING-MODULE-TEMPLATE.md)
 - [Documentation style guide](docs/DOCUMENTATION-STYLE-GUIDE.md)
 - [Documentation review checklist](docs/DOCUMENTATION-REVIEW-CHECKLIST.md)
+- [Educational tests and interactive visualizations standard](docs/EDUCATIONAL-TESTS-AND-VISUALIZATIONS.md) and [prioritized retrofit backlog](docs/EDUCATIONAL-VISUALIZATION-BACKLOG.md).
 - For AI topics: [AI curriculum](ai/curriculum/README.md) and its concept/module indexes.
 - For database topics: [Database engineering index](database/README.md).
 - For personal learning: [roadmap](docs/learning/ROADMAP.md),
@@ -35,6 +36,17 @@ when to use and avoid it, gains, costs/trade-offs, simpler alternatives, working
 positive/negative tests. Label architecture-only, simulated, expected and manual evidence explicitly.
 Respect current module versions (Java 25 and compatible Spring Boot 4.x by default), distinguish
 PostgreSQL and Oracle evidence per engine, and avoid unrelated dependency upgrades.
+
+## Educational tests and interactive visualizations
+
+For new or substantively extended educational demonstrations, explain in Bulgarian what each
+non-trivial test proves and why (setup, assertions, conclusion and limitations). When useful,
+print concise actual counters/state/results from the test, not hardcoded expected values as evidence.
+Keep assertions, coverage and deterministic oracles intact; never use noisy timing as a pass criterion.
+Assess interactive HTML during planning: prefer local offline standalone models with meaningful
+controls, step-by-step traces or experiments, relative README/source/test links and explicit
+simulation/evidence boundaries; no obligatory HTML for every topic or new platform dependency.
+Follow the linked standard and retrofit existing material only within approved scope.
 
 ## Delivery and review
 
