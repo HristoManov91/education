@@ -13,6 +13,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** Minimum hops не е minimum weighted cost; negative edges изискват друг алгоритъм. */
 class ShortestPathAlgorithmsTest {
 
     private final DijkstraShortestPaths dijkstra = new DijkstraShortestPaths();
@@ -32,6 +33,8 @@ class ShortestPathAlgorithmsTest {
         assertThat(fewestHops).containsExactly("A", "D");
         assertThat(weighted.paths().pathTo("D")).containsExactly("A", "B", "C", "D");
         assertThat(weighted.paths().distanceTo("D")).isEqualTo(6);
+        System.out.printf("[Weighted routing] fewest hops=%s | cheapest=%s | cost=%d | metrics=%s%n",
+                fewestHops, weighted.paths().pathTo("D"), weighted.paths().distanceTo("D"), weighted.metrics());
     }
 
     @Test
@@ -68,6 +71,8 @@ class ShortestPathAlgorithmsTest {
         assertThat(bellmanResult.reachableNegativeCycle()).isFalse();
         assertThat(bellmanResult.paths().distanceTo("B")).isEqualTo(-8);
         assertThat(bellmanResult.paths().pathTo("B")).containsExactly("A", "C", "B");
+        System.out.printf("[Negative edge] path=%s | cost=%d%n",
+                bellmanResult.paths().pathTo("B"), bellmanResult.paths().distanceTo("B"));
     }
 
     @Test

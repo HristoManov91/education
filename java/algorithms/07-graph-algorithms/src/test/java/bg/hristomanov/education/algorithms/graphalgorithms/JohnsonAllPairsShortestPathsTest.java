@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** Reweighting трябва да запази оригиналните shortest distances за всички source-target двойки. */
 class JohnsonAllPairsShortestPathsTest {
 
     @Test
@@ -32,6 +33,8 @@ class JohnsonAllPairsShortestPathsTest {
 
         assertThat(johnson.paths().distance("A", "D")).isEqualTo(1);
         assertThat(johnson.paths().distance("C", "B")).isEqualTo(-2);
+        System.out.printf("[Johnson] A→D=%d | C→B=%d%n",
+                johnson.paths().distance("A", "D"), johnson.paths().distance("C", "B"));
     }
 
     @Test

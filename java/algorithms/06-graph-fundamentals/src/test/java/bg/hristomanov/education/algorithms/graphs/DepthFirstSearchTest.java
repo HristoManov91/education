@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Recursive и iterative DFS пазят visited; connected components и cycle са отделни задачи. */
 class DepthFirstSearchTest {
 
     private final DepthFirstSearch dfs = new DepthFirstSearch();
@@ -28,6 +29,8 @@ class DepthFirstSearchTest {
 
         assertThat(recursive.order()).containsExactly("A", "B", "D", "F", "C", "E");
         assertThat(iterative.order()).containsExactly("A", "B", "D", "F", "C", "E");
+        System.out.printf("[DFS] recursive=%s | iterative=%s | inspections=%d/%d%n",
+                recursive.order(), iterative.order(), recursive.edgeInspections(), iterative.edgeInspections());
     }
 
     @Test
@@ -41,6 +44,7 @@ class DepthFirstSearchTest {
         List<List<String>> components = dfs.connectedComponents(graph);
 
         assertThat(components).hasSize(3);
+        System.out.printf("[Components] groups=%s | count=%d%n", components, components.size());
         assertThat(components).anySatisfy(component ->
                 assertThat(component).containsExactlyInAnyOrder("A", "B", "C"));
         assertThat(components).anySatisfy(component ->

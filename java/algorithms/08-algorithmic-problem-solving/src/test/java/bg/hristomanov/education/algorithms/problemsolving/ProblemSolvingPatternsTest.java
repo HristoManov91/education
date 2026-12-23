@@ -11,6 +11,7 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Pattern се доказва чрез invariant и резултат, не чрез запомнен template. */
 class ProblemSolvingPatternsTest {
 
     @Test
@@ -35,6 +36,8 @@ class ProblemSolvingPatternsTest {
 
         assertThat(window.length()).isEqualTo(3);
         assertThat(window.extractFrom(text)).isEqualTo("ece");
+        System.out.printf("[Window] input=%s | best=%s | length=%d%n",
+                text, window.extractFrom(text), window.length());
     }
 
     @Test

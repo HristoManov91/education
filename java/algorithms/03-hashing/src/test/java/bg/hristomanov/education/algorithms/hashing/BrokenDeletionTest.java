@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** EMPTY прекъсва probe chain и прави живия collided entry недостижим. */
 class BrokenDeletionTest {
 
     @Test
@@ -23,6 +24,7 @@ class BrokenDeletionTest {
         table.remove(first);
 
         // Тестът доказва broken semantics на naive deletion.
+        // Невалидният резултат е умишлено доказателство за дефекта, не желан contract.
         assertThat(table.get(second)).isNull();
     }
 }

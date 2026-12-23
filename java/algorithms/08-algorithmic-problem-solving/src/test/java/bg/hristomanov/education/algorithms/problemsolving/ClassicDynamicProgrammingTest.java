@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** State semantics определя transition и reconstruction, дори при едни и същи входни числа. */
 class ClassicDynamicProgrammingTest {
 
     @Test
@@ -18,6 +19,7 @@ class ClassicDynamicProgrammingTest {
         assertThat(result.sequence()).hasSize(4);
         assertThat(isSubsequence(result.sequence(), "ABCBDAB")).isTrue();
         assertThat(isSubsequence(result.sequence(), "BDCABA")).isTrue();
+        System.out.printf("[LCS] length=%d | sequence=%s%n", result.length(), result.sequence());
     }
 
     @Test
@@ -30,6 +32,7 @@ class ClassicDynamicProgrammingTest {
         assertThat(result.length()).isEqualTo(4);
         assertThat(result.sequence()).hasSize(4);
         assertThat(isStrictlyIncreasing(result.sequence())).isTrue();
+        System.out.printf("[LIS] length=%d | sequence=%s%n", result.length(), result.sequence());
     }
 
     @Test
@@ -47,6 +50,8 @@ class ClassicDynamicProgrammingTest {
         assertThat(minimum.coins()).allMatch(coin -> coin == 3);
 
         assertThat(ways.ways()).isEqualTo(4);
+        System.out.printf("[Coin DP] minimum=%d | chosen=%s | combinations=%d%n",
+                minimum.minimumCoinCount(), minimum.coins(), ways.ways());
     }
 
     private boolean isSubsequence(String candidate, String source) {

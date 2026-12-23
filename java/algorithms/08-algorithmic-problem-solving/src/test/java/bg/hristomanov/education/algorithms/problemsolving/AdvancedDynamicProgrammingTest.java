@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** DP state space зависи от numeric target или interval size; transition cost е отделен. */
 class AdvancedDynamicProgrammingTest {
 
     @Test
@@ -21,6 +22,8 @@ class AdvancedDynamicProgrammingTest {
 
         assertThat(unreachable.reachable()).isFalse();
         assertThat(unreachable.stateSlots()).isEqualTo(31);
+        System.out.printf("[Subset sum] reachable=%s | slots=%d | unreachable=%s | slots=%d%n",
+                reachable.reachable(), reachable.stateSlots(), unreachable.reachable(), unreachable.stateSlots());
     }
 
     @Test
@@ -31,5 +34,7 @@ class AdvancedDynamicProgrammingTest {
 
         assertThat(result.minimumScalarMultiplications()).isEqualTo(26_000);
         assertThat(result.transitionChecks()).isGreaterThan(0);
+        System.out.printf("[Matrix chain] cost=%d | transitions=%d%n",
+                result.minimumScalarMultiplications(), result.transitionChecks());
     }
 }

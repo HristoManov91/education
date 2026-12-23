@@ -21,6 +21,26 @@ traversal
 
 ---
 
+## Интерактивна лаборатория — Graph Fundamentals Explorer
+
+Отвори [**graphs-explorer.html**](visualizations/graphs-explorer.html) локално след clone/download (двойно кликване, `file://`). Няма server, CDN, login или npm dependencies.
+
+Редактирай graph, сравни adjacency list/matrix, BFS/DFS frontier, shortest unweighted path, connected components и directed cycle.
+
+Избери алгоритъм, редактирай входа, натисни „Изпълни“, премини назад/напред или скочи до конкретна стъпка. „Начален пример“ възстановява сценария. Предвиди резултата и провери обяснението в упражнението. Java source/test links са в страницата и в каноничната README → код карта.
+
+Graph drawing и storage counters са учебни; BFS path се изчислява след пълен traversal, а Java shortestPath може да завърши по-рано. Не е benchmark; Java тестовите отчети показват действителни logical counters/резултати, а не simulated timing. Теорията и оригиналните източници остават в този README.
+
+Провери модела от директорията на модула (Node.js, без npm):
+
+```bash
+node visualizations/graphs-explorer.test.cjs
+```
+
+Fixtures включват съществуващи Java assertions и независими boundary/invalid случаи. За browser smoke отвори локалния файл на desktop и телефон, провери избор на сценарий, reset, всички навигационни контроли, keyboard, невалиден input и overflow. Node моделът не е browser или Maven тест.
+
+---
+
 # 1. Реалният казус: зависимости между backend компоненти
 
 Имаме dependency graph:

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Колизията не отменя key equality; probe chain трябва да остане достижим. */
 class OpenAddressingHashTableTest {
 
     @ParameterizedTest
@@ -27,6 +28,8 @@ class OpenAddressingHashTableTest {
         assertThat(table.get(second)).isEqualTo("B");
         assertThat(table.get(third)).isEqualTo("C");
         assertThat(table.metrics().collisions()).isGreaterThan(0);
+        System.out.printf("[Probe] strategy=%s | size=%d | capacity=%d | metrics=%s%n",
+                strategy, table.size(), table.capacity(), table.metrics());
     }
 
     @Test
