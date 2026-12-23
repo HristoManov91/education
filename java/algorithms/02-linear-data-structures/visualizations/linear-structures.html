@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Structures Explorer | Education</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#17263d;--muted:#52647a;--line:#dce4ee;--accent:#2456bc;--soft:#edf3ff;--good:#17664e;--bad:#9d342a;--radius:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid #abb9cb;border-radius:8px;background:#fff;color:var(--ink);padding:.55rem .8rem}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){background:var(--soft)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover:not(:disabled){background:#19459f}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d88a21;outline-offset:3px}header{background:#152844;color:white;padding:2.5rem 1rem 2rem}header .inside,main{max-width:1120px;margin:auto}header p{max-width:720px;color:#d4e0f3;margin:.6rem 0 1.2rem}header a{color:#d4e0f3}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:.45rem 0}h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 .4rem}h3{font-size:1.05rem;margin:.5rem 0}p{margin:.4rem 0 1rem}small,.muted{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;font-weight:600}main{padding:1.2rem 1rem 3rem}section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,3vw,1.8rem);margin-bottom:1.1rem;scroll-margin-top:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.control{display:flex;flex-direction:column;gap:.35rem;min-width:0}label{font-weight:650}input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}.controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.7rem 0 1rem}.control input[type=number]{width:100%}.preset{display:flex;flex-wrap:wrap;gap:.4rem}.metric-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.8rem 0}.metric{border:1px solid var(--line);background:#fafbfd;padding:.75rem;border-radius:10px;overflow-wrap:anywhere}.metric strong{display:block;font-size:clamp(1.2rem,2.4vw,1.8rem);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:.85rem}.note{border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:.8rem 0}.error{color:var(--bad);font-weight:600;min-height:1.3em;margin:0}.chart{width:100%;height:280px;display:block;margin:.5rem 0}.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.65rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf1f7;font-size:.83rem;color:#374861}tr:last-child td{border-bottom:0}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child{font-weight:700;white-space:nowrap}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.work-row{display:flex;justify-content:space-between;gap:.5rem;font-weight:650}.track{height:16px;background:#eef0f4;border-radius:5px;margin:.3rem 0 .7rem;overflow:hidden}.track div{height:100%;border-radius:5px;min-width:0}.bar-bad{background:#b94f45}.bar-good{background:#258266}.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin:.7rem 0}.cell{min-height:44px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #aebdd0;border-radius:6px;color:#52647a;background:#f1f4f7;font-size:.82rem}.cell.filled{background:#dcebea;border-color:#5b9585;color:#134c3e}.cell.new{outline:2px solid #2456bc;outline-offset:-2px}.cell small{font-size:.66rem}.phase{padding:.75rem;border:1px solid var(--line);background:#fafbfd;border-radius:8px;margin:.5rem 0}.phase strong{color:var(--accent)}details{border:1px solid var(--line);border-radius:10px;padding:.65rem .9rem;margin:.6rem 0}summary{cursor:pointer;font-weight:650}details p{margin:.65rem 0 .2rem}footer{max-width:1120px;margin:auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}.source{font-size:.84rem;margin-top:.7rem}.badge{display:inline-flex;background:#e6eefb;border-radius:5px;color:#244776;padding:.12rem .45rem;font-size:.78rem;font-weight:650}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}.legend{display:flex;gap:.35rem;flex-wrap:wrap}.legend label{display:flex;align-items:center;font-size:.84rem;font-weight:500;gap:.2rem;padding:.2rem .4rem;border:1px solid var(--line);border-radius:6px}.legend input{accent-color:var(--accent)}.subtle{font-size:.85rem}
+@media(max-width:720px){.split{grid-template-columns:1fr}.metric-group{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{height:240px}header{padding-top:1.6rem}.controls>*{flex:1 1 125px}.table-wrap table{min-width:590px}.cells{grid-template-columns:repeat(auto-fill,minmax(37px,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.structure{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.9rem 0}.slot{min-width:52px;padding:.5rem;border:1px solid #aebdd0;border-radius:8px;text-align:center;background:#f1f4f7}.slot strong,.slot small{display:block}.slot.used{background:#dcebea;color:#134c3e;border-color:#5b9585}.slot.mark{outline:2px solid #2456bc;outline-offset:-2px}.node{min-width:68px}.arrow{color:#52647a;font-weight:700}.history{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}.history output{min-width:7rem;text-align:center}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.controls label{display:block}.controls input{max-width:140px}.trace{margin:.5rem 0;padding-left:1.5rem}.trace li{margin:.25rem 0}.structure-label{font-size:.85rem;color:var(--muted);font-weight:650}.note{overflow-wrap:anywhere}
+@media(max-width:480px){.comparison{grid-template-columns:1fr}.slot{min-width:45px;padding:.35rem}.node{min-width:58px}.controls input{max-width:100%}}
+</style></head>
+<body>
+<header><div class="inside"><span>Education / Java / Algorithms 02</span><h1>Linear Structures Explorer</h1><p>Изпробвай еднакви операции върху различни структури. Виж какво се мести в паметта, кога следваме references и как deque използва отново освободените клетки.</p><nav aria-label="Раздели"><a href="#array">Dynamic array</a><a href="#linked">Linked list</a><a href="#deque">Circular deque</a><a href="#snapshot">Indexed snapshot</a><a href="#practice">Упражнения</a><a href="../README.md">Теория</a></nav></div></header>
+<main>
+<section id="array"><h2>Dynamic array: свободни клетки, resize и shifting</h2><p>Започваме с A, C и capacity 4. Вмъкни B на index 1. После изтрий index 0 или запълни капацитета. При insert в края няма shifting; при пълен масив първо се копира старият.</p>
+<div class="controls"><div><label for="aIndex">Index (от 0)</label><input id="aIndex" type="number" min="0" value="1" step="1"></div><div><label for="aValue">Стойност</label><input id="aValue" value="B" maxlength="8"></div><button data-a="insert" class="primary">Insert</button><button data-a="remove">Remove</button><button data-a="get">Get</button><button data-a="add">Add last</button></div>
+<div id="aHistory" class="history"></div><p id="aError" class="error" role="status"></p><div id="aView" aria-live="polite"></div><p class="source">Java proof: <a href="../src/main/java/bg/hristomanov/education/algorithms/linear/array/EducationalDynamicArray.java">EducationalDynamicArray</a> · <a href="../src/test/java/bg/hristomanov/education/algorithms/linear/DynamicArrayTest.java">DynamicArrayTest</a></p></section>
+<section id="linked"><h2>Doubly linked list: index срещу известен node</h2><p>Започваме с A ⇄ B ⇄ C. Избери B (index 1). Сравни Remove by index и Remove known node: първият сценарий включва намиране, вторият получава вече наличен handle. Това е учебна композиция; Java класът няма публичен remove(index).</p>
+<div class="controls"><div><label for="lIndex">Index (от 0)</label><input id="lIndex" type="number" min="0" value="1" step="1"></div><div><label for="lHandle">Известен node handle</label><select id="lHandle"></select></div><div><label for="lValue">Стойност</label><input id="lValue" value="X" maxlength="8"></div><button data-l="get">Get by index</button><button data-l="index" class="primary">Remove by index</button><button data-l="known">Remove known node</button><button data-l="first">Add first</button><button data-l="last">Add last</button></div>
+<div id="lHistory" class="history"></div><p id="lError" class="error" role="status"></p><div id="lView" aria-live="polite"></div><p class="muted subtle">Relink counter брои само промени на връзки на съществуващи съседни nodes, както Java класът, не всички присвоявания на head/tail и полета. Node handle трябва да е валиден и да принадлежи на списъка. Стандартният java.util.LinkedList не предоставя такъв публичен node API.</p><p class="source">Java proof: <a href="../src/main/java/bg/hristomanov/education/algorithms/linear/list/EducationalDoublyLinkedList.java">EducationalDoublyLinkedList</a> · <a href="../src/test/java/bg/hristomanov/education/algorithms/linear/DoublyLinkedListTest.java">DoublyLinkedListTest</a></p></section>
+<section id="deque"><h2>Circular deque: физически срещу логически ред</h2><p>Начален капацитет 3. Добави 1, 2, 3, премахни първия и добави 4. Новата стойност ще заеме index 0. Следващо добавяне при пълен deque копира в логически ред и удвоява капацитета.</p>
+<div class="controls"><div><label for="dValue">Стойност</label><input id="dValue" value="1" maxlength="8"></div><button data-d="addFirst">Add first</button><button data-d="addLast" class="primary">Add last</button><button data-d="removeFirst">Remove first</button><button data-d="removeLast">Remove last</button><button data-d="peekFirst">Peek first</button><button data-d="peekLast">Peek last</button><button id="dPreset">Зареди wrap-around казус</button></div>
+<div id="dHistory" class="history"></div><p id="dError" class="error" role="status"></p><div id="dView" aria-live="polite"></div><p class="muted subtle">Physical index = (head + logical offset) % capacity. Показаните копирания са брояч на HTML модела; Java тестът проверява capacity и реда на елементите, не copy counter. FIFO: addLast + removeFirst; LIFO: addLast + removeLast.</p><p class="source">Java proof: <a href="../src/main/java/bg/hristomanov/education/algorithms/linear/deque/CircularArrayDeque.java">CircularArrayDeque</a> · <a href="../src/test/java/bg/hristomanov/education/algorithms/linear/CircularArrayDequeTest.java">CircularArrayDequeTest</a></p></section>
+<section id="snapshot"><h2>Indexed snapshot: цената на repeated traversal</h2><p>Всеки get(i) на linked list започва от по-близкия край (при равен избор — tail по Java реализацията). Сравни n директни reads срещу n reads плюс всички reference hops.</p><div class="controls"><div><label for="snapN">Брой елементи (0 – 10000)</label><input id="snapN" type="number" min="0" max="10000" value="1000"></div><button id="snapReset">Начало</button></div><p id="snapError" class="error" role="status"></p><div id="snapView" aria-live="polite"></div><p class="note">Последователен iterator traversal не повтаря търсенето на всеки index: O(n) и за linked list. Логическите стъпки не са измерени CPU времена или доказателство за speedup. Locality и overhead изискват отделно измерване.</p><p class="source">Java proof: <a href="../src/main/java/bg/hristomanov/education/algorithms/linear/bad/LinkedListIndexedSnapshot.java">LinkedListIndexedSnapshot</a> · <a href="../src/main/java/bg/hristomanov/education/algorithms/linear/good/DynamicArrayIndexedSnapshot.java">DynamicArrayIndexedSnapshot</a> · <a href="../src/test/java/bg/hristomanov/education/algorithms/linear/IndexedSnapshotTradeOffTest.java">IndexedSnapshotTradeOffTest</a></p></section>
+<section id="practice"><h2>Провери разбирането си</h2><details><summary>Каква е цената за insert на index 1 в A,C при capacity 4?</summary><p>Едно shifting на C, без resize; B влиза в освободеното място. После remove(0) мести B и C: две shifting операции.</p></details><details><summary>Защо известен B node се премахва по-евтино от index 1?</summary><p>В A,B,C: index изисква един hop от tail; известен handle не изисква traversal. И в двата случая две съседни връзки се пренасочват. За голям списък разликата може да е O(n) срещу O(1).</p></details><details><summary>Кога circular deque копира, вместо просто да премести head?</summary><p>При добавяне в пълен deque. Зареди wrap-around казуса и добави 0 с addFirst: капацитет 6, логически ред 0,2,3,4. Премахни от двата края и сравни FIFO/LIFO.</p></details></section>
+</main><footer>Offline учебни модели · Java 25 lab · <a href="../README.md">Канонична теория и източници</a> · Ограничени входове: до 16 елемента за визуализациите; не са JDK internals, benchmark или personal progress.</footer>
+<script id="linear-model">
+'use strict';
+const Model = (() => {
+  const fail = msg => { throw new RangeError(msg); };
+  const integer = (n,min,max) => Number.isInteger(n) && n>=min && n<=max ? n : fail('Нужен е цял index/размер в диапазона '+min+'–'+max+'.');
+  const value = v => typeof v==='string' && v.trim().length>0 && v.length<=8 ? v.trim() : fail('Въведи 1–8 символа.');
+  const room = n => {if(n>=16)fail('Учебният лимит е 16 елемента.');};
+  const arrayStart = () => ({items:['A','C'],capacity:4});
+  function array(s,op,i,v) {
+    const items=s.items.slice(), n=items.length;
+    let capacity=s.capacity, copies=0, shifts=0, reads=0, result=null, trace=[], moves=[];
+    if(op==='add')i=n;
+    if(op==='insert'||op==='add') {
+      integer(i,0,n);v=value(v);room(n);
+      if(n===capacity){copies=n;capacity*=2;trace.push('Resize '+s.capacity+' → '+capacity+': копиране на '+n+' клетки.');}
+      shifts=n-i;
+      for(let j=n-1;j>=i;j--)moves.push(j+' → '+(j+1));
+      if(shifts)trace.push('Shift надясно: '+moves.join(', ')+'.');
+      items.splice(i,0,v);trace.push('Запис на '+v+' на index '+i+'.');
+    } else if(op==='remove'||op==='get') {
+      integer(i,0,n-1);result=items[i];
+      if(op==='get'){reads=1;trace.push('Директен read на index '+i+'.');}
+      else {shifts=n-i-1;for(let j=i+1;j<n;j++)moves.push(j+' → '+(j-1));items.splice(i,1);trace.push('Премахване на '+result+'.');if(shifts)trace.push('Shift наляво: '+moves.join(', ')+'.');trace.push('Освобождаване на последната заета клетка.');}
+    } else fail('Непозната операция.');
+    return {state:{items,capacity},copies,shifts,reads,result,trace,mark:op==='remove'?null:i};
+  }
+  const linkedStart = () => ({nodes:[{id:1,value:'A'},{id:2,value:'B'},{id:3,value:'C'}],nextId:4});
+  function linked(s,op,i,id,v) {
+    const nodes=s.nodes.slice(), n=nodes.length;
+    let nextId=s.nextId, relinks=0, path=[], trace=[], result=null, target=null;
+    if(op==='first'||op==='last'){
+      v=value(v);room(n);const node={id:nextId++,value:v};
+      if(op==='first')nodes.unshift(node);else nodes.push(node);
+      relinks=n?1:0;target=node.id;
+      trace.push('Нов node #'+target+'; '+(op==='first'?'head':'tail')+' се променя.');
+      if(n)trace.push('Една връзка на съществуващия съсед се пренасочва.');
+    } else {
+      if(op==='known'){
+        i=nodes.findIndex(node=>node.id===id);if(i<0)fail('Няма валиден node handle.');
+        trace.push('Node handle #'+id+' вече е известен; няма traversal.');
+      } else if(op==='get'||op==='index'){
+        integer(i,0,n-1);const start=i<Math.floor(n/2)?0:n-1, dir=start===0?1:-1;
+        for(let j=start;;j+=dir){path.push(nodes[j].id);if(j===i)break;}
+        trace.push('От '+(i<Math.floor(n/2)?'head':'tail')+': '+path.map(x=>'#'+x).join(' → ')+'.');
+      } else fail('Непозната операция.');
+      const node=nodes[i];target=node.id;result=node.value;
+      if(op!=='get'){
+        const prev=nodes[i-1],next=nodes[i+1];
+        trace.push(prev?'#'+prev.id+'.next → '+(next?'#'+next.id:'null'):'head → '+(next?'#'+next.id:'null'));
+        trace.push(next?'#'+next.id+'.previous → '+(prev?'#'+prev.id:'null'):'tail → '+(prev?'#'+prev.id:'null'));
+        relinks=Number(Boolean(prev))+Number(Boolean(next));nodes.splice(i,1);
+        trace.push('Node #'+target+' е отделен; handle вече е невалиден.');
+      } else trace.push('Прочетена стойност '+result+'.');
+    }
+    return {state:{nodes,nextId},hops:Math.max(0,path.length-1),relinks,path,trace,result,target};
+  }
+  const dequeStart = () => ({cells:[null,null,null],head:0,size:0});
+  const logical = s => Array.from({length:s.size},(_,i)=>s.cells[(s.head+i)%s.cells.length]);
+  function deque(s,op,v){
+    let cells=s.cells.slice(),head=s.head,size=s.size,copies=0,result=null,mark=null,trace=[];
+    const physical=i=>(head+i)%cells.length;
+    if(op==='addFirst'||op==='addLast'){
+      v=value(v);room(size);
+      if(size===cells.length){const ordered=logical(s);cells=Array(cells.length*2).fill(null);ordered.forEach((x,i)=>cells[i]=x);copies=size;head=0;trace.push('Resize: копиране в логически ред '+ordered.join(', ')+'; head=0.');}
+      if(op==='addFirst'){head=(head-1+cells.length)%cells.length;mark=head;}else mark=physical(size);
+      cells[mark]=v;size++;trace.push(op+': запис на physical index '+mark+'.');
+    } else if(['removeFirst','removeLast','peekFirst','peekLast'].includes(op)){
+      if(!size)fail('Deque е празен.');
+      mark=op.endsWith('First')?head:physical(size-1);result=cells[mark];
+      trace.push(op+': physical index '+mark+' → '+result+'.');
+      if(op.startsWith('remove')){cells[mark]=null;size--;if(op==='removeFirst')head=(head+1)%cells.length;trace.push('Клетката е освободена; head='+head+'. Без shifting.');}
+    } else fail('Непозната операция.');
+    const state={cells,head,size};
+    return {state,copies,mark,result,trace};
+  }
+  function snapshot(n){integer(n,0,10000);let hops=0;for(let i=0;i<n;i++)hops+=Math.min(i,n-1-i);return {array:n,hops,linked:n+hops};}
+  return {arrayStart,array,linkedStart,linked,dequeStart,deque,logical,snapshot};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const element=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;};
+const fmt=n=>n.toLocaleString('bg-BG');
+function metrics(values){const group=element('div',undefined,'metric-group');for(const [label,val] of values){const card=element('div',undefined,'metric');card.append(element('span',label),element('strong',String(val)));group.append(card);}return group;}
+function slots(values,marked=[],labels=[]){const row=element('div',undefined,'structure');values.forEach((v,i)=>{const box=element('div',undefined,'slot'+(v!==null?' used':'')+(marked.includes(i)?' mark':''));box.append(element('small',labels[i]??'['+i+']'),element('strong',v===null?'—':String(v)));row.append(box);});return row;}
+function nodes(state,marked=[]){const row=element('div',undefined,'structure');row.append(element('span','null ←','arrow'));state.nodes.forEach((n,i)=>{if(i)row.append(element('span','⇄','arrow'));const box=element('div',undefined,'slot node used'+(marked.includes(n.id)?' mark':''));box.append(element('small','#'+n.id+' · ['+i+']'),element('strong',n.value));row.append(box);});row.append(element('span','→ null','arrow'));return row;}
+function trace(result){const wrap=element('div',undefined,'phase');if(!result){wrap.append(element('p','Избери операция, за да видиш промяната.'));return wrap;}const list=element('ol',undefined,'trace');result.trace.forEach(t=>list.append(element('li',t)));wrap.append(element('h3','Последователност на последната операция'),list);if(result.result!==null)wrap.append(element('p','Резултат: '+result.result));return wrap;}
+function compare(before,after){const wrap=element('div',undefined,'comparison');for(const [title,content] of [['Преди',before],['След',after]]){const box=element('div',undefined,'phase');box.append(element('span',title,'structure-label'),content);wrap.append(box);}return wrap;}
+function controller(prefix,start,render){let history=[{state:start(),result:null}],pos=0;const controls=$(prefix+'History');const back=element('button','← Назад'),next=element('button','Напред →'),reset=element('button','Начало'),counter=element('output');controls.append(back,counter,next,reset);function draw(){const item=history[pos];$(prefix+'Error').textContent='';counter.textContent='Стъпка '+pos+' / '+(history.length-1);back.disabled=pos===0;next.disabled=pos===history.length-1;render(item.state,item.result,pos?history[pos-1].state:null);}
+function push(run){try{const result=run(history[pos].state);history=history.slice(0,pos+1);history.push({state:result.state,result});if(history.length>201)history.shift();pos=history.length-1;draw();}catch(e){$(prefix+'Error').textContent=e.message;}}
+back.onclick=()=>{if(pos>0){pos--;draw();}};next.onclick=()=>{if(pos<history.length-1){pos++;draw();}};reset.onclick=resetAll;
+function resetAll(){history=[{state:start(),result:null}];pos=0;draw();}draw();return {push,reset:resetAll};}
+function arraySlots(s,mark){return slots(Array.from({length:s.capacity},(_,i)=>s.items[i]??null),mark==null?[]:[mark]);}
+const a=controller('a',Model.arrayStart,(s,r,before)=>{$('aView').replaceChildren(metrics([['Size / capacity',s.items.length+' / '+s.capacity],['Shifted elements',r?.shifts??0],['Copied on resize',r?.copies??0],['Indexed reads',r?.reads??0]]),before?compare(arraySlots(before,null),arraySlots(s,r.mark)):arraySlots(s,null),trace(r));});
+document.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=()=>a.push(s=>Model.array(s,btn.dataset.a,$('aIndex').valueAsNumber,$('aValue').value)));
+const l=controller('l',Model.linkedStart,(s,r,before)=>{const choice=$('lHandle'),old=choice.value;choice.replaceChildren();s.nodes.forEach(n=>{const option=element('option','#'+n.id+' · '+n.value);option.value=n.id;choice.append(option);});if(s.nodes.some(n=>String(n.id)===old))choice.value=old;else if(s.nodes.some(n=>n.id===2))choice.value='2';choice.disabled=!s.nodes.length;const ends=s.nodes.length?'#'+s.nodes[0].id+' / #'+s.nodes.at(-1).id:'null / null';$('lView').replaceChildren(metrics([['Size',s.nodes.length],['Head / tail',ends],['Traversal hops',r?.hops??0],['Relink counter',r?.relinks??0]]),before?compare(nodes(before,r.path.length?r.path:[r.target]),nodes(s,[r.target])):nodes(s),trace(r));});
+document.querySelectorAll('[data-l]').forEach(btn=>btn.onclick=()=>l.push(s=>Model.linked(s,btn.dataset.l,$('lIndex').valueAsNumber,Number($('lHandle').value),$('lValue').value)));
+function dequeSlots(s,mark){return slots(s.cells,mark==null?[]:[mark],s.cells.map((_,i)=>'['+i+']'+(s.size&&i===s.head?' head':'')+(s.size&&i===(s.head+s.size-1)%s.cells.length?' last':'')));}
+const d=controller('d',Model.dequeStart,(s,r,before)=>{$('dView').replaceChildren(metrics([['Size / capacity',s.size+' / '+s.cells.length],['Head (physical)',s.head],['Copies (model)',r?.copies??0]]),before?compare(dequeSlots(before,null),dequeSlots(s,r.mark)):dequeSlots(s,null),element('p','Логически ред: '+(Model.logical(s).join(' → ')||'празен')),trace(r));});
+document.querySelectorAll('[data-d]').forEach(btn=>btn.onclick=()=>d.push(s=>Model.deque(s,btn.dataset.d,$('dValue').value)));
+$('dPreset').onclick=()=>{d.reset();for(const [op,v] of [['addLast','1'],['addLast','2'],['addLast','3'],['removeFirst'],['addLast','4']])d.push(s=>Model.deque(s,op,v));$('dValue').value='0';};
+function snap(){try{const v=Model.snapshot($('snapN').valueAsNumber);$('snapError').textContent='';$('snapView').replaceChildren(metrics([['Array reads',fmt(v.array)],['Linked reference hops',fmt(v.hops)],['Linked total logical steps',fmt(v.linked)]]));}catch(e){$('snapError').textContent=e.message+' Показваме последния валиден резултат.';}}
+$('snapN').oninput=snap;$('snapReset').onclick=()=>{$('snapN').value=1000;snap();};snap();
+</script>
+</body></html>

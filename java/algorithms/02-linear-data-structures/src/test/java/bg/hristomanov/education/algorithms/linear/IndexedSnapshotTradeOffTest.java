@@ -12,6 +12,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Еднаква бизнес семантика на snapshot, но различен брой logical accesses. */
 class IndexedSnapshotTradeOffTest {
 
     private final LinkedListIndexedSnapshot badSnapshot = new LinkedListIndexedSnapshot();
@@ -28,12 +29,18 @@ class IndexedSnapshotTradeOffTest {
             linkedList.addLast(i);
         }
 
+        // Repeated get(i) в linked list започва отново от head/tail за всеки index.
         SnapshotResult<Integer> arrayResult = goodSnapshot.snapshot(array);
         SnapshotResult<Integer> linkedResult = badSnapshot.snapshot(linkedList);
 
         assertThat(linkedResult.values()).isEqualTo(arrayResult.values());
         assertThat(arrayResult.logicalAccessSteps()).isEqualTo(size);
         assertThat(linkedResult.logicalAccessSteps()).isGreaterThan(200_000);
+        assertThat(linkedResult.logicalAccessSteps()).isEqualTo(250_500);
+        System.out.printf("[Indexed snapshot] n=%d | array reads=%d | linked steps=%d | linked hops=%d%n",
+                size, arrayResult.logicalAccessSteps(), linkedResult.logicalAccessSteps(),
+                linkedList.traversalSteps());
+        // Логическите стъпки не са измерване на latency или CPU cost.
     }
 
     @Test
@@ -50,5 +57,6 @@ class IndexedSnapshotTradeOffTest {
         );
 
         assertThat(observed).containsExactly(5, 10, 20);
+        System.out.printf("[Both ends] observed=%s | remaining=%d%n", observed, deque.size());
     }
 }
