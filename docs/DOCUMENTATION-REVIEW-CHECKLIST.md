@@ -27,7 +27,14 @@
 - [ ] Behavior change включва docs update в същия PR, или има обосновано „docs not affected“?
 - [ ] Стари несвързани link issues не са замаскирани като нов success; [DOC-05](documentation-engineering/05-QUALITY-GATES.md) описва baseline.
 
-## D. AI changes
+## D. Обучителни тестове и интерактивност
+
+- [ ] Приложен е [стандартът за обучителни тестове и интерактивни демонстрации](EDUCATIONAL-TESTS-AND-VISUALIZATIONS.md): rationale на български, реални concise observations при полезност, запазени assertions/coverage/negative cases.
+- [ ] Ясно ли са разделени logical counters, expected/simulated и measured runtime? Output не влияе на синхронизация/тестова семантика и не съдържа secrets.
+- [ ] Оценена ли е учебната полза от HTML? Ако има HTML: local file://, actual controls/reset, boundary/invalid cases, deterministic fixtures/parity, desktop/mobile и keyboard; README links към source/test и assumptions.
+- [ ] Докладвани ли са действителните проверки и ограничения без fake PASS? Няма нова platform dependency или production промени извън одобрения scope.
+
+## E. AI changes
 
 - [ ] Агентът има canonical spec, ADR, relevant paths, allowed scope, test contract и version evidence?
 - [ ] Unsupported assumption е обозначено и потвърдено от owner; AI не е източник на business authority?
