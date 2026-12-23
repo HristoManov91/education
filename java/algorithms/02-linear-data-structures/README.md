@@ -61,6 +61,28 @@ for each index
 
 ---
 
+## Интерактивна лаборатория — Linear Structures Explorer
+
+Отвори [**linear-structures.html**](visualizations/linear-structures.html) локално след clone/download (двойно кликване, `file://`). Не е нужен server, npm install, CDN или login. Ако си пропуснал основите на сложността, виж [Complexity Explorer](../01-algorithmic-thinking-complexity/visualizations/complexity-explorer.html).
+
+- **Dynamic array:** insert/remove/get/add; виж before/after, capacity, shifting и copy при resize.
+- **Doubly linked list:** избери index или валиден node handle, виж traversal path от head/tail и relinks; addFirst/addLast, get, remove. Известният handle не включва разхода за придобиване; Remove by index композира lookup и unlink като учебен модел, не нов Java API.
+- **Circular deque:** add/remove/peek от двата края, physical vs logical order, head, wrap и resize; зареди готовия сценарий 1,2,3 → removeFirst → addLast(4), после addFirst(0).
+- **Indexed snapshot:** промени n и сравни n reads с n reads + reference hops; обясни защо нормалният iterator traversal избягва repeated lookup.
+- Върни/повтори операция с Назад/Напред, reset-ни състоянието и провери трите упражнения. След нова операция от върнато състояние по-късната история се заменя.
+
+Симулациите са по конкретните учебни Java класове в картата README → код по-долу, не JDK internals или runtime benchmark. Array/list/deque имат лимит 16 елемента за четимост; snapshot 0–10 000. Relink броячът включва само updates на съседни nodes (не всички reference assignments); copy counter на deque е само в HTML. Java тестовете запазват assertions и извеждат наблюдавани стойности от изпълнението, без timing критерии. Реални API договори: [ArrayList — Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html), [LinkedList — Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html), [ArrayDeque — Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html). Те не гарантират идентичен capacity policy или достъп до вътрешни nodes.
+
+От директорията на модула провери чистия offline модел с Node.js (без npm dependencies):
+
+```bash
+node visualizations/linear-structures.test.cjs
+```
+
+Fixtures включват конкретните Java assertions, независими edge/invalid случаи и немутируеми предишни състояния. За browser smoke: отвори локалния файл на desktop/телефон, изпълни трите упражнения, reset, undo/redo, невалиден index и празен deque; провери keyboard controls и липса на overflow. Node проверката не е browser или Maven тест.
+
+---
+
 # 3. Голямата картина
 
 ```text
