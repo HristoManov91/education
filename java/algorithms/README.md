@@ -36,7 +36,7 @@ Roadmap-ът е **checklist какво трябва да научим**, а не
 
 ### 02. Linear Data Structures
 
-- [`02-linear-data-structures`](./02-linear-data-structures/README.md)
+- [`02-linear-data-structures`](./02-linear-data-structures/README.md) · [Linear Structures Explorer (offline HTML)](./02-linear-data-structures/visualizations/linear-structures.html)
 
 Покрива arrays, dynamic arrays, linked lists, stack/queue/deque ADT-та, memory layout, resize/copy cost, traversal, cache locality и избора на структура според операциите.
 
