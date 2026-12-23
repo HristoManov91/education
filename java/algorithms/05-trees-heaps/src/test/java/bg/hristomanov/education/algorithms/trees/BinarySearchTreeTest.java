@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Различните traversals отговарят на различни нужди; sorted input може да изроди BST. */
 class BinarySearchTreeTest {
 
     @Test
@@ -47,6 +48,8 @@ class BinarySearchTreeTest {
         }
 
         assertThat(tree.height()).isEqualTo(1_000);
+        System.out.printf("[BST sorted insertion] size=%d | height=%d | root=%d%n",
+                tree.size(), tree.height(), tree.rootValue());
         assertThat(tree.rootValue()).isEqualTo(1);
     }
 

@@ -17,6 +17,26 @@ key
 
 ---
 
+## Интерактивна лаборатория — Hashing Explorer
+
+Отвори [**hashing-explorer.html**](visualizations/hashing-explorer.html) локално след clone/download (двойно кликване, `file://`). Няма server, CDN, login или npm dependencies.
+
+Separate chaining, linear/quadratic/double probing, tombstone срещу broken EMPTY, load factor и rehash. Въведи `+A@3 +B@3 -A@3 ?B@3` и сравни linear и broken режима.
+
+Избери алгоритъм, редактирай входа, натисни „Изпълни“, премини назад/напред или скочи до конкретна стъпка. „Начален пример“ възстановява сценария. Предвиди резултата и провери обяснението в упражнението. Java source/test links са в страницата и в каноничната README → код карта.
+
+Chaining е fixed-bucket модел; open addressing използва bounded synthetic hashes, prime capacity и 50% live load. Counters са логически. Не е benchmark; Java тестовите отчети показват действителни logical counters/резултати, а не simulated timing. Теорията и оригиналните източници остават в този README.
+
+Провери модела от директорията на модула (Node.js, без npm):
+
+```bash
+node visualizations/hashing-explorer.test.cjs
+```
+
+Fixtures включват съществуващи Java assertions и независими boundary/invalid случаи. За browser smoke отвори локалния файл на desktop и телефон, провери избор на сценарий, reset, всички навигационни контроли, keyboard, невалиден input и overflow. Node моделът не е browser или Maven тест.
+
+---
+
 # 1. Реалният казус
 
 Имаме backend компонент с lookup по business key:

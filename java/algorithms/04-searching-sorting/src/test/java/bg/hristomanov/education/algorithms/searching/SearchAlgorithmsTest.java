@@ -7,6 +7,7 @@ import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Еднакъв not-found резултат, различен брой logical comparisons при sorted input. */
 class SearchAlgorithmsTest {
 
     private final LinearSearch linearSearch = new LinearSearch();
@@ -23,6 +24,8 @@ class SearchAlgorithmsTest {
         assertThat(binary.found()).isFalse();
         assertThat(linear.comparisons()).isEqualTo(1_024);
         assertThat(binary.comparisons()).isLessThanOrEqualTo(11);
+        System.out.printf("[Search miss] n=%d | linear comparisons=%d | binary comparisons=%d%n",
+                values.length, linear.comparisons(), binary.comparisons());
     }
 
     @Test

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Различни key с общ hash съжителстват; resize запазва данните. */
 class SeparateChainingHashTableTest {
 
     @Test
@@ -20,6 +21,8 @@ class SeparateChainingHashTableTest {
         assertThat(table.get(second)).isEqualTo("B");
         assertThat(table.size()).isEqualTo(2);
         assertThat(table.metrics().collisions()).isGreaterThanOrEqualTo(1);
+        System.out.printf("[Chaining] size=%d | capacity=%d | metrics=%s%n",
+                table.size(), table.capacity(), table.metrics());
     }
 
     @Test
@@ -32,6 +35,8 @@ class SeparateChainingHashTableTest {
 
         assertThat(table.capacity()).isGreaterThan(4);
         assertThat(table.metrics().rehashes()).isGreaterThan(0);
+        System.out.printf("[Chaining resize] size=%d | capacity=%d | metrics=%s%n",
+                table.size(), table.capacity(), table.metrics());
 
         for (int i = 0; i < 20; i++) {
             assertThat(table.get(i)).isEqualTo("value-" + i);

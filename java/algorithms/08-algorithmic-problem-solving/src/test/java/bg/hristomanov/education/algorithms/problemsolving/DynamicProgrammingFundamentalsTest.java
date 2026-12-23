@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Една recurrence, различен брой repeated subproblem calls при naive/memoized/tabulated. */
 class DynamicProgrammingFundamentalsTest {
 
     @Test
@@ -23,5 +24,7 @@ class DynamicProgrammingFundamentalsTest {
                 .isGreaterThan(memoized.evaluationsOrCalls() * 100);
         assertThat(memoized.evaluationsOrCalls()).isLessThan(50);
         assertThat(tabulated.evaluationsOrCalls()).isEqualTo(21);
+        System.out.printf("[Fibonacci] value=%d | naive calls=%d | memoized calls=%d | tabulated states=%d%n",
+                naive.value(), naive.evaluationsOrCalls(), memoized.evaluationsOrCalls(), tabulated.evaluationsOrCalls());
     }
 }

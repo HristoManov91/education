@@ -7,6 +7,7 @@ import java.util.Comparator;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Heap гарантира root priority, не fast arbitrary lookup. */
 class BinaryHeapTest {
 
     @Test
@@ -55,5 +56,6 @@ class BinaryHeapTest {
 
         assertThat(heap.containsLinear(2_000)).isFalse();
         assertThat(heap.metrics().linearSearchChecks()).isEqualTo(1_000);
+        System.out.printf("[Heap miss] linear checks=%d%n", heap.metrics().linearSearchChecks());
     }
 }

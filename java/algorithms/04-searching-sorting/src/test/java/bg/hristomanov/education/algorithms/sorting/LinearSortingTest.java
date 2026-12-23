@@ -9,6 +9,7 @@ import java.util.Arrays;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/** Linear sorting изисква ограничен key domain; отрицателните случаи пазят precondition. */
 class LinearSortingTest {
 
     @Test
@@ -18,6 +19,7 @@ class LinearSortingTest {
         int[] sorted = new CountingSort().sort(input, 8).values();
 
         assertThat(sorted).containsExactly(1, 2, 2, 3, 3, 4, 8);
+        System.out.printf("[Counting] input=%s | sorted=%s%n", Arrays.toString(input), Arrays.toString(sorted));
     }
 
     @Test
@@ -36,6 +38,7 @@ class LinearSortingTest {
         int[] actual = new RadixSort().sort(input).values();
 
         assertThat(actual).containsExactly(expected);
+        System.out.printf("[Radix] input=%s | sorted=%s%n", Arrays.toString(input), Arrays.toString(actual));
     }
 
     @Test

@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Еднакви edges, различен storage shape при sparse graph; counters не са bytes. */
 class GraphRepresentationTest {
 
     @Test
@@ -56,6 +57,9 @@ class GraphRepresentationTest {
         assertThat(listGraph.storedEdgeReferences()).isEqualTo(99);
         assertThat(matrixGraph.storedTrueCells()).isEqualTo(99);
         assertThat(matrixGraph.storageCellCount()).isEqualTo(10_000);
+        System.out.printf("[Sparse graph] vertices=%d | list refs=%d | matrix true=%d | matrix cells=%d%n",
+                vertices.size(), listGraph.storedEdgeReferences(), matrixGraph.storedTrueCells(),
+                matrixGraph.storageCellCount());
     }
 
     @Test

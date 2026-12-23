@@ -16,6 +16,26 @@
 
 ---
 
+## Интерактивна лаборатория — Searching & Sorting Explorer
+
+Отвори [**sorting-explorer.html**](visualizations/sorting-explorer.html) локално след clone/download (двойно кликване, `file://`). Няма server, CDN, login или npm dependencies.
+
+Linear/binary/first occurrence, insertion/merge/quick, counting/radix. Промени входа от sorted към reverse и пробвай duplicates с оригинален index label.
+
+Избери алгоритъм, редактирай входа, натисни „Изпълни“, премини назад/напред или скочи до конкретна стъпка. „Начален пример“ възстановява сценария. Предвиди резултата и провери обяснението в упражнението. Java source/test links са в страницата и в каноничната README → код карта.
+
+Counting/radix показват стабилни buckets; aux и writes са моделни показатели, не точна Java allocation. Не е benchmark; Java тестовите отчети показват действителни logical counters/резултати, а не simulated timing. Теорията и оригиналните източници остават в този README.
+
+Провери модела от директорията на модула (Node.js, без npm):
+
+```bash
+node visualizations/sorting-explorer.test.cjs
+```
+
+Fixtures включват съществуващи Java assertions и независими boundary/invalid случаи. За browser smoke отвори локалния файл на desktop и телефон, провери избор на сценарий, reset, всички навигационни контроли, keyboard, невалиден input и overflow. Node моделът не е browser или Maven тест.
+
+---
+
 # 1. Реалният казус
 
 Имаме read-mostly каталог от няколко хиляди numeric IDs. Каталогът вече е sorted, а по време на една операция трябва многократно да проверим дали дадени IDs съществуват.

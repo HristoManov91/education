@@ -42,37 +42,37 @@ Roadmap-ът е **checklist какво трябва да научим**, а не
 
 ### 03. Hashing
 
-- [`03-hashing`](./03-hashing/README.md)
+- [`03-hashing`](./03-hashing/README.md) · [Hashing Explorer (offline HTML)](./03-hashing/visualizations/hashing-explorer.html)
 
 Покрива hash functions, buckets, collisions, separate chaining, open addressing, linear/quadratic probing, double hashing, load factor, resize/rehash и tombstone deletion.
 
 ### 04. Searching & Sorting
 
-- [`04-searching-sorting`](./04-searching-sorting/README.md)
+- [`04-searching-sorting`](./04-searching-sorting/README.md) · [Searching & Sorting Explorer (offline HTML)](./04-searching-sorting/visualizations/sorting-explorer.html)
 
 Покрива linear search, binary search, comparison sorting, linear/non-comparison sorting, stability, memory trade-offs и input assumptions.
 
 ### 05. Trees & Heaps
 
-- [`05-trees-heaps`](./05-trees-heaps/README.md)
+- [`05-trees-heaps`](./05-trees-heaps/README.md) · [Trees & Heaps Explorer (offline HTML)](./05-trees-heaps/visualizations/trees-explorer.html)
 
 Покрива binary trees, BST operations и traversals, AVL balancing/rotations, binary heaps, Priority Queue semantics и избора между ordered lookup и repeated min/max extraction.
 
 ### 06. Graph Fundamentals
 
-- [`06-graph-fundamentals`](./06-graph-fundamentals/README.md)
+- [`06-graph-fundamentals`](./06-graph-fundamentals/README.md) · [Graph Fundamentals Explorer (offline HTML)](./06-graph-fundamentals/visualizations/graphs-explorer.html)
 
 Покрива graph terminology, adjacency list/matrix, BFS, DFS, visited tracking, unweighted shortest path, cycle detection и connected components.
 
 ### 07. Graph Algorithms
 
-- [`07-graph-algorithms`](./07-graph-algorithms/README.md)
+- [`07-graph-algorithms`](./07-graph-algorithms/README.md) · [Weighted Graph Algorithms Explorer (offline HTML)](./07-graph-algorithms/visualizations/weighted-explorer.html)
 
 Покрива weighted shortest paths, relaxation, Dijkstra, Bellman-Ford, negative cycles, Union-Find, Kruskal/MST и Johnson APSP като deep dive.
 
 ### 08. Algorithmic Problem Solving
 
-- [`08-algorithmic-problem-solving`](./08-algorithmic-problem-solving/README.md)
+- [`08-algorithmic-problem-solving`](./08-algorithmic-problem-solving/README.md) · [Problem Solving & DP Explorer (offline HTML)](./08-algorithmic-problem-solving/visualizations/problems-explorer.html)
 
 Покрива pattern recognition, two pointers, sliding window, prefix sums, backtracking и Dynamic Programming от state/transition fundamentals до LCS, LIS, coin change, interval DP и pseudopolynomial state spaces.
 

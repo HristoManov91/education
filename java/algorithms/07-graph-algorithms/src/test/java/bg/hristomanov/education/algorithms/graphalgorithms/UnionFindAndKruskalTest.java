@@ -11,6 +11,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Union-Find поддържа connectivity; Kruskal пропуска cycle edges. */
 class UnionFindAndKruskalTest {
 
     @Test
@@ -35,6 +36,7 @@ class UnionFindAndKruskalTest {
 
         UnionFindMetrics metrics = unionFind.metrics();
         assertThat(metrics.parentTraversals()).isGreaterThan(0);
+        System.out.printf("[Union-Find] metrics=%s%n", metrics);
     }
 
     @Test
@@ -51,6 +53,8 @@ class UnionFindAndKruskalTest {
         assertThat(result.spanning()).isTrue();
         assertThat(result.edges()).hasSize(3);
         assertThat(result.totalWeight()).isEqualTo(4);
+        System.out.printf("[Kruskal] edges=%s | total=%d | spanning=%s%n",
+                result.edges(), result.totalWeight(), result.spanning());
         assertThat(result.edges())
                 .extracting(edge -> edge.weight())
                 .containsExactlyInAnyOrder(1L, 1L, 2L);

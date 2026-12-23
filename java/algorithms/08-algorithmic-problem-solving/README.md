@@ -22,6 +22,26 @@ weighted graph algorithms
 
 ---
 
+## Интерактивна лаборатория — Problem Solving & DP Explorer
+
+Отвори [**problems-explorer.html**](visualizations/problems-explorer.html) локално след clone/download (двойно кликване, `file://`). Няма server, CDN, login или npm dependencies.
+
+Two pointers, sliding window, prefix sum, backtracking, Fibonacci, coin minimum/count, LCS, LIS, subset sum и matrix-chain interval DP.
+
+Избери алгоритъм, редактирай входа, натисни „Изпълни“, премини назад/напред или скочи до конкретна стъпка. „Начален пример“ възстановява сценария. Предвиди резултата и провери обяснението в упражнението. Java source/test links са в страницата и в каноничната README → код карта.
+
+DP trace е bounded математически модел, не измерено runtime. Възможни са различни оптимални реконструкции при ties. Не е benchmark; Java тестовите отчети показват действителни logical counters/резултати, а не simulated timing. Теорията и оригиналните източници остават в този README.
+
+Провери модела от директорията на модула (Node.js, без npm):
+
+```bash
+node visualizations/problems-explorer.test.cjs
+```
+
+Fixtures включват съществуващи Java assertions и независими boundary/invalid случаи. За browser smoke отвори локалния файл на desktop и телефон, провери избор на сценарий, reset, всички навигационни контроли, keyboard, невалиден input и overflow. Node моделът не е browser или Maven тест.
+
+---
+
 # 1. Реалният казус: една и съща задача, огромна разлика в work-а
 
 Имаме planning problem:

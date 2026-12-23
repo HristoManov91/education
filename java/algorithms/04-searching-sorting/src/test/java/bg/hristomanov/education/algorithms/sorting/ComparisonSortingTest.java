@@ -11,6 +11,7 @@ import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Сложността се вижда чрез сравнения и writes, не чрез шумни CPU timings. */
 class ComparisonSortingTest {
 
     @Test
@@ -35,6 +36,8 @@ class ComparisonSortingTest {
         assertThat(small.metrics().comparisons()).isEqualTo(4_950);
         assertThat(large.metrics().comparisons()).isEqualTo(499_500);
         assertThat(large.metrics().comparisons()).isGreaterThan(small.metrics().comparisons() * 100);
+        System.out.printf("[Insertion reverse] n=%d metrics=%s | n=%d metrics=%s%n",
+                input100.length, small.metrics(), input1000.length, large.metrics());
     }
 
     @Test
@@ -45,5 +48,7 @@ class ComparisonSortingTest {
 
         assertThat(result.values()).containsExactly(1, 2, 3, 4, 5);
         assertThat(result.metrics().auxiliarySlots()).isEqualTo(input.length);
+        System.out.printf("[Merge] n=%d | metrics=%s | sorted=%s%n",
+                input.length, result.metrics(), Arrays.toString(result.values()));
     }
 }

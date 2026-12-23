@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Mark при discovery предотвратява повторения; FIFO намира minimum hops при unweighted graph. */
 class BreadthFirstSearchTest {
 
     private final BreadthFirstSearch bfs = new BreadthFirstSearch();
@@ -21,6 +22,7 @@ class BreadthFirstSearchTest {
         assertThat(result.order()).containsExactly("A", "B", "C", "D", "E", "F");
         assertThat(result.order()).doesNotHaveDuplicates();
         assertThat(result.edgeInspections()).isGreaterThan(0);
+        System.out.printf("[BFS] order=%s | edge inspections=%d%n", result.order(), result.edgeInspections());
     }
 
     @Test
@@ -38,6 +40,7 @@ class BreadthFirstSearchTest {
         assertThat(path.reachable()).isTrue();
         assertThat(path.edgeCount()).isEqualTo(3);
         assertThat(path.path()).startsWith("A").endsWith("F");
+        System.out.printf("[BFS path] nodes=%s | edges=%d%n", path.path(), path.edgeCount());
     }
 
     @Test
