@@ -56,6 +56,25 @@
 - да различаваш complexity analysis от benchmark/profiling;
 - да разпознаеш кога различна data structure променя complexity формата.
 
+## Интерактивна лаборатория — Complexity Explorer
+
+Отвори [**complexity-explorer.html**](visualizations/complexity-explorer.html) след clone/download на repository-то: в браузъра с двойно кликване върху файла (`file://`). Няма server, npm install, CDN, login или мрежова зависимост.
+
+- **Growth rates:** промени n, сравни логаритмични, полиномиални и exponential функции; филтрирай кривите и подреждай cheat sheet-а. Пробвай n=100 → 1000 → 1048576.
+- **Product validation:** променяй n/m независимо и избери липсващ, първи или последен активен product ID. Виж сравненията, index build, membership и business резултата.
+- **Dynamic buffer:** премини назад/напред през append-и или скочи до 1024 и добави още един елемент. Сравни last-copy, total-copy и amortized writes.
+- **Упражнения:** предвиди резултата, провери го чрез контролите, после отвори обяснението.
+
+HTML моделът е симулация върху фиксирани допускания, **не Java runtime benchmark**. Growth functions извън linear/quadratic/halving са математически примери; 2ⁿ и n! са ограничени до n ≤ 100 за четимост. Lookup моделът приема различни активни продукти и еднакъв вид търсене за всички линии; действителната Java семантика (вкл. неактивни продукти) се проверява от test-а. Buffer започва от capacity 1 и удвоява, не е exact ArrayList implementation. В тестовете има български rationale и действителни logical counters, без wall-clock assertions. Конкретният source/test е линкнат и вътре в HTML.
+
+Проверка на offline модела (Node.js, без npm зависимости), от директорията на модула:
+
+```bash
+node visualizations/complexity-explorer.test.cjs
+```
+
+Тестът използва независими expected fixtures, включително числата от Java assertions и крайни/невалидни входове. Той не заменя браузърната проверка или Maven/JUnit тестовете. За визуална проверка отвори локалния файл на desktop и телефон, изпълни трите упражнения и провери reset, keyboard controls, няма ли хоризонтален overflow извън таблицата.
+
 ---
 
 # 3. Mental model: problem → algorithm → ADT → data structure → implementation
