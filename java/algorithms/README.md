@@ -18,6 +18,12 @@ problem / constraints
 
 Кодът е на Java 25. По-големите теми са малки Maven modules с README, production-like `bad` / `good` примери и тестове.
 
+## Интерактивно обучение
+
+[Отвори личното приложение](https://education-java-lab.groovywasp16384.chatgpt.site) · [Код, локален старт и синхронизация](../../learning-app/README.md)
+
+Осем модула с аудио, упражнения и изпит от 24 въпроса. Java лабораториите остават в модулите по-долу.
+
 ## Roadmap
 
 Подробната карта е в [`ROADMAP.md`](./ROADMAP.md).

@@ -1,0 +1,25 @@
+{
+  "name": "hub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test sync.test.js",
+    "build": "npm test && vite build --outDir dist/client && esbuild worker.js --bundle --format=esm --outfile=dist/server/index.js",
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "node prepare.mjs",
+    "predev": "node prepare.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "lucide-vue-next": "^1.0.0",
+    "markdown-it": "^15.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^6.4.6",
+    "vue": "^3.5.48"
+  }
+}
